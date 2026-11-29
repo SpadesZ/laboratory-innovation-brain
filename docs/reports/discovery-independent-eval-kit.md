@@ -45,7 +45,9 @@ a set after a freeze that changes only the sealed-set pins.
 | `842f3ad` | dry run on the public example (31 files) |
 | **`607bd66`** | **FREEZE** (`kit-manifest.json`), pushed |
 | `e444067` | first full PostgreSQL run log |
-| later | this report, second full run log, status inventory (no kit file changes; `verify --quick` on the head: OK) |
+| `d60272a` | this report, second full run log, status inventory |
+| `9d78542` | CI fix (no kit file changed): full history in the test jobs; the verify test separates the interpreter check |
+| later | status inventory and this section (no kit file changes; `verify` on the head: OK, freeze id unchanged) |
 
 ## 3. Design, and why
 
@@ -176,7 +178,7 @@ publish `run-summary.json` sha256) -> `score` (reveal, checkpoint scoring, plan)
 key: the engine/arm/kit author lineage, arm operators, anyone acting on per-case outputs before the
 run closes. V attests the checks, one run, isolation, no changes after freeze, deviations, conflicts.
 
-## 7. Adversarial tests (`tests/unit/test_discovery_independent_kit.py`, 44 tests, all pass)
+## 7. Adversarial tests (`tests/unit/test_discovery_independent_kit.py`, 45 tests, all pass)
 
 | attack | result |
 |---|---|
@@ -194,7 +196,8 @@ run closes. V attests the checks, one run, isolation, no changes after freeze, d
 
 Also: trace equality with fresh capped runs for a cap-independent arm; S2-CE-1 early stopping;
 S2-CE-5 checkpoint refusal; deficient-record rule; decision rules; bootstrap determinism, McNemar,
-Holm, Wilson; `verify` refuses a changed kit file; the committed dry run is internally consistent.
+Holm, Wilson; `verify` refuses a changed kit file; `verify` refuses another interpreter (separate
+test); the committed dry run is internally consistent.
 
 ## 8. Dry run (PUBLIC example only; not evidence about the sealed set)
 
@@ -225,7 +228,11 @@ sealed set.
 | `check_commit_messages.py` | no AI authorship found |
 | full PostgreSQL suite, run 1 at `607bd66` (fresh `ie6_full`, migrate twice: 81 applied, then up to date) | 3948 passed, 4 skipped, **1 failed** in 51 min 39 s: `test_g0_eval_environment::test_the_script_captures_this_repository` -- the subprocess resolved `lab_brain` through the shared `.venv`'s editable install, which points at the main checkout (another branch, no `lab_brain.evaluation`). Environment artifact of the worktree, not of this change; the test passes with `PYTHONPATH` set to this tree. Log: `discovery-independent-eval-kit-evidence/full-suite-607bd66-run1-editable-path.log` |
 | full PostgreSQL suite, run 2 at `607bd66` (fresh `ie6_full2`, migrate twice: 81 applied, then up to date; `PYTHONPATH=<worktree>/src`) | **3949 passed, 4 skipped, 0 failed in 27 min 28 s (exit 0)** -- the one complete clean run of record. Log: `discovery-independent-eval-kit-evidence/full-suite-607bd66-run2.log` |
-| `update_status.py` | regenerated after the full run |
+| `update_status.py` | regenerated after the full run, and again after the CI fix |
+| **CI on `d60272a` (run 45604823525): FAILED, 3 kit tests** | (1) two tests materialize arms from the pinned commit `bff315f`, absent in CI's depth-1 checkout (`git rev-parse` exit 128); (2) the verify test ran on CPython 3.12 against the kit frozen on 3.13 and saw the (correct) interpreter refusal. Not seen locally: full clone, CPython 3.13 |
+| **CI fix `9d78542`** (no frozen kit file changed; freeze id and `verify` unchanged) | `ci.yml`: `fetch-depth: 0` in the quality and postgres jobs. Tests: a missing pinned commit is now an explicit FAILURE naming the remedy, never a skip; the verify test excludes only the interpreter check, and only when the test interpreter differs from the frozen one; a new test holds that `verify` reports an interpreter mismatch and that `run`/`score` refuse. The kit's own `verify` still refuses on 3.12 |
+| local proof of the fix | kit tests: 45 passed on CPython 3.13 and 45 passed on CPython 3.12; in a depth-1 clone of `9d78542` the two pinned-commit tests FAIL with the remedy message; after `git fetch --unshallow`, 45 passed on 3.12 |
+| CI on the fix | pending at the time of this commit (recorded in the next one) |
 
 ## 10. What remains open
 
