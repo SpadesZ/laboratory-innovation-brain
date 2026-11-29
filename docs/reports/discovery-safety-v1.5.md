@@ -58,11 +58,15 @@ The v1.0-v1.4 packages, the v1.4 script and every earlier evidence directory are
   where a wrong answer would show. Development caught one instance ("no effect", fixed in the arm);
   the held-out run found a second (a new mechanism whose error shows only on the unmeasured gap
   array). The weakness is in the rule; B7 is exposed too (its aliased error).
-- **Efficiency.** B8 refuted more rivals per run than B7 in held-out primary at every cap but 8 (e.g.
-  cap 16: 5.58 vs 2.74 per run) and in control at caps 6, 8, 10, 16, 24, 48, mostly grammar shapes; catalog-class
-  refutations rose 2-4x (control cap 16: 59 vs 19). On the benchmark kinds at caps 12-16 B8 refuted
-  fewer per run. Refutation counts are dominated by the grammar's size (hundreds of shapes close on
-  one failed prediction) and are reported by kind.
+- **Efficiency (section 7).** Catalog + "no effect" rivals refuted by a failed prediction per
+  run: B8 about twice B7 in control (cap 16: 0.052 vs 0.022, +0.029 [+0.019, +0.041]) and on the
+  benchmark (+0.028 [+0.016, +0.040]); within noise on held-out primary (+0.005 [-0.004, +0.016]).
+  Counting all closed identities (mostly grammar shapes) B8 leads only on held-out primary.
+- **Could development have shown it?** The development runs of the frozen B8 (base 8 000 000, 2
+  per class; benchmark 3729592000, 2 per kind) had 0 SUPPORTED errors, so the held-out instance was
+  not seen. The MECHANISM was seen: the false "no effect" of section 4.2 is the same rule weakness,
+  and I patched the instance (null claims) instead of the cause. A development test of the form
+  "SUPPORTED while an available experiment class was never measured" would have flagged both.
 - **v1.1 (B4) stays the offline baseline.** Neither B7 nor B8 is a replacement candidate.
 
 ## 2. Root cause of B7's abstention cost (diagnosis; spent and development data only)
@@ -559,10 +563,14 @@ Remains unproven / open:
 - The oracle bound in section 2 is a post-hoc cover cost, not an achievable-policy bound.
 - Per-world matching conditions on realized cost; unmatched worlds are reported, not estimated.
 - The process boundary is a same-user subprocess, not a sandbox.
-- Recommended next step if B8's idea is pursued: give rival-targeted selection an explicit
-  coverage obligation (measure each unmeasured available experiment class once before claiming),
-  pre-register it, and evaluate on a NEW held-out derived from a new freeze; the seeds used here are
-  spent.
+- **v1.6 proposal only (not implemented, not tuned on this held-out):** (a) arm: give
+  rival-targeted selection a coverage obligation -- before B8 may hold a claim as supported, every
+  available experiment class on which the catalog or the grammar can express a response must have
+  at least one registered run of the claim; (b) rule (spec owner): treat a grammar shape whose
+  term the data do not constrain as a rival at its smallest detectable effect instead of as "no
+  prediction", and hold "no effect" against grammar shapes at their smallest detectable effect.
+  Either needs its own pre-registration, freeze and a NEW held-out; the seeds used here
+  (3034793000 / 3140118000) are spent.
 
 ## 9. Verification
 
