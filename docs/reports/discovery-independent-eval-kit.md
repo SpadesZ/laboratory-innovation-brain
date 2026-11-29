@@ -232,7 +232,7 @@ sealed set.
 | **CI on `d60272a` (run 45604823525): FAILED, 3 kit tests** | (1) two tests materialize arms from the pinned commit `bff315f`, absent in CI's depth-1 checkout (`git rev-parse` exit 128); (2) the verify test ran on CPython 3.12 against the kit frozen on 3.13 and saw the (correct) interpreter refusal. Not seen locally: full clone, CPython 3.13 |
 | **CI fix `9d78542`** (no frozen kit file changed; freeze id and `verify` unchanged) | `ci.yml`: `fetch-depth: 0` in the quality and postgres jobs. Tests: a missing pinned commit is now an explicit FAILURE naming the remedy, never a skip; the verify test excludes only the interpreter check, and only when the test interpreter differs from the frozen one; a new test holds that `verify` reports an interpreter mismatch and that `run`/`score` refuse. The kit's own `verify` still refuses on 3.12 |
 | local proof of the fix | kit tests: 45 passed on CPython 3.13 and 45 passed on CPython 3.12; in a depth-1 clone of `9d78542` the two pinned-commit tests FAIL with the remedy message; after `git fetch --unshallow`, 45 passed on 3.12 |
-| CI on the fix | pending at the time of this commit (recorded in the next one) |
+| CI on the fix | **run 46245668315 on `91d5f2f`: all 4 jobs green** (commit hygiene; spec conformance; lint, types and full suite incl. the AGT-003 inventory check; backend postgres profile incl. coverage gate and inventory check) |
 
 ## 10. What remains open
 
