@@ -649,12 +649,29 @@ def test_the_arm_process_guard(adversarial_tree, entry, status):
         assert events[-2].body["kind"] == "isolation"
 
 
+def pinned_slot(arm_id: str) -> dict[str, Any]:
+    """The registry slot, after checking its pinned commit is in this clone. A shallow clone
+    (CI's default depth 1) lacks it: that is a FAILURE with the remedy, never a skip."""
+    import subprocess
+
+    slot = next(s for s in kit().filled_slots(kit().registry()) if s["arm_id"] == arm_id)
+    present = subprocess.run(
+        ["git", "cat-file", "-e", f"{slot['commit']}^{{commit}}"], cwd=ROOT, capture_output=True
+    )
+    if present.returncode != 0:
+        pytest.fail(
+            f"the pinned commit {slot['commit']} of arm {arm_id} is not in this clone (a shallow "
+            "checkout?); fetch the full history (actions/checkout fetch-depth: 0)"
+        )
+    return slot
+
+
 def test_a_pinned_legacy_arm_in_its_own_process_answers_as_the_v14_harness_does(tmp_path):
     """B7 through the kit's worker (a tree materialized from its pinned commit) gives the same
     answer, meter and run digest as the frozen v1.4 harness in process on the same world and cap,
     and the evaluator credits it from the trace."""
     k = kit()
-    slot = next(s for s in k.filled_slots(k.registry()) if s["arm_id"] == "B7")
+    slot = pinned_slot("B7")
     tree = k.materialize(slot["commit"], slot["src_tree"], tmp_path)
     w = world("example-02")
     events = k.run_one(
@@ -705,7 +722,7 @@ def test_a_pinned_legacy_arm_in_its_own_process_answers_as_the_v14_harness_does(
 
 def test_the_arm_tree_is_refused_unless_it_is_the_pinned_tree(tmp_path):
     k = kit()
-    slot = next(s for s in k.filled_slots(k.registry()) if s["arm_id"] == "B4")
+    slot = pinned_slot("B4")
     with pytest.raises(SystemExit, match="not the pinned"):
         k.materialize(slot["commit"], "0" * 40, tmp_path)
 
@@ -726,7 +743,14 @@ def test_verify_refuses_any_changed_kit_file(monkeypatch, tmp_path):
     k = kit()
     if not k.MANIFEST.exists():
         pytest.skip("the kit is not frozen yet")
-    assert k.verify(tmp_path, quick=True) == []
+    # Every pin matches. The one check that depends on the TEST interpreter rather than on the
+    # kit is excluded when this interpreter is not the frozen one (CI runs 3.12, the kit is
+    # frozen on 3.13); the next test holds that the kit's verify does report that mismatch.
+    frozen = json.loads(k.MANIFEST.read_text(encoding="utf-8"))["environment"]["interpreter_key"]
+    problems = k.verify(tmp_path, quick=True)
+    if k.interpreter_key() != frozen:
+        problems = [p for p in problems if not p.startswith(f"interpreter {k.interpreter_key()} ")]
+    assert problems == []
     original = k.kit_sources
 
     def changed() -> dict[str, str]:
@@ -737,6 +761,17 @@ def test_verify_refuses_any_changed_kit_file(monkeypatch, tmp_path):
     monkeypatch.setattr(k, "kit_sources", changed)
     problems = k.verify(tmp_path, quick=True)
     assert problems and "kit sources" in problems[0]
+    with pytest.raises(SystemExit, match="refusing to run"):
+        k._frozen_or_refuse(tmp_path, None)
+
+
+def test_verify_refuses_another_interpreter(monkeypatch, tmp_path):
+    k = kit()
+    if not k.MANIFEST.exists():
+        pytest.skip("the kit is not frozen yet")
+    monkeypatch.setattr(k, "interpreter_key", lambda: "CPython 9.99")
+    problems = k.verify(tmp_path, quick=True)
+    assert any(p.startswith("interpreter CPython 9.99 is not the frozen ") for p in problems)
     with pytest.raises(SystemExit, match="refusing to run"):
         k._frozen_or_refuse(tmp_path, None)
 

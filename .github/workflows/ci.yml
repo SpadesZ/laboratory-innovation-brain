@@ -127,6 +127,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The independent-evaluation kit tests materialize arms from their pinned commits
+          # (`git archive bff315f:src`); a depth-1 checkout lacks them, and the tests then FAIL
+          # with the remedy rather than skip. Full history is small here.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -190,6 +195,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The independent-evaluation kit tests materialize arms from their pinned commits
+          # (`git archive bff315f:src`); a depth-1 checkout lacks them, and the tests then FAIL
+          # with the remedy rather than skip. Full history is small here.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
