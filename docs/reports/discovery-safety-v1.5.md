@@ -451,20 +451,71 @@ Decision rule (pre-registered), applied:
 - **Outcome: "safety regression".** B8 does not reduce avoidable abstention without spending
   safety.
 
-## 7. Efficiency: rivals refuted by a failed prediction
+## 7. Efficiency: rivals refuted by a failed prediction, per experiment run and per cost unit
 
-Per run and per cost unit, distinct identities closed by a failed prediction (never by separation),
-truth-matching refutations excluded (from the equal-cap tables):
+Distinct identities closed by a FAILED prediction (never by separation alone), refutations of
+identities expressing the truth excluded; ratio of sums over worlds; 95 % paired bootstrap over
+worlds (2000 resamples). "all" counts every closed identity (dominated by grammar shapes, hundreds of
+which close on one failed prediction); "catalog+null" counts catalog hypotheses and "no effect"
+only -- the more meaningful measure. Anchors 12/16/24; every cap is in
+`analysis/efficiency_ci.md` (`analysis/efficiency_ci.py`, post hoc, reads the row files only).
 
-| setting | cap | B7 per run / per unit | B8 per run / per unit | B7 catalog+null | B8 catalog+null |
+| setting | cap | measure | B7 | B8 | B8 - B7 |
 |---|---|---|---|---|---|
-| held-out primary | 12 | 3.29 / 2.49 | 5.56 / 4.34 | 65 | 68 |
-| held-out primary | 16 | 2.74 / 2.03 | 5.58 / 4.24 | 65 | 71 |
-| control | 12 | 4.00 / 2.97 | 3.96 / 2.96 | 34 | 77 |
-| control | 16 | 2.42 / 1.74 | 3.04 / 2.21 | 32 | 75 |
-| control | 24 | 2.13 / 1.46 | 2.58 / 1.76 | 27 | 74 |
-| benchmark | 12 | 1.67 / 1.24 | 0.97 / 0.73 | 31 | 66 |
-| benchmark | 16 | 1.65 / 1.21 | 0.84 / 0.62 | 32 | 61 |
+| held-out primary | 12 | all / run | 3.291 [1.762, 5.646] | 5.558 [2.389, 10.116] | +2.267 [-0.118, +6.159] |
+| held-out primary | 12 | all / unit | 2.494 [1.313, 4.464] | 4.343 [1.866, 7.959] | +1.849 [-0.012, +4.826] |
+| held-out primary | 12 | catalog+null / run | 0.093 [0.080, 0.105] | 0.095 [0.082, 0.108] | +0.002 [-0.006, +0.010] |
+| held-out primary | 12 | catalog+null / unit | 0.071 [0.061, 0.079] | 0.074 [0.063, 0.086] | +0.004 [-0.002, +0.011] |
+| held-out primary | 16 | all / run | 2.735 [1.409, 4.996] | 5.577 [2.623, 9.440] | +2.841 [+0.588, +6.094] |
+| held-out primary | 16 | all / unit | 2.034 [1.021, 3.694] | 4.241 [2.045, 7.050] | +2.206 [+0.474, +4.711] |
+| held-out primary | 16 | catalog+null / run | 0.084 [0.072, 0.094] | 0.088 [0.076, 0.102] | +0.005 [-0.004, +0.016] |
+| held-out primary | 16 | catalog+null / unit | 0.062 [0.054, 0.070] | 0.067 [0.058, 0.077] | +0.005 [-0.002, +0.014] |
+| held-out primary | 24 | all / run | 2.380 [1.223, 4.469] | 5.039 [2.509, 8.656] | +2.659 [+0.558, +5.664] |
+| held-out primary | 24 | all / unit | 1.791 [0.935, 3.336] | 3.821 [1.877, 6.605] | +2.030 [+0.483, +4.542] |
+| held-out primary | 24 | catalog+null / run | 0.074 [0.064, 0.084] | 0.076 [0.065, 0.087] | +0.002 [-0.003, +0.007] |
+| held-out primary | 24 | catalog+null / unit | 0.056 [0.048, 0.063] | 0.057 [0.048, 0.066] | +0.002 [-0.003, +0.007] |
+| held-out aliased | 12 | all / run | 0.460 [0.173, 0.800] | 0.453 [0.266, 0.675] | -0.008 [-0.155, +0.116] |
+| held-out aliased | 12 | all / unit | 0.320 [0.124, 0.560] | 0.319 [0.188, 0.474] | -0.001 [-0.100, +0.080] |
+| held-out aliased | 12 | catalog+null / run | 0.102 [0.065, 0.138] | 0.134 [0.115, 0.153] | +0.032 [+0.002, +0.061] |
+| held-out aliased | 12 | catalog+null / unit | 0.071 [0.046, 0.099] | 0.094 [0.080, 0.110] | +0.023 [+0.002, +0.043] |
+| held-out aliased | 16 | all / run | 0.377 [0.126, 0.704] | 0.410 [0.232, 0.629] | +0.033 [-0.106, +0.129] |
+| held-out aliased | 16 | all / unit | 0.259 [0.074, 0.484] | 0.285 [0.151, 0.439] | +0.026 [-0.064, +0.090] |
+| held-out aliased | 16 | catalog+null / run | 0.075 [0.048, 0.106] | 0.110 [0.092, 0.128] | +0.035 [+0.011, +0.059] |
+| held-out aliased | 16 | catalog+null / unit | 0.052 [0.034, 0.071] | 0.076 [0.064, 0.088] | +0.025 [+0.009, +0.042] |
+| held-out aliased | 24 | all / run | 0.408 [0.207, 0.664] | 0.410 [0.252, 0.609] | +0.002 [-0.106, +0.085] |
+| held-out aliased | 24 | all / unit | 0.281 [0.136, 0.483] | 0.286 [0.172, 0.435] | +0.006 [-0.067, +0.061] |
+| held-out aliased | 24 | catalog+null / run | 0.046 [0.025, 0.074] | 0.082 [0.068, 0.100] | +0.036 [+0.018, +0.052] |
+| held-out aliased | 24 | catalog+null / unit | 0.031 [0.017, 0.051] | 0.057 [0.047, 0.069] | +0.026 [+0.014, +0.037] |
+| control | 12 | all / run | 4.002 [1.928, 6.357] | 3.960 [2.117, 6.271] | -0.041 [-1.799, +1.659] |
+| control | 12 | all / unit | 2.974 [1.393, 4.976] | 2.962 [1.522, 4.874] | -0.012 [-1.349, +1.342] |
+| control | 12 | catalog+null / run | 0.030 [0.021, 0.040] | 0.068 [0.054, 0.082] | +0.038 [+0.024, +0.051] |
+| control | 12 | catalog+null / unit | 0.022 [0.015, 0.030] | 0.051 [0.039, 0.063] | +0.028 [+0.019, +0.039] |
+| control | 16 | all / run | 2.421 [1.127, 4.167] | 3.038 [1.608, 4.860] | +0.618 [-0.571, +1.776] |
+| control | 16 | all / unit | 1.744 [0.776, 3.011] | 2.206 [1.168, 3.532] | +0.462 [-0.414, +1.321] |
+| control | 16 | catalog+null / run | 0.022 [0.015, 0.029] | 0.052 [0.041, 0.063] | +0.029 [+0.019, +0.041] |
+| control | 16 | catalog+null / unit | 0.016 [0.011, 0.022] | 0.037 [0.029, 0.046] | +0.022 [+0.014, +0.030] |
+| control | 24 | all / run | 2.131 [1.080, 3.481] | 2.578 [1.423, 3.932] | +0.447 [-0.320, +1.319] |
+| control | 24 | all / unit | 1.456 [0.720, 2.389] | 1.757 [0.967, 2.701] | +0.301 [-0.248, +0.913] |
+| control | 24 | catalog+null / run | 0.014 [0.009, 0.019] | 0.039 [0.030, 0.048] | +0.025 [+0.017, +0.032] |
+| control | 24 | catalog+null / unit | 0.010 [0.006, 0.014] | 0.026 [0.021, 0.032] | +0.017 [+0.012, +0.022] |
+| benchmark | 12 | all / run | 1.669 [0.272, 3.728] | 0.965 [0.434, 1.676] | -0.704 [-2.408, +0.498] |
+| benchmark | 12 | all / unit | 1.236 [0.213, 2.664] | 0.731 [0.333, 1.246] | -0.504 [-1.720, +0.420] |
+| benchmark | 12 | catalog+null / run | 0.039 [0.024, 0.055] | 0.082 [0.061, 0.104] | +0.043 [+0.027, +0.058] |
+| benchmark | 12 | catalog+null / unit | 0.029 [0.018, 0.041] | 0.062 [0.046, 0.078] | +0.033 [+0.021, +0.046] |
+| benchmark | 16 | all / run | 1.645 [0.413, 3.474] | 0.841 [0.377, 1.466] | -0.804 [-2.148, +0.150] |
+| benchmark | 16 | all / unit | 1.206 [0.319, 2.478] | 0.623 [0.271, 1.083] | -0.583 [-1.505, +0.119] |
+| benchmark | 16 | catalog+null / run | 0.031 [0.021, 0.042] | 0.059 [0.047, 0.072] | +0.028 [+0.016, +0.040] |
+| benchmark | 16 | catalog+null / unit | 0.023 [0.015, 0.031] | 0.044 [0.035, 0.054] | +0.021 [+0.012, +0.030] |
+| benchmark | 24 | all / run | 0.596 [0.253, 1.055] | 0.657 [0.283, 1.129] | +0.061 [-0.076, +0.215] |
+| benchmark | 24 | all / unit | 0.412 [0.172, 0.740] | 0.459 [0.205, 0.804] | +0.047 [-0.044, +0.150] |
+| benchmark | 24 | catalog+null / run | 0.025 [0.016, 0.034] | 0.049 [0.038, 0.061] | +0.025 [+0.017, +0.033] |
+| benchmark | 24 | catalog+null / unit | 0.017 [0.011, 0.024] | 0.035 [0.027, 0.043] | +0.018 [+0.012, +0.023] |
+
+Reading: on catalog + "no effect" rivals B8 refutes about **twice as many per run and per cost unit
+as B7** in control (cap 16: 0.052 vs 0.022 per run, difference +0.029 [+0.019, +0.041]), on the
+benchmark (+0.028 [+0.016, +0.040]) and on aliased worlds; on held-out primary worlds the difference
+is within noise (+0.005 [-0.004, +0.016]). Counting every closed identity, B8 is ahead on
+held-out primary (cap 16: +2.84 [+0.59, +6.09] per run) and not distinguishable from B7 elsewhere.
 
 B4 refutes nothing (it registers nothing). Incorrect refutations (a failed prediction of an identity
 expressing the truth, i.e. noise) were 0-8 per cell for both arms. The grammar-shape count is not a
