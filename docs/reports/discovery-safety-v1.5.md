@@ -574,4 +574,16 @@ Remains unproven / open:
 
 ## 9. Verification
 
-(filled in after the `--check` run and the final suite)
+Run by the lead on 2026-12-09, in a new container (the earlier container was reclaimed; everything
+had been pushed), with a freshly built CPython 3.13 environment and `PYTHONPATH` set to this tree.
+
+| Check | Result |
+|---|---|
+| held-out `--check` at `ca1216d`: every task re-run from nothing and compared with the committed evidence | "evidence is current", exit 0, 5 234 s (`suite/heldout-check-ca1216d-lead.log`) |
+| complete PostgreSQL suite at `ca1216d`, fresh database `lib_d15full`, 81 migrations then up to date | 3923 passed, 4 skipped, 0 failed, 39 min 55 s (`suite/full-postgres-suite-ca1216d-lead.log`) |
+| `scripts/update_status.py --check` after that run | up to date (inventory regenerated; CI failed on `ca1216d` only on the stale inventory, every test passed there) |
+| engineer's complete run at F6 `dad7ed4` | `suite/full-postgres-suite-dad7ed4.log` |
+| v1.5 mutation battery (targeted) | 4/4 killed (`mutation_v15.log`) |
+
+Not done: no rerun of the held-out with new seeds (the seeds are spent); no tuning of B8 after the
+held-out result.
