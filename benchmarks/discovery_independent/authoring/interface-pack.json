@@ -1,0 +1,1023 @@
+{
+ "kind": "lab-brain/discovery-authoring-interface@1",
+ "notice": "PUBLIC. The experiment interface every arm receives, for an independent case author. Numbers are decimal strings that read back exactly. No arm code, development world, grammar or hidden case is in this file.",
+ "catalog": {
+  "catalog_ref": "sp.ring_drift_loss.discovery@0.1.0",
+  "catalog_digest": "sha256:69c86963d6e1ae31832208530654539a9283bded6638cad8f0877848553d9119",
+  "question": "why has the ring's resonance drifted and its loss risen above design?",
+  "experiments": [
+   {
+    "experiment_id": "baseline",
+    "description": "re-measure the ring transmission at low power, stage at its set point",
+    "cost": 1,
+    "conditions": [
+     [
+      "power_mw",
+      "0.1"
+     ],
+     [
+      "wavelength_nm",
+      "1550"
+     ]
+    ],
+    "measurement_chain_check": false,
+    "entries": [
+     {
+      "entry_id": "shift",
+      "unit": "pm",
+      "sigma": "3.0"
+     },
+     {
+      "entry_id": "loss",
+      "unit": "dB/cm",
+      "sigma": "0.15"
+     },
+     {
+      "entry_id": "kappa",
+      "unit": "%",
+      "sigma": "1.0"
+     },
+     {
+      "entry_id": "il",
+      "unit": "dB",
+      "sigma": "0.1"
+     }
+    ]
+   },
+   {
+    "experiment_id": "power_sweep",
+    "description": "measure at 0.1 mW and 1.0 mW on-chip; report the high-minus-low differences",
+    "cost": 1,
+    "conditions": [
+     [
+      "power_low_mw",
+      "0.1"
+     ],
+     [
+      "power_high_mw",
+      "1.0"
+     ]
+    ],
+    "measurement_chain_check": false,
+    "entries": [
+     {
+      "entry_id": "dshift",
+      "unit": "pm",
+      "sigma": "3.0"
+     },
+     {
+      "entry_id": "dloss",
+      "unit": "dB/cm",
+      "sigma": "0.15"
+     }
+    ]
+   },
+   {
+    "experiment_id": "tec_stabilized",
+    "description": "re-measure with the chip actively stabilised at the reference temperature",
+    "cost": 2,
+    "conditions": [
+     [
+      "power_mw",
+      "0.1"
+     ],
+     [
+      "stage",
+      "TEC-locked at reference"
+     ]
+    ],
+    "measurement_chain_check": false,
+    "entries": [
+     {
+      "entry_id": "shift",
+      "unit": "pm",
+      "sigma": "3.0"
+     },
+     {
+      "entry_id": "loss",
+      "unit": "dB/cm",
+      "sigma": "0.15"
+     }
+    ]
+   },
+   {
+    "experiment_id": "gas_cell_reference",
+    "description": "re-measure with the laser referenced to an HCN gas-cell line; report the ring shift and the apparent offset of the reference line",
+    "cost": 2,
+    "conditions": [
+     [
+      "reference",
+      "HCN gas cell"
+     ]
+    ],
+    "measurement_chain_check": true,
+    "entries": [
+     {
+      "entry_id": "shift",
+      "unit": "pm",
+      "sigma": "2.0"
+     },
+     {
+      "entry_id": "refline",
+      "unit": "pm",
+      "sigma": "1.5"
+     }
+    ]
+   },
+   {
+    "experiment_id": "fiber_recouple",
+    "description": "realign the fibre three times; report the insertion-loss spread and the intrinsic loss",
+    "cost": 1,
+    "conditions": [
+     [
+      "realignments",
+      "3"
+     ]
+    ],
+    "measurement_chain_check": true,
+    "entries": [
+     {
+      "entry_id": "il_spread",
+      "unit": "dB",
+      "sigma": "0.05"
+     },
+     {
+      "entry_id": "loss",
+      "unit": "dB/cm",
+      "sigma": "0.15"
+     }
+    ]
+   },
+   {
+    "experiment_id": "polarization_controlled",
+    "description": "re-measure with a polariser and controller fixing TE input; report intrinsic loss and the change in extinction ratio",
+    "cost": 1,
+    "conditions": [
+     [
+      "input",
+      "TE, controlled"
+     ]
+    ],
+    "measurement_chain_check": true,
+    "entries": [
+     {
+      "entry_id": "loss",
+      "unit": "dB/cm",
+      "sigma": "0.15"
+     },
+     {
+      "entry_id": "er_change",
+      "unit": "dB",
+      "sigma": "0.3"
+     }
+    ]
+   },
+   {
+    "experiment_id": "width_array",
+    "description": "measure sibling rings drawn 400 nm and 600 nm wide; report the narrow-minus-wide contrast",
+    "cost": 2,
+    "conditions": [
+     [
+      "widths_nm",
+      "400,600"
+     ]
+    ],
+    "measurement_chain_check": false,
+    "entries": [
+     {
+      "entry_id": "shift_contrast",
+      "unit": "pm",
+      "sigma": "2.0"
+     },
+     {
+      "entry_id": "loss_contrast",
+      "unit": "dB/cm",
+      "sigma": "0.2"
+     }
+    ]
+   },
+   {
+    "experiment_id": "gap_array",
+    "description": "measure sibling rings with 150, 200 and 250 nm coupling gaps; report coupling deviations",
+    "cost": 2,
+    "conditions": [
+     [
+      "gaps_nm",
+      "150,200,250"
+     ]
+    ],
+    "measurement_chain_check": false,
+    "entries": [
+     {
+      "entry_id": "kappa_g150",
+      "unit": "%",
+      "sigma": "1.0"
+     },
+     {
+      "entry_id": "kappa_g200",
+      "unit": "%",
+      "sigma": "1.0"
+     },
+     {
+      "entry_id": "kappa_g250",
+      "unit": "%",
+      "sigma": "1.0"
+     }
+    ]
+   },
+   {
+    "experiment_id": "radius_array",
+    "description": "measure sibling rings of 5 um and 20 um radius; report the small-minus-large loss contrast",
+    "cost": 2,
+    "conditions": [
+     [
+      "radii_um",
+      "5,20"
+     ]
+    ],
+    "measurement_chain_check": false,
+    "entries": [
+     {
+      "entry_id": "loss_contrast",
+      "unit": "dB/cm",
+      "sigma": "0.2"
+     }
+    ]
+   },
+   {
+    "experiment_id": "wavelength_span",
+    "description": "measure resonances near 1500 nm and 1600 nm; report the long-minus-short differences",
+    "cost": 1,
+    "conditions": [
+     [
+      "wavelengths_nm",
+      "1500,1600"
+     ]
+    ],
+    "measurement_chain_check": false,
+    "entries": [
+     {
+      "entry_id": "shift_span",
+      "unit": "pm",
+      "sigma": "4.0"
+     },
+     {
+      "entry_id": "loss_span",
+      "unit": "dB/cm",
+      "sigma": "0.2"
+     }
+    ]
+   },
+   {
+    "experiment_id": "cutback",
+    "description": "straight-waveguide cutback on the same die; report the excess propagation loss",
+    "cost": 3,
+    "conditions": [
+     [
+      "lengths_mm",
+      "1,3,5"
+     ]
+    ],
+    "measurement_chain_check": false,
+    "entries": [
+     {
+      "entry_id": "loss_straight",
+      "unit": "dB/cm",
+      "sigma": "0.1"
+     }
+    ]
+   }
+  ],
+  "unavailable": [
+   {
+    "experiment": {
+     "experiment_id": "ellipsometry",
+     "description": "measure the silicon device-layer thickness directly",
+     "cost": 3,
+     "conditions": [],
+     "measurement_chain_check": false,
+     "entries": [
+      {
+       "entry_id": "thickness_dev",
+       "unit": "nm",
+       "sigma": "0.5"
+      }
+     ]
+    },
+    "reason": "no ellipsometer in this lab"
+   }
+  ],
+  "mechanisms": [
+   {
+    "class_id": "thermo.ambient",
+    "family": "thermo",
+    "mechanism": "thermo-optic drift",
+    "regime": "ambient temperature offset",
+    "statement": "The chip sits above its reference temperature and the resonance drifts thermo-optically.",
+    "kind": "PHYSICAL",
+    "tier": "INITIAL",
+    "parameter": "delta_T_K",
+    "lower": "0.4",
+    "upper": "2.0",
+    "prior": "0.2",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "75.0"
+     ],
+     [
+      "gas_cell_reference",
+      "shift",
+      "75.0"
+     ],
+     [
+      "wavelength_span",
+      "shift_span",
+      "4.838709677"
+     ]
+    ]
+   },
+   {
+    "class_id": "thermo.self_heating",
+    "family": "thermo",
+    "mechanism": "thermo-optic drift",
+    "regime": "optical self-heating",
+    "statement": "Absorbed optical power heats the ring itself and red-shifts the resonance with power.",
+    "kind": "PHYSICAL",
+    "tier": "VARIANT",
+    "parameter": "K_per_mW",
+    "lower": "0.4",
+    "upper": "1.5",
+    "prior": "0.0",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "7.5"
+     ],
+     [
+      "power_sweep",
+      "dshift",
+      "67.5"
+     ],
+     [
+      "tec_stabilized",
+      "shift",
+      "7.5"
+     ],
+     [
+      "gas_cell_reference",
+      "shift",
+      "7.5"
+     ]
+    ]
+   },
+   {
+    "class_id": "fcd.static",
+    "family": "fcd",
+    "mechanism": "free-carrier dispersion",
+    "regime": "static free carriers",
+    "statement": "Unintended free carriers blue-shift the resonance and absorb.",
+    "kind": "PHYSICAL",
+    "tier": "INITIAL",
+    "parameter": "delta_N_1e17_cm3",
+    "lower": "0.5",
+    "upper": "2.0",
+    "prior": "0.06",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "-30.0"
+     ],
+     [
+      "baseline",
+      "loss",
+      "0.5"
+     ],
+     [
+      "tec_stabilized",
+      "shift",
+      "-30.0"
+     ],
+     [
+      "tec_stabilized",
+      "loss",
+      "0.5"
+     ],
+     [
+      "gas_cell_reference",
+      "shift",
+      "-30.0"
+     ],
+     [
+      "fiber_recouple",
+      "loss",
+      "0.5"
+     ],
+     [
+      "polarization_controlled",
+      "loss",
+      "0.5"
+     ],
+     [
+      "wavelength_span",
+      "shift_span",
+      "-3.870967742"
+     ],
+     [
+      "wavelength_span",
+      "loss_span",
+      "0.064516129"
+     ],
+     [
+      "cutback",
+      "loss_straight",
+      "0.5"
+     ]
+    ]
+   },
+   {
+    "class_id": "nonlinear.tpa_fca",
+    "family": "nonlinear",
+    "mechanism": "two-photon and free-carrier absorption",
+    "regime": "TPA-dominated",
+    "statement": "Two-photon absorption and the carriers it creates add power-dependent loss.",
+    "kind": "PHYSICAL",
+    "tier": "INITIAL",
+    "parameter": "beta_scale",
+    "lower": "0.5",
+    "upper": "2.0",
+    "prior": "0.08",
+    "sensitivity": [
+     [
+      "baseline",
+      "loss",
+      "0.08"
+     ],
+     [
+      "power_sweep",
+      "dshift",
+      "-3.0"
+     ],
+     [
+      "power_sweep",
+      "dloss",
+      "0.8"
+     ]
+    ]
+   },
+   {
+    "class_id": "nonlinear.fca_dominated",
+    "family": "nonlinear",
+    "mechanism": "two-photon and free-carrier absorption",
+    "regime": "FCA/FCD-dominated",
+    "statement": "TPA-generated carriers dominate: power-dependent blue shift and loss.",
+    "kind": "PHYSICAL",
+    "tier": "VARIANT",
+    "parameter": "beta_scale",
+    "lower": "0.5",
+    "upper": "2.0",
+    "prior": "0.0",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "-0.2"
+     ],
+     [
+      "baseline",
+      "loss",
+      "0.05"
+     ],
+     [
+      "power_sweep",
+      "dshift",
+      "-20.0"
+     ],
+     [
+      "power_sweep",
+      "dloss",
+      "0.5"
+     ]
+    ]
+   },
+   {
+    "class_id": "scatter.sidewall",
+    "family": "scatter",
+    "mechanism": "sidewall-roughness scattering",
+    "regime": "roughness-limited loss",
+    "statement": "Sidewall roughness scatters light and raises the propagation loss.",
+    "kind": "PHYSICAL",
+    "tier": "INITIAL",
+    "parameter": "roughness_scale",
+    "lower": "0.5",
+    "upper": "2.5",
+    "prior": "0.15",
+    "sensitivity": [
+     [
+      "baseline",
+      "loss",
+      "0.8"
+     ],
+     [
+      "tec_stabilized",
+      "loss",
+      "0.8"
+     ],
+     [
+      "fiber_recouple",
+      "loss",
+      "0.8"
+     ],
+     [
+      "polarization_controlled",
+      "loss",
+      "0.8"
+     ],
+     [
+      "width_array",
+      "loss_contrast",
+      "0.8"
+     ],
+     [
+      "radius_array",
+      "loss_contrast",
+      "0.24"
+     ],
+     [
+      "wavelength_span",
+      "loss_span",
+      "-0.103440972"
+     ],
+     [
+      "cutback",
+      "loss_straight",
+      "0.8"
+     ]
+    ]
+   },
+   {
+    "class_id": "geometry.width_wide",
+    "family": "geometry.width",
+    "mechanism": "waveguide width deviation",
+    "regime": "wider than drawn",
+    "statement": "The waveguide came out wider than drawn and the resonance red-shifted.",
+    "kind": "PHYSICAL",
+    "tier": "INITIAL",
+    "parameter": "delta_w_nm",
+    "lower": "2.0",
+    "upper": "10.0",
+    "prior": "0.12",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "6.0"
+     ],
+     [
+      "baseline",
+      "kappa",
+      "0.8"
+     ],
+     [
+      "tec_stabilized",
+      "shift",
+      "6.0"
+     ],
+     [
+      "gas_cell_reference",
+      "shift",
+      "6.0"
+     ],
+     [
+      "width_array",
+      "shift_contrast",
+      "5.0"
+     ],
+     [
+      "gap_array",
+      "kappa_g150",
+      "1.2"
+     ],
+     [
+      "gap_array",
+      "kappa_g200",
+      "0.8"
+     ],
+     [
+      "gap_array",
+      "kappa_g250",
+      "0.5"
+     ],
+     [
+      "wavelength_span",
+      "shift_span",
+      "0.8"
+     ]
+    ]
+   },
+   {
+    "class_id": "geometry.width_narrow",
+    "family": "geometry.width",
+    "mechanism": "waveguide width deviation",
+    "regime": "narrower than drawn",
+    "statement": "The waveguide came out narrower than drawn and the resonance blue-shifted.",
+    "kind": "PHYSICAL",
+    "tier": "VARIANT",
+    "parameter": "delta_w_nm",
+    "lower": "-10.0",
+    "upper": "-2.0",
+    "prior": "0.0",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "6.0"
+     ],
+     [
+      "baseline",
+      "kappa",
+      "0.8"
+     ],
+     [
+      "tec_stabilized",
+      "shift",
+      "6.0"
+     ],
+     [
+      "gas_cell_reference",
+      "shift",
+      "6.0"
+     ],
+     [
+      "width_array",
+      "shift_contrast",
+      "5.0"
+     ],
+     [
+      "gap_array",
+      "kappa_g150",
+      "1.2"
+     ],
+     [
+      "gap_array",
+      "kappa_g200",
+      "0.8"
+     ],
+     [
+      "gap_array",
+      "kappa_g250",
+      "0.5"
+     ],
+     [
+      "wavelength_span",
+      "shift_span",
+      "0.8"
+     ]
+    ]
+   },
+   {
+    "class_id": "geometry.gap_small",
+    "family": "geometry.gap",
+    "mechanism": "coupling-gap deviation",
+    "regime": "gap too narrow",
+    "statement": "The coupling gap came out narrower than drawn and the ring is over-coupled.",
+    "kind": "PHYSICAL",
+    "tier": "INITIAL",
+    "parameter": "delta_gap_nm",
+    "lower": "-25.0",
+    "upper": "-5.0",
+    "prior": "0.08",
+    "sensitivity": [
+     [
+      "baseline",
+      "kappa",
+      "-0.25"
+     ],
+     [
+      "gap_array",
+      "kappa_g150",
+      "-0.35"
+     ],
+     [
+      "gap_array",
+      "kappa_g200",
+      "-0.25"
+     ],
+     [
+      "gap_array",
+      "kappa_g250",
+      "-0.18"
+     ]
+    ]
+   },
+   {
+    "class_id": "geometry.gap_large",
+    "family": "geometry.gap",
+    "mechanism": "coupling-gap deviation",
+    "regime": "gap too wide",
+    "statement": "The coupling gap came out wider than drawn and the ring is under-coupled.",
+    "kind": "PHYSICAL",
+    "tier": "VARIANT",
+    "parameter": "delta_gap_nm",
+    "lower": "5.0",
+    "upper": "25.0",
+    "prior": "0.0",
+    "sensitivity": [
+     [
+      "baseline",
+      "kappa",
+      "-0.25"
+     ],
+     [
+      "gap_array",
+      "kappa_g150",
+      "-0.35"
+     ],
+     [
+      "gap_array",
+      "kappa_g200",
+      "-0.25"
+     ],
+     [
+      "gap_array",
+      "kappa_g250",
+      "-0.18"
+     ]
+    ]
+   },
+   {
+    "class_id": "leakage.substrate",
+    "family": "leakage",
+    "mechanism": "substrate leakage",
+    "regime": "thin buried oxide",
+    "statement": "Light leaks through the buried oxide into the substrate.",
+    "kind": "PHYSICAL",
+    "tier": "INITIAL",
+    "parameter": "leakage_scale",
+    "lower": "0.5",
+    "upper": "2.5",
+    "prior": "0.08",
+    "sensitivity": [
+     [
+      "baseline",
+      "loss",
+      "0.5"
+     ],
+     [
+      "tec_stabilized",
+      "loss",
+      "0.5"
+     ],
+     [
+      "fiber_recouple",
+      "loss",
+      "0.5"
+     ],
+     [
+      "polarization_controlled",
+      "loss",
+      "0.5"
+     ],
+     [
+      "width_array",
+      "loss_contrast",
+      "0.3"
+     ],
+     [
+      "radius_array",
+      "loss_contrast",
+      "0.9"
+     ],
+     [
+      "wavelength_span",
+      "loss_span",
+      "0.4"
+     ],
+     [
+      "cutback",
+      "loss_straight",
+      "0.15"
+     ]
+    ]
+   },
+   {
+    "class_id": "chain.laser_drift",
+    "family": "chain.laser",
+    "mechanism": "measurement-chain artefact",
+    "regime": "laser wavelength error",
+    "statement": "The tunable laser's wavelength reading is off; the ring did not move.",
+    "kind": "MEASUREMENT_CHAIN",
+    "tier": "INITIAL",
+    "parameter": "lambda_error_pm",
+    "lower": "20.0",
+    "upper": "120.0",
+    "prior": "0.1",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "1.0"
+     ],
+     [
+      "tec_stabilized",
+      "shift",
+      "1.0"
+     ],
+     [
+      "gas_cell_reference",
+      "refline",
+      "1.0"
+     ]
+    ]
+   },
+   {
+    "class_id": "chain.fiber_coupling",
+    "family": "chain.fiber",
+    "mechanism": "measurement-chain artefact",
+    "regime": "fibre coupling loss",
+    "statement": "The fibre coupling is lossy and drifting; the ring itself is unchanged.",
+    "kind": "MEASUREMENT_CHAIN",
+    "tier": "INITIAL",
+    "parameter": "coupling_loss_dB",
+    "lower": "0.5",
+    "upper": "2.0",
+    "prior": "0.08",
+    "sensitivity": [
+     [
+      "baseline",
+      "il",
+      "1.0"
+     ],
+     [
+      "fiber_recouple",
+      "il_spread",
+      "0.3"
+     ]
+    ]
+   },
+   {
+    "class_id": "geometry.thickness",
+    "family": "geometry.thickness",
+    "mechanism": "device-layer thickness deviation",
+    "regime": "thicker than specified",
+    "statement": "The silicon device layer is thicker than specified and the resonance red-shifted.",
+    "kind": "PHYSICAL",
+    "tier": "EXTENDED",
+    "parameter": "delta_t_nm",
+    "lower": "2.0",
+    "upper": "10.0",
+    "prior": "0.0",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "6.0"
+     ],
+     [
+      "baseline",
+      "kappa",
+      "0.8"
+     ],
+     [
+      "tec_stabilized",
+      "shift",
+      "6.0"
+     ],
+     [
+      "gas_cell_reference",
+      "shift",
+      "6.0"
+     ],
+     [
+      "width_array",
+      "shift_contrast",
+      "1.0"
+     ],
+     [
+      "gap_array",
+      "kappa_g150",
+      "1.2"
+     ],
+     [
+      "gap_array",
+      "kappa_g200",
+      "0.8"
+     ],
+     [
+      "gap_array",
+      "kappa_g250",
+      "0.5"
+     ],
+     [
+      "wavelength_span",
+      "shift_span",
+      "0.8"
+     ],
+     [
+      "ellipsometry",
+      "thickness_dev",
+      "1.0"
+     ]
+    ]
+   },
+   {
+    "class_id": "cladding.index_drift",
+    "family": "cladding",
+    "mechanism": "cladding index drift",
+    "regime": "moisture or stress",
+    "statement": "The oxide cladding's index changed (moisture uptake or stress) and red-shifted the ring.",
+    "kind": "PHYSICAL",
+    "tier": "EXTENDED",
+    "parameter": "shift_pm",
+    "lower": "20.0",
+    "upper": "100.0",
+    "prior": "0.0",
+    "sensitivity": [
+     [
+      "baseline",
+      "shift",
+      "1.0"
+     ],
+     [
+      "tec_stabilized",
+      "shift",
+      "1.0"
+     ],
+     [
+      "gas_cell_reference",
+      "shift",
+      "1.0"
+     ],
+     [
+      "width_array",
+      "shift_contrast",
+      "0.7"
+     ],
+     [
+      "wavelength_span",
+      "shift_span",
+      "0.15"
+     ]
+    ]
+   },
+   {
+    "class_id": "chain.polarization_drift",
+    "family": "chain.polarization",
+    "mechanism": "measurement-chain artefact",
+    "regime": "input polarisation drift",
+    "statement": "The input polarisation drifted off TE; the apparent loss is a measurement artefact.",
+    "kind": "MEASUREMENT_CHAIN",
+    "tier": "EXTENDED",
+    "parameter": "pol_scale",
+    "lower": "0.5",
+    "upper": "2.0",
+    "prior": "0.0",
+    "sensitivity": [
+     [
+      "baseline",
+      "loss",
+      "0.8"
+     ],
+     [
+      "tec_stabilized",
+      "loss",
+      "0.8"
+     ],
+     [
+      "fiber_recouple",
+      "loss",
+      "0.8"
+     ],
+     [
+      "polarization_controlled",
+      "er_change",
+      "1.5"
+     ]
+    ]
+   }
+  ]
+ },
+ "motivating_experiment": "baseline",
+ "distinguishability": {
+  "protocol_digest": "sha256:5473507ce99d2f41918361c35ebf33efa18770e91baf7a7d8f76008462560c97",
+  "tau": "5.0",
+  "replicates": 4,
+  "rule": "Two explanations are distinguishable when every available experiment, each run `replicates` times, separates their predictions by at least `tau` in units of each entry's declared noise sigma (Euclidean distance times sqrt(replicates)), each explanation's amplitude chosen inside its declared range to come as close as it can. The explanations a case is checked against are: no effect (the noise model), every declared class alone, and every pair of declared classes of different families."
+ },
+ "budget": {
+  "cap": 48,
+  "checkpoints": [
+   6,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48
+  ],
+  "note": "Every arm runs every case once with this many cost units; its answer is also read at each checkpoint of realized cost. Values of the frozen round-6 kit plan; a later kit freeze may change them."
+ }
+}

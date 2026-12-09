@@ -1,0 +1,8 @@
+{
+ "kind": "lab-brain/discovery-authoring-manifest@1",
+ "notice": "SHA-256 of every file the independent author receives. The Owner sends these values to the author by a channel separate from the files themselves.",
+ "files": {
+  "author_tool.py": "d90d4d725cc5d8386c01a8e89bae8fd6f2298de52458e2ecb9846c6d65355d11",
+  "interface-pack.json": "7d172399499fff528cdade9498ddd708a939a6c684abd2a9649eeffdbe356df8"
+ }
+}
