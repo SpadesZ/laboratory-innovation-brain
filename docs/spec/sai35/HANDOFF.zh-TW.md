@@ -395,7 +395,7 @@ CI：SAI `96c53bd` run `42463384371` 成功；G0 F2 `24fae8b` run `42460241489` 
 - 第五輪的修正現在有「改回去就會失敗」的突變測試。突變測試 81/81 被殺死（只針對目標，不是全 repo）。
 - 完整 PostgreSQL：3718 過、4 略過、1 預期失敗（T-1s），0 失敗。主導者自己驗證：修正前 6 個重現都成立；最新提交 297 過、1 預期失敗。CI 成功。
 - 還沒解決：T-1s（SQL 不能驗「驗證授權」和「審查回答」的簽章，偽造的授權在 SQL 端仍會被算）。沒有真正的 runner。量測要等 Owner 跑驗證器才算。
-- **Discovery v1.5（完成，結果是失敗）**：`claude/lib-implementation-agent-47evs0-discovery-v15` @ `c65d4fe`，凍結 `dad7ed4`。
+- **Discovery v1.5（完成，結果是失敗）**：`claude/lib-implementation-agent-47evs0-discovery-v15` @ `d74a28b`，凍結 `dad7ed4`。
 - 根因：B7 拒答多數是「雜訊限制」（資料真的分不開），約三分之一是「可避免」（預算花在別的實驗，或真相從未被測試）。
 - B8 先做針對對手的實驗。效率變好：每次實驗反駁的型錄對手約為 B7 的兩倍；對照組答對率 +0.07 到 +0.13。
 - **但安全失敗**（預先登記的規則）：乾淨 held-out 2464 次中，錯誤認可 B8 7 次、B7 3 次（B7 第一次在乾淨資料出錯）、B4 0 次。
@@ -415,4 +415,25 @@ CI：SAI `96c53bd` run `42463384371` 成功；G0 F2 `24fae8b` run `42460241489` 
 ### R6.5 環境注意
 - 2026-12-09 換了新容器：舊容器的 worktree 消失，所有工作都已推送，沒有遺失。新容器要重建 `.venv`（`python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,postgres]'`）和資料庫角色（`CREATE ROLE lab_brain LOGIN SUPERUSER PASSWORD 'lab_brain'`）。
 - 在 worktree 跑任何子行程時，要設 `PYTHONPATH=<worktree>/src`，否則會載入主 checkout 的程式碼。
-- **未解決的錯誤**：新容器沒有設定 git 身分，主導者的提交 `c65d4fe`（Discovery v1.5 驗證）作者是 AI 身分，違反規則；CI 的 commit hygiene 檢查失敗。內容正確。修正要改寫這一個提交（`--amend --reset-author` 後 `--force-with-lease` 推送），需要 Owner 同意。全域 git 身分已改成 SpadesZ。
+- **已修正（2026-12-09，Owner 授權）**：`c65d4fe` 的作者原本是 AI 身分。改寫成 `686aad6`：內容、父提交、訊息、日期都相同，只改作者。對照表在 Discovery 分支 `docs/audit/discovery-safety-v1.5-2026-11-25/SHA-MAPPING.md`。這個環境會把全域 git 身分重設成 AI 身分，所以身分已寫在 repo 自己的設定裡，每次提交也明確指定。
+
+## R7 第七輪（2026-12-09 開始）
+
+### R7.0 Owner 方向
+1. G0：用「自動、獨立可信」的驗證架構關掉剩下的信任缺口（包含 T-1s），不要每次都靠 Owner 手動。
+2. Discovery：在「科學規則」層面處理 v1.5 的安全退步：反證覆蓋、考慮不確定性的對手推理、有效率的實驗選擇。不要沒有科學理由就要求全部測一遍。
+3. 評估包：先解決罕見事件的統計、基準計分不對稱、模糊案例的安全評估，再凍結正式協定。
+4. 58 個舊案例只做探索性評估；準備一組真正獨立的新封存基準。
+
+### R7.1 分支（未合併）
+| 工作 | 分支 | 起點 |
+|---|---|---|
+| G0 第七輪 | `claude/lib-implementation-agent-47evs0-g0-boundary7` | `c5d6d7c` |
+| Discovery v1.6 | `claude/lib-implementation-agent-47evs0-discovery-v16` | `d74a28b` |
+| 評估包 v2 | `claude/lib-implementation-agent-47evs0-independent-eval2` | `f5ca411` |
+| 獨立基準準備 | `claude/lib-implementation-agent-47evs0-independent-benchmark` | `f5ca411` |
+
+- 實作方不寫隱藏案例、不看答案、不拿金鑰。獨立基準只準備「給外部作者的說明、作者端工具、保管流程」。
+
+### R7.2 結果
+進行中。
