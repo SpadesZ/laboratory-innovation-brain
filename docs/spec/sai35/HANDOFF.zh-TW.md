@@ -415,3 +415,4 @@ CI：SAI `96c53bd` run `42463384371` 成功；G0 F2 `24fae8b` run `42460241489` 
 ### R6.5 環境注意
 - 2026-12-09 換了新容器：舊容器的 worktree 消失，所有工作都已推送，沒有遺失。新容器要重建 `.venv`（`python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,postgres]'`）和資料庫角色（`CREATE ROLE lab_brain LOGIN SUPERUSER PASSWORD 'lab_brain'`）。
 - 在 worktree 跑任何子行程時，要設 `PYTHONPATH=<worktree>/src`，否則會載入主 checkout 的程式碼。
+- **未解決的錯誤**：新容器沒有設定 git 身分，主導者的提交 `c65d4fe`（Discovery v1.5 驗證）作者是 AI 身分，違反規則；CI 的 commit hygiene 檢查失敗。內容正確。修正要改寫這一個提交（`--amend --reset-author` 後 `--force-with-lease` 推送），需要 Owner 同意。全域 git 身分已改成 SpadesZ。
