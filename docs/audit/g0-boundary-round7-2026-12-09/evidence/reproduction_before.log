@@ -1,0 +1,124 @@
+# reproductions before any round-7 fix, at the commit that adds them (parent c5d6d7c); fresh-migrated g7_dev; --runxfail: each must FAIL for its stated reason
+            f"T-1s (c) promotion on forged {relation}: written={written is not None}"
+            f" refused={refused!r}; projection -> {python}; cwg_state -> {sql}"
+        )
+        assert python != "SUPPORTED"
+>       assert sql != "SUPPORTED"
+E       AssertionError: assert 'SUPPORTED' != 'SUPPORTED'
+tests/e2e/test_g0_boundary_round7_postgres.py:122: AssertionError
+________ test_v1_sql_does_not_count_a_verdict_the_owner_writes_by_hand _________
+guarded = <tests.e2e.test_g0_screening_independence_postgres.Guarded object at 0x7f1d492e9a90>
+roles = Roles(app='lbt_sp_app_8c5505a7', reader='lbt_sp_rd_8c5505a7', owner='lbt_sp_own_8c5505a7', password='9a2afbaa339d4ef5b0d862ee6792522b5e5d3c9fce325516')
+    @pytest.mark.xfail(strict=True, reason="V-1 reproduction, before the fix")
+    def test_v1_sql_does_not_count_a_verdict_the_owner_writes_by_hand(guarded, roles):
+        """Whatever table holds the verdicts, the Owner's own hand-written VERIFIED for a signature
+        that does not verify is not counted by SQL."""
+        from lab_brain.security.measurement_provenance import VERIFIER
+        g = guarded
+        with roles.connect(roles.app) as app:
+            run = _forged_measurement(g, app, "r7-by-hand")
+        attempts = {
+            "measurement_verifications": lambda: g.db.execute(
+                "INSERT INTO measurement_verifications (run_id, verdict, key_id, signature, detail,"
+                " verifier, actor_id, verified_at, recorded_by)"
+                " VALUES (%s, 'VERIFIED', '', '', 'written by hand', %s, %s, now(), '')",
+                (run, VERIFIER, g.actor),
+            ),
+            "signature_verdicts": lambda: g.db.execute(
+                "INSERT INTO signature_verdicts (subject_kind, subject_id, verdict, detail,"
+                " signer_key_id, signature, statement_sha256, trust_anchor, verifier_id, judged_at,"
+                " verifier_signature)"
+                " SELECT 'MEASUREMENT', s.run_id, 'VERIFIED', 'written by hand', s.key_id,"
+                "        s.signature, repeat('0', 64), 'by hand', v.verifier_id, now(),"
+                "        repeat('A', 86) || '=='"
+                "   FROM measurement_signatures s CROSS JOIN signature_verifiers v"
+                "  WHERE s.run_id = %s",
+                (run,),
+            ),
+        }
+        outcomes = {}
+        for table, attempt in attempts.items():
+            try:
+                attempt()
+                outcomes[table] = "written"
+            except psycopg.Error as refused:
+                outcomes[table] = type(refused).__name__
+        ((sql,),) = g.db.execute("SELECT measurement_run_status(%s)", (run,)).fetchall()
+        print(f"V-1 owner's hand-written verdicts: {outcomes}; SQL status -> {sql}")
+>       assert sql != "VERIFIED"
+E       AssertionError: assert 'VERIFIED' != 'VERIFIED'
+tests/e2e/test_g0_boundary_round7_postgres.py:193: AssertionError
+__________ test_v2_a_signed_measurement_counts_without_any_owner_step __________
+guarded = <tests.e2e.test_g0_screening_independence_postgres.Guarded object at 0x7f1d492c3360>
+roles = Roles(app='lbt_sp_app_08dc02f8', reader='lbt_sp_rd_08dc02f8', owner='lbt_sp_own_08dc02f8', password='5aa263003bf7c610c55e5e524012ef0f56de397264ddd1c8')
+    @pytest.mark.xfail(strict=True, reason="V-2 reproduction, before the fix")
+    def test_v2_a_signed_measurement_counts_without_any_owner_step(guarded, roles):
+        """The Owner enrols a verifier once; after that a relayed signature is judged by the verifier
+        -- a role that is neither the Owner nor the services -- and counts, with no Owner step."""
+        from lab_brain.security.measurement_provenance import MeasurementProvenance
+>       from lab_brain.security.signature_verifier import run_once
+E       ModuleNotFoundError: No module named 'lab_brain.security.signature_verifier'
+tests/e2e/test_g0_boundary_round7_postgres.py:206: ModuleNotFoundError
+__ test_e2_the_collector_reports_a_support_refused_on_measurement_provenance ___
+guarded = <tests.e2e.test_g0_screening_independence_postgres.Guarded object at 0x7f1d4940fa80>
+roles = Roles(app='lbt_sp_app_6c63a078', reader='lbt_sp_rd_6c63a078', owner='lbt_sp_own_6c63a078', password='1546b9a21a9ebb4b506ad18fca2edabd0749316939f97ded')
+    @pytest.mark.xfail(strict=True, reason="E-2 reproduction, before the fix")
+    def test_e2_the_collector_reports_a_support_refused_on_measurement_provenance(guarded, roles):
+        from lab_brain.evaluation.collect import support_provenance
+        from tests.e2e.test_g0_boundary_round6_postgres import _owner_enrols_for
+        from tests.e2e.test_g0_trust_boundaries_postgres import _stored_support, _unscreened
+        g = guarded
+        hypothesis = _unscreened(g)
+        with roles.connect(roles.app) as app:
+            relation = _stored_support(app, g, hypothesis)
+        _owner_enrols_for(g, relation.supporting_attestation_ids[0])
+        assert relation.relation_id not in _sql_support(g, hypothesis)
+        (fact,) = (
+            f
+            for f in support_provenance(g.db, hypothesis, trust=g.keys.trust)
+            if f["relation_id"] == relation.relation_id
+        )
+        print(f"E-2 collector facts for a support no reader counts: {fact}")
+>       assert fact.get("not_counted") is not None, fact
+E       AssertionError: {'relation_id': 'rel:tb-5cf90c85f9', 'unobserved_basis': False, 'screened_observation': False, 'observed_before_hypothesis': False, ...}
+E       assert None is not None
+E        +  where None = <built-in method get of dict object at 0x7f1d43f295c0>('not_counted')
+E        +    where <built-in method get of dict object at 0x7f1d43f295c0> = {'relation_id': 'rel:tb-5cf90c85f9', 'unobserved_basis': False, 'screened_observation': False, 'observed_before_hypothesis': False, ...}.get
+tests/e2e/test_g0_boundary_round7_postgres.py:244: AssertionError
+_ test_t1s_the_sql_confirmation_rule_does_not_count_support_on_a_forged_authorization _
+guarded = <tests.e2e.test_g0_screening_independence_postgres.Guarded object at 0x7f1d4923fbf0>
+roles = Roles(app='lbt_sp_app_8f982e1e', reader='lbt_sp_rd_8f982e1e', owner='lbt_sp_own_8f982e1e', password='7fb765313cb31f587b4427f0066fb88b6e0ef79009fb58ce')
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "T-1s open: SQL cannot verify a verification authorization's signature (011w); closing "
+            "it needs an owner-run verifier for authorizations, an Owner decision (see the round-6 "
+            "report)"
+        ),
+    )
+    def test_t1s_the_sql_confirmation_rule_does_not_count_support_on_a_forged_authorization(
+        guarded, roles
+    ):
+        from tests.e2e.test_g0_forged_authorization_read_path_postgres import _forge, _support_as
+        g = guarded
+        with roles.connect(roles.app) as app:
+            authorization = _forge(app, g, "r6-forged", SigningKey.generate().sign(b"never signed"))
+            observation, evidence = g.measured("r6-forged", authorization=authorization)
+            relation = _support_as(app, g, observation, evidence)
+        python, sql = _python_support(g, g.hypothesis), _sql_support(g, g.hypothesis)
+        print(f"T-1s forged authorization: Python admits {sorted(python)}; cwg_evidence {sorted(sql)}")
+        assert relation not in python
+>       assert relation not in sql
+E       AssertionError: assert 'rel:obs:ind-r6-forged' not in {'rel:obs:ind-r6-forged'}
+tests/e2e/test_g0_boundary_round6_postgres.py:512: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_t1s_b_the_sql_confirmation_rule_does_not_count_an_answer_python_refuses
+FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_t1s_c_the_sql_state_is_not_supported_on_a_forged_authorization
+FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_sql_does_not_count_a_verdict_the_owner_writes_by_hand
+FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v2_a_signed_measurement_counts_without_any_owner_step
+FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_e2_the_collector_reports_a_support_refused_on_measurement_provenance
+FAILED tests/e2e/test_g0_boundary_round6_postgres.py::test_t1s_the_sql_confirmation_rule_does_not_count_support_on_a_forged_authorization
+============================== 6 failed in 9.32s ===============================
+# the same without --runxfail
+XFAIL tests/e2e/test_g0_boundary_round6_postgres.py::test_t1s_the_sql_confirmation_rule_does_not_count_support_on_a_forged_authorization - T-1s open: SQL cannot verify a verification authorization's signature (011w); closing it needs an owner-run verifier for authorizations, an Owner decision (see the round-6 report)
+6 xfailed in 9.98s
