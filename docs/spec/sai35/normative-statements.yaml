@@ -47,7 +47,13 @@ in_progress_branches:
   claude/lib-implementation-agent-47evs0-hidden-cases: from c022f3a; head 3d54297; 58 sealed hidden worlds by a separately
     briefed AI author (procedural barrier, not institutional independence), encrypted, key held outside the repository;
     not run
-  claude/lib-implementation-agent-47evs0-independent-eval: from 0eac9b3; head d60272a; evaluation kit frozen 607bd66
+  claude/lib-implementation-agent-47evs0-g0-boundary6: from 6415000; head c5d6d7c; owner-run measurement verifier and
+    owner-only mode visible to SQL (003g), owner-only snapshot quarantine (002f), quarantined external evidence counts
+    nowhere (005g), byte-wise ties (005h), one relation store for the episode page; T-1s open; G0 NOT PASSED
+  claude/lib-implementation-agent-47evs0-discovery-v15: from 0eac9b3; head c65d4fe; design frozen dad7ed4, held-out run
+    once; arm B8 (rival-targeted) FAILED the pre-registered safety rule (7 SUPPORTED errors vs B7 3, B4 0 of 2464);
+    v1.1 stays the offline safety baseline; engineering evidence on same-author worlds only
+  claude/lib-implementation-agent-47evs0-independent-eval: from 0eac9b3; head f5ca411; evaluation kit frozen 607bd66
     (one trace per case and arm, evaluator-recomputed SUPPORTED at checkpoints 6-48, pinned arms B4/B6/B7, empty B8 slot,
     pre-registered plan with bootstrap plus exact McNemar); dry run on the public example only; never run on the sealed set
   claude/lib-implementation-agent-47evs0-discovery: from d7ec9f2; head 0928602; offline out-of-catalog safety gate (engineering
