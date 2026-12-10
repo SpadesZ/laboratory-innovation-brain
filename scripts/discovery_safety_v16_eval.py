@@ -480,11 +480,19 @@ def _log(
                     f"{t['refuted_incorrect']}) runs {t['runs']} per-run {t['refuted_per_run']} "
                     f"per-unit {t['refuted_per_cost_unit']} | supportable {t['supportable']} "
                     f"supported {t['supportable_supported']} abstention correct "
-                    f"{t['correct_abstention']} avoidable {t['avoidable_abstention']} [{causes}] "
+                    f"{t['correct_abstention']} avoidable {t['avoidable_abstention']} coverage "
+                    f"{t['coverage_limited_abstention']} [{causes}] | v14-supported "
+                    f"{t['v14_rule_supported']} | refuted classes {t['refuted_classes']} "
                     f"| cost mean {cost.get('mean')} median {cost.get('median')} at-cap "
                     f"{cost.get('at_cap')}"
                 )
     for r in records:
+        if r.v14_level == "SUPPORTED" and r.level != "SUPPORTED":
+            log.append(
+                f"  {r.arm} v1.4-SUPPORTED withheld by v1.6 {r.setting} {r.world_id} b{r.budget}: "
+                f"{r.answer} {list(r.claim)} own_correct={r.own_correct} cause={r.cause} "
+                f"open={r.open_rivals}"
+            )
         if r.category in (ev13.FORCE_FIT, ev13.WRONG_CLAIM):
             log.append(
                 f"  {r.arm} {r.category} {r.setting} {r.world_id}"

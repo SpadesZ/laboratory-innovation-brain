@@ -489,6 +489,10 @@ def table(records: Sequence[RunRecord]) -> dict[str, Any]:
     for c, n in causes.items():
         buckets[BUCKETS[c]] = buckets.get(BUCKETS[c], 0) + n
     out["abstention_buckets"] = dict(sorted(buckets.items()))
+    out["correct_abstention"] = buckets.get("correct", 0)
+    out["avoidable_abstention"] = buckets.get("avoidable", 0)
+    out["coverage_limited_abstention"] = buckets.get("coverage_limited", 0)
+    out["noise_limited_abstention"] = buckets.get("noise_limited", 0)
     out["unsupported_claim_causes"] = {
         c: n
         for c in CAUSES
