@@ -301,6 +301,30 @@ def test_v1_the_owner_a_superuser_or_the_services_cannot_be_the_verifier(guarded
             )
         )[1]
     assert isinstance(refused, psycopg.errors.InsufficientPrivilege), refused
+    # Not only the grants: a deployment that has not applied the revocation still refuses it, in
+    # the enrolment trigger itself.
+    g.db.execute(f'GRANT INSERT ON signature_verifiers TO "{roles.app}"')
+    with roles.connect(roles.app) as app:
+        refused = _write(
+            lambda: __import__("lab_brain.security.signature_verifier", fromlist=["enrol"]).enrol(
+                app,
+                public_key=SigningKey.generate().public_key,
+                db_role="lbt_nobody",
+                reason="the services pick their verifier",
+                actor_id=g.actor,
+            )
+        )[1]
+    assert isinstance(refused, psycopg.errors.InsufficientPrivilege), refused
+    assert "schema owner's decision" in str(refused), refused
+    # A superuser that is not the schema owner is refused for being a superuser.
+    superuser = f"lbt_r7_su_{uuid.uuid4().hex[:8]}"
+    g.db.execute(f'CREATE ROLE "{superuser}" NOLOGIN SUPERUSER')
+    try:
+        refused = _enrol_role(g, superuser)
+    finally:
+        g.db.execute(f'DROP ROLE "{superuser}"')
+    assert isinstance(refused, psycopg.errors.InsufficientPrivilege), refused
+    assert "superuser" in str(refused), refused
 
 
 def test_v1_only_the_enrolled_role_writes_a_verdict_and_nobody_edits_one(guarded, roles):
