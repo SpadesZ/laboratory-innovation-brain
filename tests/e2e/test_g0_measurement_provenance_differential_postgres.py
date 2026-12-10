@@ -35,13 +35,13 @@ from lab_brain.security.measurement_provenance import (
     verify_run,
 )
 from lab_brain.security.reviewer_identity import SigningKey
-from tests.signature_verifiers import shared_verifier, verify_all
 from tests.e2e.test_g0_measurement_provenance_postgres import _export, _measure
 from tests.e2e.test_g0_screening_independence_postgres import guarded as guarded
 from tests.e2e.test_g0_screening_independence_postgres import standin as standin
 from tests.e2e.test_g0_security_assurance_postgres import _product_relations
 from tests.e2e.test_research_episode_postgres import PROJECT
 from tests.integration import test_g0_spend_admin_postgres as _roles
+from tests.signature_verifiers import shared_verifier, verify_all
 
 pytestmark = pytest.mark.postgres
 
