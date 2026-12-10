@@ -478,25 +478,18 @@ $$ LANGUAGE sql STABLE SET search_path = pg_catalog, public;
 
 -- -- the readers --------------------------------------------------------------------------------
 
--- `012p`'s counted answer: its frame, and (003h) the verifier's VERIFIED.
+-- `012p`'s counted answer: an answer to this relation that counts by the one definition
+-- (003h, `warrant_answer_status`: `012p`'s frame -- signed, under the answering person's
+-- enrolment made before it, not revoked at its time -- then the verifier's VERIFIED).
 CREATE OR REPLACE FUNCTION cwg_counted_grant(p_relation relation_judgments)
 RETURNS diagnostic_warrant_grants AS $$
     SELECT g.*
       FROM diagnostic_warrant_grants g
-      JOIN warrant_reviewer_enrolments en
-        ON en.enrolment_id = g.enrolment_id AND en.project_id = g.project_id
-       AND en.actor_id = g.granted_by_actor_id
      WHERE g.project_id = p_relation.project_id
        AND g.relation_id = p_relation.relation_id
        AND g.hypothesis_id = p_relation.to_entity_id
        AND g.relation_type = p_relation.relation_type
        AND g.prediction_id IS NOT DISTINCT FROM p_relation.attributes ->> 'prediction_id'
-       AND g.signature IS NOT NULL
-       AND g.granted_at >= en.enrolled_at
-       AND NOT EXISTS (
-           SELECT 1 FROM warrant_reviewer_revocations v
-            WHERE v.enrolment_id = g.enrolment_id AND v.effective_at <= g.granted_at
-       )
        AND warrant_answer_status(g.grant_id) = 'VERIFIED'
      ORDER BY (g.verdict = 'NOT_WARRANTED') DESC, g.grant_id COLLATE "C"
      LIMIT 1
@@ -561,7 +554,8 @@ BEGIN
         SELECT r FROM jsonb_array_elements(coalesce(p_snapshot -> 'admitted_relations', '[]')) r
          WHERE r ->> 'relation_type' = 'SUPPORTS'
     LOOP
-        v_problem := signed_support_problem(p_project_id, p_subject_id,
+        -- The measurement half is 003g's check, already run above.
+        v_problem := authorization_support_problem(p_project_id, p_subject_id,
             v_relation ->> 'from_entity_id', ARRAY(
                 SELECT jsonb_array_elements_text(
                     coalesce(v_relation -> 'supporting_attestation_ids', '[]'))));

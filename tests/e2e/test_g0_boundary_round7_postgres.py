@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import dataclasses
 import datetime as dt
+import uuid
 from typing import Any
 
 import psycopg
@@ -118,6 +119,9 @@ def test_t1s_c_the_sql_state_is_not_supported_on_a_forged_authorization(guarded,
     )
     assert python != "SUPPORTED"
     assert sql != "SUPPORTED"
+    # The `011z` gate is what refuses it (`003h`), not only the readers after it.
+    assert written is None and refused is not None, (written, refused)
+    assert "authorization" in str(refused) and "not support now" in str(refused), refused
 
 
 # =============================================================================================
@@ -272,6 +276,17 @@ def test_v1_the_owner_a_superuser_or_the_services_cannot_be_the_verifier(guarded
     }
     g.db.execute(f'GRANT "{owner}" TO "{roles.owner}"')
     refusals["a member of the owner"] = _enrol_role(g, roles.owner)
+    # In this suite the schema owner is also a superuser; a deployment's owner need not be. A
+    # non-superuser owner of the verdicts is refused for owning them, not for being a superuser.
+    plain = f"lbt_r7_own_{uuid.uuid4().hex[:8]}"
+    g.db.execute(f'CREATE ROLE "{plain}" NOLOGIN NOSUPERUSER')
+    try:
+        g.db.execute(f'ALTER TABLE signature_verdicts OWNER TO "{plain}"')
+        refusals["a non-superuser schema owner"] = _enrol_role(g, plain)
+    finally:
+        g.db.execute(f'ALTER TABLE signature_verdicts OWNER TO "{owner}"')
+        g.db.execute(f'DROP ROLE "{plain}"')
+    assert "schema owner" in str(refusals["a non-superuser schema owner"])
     print(f"V-1 enrolment refusals: { {k: str(v).splitlines()[0] for k, v in refusals.items()} }")
     for who, refused in refusals.items():
         assert isinstance(refused, psycopg.errors.InsufficientPrivilege), (who, refused)
@@ -459,3 +474,35 @@ def test_t1s_an_audit_ends_the_count_of_an_authorization_whose_authority_is_no_l
         "SELECT verification_authorization_status(%s)", (authorization,)
     ).fetchall()
     assert status == "REFUSED"
+
+
+def test_t1s_a_promotion_stops_counting_when_its_authorization_stops_counting(guarded, roles):
+    """A promotion written while its post-screening support counted (the authorization VERIFIED)
+    is refused whole by SQL and Python alike once the authorization no longer counts -- here
+    because the audit, under a deployment that no longer pins the authority, refused it."""
+    from lab_brain.security.reviewer_identity import ReviewerTrust
+    from lab_brain.security.signature_verifier import audit
+    from tests.e2e.test_g0_forged_authorization_read_path_postgres import _support_as
+    from tests.signature_verifiers import shared_verifier, verify_all
+
+    g = guarded
+    policy = _owner_registers(g, SUPPORT_ONLY)
+    authorization = g.authorize("r7-history")
+    observation, evidence = g.measured("r7-history", authorization=authorization)
+    verify_all(g.db, g.keys.trust)
+    with roles.connect(roles.app) as app:
+        _support_as(app, g, observation, evidence)
+        written, refused = _write(
+            lambda: _attempt(_services_episode(app, g), g, g.hypothesis, policy)
+        )
+    assert refused is None and written.event is not None, refused
+    assert _read(_honest(g), g.hypothesis) == "SUPPORTED"
+    ((before,),) = g.db.execute("SELECT cwg_state(%s, %s)", (PROJECT, g.hypothesis)).fetchall()
+    verifier = shared_verifier(g.db)
+    audit(verifier.connection, trust=ReviewerTrust(), key=verifier.key)
+    python = _read(_honest(g), g.hypothesis)
+    ((after,),) = g.db.execute("SELECT cwg_state(%s, %s)", (PROJECT, g.hypothesis)).fetchall()
+    print(f"T-1s history: cwg_state {before} -> {after}; projection -> {python}")
+    assert before == "SUPPORTED"
+    assert python == "REFUSED:SUPPORT_UNVERIFIED"
+    assert after is None
