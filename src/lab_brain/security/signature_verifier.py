@@ -38,7 +38,6 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import hashlib
-import select
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Any
@@ -472,12 +471,10 @@ def serve(
             for finding in audit(connection, trust=trust, key=key):
                 report(f"audit    {finding.kind} {finding.subject_id}: {finding.problem}")
             audit_due = False
-        ready, _, _ = select.select([connection.fileno()], [], [], poll_seconds)
-        if ready:
-            for notice in connection.notifies(timeout=0):
-                if notice.payload.startswith("AUDIT:"):
-                    audit_due = True
-        else:
+        # Wait for the first notification (or the poll interval), then drain what else arrived.
+        received = list(connection.notifies(timeout=poll_seconds, stop_after=1))
+        received += list(connection.notifies(timeout=0.05))
+        if not received or any(n.payload.startswith("AUDIT:") for n in received):
             audit_due = True
 
 

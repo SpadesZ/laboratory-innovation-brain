@@ -238,3 +238,224 @@ def test_e2_the_collector_reports_a_support_refused_on_measurement_provenance(gu
     print(f"E-2 collector facts for a support no reader counts: {fact}")
     assert fact.get("not_counted") is not None, fact
     assert "measurement provenance" in str(fact["not_counted"])
+
+
+# =============================================================================================
+# After the fix (`003h`): who may be the verifier, who may write a verdict, and what the
+# Owner can still do (refuse, never admit)
+# =============================================================================================
+
+
+def _enrol_role(g: Guarded, role: str) -> BaseException | None:
+    from lab_brain.security.signature_verifier import enrol
+
+    return _write(
+        lambda: enrol(
+            g.db,
+            public_key=SigningKey.generate().public_key,
+            db_role=role,
+            reason="who may be the verifier (G0 round 7)",
+            actor_id=g.actor,
+        )
+    )[1]
+
+
+def test_v1_the_owner_a_superuser_or_the_services_cannot_be_the_verifier(guarded, roles):
+    g = guarded
+    ((owner,),) = g.db.execute(
+        "SELECT pg_get_userbyid(relowner) FROM pg_class WHERE oid = 'signature_verdicts'::regclass"
+    ).fetchall()
+    refusals = {
+        "the schema owner": _enrol_role(g, str(owner)),
+        "the services": _enrol_role(g, roles.app),
+        "a member of the owner": None,
+    }
+    g.db.execute(f'GRANT "{owner}" TO "{roles.owner}"')
+    refusals["a member of the owner"] = _enrol_role(g, roles.owner)
+    print(f"V-1 enrolment refusals: { {k: str(v).splitlines()[0] for k, v in refusals.items()} }")
+    for who, refused in refusals.items():
+        assert isinstance(refused, psycopg.errors.InsufficientPrivilege), (who, refused)
+    with roles.connect(roles.app) as app:
+        refused = _write(
+            lambda: __import__("lab_brain.security.signature_verifier", fromlist=["enrol"]).enrol(
+                app,
+                public_key=SigningKey.generate().public_key,
+                db_role="lbt_nobody",
+                reason="the services pick their verifier",
+                actor_id=g.actor,
+            )
+        )[1]
+    assert isinstance(refused, psycopg.errors.InsufficientPrivilege), refused
+
+
+def test_v1_only_the_enrolled_role_writes_a_verdict_and_nobody_edits_one(guarded, roles):
+    from lab_brain.security.signature_verifier import MEASUREMENT, judge_measurement, record
+    from tests.e2e.test_g0_boundary_round6_postgres import _signed_run
+    from tests.signature_verifiers import enrolled_verifier
+
+    g = guarded
+    with enrolled_verifier(g.db) as verifier, roles.connect(roles.app) as app:
+        run, _runner = _signed_run(g, app, "r7-writers")
+        judged = judge_measurement(g.db, run)
+        assert judged is not None and judged.verified
+        for who, connection in (("services", app), ("owner", g.db)):
+            refused = _write(
+                lambda c=connection: record(c, verifier.key, MEASUREMENT, run, judged)
+            )[1]
+            assert isinstance(refused, psycopg.errors.InsufficientPrivilege), (who, refused)
+        other = dataclasses.replace(judged, signature=SigningKey.generate().sign(b"another"))
+        refused = _write(
+            lambda: record(verifier.connection, verifier.key, MEASUREMENT, run, other)
+        )[1]
+        assert refused is not None and "another signature" in str(refused), refused
+        record(verifier.connection, verifier.key, MEASUREMENT, run, judged)
+        for statement in (
+            "UPDATE signature_verdicts SET verdict = 'BAD_SIGNATURE'",
+            "DELETE FROM signature_verdicts",
+        ):
+            for connection in (verifier.connection, app, g.db):
+                assert isinstance(
+                    _write(lambda s=statement, c=connection: c.execute(s))[1], psycopg.Error
+                )
+        # A verifier that is later given the means to write what it judges is refused from then on.
+        g.db.execute(f'GRANT INSERT ON relation_judgments TO "{verifier.role}"')
+        refused = _write(
+            lambda: record(verifier.connection, verifier.key, MEASUREMENT, run, judged)
+        )[1]
+        assert refused is not None and "can write what it would judge" in str(refused), refused
+        ((sql,),) = g.db.execute("SELECT measurement_run_status(%s)", (run,)).fetchall()
+    assert sql == "VERIFIED"
+
+
+def test_v1_the_owner_recovers_by_retiring_a_verifier_never_by_admitting(guarded, roles):
+    """A verifier that recorded a wrong VERIFIED is retired from before it: the verdict stops
+    counting, the verifier records nothing more, and the Owner still writes no verdict."""
+    from lab_brain.security.signature_verifier import MEASUREMENT, judge_measurement, record, retire
+    from tests.signature_verifiers import enrolled_verifier
+
+    g = guarded
+    with enrolled_verifier(g.db) as verifier, roles.connect(roles.app) as app:
+        run = _forged_measurement(g, app, "r7-retire")
+        judged = judge_measurement(g.db, run)
+        assert judged is not None and judged.verdict == "BAD_SIGNATURE"
+        lying = dataclasses.replace(judged, verdict="VERIFIED")
+        record(verifier.connection, verifier.key, MEASUREMENT, run, lying)
+        ((before,),) = g.db.execute("SELECT measurement_run_status(%s)", (run,)).fetchall()
+        retire(
+            g.db,
+            verifier=verifier.verifier_id,
+            reason="it verified a bad signature (G0 round 7)",
+            actor_id=g.actor,
+            effective_at=dt.datetime.now(dt.UTC) - dt.timedelta(minutes=5),
+        )
+        ((after,),) = g.db.execute("SELECT measurement_run_status(%s)", (run,)).fetchall()
+        refused = _write(
+            lambda: record(verifier.connection, verifier.key, MEASUREMENT, run, lying)
+        )[1]
+    print(
+        f"V-1 retirement: before {before}, after {after}; a retired verifier's verdict: {refused!r}"
+    )
+    assert (before, after) == ("VERIFIED", "PENDING_VERIFICATION")
+    assert isinstance(refused, psycopg.errors.InsufficientPrivilege), refused
+
+
+def test_v1_a_verdict_the_superuser_forces_in_is_found_and_refused_by_the_audit(guarded, roles):
+    """The residual trust, made explicit: the superuser can step past every trigger and write a
+    VERIFIED the readers count. It cannot sign it as the verifier, so the audit finds it, and the
+    verifier's refusal ends the count."""
+    from lab_brain.security.signature_verifier import audit
+    from tests.signature_verifiers import shared_verifier
+
+    g = guarded
+    verifier = shared_verifier(g.db)
+    with roles.connect(roles.app) as app:
+        run = _forged_measurement(g, app, "r7-forced")
+    with g.db.transaction():
+        g.db.execute("SET LOCAL session_replication_role = replica")
+        g.db.execute(
+            "INSERT INTO signature_verdicts (subject_kind, subject_id, verdict, detail,"
+            " signer_key_id, signature, statement_sha256, trust_anchor, verifier_id, judged_at,"
+            " verifier_signature, recorded_at, recorded_by)"
+            " SELECT 'MEASUREMENT', s.run_id, 'VERIFIED', 'forced in', s.key_id, s.signature,"
+            "        repeat('0', 64), 'by hand', %s, now(), %s, now(), %s"
+            "   FROM measurement_signatures s WHERE s.run_id = %s",
+            (verifier.verifier_id, SigningKey.generate().sign(b"x"), verifier.role, run),
+        )
+    ((forced,),) = g.db.execute("SELECT measurement_run_status(%s)", (run,)).fetchall()
+    findings = audit(verifier.connection, trust=g.keys.trust, key=verifier.key)
+    ((after,),) = g.db.execute("SELECT measurement_run_status(%s)", (run,)).fetchall()
+    print(f"V-1 forced verdict: SQL {forced}; audit {[f.problem for f in findings]}; then {after}")
+    assert forced == "VERIFIED"
+    assert [f.subject_id for f in findings] == [run]
+    assert "own signature does not verify" in findings[0].problem
+    assert after == "BAD_SIGNATURE"
+
+
+def test_v2_the_verifier_process_judges_what_is_committed_without_being_called(guarded, roles):
+    """`serve`: the database notifies the verifier on every signed record; nobody calls it."""
+    import threading
+    import time
+
+    from lab_brain.security.signature_verifier import serve
+    from tests.e2e.test_g0_boundary_round6_postgres import _signed_run
+    from tests.signature_verifiers import enrolled_verifier
+
+    g = guarded
+    with enrolled_verifier(g.db) as verifier:
+        stop = threading.Event()
+        lines: list[str] = []
+        worker = threading.Thread(
+            target=serve,
+            args=(verifier.connection, verifier.key),
+            kwargs={
+                "trust": g.keys.trust,
+                "poll_seconds": 60.0,
+                "stop": stop.is_set,
+                "report": lines.append,
+            },
+            daemon=True,
+        )
+        worker.start()
+        time.sleep(0.5)
+        with roles.connect(roles.app) as app:
+            run, _runner = _signed_run(g, app, "r7-served")
+        deadline = time.monotonic() + 20
+        status = None
+        while time.monotonic() < deadline:
+            ((status,),) = g.db.execute("SELECT measurement_run_status(%s)", (run,)).fetchall()
+            if status == "VERIFIED":
+                break
+            time.sleep(0.2)
+        stop.set()
+        g.db.execute("SELECT pg_notify('lab_brain_signature_verifier', 'AUDIT:stop')")
+        worker.join(timeout=10)
+    print(f"V-2 served: {status}; the verifier reported {lines}")
+    assert status == "VERIFIED"
+    assert any(run in line for line in lines), lines
+
+
+def test_t1s_an_audit_ends_the_count_of_an_authorization_whose_authority_is_no_longer_pinned(
+    guarded, roles
+):
+    """A verdict that no longer re-derives -- the deployment stopped pinning the authority that
+    enrolled the signer -- is refused by the audit, and every reader stops counting it."""
+    from lab_brain.security.reviewer_identity import ReviewerTrust
+    from lab_brain.security.signature_verifier import audit
+    from tests.e2e.test_g0_forged_authorization_read_path_postgres import _support_as
+    from tests.signature_verifiers import shared_verifier, verify_all
+
+    g = guarded
+    authorization = g.authorize("r7-unpinned")
+    observation, evidence = g.measured("r7-unpinned", authorization=authorization)
+    with roles.connect(roles.app) as app:
+        relation = _support_as(app, g, observation, evidence)
+    verify_all(g.db, g.keys.trust)
+    assert relation in _sql_support(g, g.hypothesis)
+    verifier = shared_verifier(g.db)
+    findings = audit(verifier.connection, trust=ReviewerTrust(), key=verifier.key)
+    assert authorization in {f.subject_id for f in findings}
+    assert relation not in _sql_support(g, g.hypothesis)
+    ((status,),) = g.db.execute(
+        "SELECT verification_authorization_status(%s)", (authorization,)
+    ).fetchall()
+    assert status == "REFUSED"
