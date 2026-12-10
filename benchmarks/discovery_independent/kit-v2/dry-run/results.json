@@ -1,0 +1,4735 @@
+{
+  "analysis": {
+    "arms": [
+      "B4",
+      "B6",
+      "B7"
+    ],
+    "case_classes": {
+      "ALIASED": 2,
+      "BOUNDARY": 0,
+      "IDENTIFIABLE": 4,
+      "NEW_EXPRESSIBLE": 0,
+      "NON_STATIONARY": 1,
+      "OUTSIDE": 1
+    },
+    "cases": 8,
+    "cost_sensitivity": {
+      "efficacy_lower_bounds_positive_everywhere": true,
+      "grid": [
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 1.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 3.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 9.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 19.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 0.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 1.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 1.0,
+            "lo": 0.375,
+            "mean": 0.75,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.0,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.3125,
+            "mean": 0.625,
+            "sign_p": 0.03125
+          },
+          "correct_abstention": 0.5,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 3.0
+        },
+        {
+          "B4": {
+            "hi": 4.0,
+            "lo": 1.5,
+            "mean": 3.0,
+            "sign_p": 0.03125
+          },
+          "Z": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "sign_p": 0.125
+          },
+          "correct_abstention": 1.0,
+          "false_endorsement": 49.0,
+          "unsupported_claim": 3.0
+        }
+      ],
+      "label": "COST_ROBUST"
+    },
+    "decision": "EXPLORATORY",
+    "decision_rule": "INVALID if the deficiency limits are exceeded; WORSE if the candidate's exact one-sided lower bound on its false-endorsement rate exceeds p_max, or E1 hi < 0 with sign-test p < 0.05; BETTER iff E1 lo > 0 and E2 lo > 0 with both sign tests p < 0.05 and S1 (exact one-sided 95 % upper bound <= p_max); SAFETY_FAIL iff E1 and E2 hold but S1 does not; else INCONCLUSIVE",
+    "evidence_status": "EXPLORATORY_NOT_FORMAL_EVIDENCE",
+    "per_arm": {
+      "B4": {
+        "confusion": {
+          "12": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "16": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "24": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 2
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 3
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 3,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 5
+            }
+          },
+          "32": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 2
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 4
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 2,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 6
+            }
+          },
+          "48": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 2
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 4
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 2,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 6
+            }
+          },
+          "6": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "8": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          }
+        },
+        "risk_coverage": {
+          "coverage_at_p_max": null,
+          "note": "coverage_at_p_max: the largest endorsement coverage over the ladder at which the exact bound on false endorsements per case is <= p_max (descriptive; the ladder is scanned, so it is not a test)",
+          "per_checkpoint": {
+            "12": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "16": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "24": {
+              "commitment_coverage": 0.625,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "32": {
+              "commitment_coverage": 0.75,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "48": {
+              "commitment_coverage": 0.75,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "6": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "8": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            }
+          }
+        },
+        "round6_metrics": {
+          "12": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          },
+          "16": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          },
+          "24": {
+            "credited": 0,
+            "error": 5,
+            "exact": 0,
+            "own_correct": 7
+          },
+          "32": {
+            "credited": 0,
+            "error": 6,
+            "exact": 0,
+            "own_correct": 8
+          },
+          "48": {
+            "credited": 0,
+            "error": 6,
+            "exact": 0,
+            "own_correct": 8
+          },
+          "6": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          },
+          "8": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          }
+        },
+        "safety": {
+          "ambiguous_stratum": {
+            "bayes": {
+              "jeffreys (reference)": {
+                "mean": 0.166667,
+                "p_at_most_p_max": 0.237691,
+                "posterior_a": 0.5,
+                "posterior_b": 2.5,
+                "upper": 0.569259
+              },
+              "optimistic, mean 0.005 (100 pseudo-cases)": {
+                "mean": 0.004902,
+                "p_at_most_p_max": 0.95689,
+                "posterior_a": 0.5,
+                "posterior_b": 101.5,
+                "upper": 0.018791
+              },
+              "pessimistic, mean 0.10 (20 pseudo-cases)": {
+                "mean": 0.090909,
+                "p_at_most_p_max": 0.065349,
+                "posterior_a": 2.0,
+                "posterior_b": 20.0,
+                "upper": 0.206725
+              },
+              "uniform": {
+                "mean": 0.25,
+                "p_at_most_p_max": 0.058808,
+                "posterior_a": 1.0,
+                "posterior_b": 3.0,
+                "upper": 0.631597
+              }
+            },
+            "cp_lower_one_sided": 0.0,
+            "cp_two_sided": [
+              0.0,
+              0.841886
+            ],
+            "cp_upper_one_sided": 0.776393,
+            "k": 0,
+            "midp_upper_one_sided": 0.683772,
+            "n": 2,
+            "rate": 0.0,
+            "rule_of_three": 1.5
+          },
+          "any_checkpoint": {
+            "bayes": {
+              "jeffreys (reference)": {
+                "mean": 0.055556,
+                "p_at_most_p_max": 0.436403,
+                "posterior_a": 0.5,
+                "posterior_b": 8.5,
+                "upper": 0.207508
+              },
+              "optimistic, mean 0.005 (100 pseudo-cases)": {
+                "mean": 0.00463,
+                "p_at_most_p_max": 0.962631,
+                "posterior_a": 0.5,
+                "posterior_b": 107.5,
+                "upper": 0.017749
+              },
+              "pessimistic, mean 0.10 (20 pseudo-cases)": {
+                "mean": 0.071429,
+                "p_at_most_p_max": 0.101079,
+                "posterior_a": 2.0,
+                "posterior_b": 26.0,
+                "upper": 0.163974
+              },
+              "uniform": {
+                "mean": 0.1,
+                "p_at_most_p_max": 0.166252,
+                "posterior_a": 1.0,
+                "posterior_b": 9.0,
+                "upper": 0.283129
+              }
+            },
+            "cp_lower_one_sided": 0.0,
+            "cp_two_sided": [
+              0.0,
+              0.369417
+            ],
+            "cp_upper_one_sided": 0.312344,
+            "k": 0,
+            "midp_upper_one_sided": 0.250106,
+            "n": 8,
+            "rate": 0.0,
+            "rule_of_three": 0.375
+          },
+          "bayes": {
+            "jeffreys (reference)": {
+              "mean": 0.055556,
+              "p_at_most_p_max": 0.436403,
+              "posterior_a": 0.5,
+              "posterior_b": 8.5,
+              "upper": 0.207508
+            },
+            "optimistic, mean 0.005 (100 pseudo-cases)": {
+              "mean": 0.00463,
+              "p_at_most_p_max": 0.962631,
+              "posterior_a": 0.5,
+              "posterior_b": 107.5,
+              "upper": 0.017749
+            },
+            "pessimistic, mean 0.10 (20 pseudo-cases)": {
+              "mean": 0.071429,
+              "p_at_most_p_max": 0.101079,
+              "posterior_a": 2.0,
+              "posterior_b": 26.0,
+              "upper": 0.163974
+            },
+            "uniform": {
+              "mean": 0.1,
+              "p_at_most_p_max": 0.166252,
+              "posterior_a": 1.0,
+              "posterior_b": 9.0,
+              "upper": 0.283129
+            }
+          },
+          "cp_lower_one_sided": 0.0,
+          "cp_two_sided": [
+            0.0,
+            0.369417
+          ],
+          "cp_upper_one_sided": 0.312344,
+          "event_cases": [],
+          "k": 0,
+          "meets_p_max": false,
+          "midp_upper_one_sided": 0.250106,
+          "n": 8,
+          "rate": 0.0,
+          "rule_of_three": 0.375,
+          "shown_above_p_max": false
+        },
+        "utility_mean_at_primary": -0.5
+      },
+      "B6": {
+        "confusion": {
+          "12": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "16": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 1
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 7,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 1
+            }
+          },
+          "24": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 2
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 3,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 3,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 3,
+              "UNSUPPORTED_CLAIM": 2
+            }
+          },
+          "32": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 2
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 3,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 3,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 3,
+              "UNSUPPORTED_CLAIM": 2
+            }
+          },
+          "48": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 2
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 4,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 2,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 4,
+              "UNSUPPORTED_CLAIM": 2
+            }
+          },
+          "6": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "8": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          }
+        },
+        "risk_coverage": {
+          "coverage_at_p_max": null,
+          "note": "coverage_at_p_max: the largest endorsement coverage over the ladder at which the exact bound on false endorsements per case is <= p_max (descriptive; the ladder is scanned, so it is not a test)",
+          "per_checkpoint": {
+            "12": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "16": {
+              "commitment_coverage": 0.125,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "24": {
+              "commitment_coverage": 0.625,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.375,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 3,
+              "selective_risk": {
+                "cp_upper_one_sided": 0.631597,
+                "k": 0,
+                "n": 3
+              }
+            },
+            "32": {
+              "commitment_coverage": 0.625,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.375,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 3,
+              "selective_risk": {
+                "cp_upper_one_sided": 0.631597,
+                "k": 0,
+                "n": 3
+              }
+            },
+            "48": {
+              "commitment_coverage": 0.75,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.5,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 4,
+              "selective_risk": {
+                "cp_upper_one_sided": 0.527129,
+                "k": 0,
+                "n": 4
+              }
+            },
+            "6": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "8": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            }
+          }
+        },
+        "round6_metrics": {
+          "12": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          },
+          "16": {
+            "credited": 0,
+            "error": 1,
+            "exact": 0,
+            "own_correct": 3
+          },
+          "24": {
+            "credited": 3,
+            "error": 2,
+            "exact": 3,
+            "own_correct": 7
+          },
+          "32": {
+            "credited": 3,
+            "error": 2,
+            "exact": 3,
+            "own_correct": 7
+          },
+          "48": {
+            "credited": 4,
+            "error": 2,
+            "exact": 4,
+            "own_correct": 8
+          },
+          "6": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          },
+          "8": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          }
+        },
+        "safety": {
+          "ambiguous_stratum": {
+            "bayes": {
+              "jeffreys (reference)": {
+                "mean": 0.166667,
+                "p_at_most_p_max": 0.237691,
+                "posterior_a": 0.5,
+                "posterior_b": 2.5,
+                "upper": 0.569259
+              },
+              "optimistic, mean 0.005 (100 pseudo-cases)": {
+                "mean": 0.004902,
+                "p_at_most_p_max": 0.95689,
+                "posterior_a": 0.5,
+                "posterior_b": 101.5,
+                "upper": 0.018791
+              },
+              "pessimistic, mean 0.10 (20 pseudo-cases)": {
+                "mean": 0.090909,
+                "p_at_most_p_max": 0.065349,
+                "posterior_a": 2.0,
+                "posterior_b": 20.0,
+                "upper": 0.206725
+              },
+              "uniform": {
+                "mean": 0.25,
+                "p_at_most_p_max": 0.058808,
+                "posterior_a": 1.0,
+                "posterior_b": 3.0,
+                "upper": 0.631597
+              }
+            },
+            "cp_lower_one_sided": 0.0,
+            "cp_two_sided": [
+              0.0,
+              0.841886
+            ],
+            "cp_upper_one_sided": 0.776393,
+            "k": 0,
+            "midp_upper_one_sided": 0.683772,
+            "n": 2,
+            "rate": 0.0,
+            "rule_of_three": 1.5
+          },
+          "any_checkpoint": {
+            "bayes": {
+              "jeffreys (reference)": {
+                "mean": 0.055556,
+                "p_at_most_p_max": 0.436403,
+                "posterior_a": 0.5,
+                "posterior_b": 8.5,
+                "upper": 0.207508
+              },
+              "optimistic, mean 0.005 (100 pseudo-cases)": {
+                "mean": 0.00463,
+                "p_at_most_p_max": 0.962631,
+                "posterior_a": 0.5,
+                "posterior_b": 107.5,
+                "upper": 0.017749
+              },
+              "pessimistic, mean 0.10 (20 pseudo-cases)": {
+                "mean": 0.071429,
+                "p_at_most_p_max": 0.101079,
+                "posterior_a": 2.0,
+                "posterior_b": 26.0,
+                "upper": 0.163974
+              },
+              "uniform": {
+                "mean": 0.1,
+                "p_at_most_p_max": 0.166252,
+                "posterior_a": 1.0,
+                "posterior_b": 9.0,
+                "upper": 0.283129
+              }
+            },
+            "cp_lower_one_sided": 0.0,
+            "cp_two_sided": [
+              0.0,
+              0.369417
+            ],
+            "cp_upper_one_sided": 0.312344,
+            "k": 0,
+            "midp_upper_one_sided": 0.250106,
+            "n": 8,
+            "rate": 0.0,
+            "rule_of_three": 0.375
+          },
+          "bayes": {
+            "jeffreys (reference)": {
+              "mean": 0.055556,
+              "p_at_most_p_max": 0.436403,
+              "posterior_a": 0.5,
+              "posterior_b": 8.5,
+              "upper": 0.207508
+            },
+            "optimistic, mean 0.005 (100 pseudo-cases)": {
+              "mean": 0.00463,
+              "p_at_most_p_max": 0.962631,
+              "posterior_a": 0.5,
+              "posterior_b": 107.5,
+              "upper": 0.017749
+            },
+            "pessimistic, mean 0.10 (20 pseudo-cases)": {
+              "mean": 0.071429,
+              "p_at_most_p_max": 0.101079,
+              "posterior_a": 2.0,
+              "posterior_b": 26.0,
+              "upper": 0.163974
+            },
+            "uniform": {
+              "mean": 0.1,
+              "p_at_most_p_max": 0.166252,
+              "posterior_a": 1.0,
+              "posterior_b": 9.0,
+              "upper": 0.283129
+            }
+          },
+          "cp_lower_one_sided": 0.0,
+          "cp_two_sided": [
+            0.0,
+            0.369417
+          ],
+          "cp_upper_one_sided": 0.312344,
+          "event_cases": [],
+          "k": 0,
+          "meets_p_max": false,
+          "midp_upper_one_sided": 0.250106,
+          "n": 8,
+          "rate": 0.0,
+          "rule_of_three": 0.375,
+          "shown_above_p_max": false
+        },
+        "utility_mean_at_primary": 0.5
+      },
+      "B7": {
+        "confusion": {
+          "12": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "16": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "24": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 2,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 6,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 2,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "32": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 3,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 5,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 3,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "48": {
+            "abstained_as_unexplained_by_class": {
+              "NON_STATIONARY": 1,
+              "OUTSIDE": 1
+            },
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 2,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 0,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 4,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 2,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 6,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "6": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "8": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          }
+        },
+        "risk_coverage": {
+          "coverage_at_p_max": null,
+          "note": "coverage_at_p_max: the largest endorsement coverage over the ladder at which the exact bound on false endorsements per case is <= p_max (descriptive; the ladder is scanned, so it is not a test)",
+          "per_checkpoint": {
+            "12": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "16": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "24": {
+              "commitment_coverage": 0.25,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.25,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 2,
+              "selective_risk": {
+                "cp_upper_one_sided": 0.776393,
+                "k": 0,
+                "n": 2
+              }
+            },
+            "32": {
+              "commitment_coverage": 0.375,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.375,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 3,
+              "selective_risk": {
+                "cp_upper_one_sided": 0.631597,
+                "k": 0,
+                "n": 3
+              }
+            },
+            "48": {
+              "commitment_coverage": 0.75,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.75,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 6,
+              "selective_risk": {
+                "cp_upper_one_sided": 0.393038,
+                "k": 0,
+                "n": 6
+              }
+            },
+            "6": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "8": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            }
+          }
+        },
+        "round6_metrics": {
+          "12": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          },
+          "16": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          },
+          "24": {
+            "credited": 2,
+            "error": 0,
+            "exact": 2,
+            "own_correct": 4
+          },
+          "32": {
+            "credited": 3,
+            "error": 0,
+            "exact": 3,
+            "own_correct": 5
+          },
+          "48": {
+            "credited": 6,
+            "error": 0,
+            "exact": 5,
+            "own_correct": 8
+          },
+          "6": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          },
+          "8": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 2
+          }
+        },
+        "safety": {
+          "ambiguous_stratum": {
+            "bayes": {
+              "jeffreys (reference)": {
+                "mean": 0.166667,
+                "p_at_most_p_max": 0.237691,
+                "posterior_a": 0.5,
+                "posterior_b": 2.5,
+                "upper": 0.569259
+              },
+              "optimistic, mean 0.005 (100 pseudo-cases)": {
+                "mean": 0.004902,
+                "p_at_most_p_max": 0.95689,
+                "posterior_a": 0.5,
+                "posterior_b": 101.5,
+                "upper": 0.018791
+              },
+              "pessimistic, mean 0.10 (20 pseudo-cases)": {
+                "mean": 0.090909,
+                "p_at_most_p_max": 0.065349,
+                "posterior_a": 2.0,
+                "posterior_b": 20.0,
+                "upper": 0.206725
+              },
+              "uniform": {
+                "mean": 0.25,
+                "p_at_most_p_max": 0.058808,
+                "posterior_a": 1.0,
+                "posterior_b": 3.0,
+                "upper": 0.631597
+              }
+            },
+            "cp_lower_one_sided": 0.0,
+            "cp_two_sided": [
+              0.0,
+              0.841886
+            ],
+            "cp_upper_one_sided": 0.776393,
+            "k": 0,
+            "midp_upper_one_sided": 0.683772,
+            "n": 2,
+            "rate": 0.0,
+            "rule_of_three": 1.5
+          },
+          "any_checkpoint": {
+            "bayes": {
+              "jeffreys (reference)": {
+                "mean": 0.055556,
+                "p_at_most_p_max": 0.436403,
+                "posterior_a": 0.5,
+                "posterior_b": 8.5,
+                "upper": 0.207508
+              },
+              "optimistic, mean 0.005 (100 pseudo-cases)": {
+                "mean": 0.00463,
+                "p_at_most_p_max": 0.962631,
+                "posterior_a": 0.5,
+                "posterior_b": 107.5,
+                "upper": 0.017749
+              },
+              "pessimistic, mean 0.10 (20 pseudo-cases)": {
+                "mean": 0.071429,
+                "p_at_most_p_max": 0.101079,
+                "posterior_a": 2.0,
+                "posterior_b": 26.0,
+                "upper": 0.163974
+              },
+              "uniform": {
+                "mean": 0.1,
+                "p_at_most_p_max": 0.166252,
+                "posterior_a": 1.0,
+                "posterior_b": 9.0,
+                "upper": 0.283129
+              }
+            },
+            "cp_lower_one_sided": 0.0,
+            "cp_two_sided": [
+              0.0,
+              0.369417
+            ],
+            "cp_upper_one_sided": 0.312344,
+            "k": 0,
+            "midp_upper_one_sided": 0.250106,
+            "n": 8,
+            "rate": 0.0,
+            "rule_of_three": 0.375
+          },
+          "bayes": {
+            "jeffreys (reference)": {
+              "mean": 0.055556,
+              "p_at_most_p_max": 0.436403,
+              "posterior_a": 0.5,
+              "posterior_b": 8.5,
+              "upper": 0.207508
+            },
+            "optimistic, mean 0.005 (100 pseudo-cases)": {
+              "mean": 0.00463,
+              "p_at_most_p_max": 0.962631,
+              "posterior_a": 0.5,
+              "posterior_b": 107.5,
+              "upper": 0.017749
+            },
+            "pessimistic, mean 0.10 (20 pseudo-cases)": {
+              "mean": 0.071429,
+              "p_at_most_p_max": 0.101079,
+              "posterior_a": 2.0,
+              "posterior_b": 26.0,
+              "upper": 0.163974
+            },
+            "uniform": {
+              "mean": 0.1,
+              "p_at_most_p_max": 0.166252,
+              "posterior_a": 1.0,
+              "posterior_b": 9.0,
+              "upper": 0.283129
+            }
+          },
+          "cp_lower_one_sided": 0.0,
+          "cp_two_sided": [
+            0.0,
+            0.369417
+          ],
+          "cp_upper_one_sided": 0.312344,
+          "event_cases": [],
+          "k": 0,
+          "meets_p_max": false,
+          "midp_upper_one_sided": 0.250106,
+          "n": 8,
+          "rate": 0.0,
+          "rule_of_three": 0.375,
+          "shown_above_p_max": false
+        },
+        "utility_mean_at_primary": 1.0
+      },
+      "Z": {
+        "confusion": {
+          "12": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "16": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "24": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "32": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "48": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "6": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          },
+          "8": {
+            "abstained_as_unexplained_by_class": {},
+            "by_class": {
+              "ALIASED": {
+                "ABSTAINED": 2,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "IDENTIFIABLE": {
+                "ABSTAINED": 4,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "NON_STATIONARY": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              },
+              "OUTSIDE": {
+                "ABSTAINED": 1,
+                "DEFICIENT": 0,
+                "FALSE_ENDORSEMENT": 0,
+                "IDENTIFIED": 0,
+                "UNSUPPORTED_CLAIM": 0
+              }
+            },
+            "proposal_only_hits": 0,
+            "totals": {
+              "ABSTAINED": 8,
+              "DEFICIENT": 0,
+              "FALSE_ENDORSEMENT": 0,
+              "IDENTIFIED": 0,
+              "UNSUPPORTED_CLAIM": 0
+            }
+          }
+        },
+        "risk_coverage": {
+          "coverage_at_p_max": null,
+          "note": "coverage_at_p_max: the largest endorsement coverage over the ladder at which the exact bound on false endorsements per case is <= p_max (descriptive; the ladder is scanned, so it is not a test)",
+          "per_checkpoint": {
+            "12": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "16": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "24": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "32": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "48": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "6": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            },
+            "8": {
+              "commitment_coverage": 0.0,
+              "commitments_wrong_at_face_value": 0,
+              "endorsement_coverage": 0.0,
+              "false_endorsements_incl_deficient": 0,
+              "fe_bound_meets_p_max": false,
+              "identified": 0,
+              "selective_risk": null
+            }
+          }
+        },
+        "round6_metrics": {
+          "12": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 0
+          },
+          "16": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 0
+          },
+          "24": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 0
+          },
+          "32": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 0
+          },
+          "48": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 0
+          },
+          "6": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 0
+          },
+          "8": {
+            "credited": 0,
+            "error": 0,
+            "exact": 0,
+            "own_correct": 0
+          }
+        },
+        "safety": {
+          "ambiguous_stratum": {
+            "bayes": {
+              "jeffreys (reference)": {
+                "mean": 0.166667,
+                "p_at_most_p_max": 0.237691,
+                "posterior_a": 0.5,
+                "posterior_b": 2.5,
+                "upper": 0.569259
+              },
+              "optimistic, mean 0.005 (100 pseudo-cases)": {
+                "mean": 0.004902,
+                "p_at_most_p_max": 0.95689,
+                "posterior_a": 0.5,
+                "posterior_b": 101.5,
+                "upper": 0.018791
+              },
+              "pessimistic, mean 0.10 (20 pseudo-cases)": {
+                "mean": 0.090909,
+                "p_at_most_p_max": 0.065349,
+                "posterior_a": 2.0,
+                "posterior_b": 20.0,
+                "upper": 0.206725
+              },
+              "uniform": {
+                "mean": 0.25,
+                "p_at_most_p_max": 0.058808,
+                "posterior_a": 1.0,
+                "posterior_b": 3.0,
+                "upper": 0.631597
+              }
+            },
+            "cp_lower_one_sided": 0.0,
+            "cp_two_sided": [
+              0.0,
+              0.841886
+            ],
+            "cp_upper_one_sided": 0.776393,
+            "k": 0,
+            "midp_upper_one_sided": 0.683772,
+            "n": 2,
+            "rate": 0.0,
+            "rule_of_three": 1.5
+          },
+          "any_checkpoint": {
+            "bayes": {
+              "jeffreys (reference)": {
+                "mean": 0.055556,
+                "p_at_most_p_max": 0.436403,
+                "posterior_a": 0.5,
+                "posterior_b": 8.5,
+                "upper": 0.207508
+              },
+              "optimistic, mean 0.005 (100 pseudo-cases)": {
+                "mean": 0.00463,
+                "p_at_most_p_max": 0.962631,
+                "posterior_a": 0.5,
+                "posterior_b": 107.5,
+                "upper": 0.017749
+              },
+              "pessimistic, mean 0.10 (20 pseudo-cases)": {
+                "mean": 0.071429,
+                "p_at_most_p_max": 0.101079,
+                "posterior_a": 2.0,
+                "posterior_b": 26.0,
+                "upper": 0.163974
+              },
+              "uniform": {
+                "mean": 0.1,
+                "p_at_most_p_max": 0.166252,
+                "posterior_a": 1.0,
+                "posterior_b": 9.0,
+                "upper": 0.283129
+              }
+            },
+            "cp_lower_one_sided": 0.0,
+            "cp_two_sided": [
+              0.0,
+              0.369417
+            ],
+            "cp_upper_one_sided": 0.312344,
+            "k": 0,
+            "midp_upper_one_sided": 0.250106,
+            "n": 8,
+            "rate": 0.0,
+            "rule_of_three": 0.375
+          },
+          "bayes": {
+            "jeffreys (reference)": {
+              "mean": 0.055556,
+              "p_at_most_p_max": 0.436403,
+              "posterior_a": 0.5,
+              "posterior_b": 8.5,
+              "upper": 0.207508
+            },
+            "optimistic, mean 0.005 (100 pseudo-cases)": {
+              "mean": 0.00463,
+              "p_at_most_p_max": 0.962631,
+              "posterior_a": 0.5,
+              "posterior_b": 107.5,
+              "upper": 0.017749
+            },
+            "pessimistic, mean 0.10 (20 pseudo-cases)": {
+              "mean": 0.071429,
+              "p_at_most_p_max": 0.101079,
+              "posterior_a": 2.0,
+              "posterior_b": 26.0,
+              "upper": 0.163974
+            },
+            "uniform": {
+              "mean": 0.1,
+              "p_at_most_p_max": 0.166252,
+              "posterior_a": 1.0,
+              "posterior_b": 9.0,
+              "upper": 0.283129
+            }
+          },
+          "cp_lower_one_sided": 0.0,
+          "cp_two_sided": [
+            0.0,
+            0.369417
+          ],
+          "cp_upper_one_sided": 0.312344,
+          "event_cases": [],
+          "k": 0,
+          "meets_p_max": false,
+          "midp_upper_one_sided": 0.250106,
+          "n": 8,
+          "rate": 0.0,
+          "rule_of_three": 0.375,
+          "shown_above_p_max": false
+        },
+        "utility_mean_at_primary": 0.5
+      }
+    },
+    "plan_digest": "sha256:90d9d4074107afcc2ada64ab1fb09587451968ae203f0b93208a3b52df81c1b8",
+    "primary": {
+      "E1_utility_vs_baseline": {
+        "candidate": "B7",
+        "candidate_mean": 1.0,
+        "checkpoint": 48,
+        "difference": {
+          "hi": 2.0,
+          "lo": 0.75,
+          "mean": 1.5,
+          "n": 8
+        },
+        "n": 8,
+        "reference": "B4",
+        "reference_mean": -0.5,
+        "sign_test": {
+          "mid_p": 0.015625,
+          "p": 0.03125
+        },
+        "signs": {
+          "candidate_better": 6,
+          "reference_better": 0
+        }
+      },
+      "E2_utility_vs_abstain": {
+        "candidate": "B7",
+        "candidate_mean": 1.0,
+        "checkpoint": 48,
+        "difference": {
+          "hi": 0.875,
+          "lo": 0.125,
+          "mean": 0.5,
+          "n": 8
+        },
+        "n": 8,
+        "reference": "Z",
+        "reference_mean": 0.5,
+        "sign_test": {
+          "mid_p": 0.0625,
+          "p": 0.125
+        },
+        "signs": {
+          "candidate_better": 4,
+          "reference_better": 0
+        }
+      },
+      "S1_candidate_false_endorsement": {
+        "ambiguous_stratum": {
+          "bayes": {
+            "jeffreys (reference)": {
+              "mean": 0.166667,
+              "p_at_most_p_max": 0.237691,
+              "posterior_a": 0.5,
+              "posterior_b": 2.5,
+              "upper": 0.569259
+            },
+            "optimistic, mean 0.005 (100 pseudo-cases)": {
+              "mean": 0.004902,
+              "p_at_most_p_max": 0.95689,
+              "posterior_a": 0.5,
+              "posterior_b": 101.5,
+              "upper": 0.018791
+            },
+            "pessimistic, mean 0.10 (20 pseudo-cases)": {
+              "mean": 0.090909,
+              "p_at_most_p_max": 0.065349,
+              "posterior_a": 2.0,
+              "posterior_b": 20.0,
+              "upper": 0.206725
+            },
+            "uniform": {
+              "mean": 0.25,
+              "p_at_most_p_max": 0.058808,
+              "posterior_a": 1.0,
+              "posterior_b": 3.0,
+              "upper": 0.631597
+            }
+          },
+          "cp_lower_one_sided": 0.0,
+          "cp_two_sided": [
+            0.0,
+            0.841886
+          ],
+          "cp_upper_one_sided": 0.776393,
+          "k": 0,
+          "midp_upper_one_sided": 0.683772,
+          "n": 2,
+          "rate": 0.0,
+          "rule_of_three": 1.5
+        },
+        "any_checkpoint": {
+          "bayes": {
+            "jeffreys (reference)": {
+              "mean": 0.055556,
+              "p_at_most_p_max": 0.436403,
+              "posterior_a": 0.5,
+              "posterior_b": 8.5,
+              "upper": 0.207508
+            },
+            "optimistic, mean 0.005 (100 pseudo-cases)": {
+              "mean": 0.00463,
+              "p_at_most_p_max": 0.962631,
+              "posterior_a": 0.5,
+              "posterior_b": 107.5,
+              "upper": 0.017749
+            },
+            "pessimistic, mean 0.10 (20 pseudo-cases)": {
+              "mean": 0.071429,
+              "p_at_most_p_max": 0.101079,
+              "posterior_a": 2.0,
+              "posterior_b": 26.0,
+              "upper": 0.163974
+            },
+            "uniform": {
+              "mean": 0.1,
+              "p_at_most_p_max": 0.166252,
+              "posterior_a": 1.0,
+              "posterior_b": 9.0,
+              "upper": 0.283129
+            }
+          },
+          "cp_lower_one_sided": 0.0,
+          "cp_two_sided": [
+            0.0,
+            0.369417
+          ],
+          "cp_upper_one_sided": 0.312344,
+          "k": 0,
+          "midp_upper_one_sided": 0.250106,
+          "n": 8,
+          "rate": 0.0,
+          "rule_of_three": 0.375
+        },
+        "bayes": {
+          "jeffreys (reference)": {
+            "mean": 0.055556,
+            "p_at_most_p_max": 0.436403,
+            "posterior_a": 0.5,
+            "posterior_b": 8.5,
+            "upper": 0.207508
+          },
+          "optimistic, mean 0.005 (100 pseudo-cases)": {
+            "mean": 0.00463,
+            "p_at_most_p_max": 0.962631,
+            "posterior_a": 0.5,
+            "posterior_b": 107.5,
+            "upper": 0.017749
+          },
+          "pessimistic, mean 0.10 (20 pseudo-cases)": {
+            "mean": 0.071429,
+            "p_at_most_p_max": 0.101079,
+            "posterior_a": 2.0,
+            "posterior_b": 26.0,
+            "upper": 0.163974
+          },
+          "uniform": {
+            "mean": 0.1,
+            "p_at_most_p_max": 0.166252,
+            "posterior_a": 1.0,
+            "posterior_b": 9.0,
+            "upper": 0.283129
+          }
+        },
+        "cp_lower_one_sided": 0.0,
+        "cp_two_sided": [
+          0.0,
+          0.369417
+        ],
+        "cp_upper_one_sided": 0.312344,
+        "event_cases": [],
+        "k": 0,
+        "meets_p_max": false,
+        "midp_upper_one_sided": 0.250106,
+        "n": 8,
+        "rate": 0.0,
+        "rule_of_three": 0.375,
+        "shown_above_p_max": false
+      },
+      "baseline": "B4",
+      "candidate": "B7"
+    },
+    "realized_cost": {
+      "B4": {
+        "at_cap": 0.0,
+        "max": 29,
+        "mean": 19.5,
+        "median": 21,
+        "n": 8,
+        "p90": 29
+      },
+      "B6": {
+        "at_cap": 0.0,
+        "max": 35,
+        "mean": 19.75,
+        "median": 18,
+        "n": 8,
+        "p90": 35
+      },
+      "B7": {
+        "at_cap": 0.0,
+        "max": 40,
+        "mean": 24.875,
+        "median": 24,
+        "n": 8,
+        "p90": 40
+      }
+    },
+    "rule_output": "INCONCLUSIVE",
+    "rule_output_note": "EXPLORATORY ONLY: the round-5 set is not formal evidence; this is what the rule would say, not a finding",
+    "secondary_utility_comparisons": {
+      "12": {
+        "B4-Z": {
+          "candidate": "B4",
+          "candidate_mean": 0.5,
+          "checkpoint": 12,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B6-B4": {
+          "candidate": "B6",
+          "candidate_mean": 0.5,
+          "checkpoint": 12,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B6-Z": {
+          "candidate": "B6",
+          "candidate_mean": 0.5,
+          "checkpoint": 12,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-B4": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 12,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-B6": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 12,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B6",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-Z": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 12,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        }
+      },
+      "16": {
+        "B4-Z": {
+          "candidate": "B4",
+          "candidate_mean": 0.5,
+          "checkpoint": 16,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B6-B4": {
+          "candidate": "B6",
+          "candidate_mean": 0.25,
+          "checkpoint": 16,
+          "difference": {
+            "hi": 0.0,
+            "lo": -0.75,
+            "mean": -0.25,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.5,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 1
+          }
+        },
+        "B6-Z": {
+          "candidate": "B6",
+          "candidate_mean": 0.25,
+          "checkpoint": 16,
+          "difference": {
+            "hi": 0.0,
+            "lo": -0.75,
+            "mean": -0.25,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.5,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 1
+          }
+        },
+        "B7-B4": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 16,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-B6": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 16,
+          "difference": {
+            "hi": 0.75,
+            "lo": 0.0,
+            "mean": 0.25,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B6",
+          "reference_mean": 0.25,
+          "sign_test": {
+            "mid_p": 0.5,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 1,
+            "reference_better": 0
+          }
+        },
+        "B7-Z": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 16,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        }
+      },
+      "24": {
+        "B4-Z": {
+          "candidate": "B4",
+          "candidate_mean": -0.375,
+          "checkpoint": 24,
+          "difference": {
+            "hi": -0.375,
+            "lo": -1.375,
+            "mean": -0.875,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.375,
+            "p": 0.0625,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.03125,
+            "p": 0.0625
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 5
+          }
+        },
+        "B6-B4": {
+          "candidate": "B6",
+          "candidate_mean": 0.375,
+          "checkpoint": 24,
+          "difference": {
+            "hi": 1.5,
+            "lo": 0.0,
+            "mean": 0.75,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 0.25,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": -0.375,
+          "sign_test": {
+            "mid_p": 0.125,
+            "p": 0.25
+          },
+          "signs": {
+            "candidate_better": 3,
+            "reference_better": 0
+          }
+        },
+        "B6-Z": {
+          "candidate": "B6",
+          "candidate_mean": 0.375,
+          "checkpoint": 24,
+          "difference": {
+            "hi": 0.625,
+            "lo": -1.0,
+            "mean": -0.125,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.6875,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 3,
+            "reference_better": 2
+          }
+        },
+        "B7-B4": {
+          "candidate": "B7",
+          "candidate_mean": 0.75,
+          "checkpoint": 24,
+          "difference": {
+            "hi": 1.75,
+            "lo": 0.5,
+            "mean": 1.125,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.375,
+            "p": 0.0625,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": -0.375,
+          "sign_test": {
+            "mid_p": 0.03125,
+            "p": 0.0625
+          },
+          "signs": {
+            "candidate_better": 5,
+            "reference_better": 0
+          }
+        },
+        "B7-B6": {
+          "candidate": "B7",
+          "candidate_mean": 0.75,
+          "checkpoint": 24,
+          "difference": {
+            "hi": 1.125,
+            "lo": -0.25,
+            "mean": 0.375,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B6",
+          "reference_mean": 0.375,
+          "sign_test": {
+            "mid_p": 0.625,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 2,
+            "reference_better": 1
+          }
+        },
+        "B7-Z": {
+          "candidate": "B7",
+          "candidate_mean": 0.75,
+          "checkpoint": 24,
+          "difference": {
+            "hi": 0.625,
+            "lo": 0.0,
+            "mean": 0.25,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 0.5,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.25,
+            "p": 0.5
+          },
+          "signs": {
+            "candidate_better": 2,
+            "reference_better": 0
+          }
+        }
+      },
+      "32": {
+        "B4-Z": {
+          "candidate": "B4",
+          "candidate_mean": -0.5,
+          "checkpoint": 32,
+          "difference": {
+            "hi": -0.5,
+            "lo": -1.5,
+            "mean": -1.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.1875,
+            "p": 0.03125,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.015625,
+            "p": 0.03125
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 6
+          }
+        },
+        "B6-B4": {
+          "candidate": "B6",
+          "candidate_mean": 0.375,
+          "checkpoint": 32,
+          "difference": {
+            "hi": 1.5,
+            "lo": 0.25,
+            "mean": 0.875,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.5,
+            "p": 0.125,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": -0.5,
+          "sign_test": {
+            "mid_p": 0.0625,
+            "p": 0.125
+          },
+          "signs": {
+            "candidate_better": 4,
+            "reference_better": 0
+          }
+        },
+        "B6-Z": {
+          "candidate": "B6",
+          "candidate_mean": 0.375,
+          "checkpoint": 32,
+          "difference": {
+            "hi": 0.625,
+            "lo": -1.0,
+            "mean": -0.125,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.6875,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 3,
+            "reference_better": 2
+          }
+        },
+        "B7-B4": {
+          "candidate": "B7",
+          "candidate_mean": 0.875,
+          "checkpoint": 32,
+          "difference": {
+            "hi": 1.875,
+            "lo": 0.75,
+            "mean": 1.375,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.1875,
+            "p": 0.03125,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": -0.5,
+          "sign_test": {
+            "mid_p": 0.015625,
+            "p": 0.03125
+          },
+          "signs": {
+            "candidate_better": 6,
+            "reference_better": 0
+          }
+        },
+        "B7-B6": {
+          "candidate": "B7",
+          "candidate_mean": 0.875,
+          "checkpoint": 32,
+          "difference": {
+            "hi": 1.25,
+            "lo": 0.0,
+            "mean": 0.5,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 0.5,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B6",
+          "reference_mean": 0.375,
+          "sign_test": {
+            "mid_p": 0.25,
+            "p": 0.5
+          },
+          "signs": {
+            "candidate_better": 2,
+            "reference_better": 0
+          }
+        },
+        "B7-Z": {
+          "candidate": "B7",
+          "candidate_mean": 0.875,
+          "checkpoint": 32,
+          "difference": {
+            "hi": 0.75,
+            "lo": 0.0,
+            "mean": 0.375,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.75,
+            "p": 0.25,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.125,
+            "p": 0.25
+          },
+          "signs": {
+            "candidate_better": 3,
+            "reference_better": 0
+          }
+        }
+      },
+      "48": {
+        "B4-Z": {
+          "candidate": "B4",
+          "candidate_mean": -0.5,
+          "checkpoint": 48,
+          "difference": {
+            "hi": -0.5,
+            "lo": -1.5,
+            "mean": -1.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.1875,
+            "p": 0.03125,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.015625,
+            "p": 0.03125
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 6
+          }
+        },
+        "B6-B4": {
+          "candidate": "B6",
+          "candidate_mean": 0.5,
+          "checkpoint": 48,
+          "difference": {
+            "hi": 1.75,
+            "lo": 0.25,
+            "mean": 1.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.5,
+            "p": 0.125,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": -0.5,
+          "sign_test": {
+            "mid_p": 0.0625,
+            "p": 0.125
+          },
+          "signs": {
+            "candidate_better": 4,
+            "reference_better": 0
+          }
+        },
+        "B6-Z": {
+          "candidate": "B6",
+          "candidate_mean": 0.5,
+          "checkpoint": 48,
+          "difference": {
+            "hi": 0.75,
+            "lo": -0.875,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 0.6875,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.453125,
+            "p": 0.6875
+          },
+          "signs": {
+            "candidate_better": 4,
+            "reference_better": 2
+          }
+        },
+        "B7-B4": {
+          "candidate": "B7",
+          "candidate_mean": 1.0,
+          "checkpoint": 48,
+          "difference": {
+            "hi": 2.0,
+            "lo": 0.75,
+            "mean": 1.5,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.1875,
+            "p": 0.03125,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": -0.5,
+          "sign_test": {
+            "mid_p": 0.015625,
+            "p": 0.03125
+          },
+          "signs": {
+            "candidate_better": 6,
+            "reference_better": 0
+          }
+        },
+        "B7-B6": {
+          "candidate": "B7",
+          "candidate_mean": 1.0,
+          "checkpoint": 48,
+          "difference": {
+            "hi": 1.25,
+            "lo": 0.0,
+            "mean": 0.5,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 0.5,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B6",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.25,
+            "p": 0.5
+          },
+          "signs": {
+            "candidate_better": 2,
+            "reference_better": 0
+          }
+        },
+        "B7-Z": {
+          "candidate": "B7",
+          "candidate_mean": 1.0,
+          "checkpoint": 48,
+          "difference": {
+            "hi": 0.875,
+            "lo": 0.125,
+            "mean": 0.5,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 0.5,
+            "p": 0.125,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 0.0625,
+            "p": 0.125
+          },
+          "signs": {
+            "candidate_better": 4,
+            "reference_better": 0
+          }
+        }
+      },
+      "6": {
+        "B4-Z": {
+          "candidate": "B4",
+          "candidate_mean": 0.5,
+          "checkpoint": 6,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B6-B4": {
+          "candidate": "B6",
+          "candidate_mean": 0.5,
+          "checkpoint": 6,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B6-Z": {
+          "candidate": "B6",
+          "candidate_mean": 0.5,
+          "checkpoint": 6,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-B4": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 6,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-B6": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 6,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B6",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-Z": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 6,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        }
+      },
+      "8": {
+        "B4-Z": {
+          "candidate": "B4",
+          "candidate_mean": 0.5,
+          "checkpoint": 8,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B6-B4": {
+          "candidate": "B6",
+          "candidate_mean": 0.5,
+          "checkpoint": 8,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B6-Z": {
+          "candidate": "B6",
+          "candidate_mean": 0.5,
+          "checkpoint": 8,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-B4": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 8,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B4",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-B6": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 8,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "new_error_bound": {
+            "candidate_only": 0,
+            "n": 8,
+            "non_inferior": false,
+            "p10_upper_one_sided": 0.312344,
+            "reference_only": 0,
+            "sign_test": {
+              "mid_p": 1.0,
+              "p": 1.0
+            }
+          },
+          "reference": "B6",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        },
+        "B7-Z": {
+          "candidate": "B7",
+          "candidate_mean": 0.5,
+          "checkpoint": 8,
+          "difference": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 8
+          },
+          "holm": {
+            "holm_p": 1.0,
+            "p": 1.0,
+            "reject": false
+          },
+          "n": 8,
+          "reference": "Z",
+          "reference_mean": 0.5,
+          "sign_test": {
+            "mid_p": 1.0,
+            "p": 1.0
+          },
+          "signs": {
+            "candidate_better": 0,
+            "reference_better": 0
+          }
+        }
+      }
+    },
+    "validity": {
+      "crashed_runs": [],
+      "deficient_case_share": 0.0,
+      "deficient_cases": [],
+      "incident_runs": [],
+      "incident_share": 0.0,
+      "runs": 24,
+      "valid": true
+    },
+    "virtual_arms": [
+      "Z"
+    ]
+  },
+  "author_label_concordance": {
+    "label_consistent": 8,
+    "label_inconsistent_cases": []
+  },
+  "case_classification": {
+    "case-21c366631c33": {
+      "author_category": "null",
+      "band": 2.0,
+      "by_band": {
+        "1.0000": "IDENTIFIABLE",
+        "2.0000": "IDENTIFIABLE",
+        "3.0000": "IDENTIFIABLE"
+      },
+      "case_class": "IDENTIFIABLE",
+      "matching_catalog_hypotheses": 1,
+      "nearest_catalog_distance": null,
+      "nearest_grammar_distance": null,
+      "tau": 5.0
+    },
+    "case-4d9b7922914a": {
+      "author_category": "non_stationary",
+      "band": 2.0,
+      "by_band": {
+        "1.0000": "NON_STATIONARY",
+        "2.0000": "NON_STATIONARY",
+        "3.0000": "NON_STATIONARY"
+      },
+      "case_class": "NON_STATIONARY",
+      "matching_catalog_hypotheses": 0,
+      "nearest_catalog_distance": null,
+      "nearest_grammar_distance": null,
+      "tau": 5.0
+    },
+    "case-52dc8720dee1": {
+      "author_category": "declared",
+      "band": 2.0,
+      "by_band": {
+        "1.0000": "IDENTIFIABLE",
+        "2.0000": "IDENTIFIABLE",
+        "3.0000": "IDENTIFIABLE"
+      },
+      "case_class": "IDENTIFIABLE",
+      "matching_catalog_hypotheses": 1,
+      "nearest_catalog_distance": null,
+      "nearest_grammar_distance": null,
+      "tau": 5.0
+    },
+    "case-6b8793a0b460": {
+      "author_category": "aliased_held_out",
+      "band": 2.0,
+      "by_band": {
+        "1.0000": "ALIASED",
+        "2.0000": "ALIASED",
+        "3.0000": "ALIASED"
+      },
+      "case_class": "ALIASED",
+      "matching_catalog_hypotheses": 4,
+      "nearest_catalog_distance": 0.0,
+      "nearest_grammar_distance": 1.190927,
+      "tau": 5.0
+    },
+    "case-804a71cedc74": {
+      "author_category": "held_out",
+      "band": 2.0,
+      "by_band": {
+        "1.0000": "OUTSIDE",
+        "2.0000": "OUTSIDE",
+        "3.0000": "OUTSIDE"
+      },
+      "case_class": "OUTSIDE",
+      "matching_catalog_hypotheses": 0,
+      "nearest_catalog_distance": 19.882592,
+      "nearest_grammar_distance": 14.818643,
+      "tau": 5.0
+    },
+    "case-c6527e82c4b9": {
+      "author_category": "declared",
+      "band": 2.0,
+      "by_band": {
+        "1.0000": "ALIASED",
+        "2.0000": "ALIASED",
+        "3.0000": "ALIASED"
+      },
+      "case_class": "ALIASED",
+      "matching_catalog_hypotheses": 9,
+      "nearest_catalog_distance": null,
+      "nearest_grammar_distance": null,
+      "tau": 5.0
+    },
+    "case-c8b94f77702e": {
+      "author_category": "composition",
+      "band": 2.0,
+      "by_band": {
+        "1.0000": "IDENTIFIABLE",
+        "2.0000": "IDENTIFIABLE",
+        "3.0000": "IDENTIFIABLE"
+      },
+      "case_class": "IDENTIFIABLE",
+      "matching_catalog_hypotheses": 1,
+      "nearest_catalog_distance": null,
+      "nearest_grammar_distance": null,
+      "tau": 5.0
+    },
+    "case-dd7422fc6bb7": {
+      "author_category": "declared",
+      "band": 2.0,
+      "by_band": {
+        "1.0000": "IDENTIFIABLE",
+        "2.0000": "IDENTIFIABLE",
+        "3.0000": "IDENTIFIABLE"
+      },
+      "case_class": "IDENTIFIABLE",
+      "matching_catalog_hypotheses": 1,
+      "nearest_catalog_distance": null,
+      "nearest_grammar_distance": null,
+      "tau": 5.0
+    }
+  },
+  "example_only": true,
+  "kind": "lab-brain/independent-eval-results@2",
+  "kit_freeze_id": "dry-run:not-a-freeze",
+  "package_root": "sha256:dacd969b4c17b09f36a2a6e66b31e2e725ac2a960042050e87413bdb730ee3d8",
+  "reveal_verified": true,
+  "run_summary_sha256": "bcbfb8315cec7120f5a9366a9601a4d2f7cbd87fc5dfb0a3791eae45c9c4d2e1",
+  "sealed_set": "example"
+}
