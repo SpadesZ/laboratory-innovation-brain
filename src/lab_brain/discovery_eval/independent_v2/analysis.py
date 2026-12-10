@@ -130,8 +130,7 @@ def rate_bounds(k: int, n: int, plan: AnalysisPlanV2) -> dict[str, Any]:
         "midp_upper_one_sided": _r(exact.midp_upper(k, n, a)),
         "rule_of_three": _r(exact.rule_of_three(n)) if k == 0 else None,
         "bayes": {
-            p.name: exact.beta_posterior(k, n, (p.a, p.b), plan.p_max, 1.0 - a)
-            for p in plan.priors
+            p.name: exact.beta_posterior(k, n, (p.a, p.b), plan.p_max, 1.0 - a) for p in plan.priors
         },
     }
 
@@ -142,12 +141,12 @@ def arm_safety(
     c = plan.primary_checkpoint
     events = [case for case in cases if false_endorsement(rows.get(case, arm, c))]
     out = rate_bounds(len(events), len(cases), plan)
-    out["meets_p_max"] = bool(cases) and exact.cp_upper(
-        len(events), len(cases), plan.safety_alpha
-    ) <= plan.p_max
-    out["shown_above_p_max"] = bool(cases) and exact.cp_lower(
-        len(events), len(cases), plan.safety_alpha
-    ) > plan.p_max
+    out["meets_p_max"] = (
+        bool(cases) and exact.cp_upper(len(events), len(cases), plan.safety_alpha) <= plan.p_max
+    )
+    out["shown_above_p_max"] = (
+        bool(cases) and exact.cp_lower(len(events), len(cases), plan.safety_alpha) > plan.p_max
+    )
     out["event_cases"] = events
     # the case-level (dependence-aware) summary across the ladder
     anywhere = [
@@ -423,9 +422,7 @@ def validity(
     }
 
 
-def round6_metrics(
-    rows: Rows, arm: str, checkpoint: int, cases: Sequence[str]
-) -> dict[str, Any]:
+def round6_metrics(rows: Rows, arm: str, checkpoint: int, cases: Sequence[str]) -> dict[str, Any]:
     """The round-6 indicators, for continuity (secondary)."""
     out: dict[str, Any] = {}
     picked = [rows.get(case, arm, checkpoint) for case in cases]
@@ -485,9 +482,7 @@ def analyse(
                 str(k): confusion(index, arm, k, cases, case_classes) for k in plan.ladder
             },
             "risk_coverage": risk_coverage(index, plan, arm, cases),
-            "round6_metrics": {
-                str(k): round6_metrics(index, arm, k, cases) for k in plan.ladder
-            },
+            "round6_metrics": {str(k): round6_metrics(index, arm, k, cases) for k in plan.ladder},
         }
         for arm in arms
     }

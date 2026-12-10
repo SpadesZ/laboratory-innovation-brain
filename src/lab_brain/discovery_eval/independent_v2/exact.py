@@ -130,18 +130,14 @@ def midp_upper(k: int, n: int, alpha: float = 0.05) -> float:
     _check(k, n, alpha)
     if k == n:
         return 1.0
-    return _bisect(
-        lambda p: binom_cdf(k - 1, n, p) + binom_pmf(k, n, p) / 2 - alpha, 0.0, 1.0
-    )
+    return _bisect(lambda p: binom_cdf(k - 1, n, p) + binom_pmf(k, n, p) / 2 - alpha, 0.0, 1.0)
 
 
 def midp_lower(k: int, n: int, alpha: float = 0.05) -> float:
     _check(k, n, alpha)
     if k == 0:
         return 0.0
-    return _bisect(
-        lambda p: alpha - (binom_sf(k + 1, n, p) + binom_pmf(k, n, p) / 2), 0.0, 1.0
-    )
+    return _bisect(lambda p: alpha - (binom_sf(k + 1, n, p) + binom_pmf(k, n, p) / 2), 0.0, 1.0)
 
 
 def wilson_upper(k: int, n: int, alpha: float = 0.05) -> float:
