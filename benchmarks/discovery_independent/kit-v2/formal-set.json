@@ -1,0 +1,10 @@
+{
+  "archive_path": null,
+  "archive_sha256": null,
+  "cases": null,
+  "commitments_root": null,
+  "kind": "lab-brain/independent-eval-formal-set@1",
+  "notice": "The formal sealed set: authored independently, sealed with a key the implementation side never sees. Filled by `pin-set` (public commitments, archive hash, source commit) and a re-freeze that changes only the sealed-set pins; the protocol id must stay the same. The round-5 set can never fill this slot.",
+  "source_commit": null,
+  "status": "PENDING"
+}

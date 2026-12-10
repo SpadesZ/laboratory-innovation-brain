@@ -105,7 +105,7 @@ def cp_upper(k: int, n: int, alpha: float = 0.05) -> float:
     if k == n:
         return 1.0
     if k == 0:
-        return 1.0 - alpha ** (1.0 / n)
+        return 1.0 - math.pow(alpha, 1.0 / n)
     return _bisect(lambda p: binom_cdf(k, n, p) - alpha, 0.0, 1.0)
 
 
@@ -115,7 +115,7 @@ def cp_lower(k: int, n: int, alpha: float = 0.05) -> float:
     if k == 0:
         return 0.0
     if k == n:
-        return alpha ** (1.0 / n)
+        return math.pow(alpha, 1.0 / n)
     return _bisect(lambda p: alpha - binom_sf(k, n, p), 0.0, 1.0)
 
 

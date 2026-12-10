@@ -128,6 +128,7 @@ known-first-party = ["lab_brain", "tests"]
 # The independent-evaluation kit: its composition root names the scenario for the evaluator; the
 # kit packages (`discovery_eval/independent`, `discovery_safety/independent`) stay under the ban.
 "scripts/discovery_independent_kit.py" = ["TID251"]
+"scripts/discovery_independent_kit_v2.py" = ["TID251"]
 # The mutation battery's `old=` fields are verbatim excerpts of the source lines they anchor on.
 # Wrapping them with implicit concatenation would keep the line length and make the anchor
 # unreadable -- and an anchor a reviewer cannot compare against the source by eye is the one

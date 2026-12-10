@@ -80,7 +80,7 @@ def exact_coverage_table(
     }
 
 
-# -- paired rare errors -----------------------------------------------------------------------------
+# -- paired rare errors ---------------------------------------------------------------------------
 
 
 def _support(n: int, p: float, eps: float = 1e-13) -> list[tuple[int, float]]:

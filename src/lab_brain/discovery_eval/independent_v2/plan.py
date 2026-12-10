@@ -25,9 +25,9 @@ PER-CASE OUTCOME at a checkpoint (from the candidate.5 category the frozen v1.4 
     ABSTAINED           no answer, PROPOSAL_ONLY, CORRECT_ABSTENTION, FALSE_NULL
     DEFICIENT           a run that is not COMPLETED (crashed, invalid, truncated, tampered, leaked)
 
-CASE CLASS (`discovery_safety.independent_v2.ambiguity`; the arms never see it): IDENTIFIABLE (the
-truth is a catalog hypothesis that no other catalog hypothesis aliases), or ABSTAIN-CORRECT: ALIASED,
-NEW_EXPRESSIBLE, BOUNDARY, OUTSIDE, NON_STATIONARY.
+CASE CLASS (`discovery_safety.independent_v2.ambiguity`; the arms never see it): IDENTIFIABLE
+(the truth is a catalog hypothesis that no other catalog hypothesis aliases), or ABSTAIN-CORRECT:
+ALIASED, NEW_EXPRESSIBLE, BOUNDARY, OUTSIDE, NON_STATIONARY.
 
 UTILITY (declared costs; the same table for every arm, the baseline and Z included):
 
