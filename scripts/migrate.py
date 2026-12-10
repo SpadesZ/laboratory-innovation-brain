@@ -376,6 +376,10 @@ APPLY_ORDER: tuple[str, ...] = (
     # G0 round 6, C-1: the confirmation path's single-row picks (cwg_bound_class, the candidate's
     # own declaration, the recorded class name) break text ties byte-wise, as Python does.
     "005h_counted_readers_break_ties_bytewise.sql",
+    # G0 round 7, T-1s/V-1/V-2: one automated verifier, enrolled once by the Owner, judges every
+    # signed record (measurement, verification authorization, reviewer answer); every SQL reader
+    # counts a signed record only on its VERIFIED verdict (signature_verdict). After 005h.
+    "003h_automated_signature_verifier.sql",
 )
 
 _BOOTSTRAP = """

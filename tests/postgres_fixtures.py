@@ -34,6 +34,10 @@ DEFAULT_URL = "postgresql://lab_brain:lab_brain@localhost:5433/lab_brain"
 #: RAISE the moment any row survives from an earlier test. TRUNCATE does not fire row-level DELETE
 #: triggers, so naming them here is both correct and the only safe way to clear them.
 _TABLES = (
+    # G0 round 7 (`003h`): the verifier's verdicts reference its enrolment; all append-only.
+    "signature_verdicts",
+    "signature_verifier_retirements",
+    "signature_verifiers",
     # Accounts (`012u`): sessions, tokens, events and administrator access reference an
     # account or an actor; all but sessions and tokens are append-only.
     "admin_access_log",
