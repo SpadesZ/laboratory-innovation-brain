@@ -468,6 +468,12 @@ class RescorerV16(RescorerV14):
         cached = self._rivals16.get(key)
         if cached is not None:
             return cached
+        if not self.rule_v16.credible_rivals:  # v1.4's scope (for the adversarial comparison)
+            result = tuple(
+                RivalV16(r.identity, r.label, r.kind, r.chi2) for r in self.rivals_v14(identity, data)
+            )
+            self._rivals16[key] = result
+            return result
         kind = self.kind(identity)
         mine = self.claim_predictions(identity, data) if kind is not None else None
         if kind is None or mine is None:
