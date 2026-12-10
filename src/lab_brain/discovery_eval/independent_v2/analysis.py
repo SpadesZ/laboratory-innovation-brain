@@ -430,7 +430,7 @@ def round6_metrics(rows: Rows, arm: str, checkpoint: int, cases: Sequence[str]) 
         k = sum(
             1
             for r in picked
-            if r is not None and (r[metric] if not r["deficient"] else metric == "error")
+            if r is not None and (r.get(metric, False) if not r["deficient"] else metric == "error")
         )
         out[metric] = k
     return out

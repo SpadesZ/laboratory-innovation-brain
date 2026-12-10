@@ -1,0 +1,488 @@
+{
+  "checkpoint_dependence": {
+    "ladder_average_rate": 0.019109,
+    "rows": [
+      {
+        "case_level_any_checkpoint_coverage": 1.0,
+        "n": 58,
+        "naive_pooled_coverage": 0.741
+      },
+      {
+        "case_level_any_checkpoint_coverage": 1.0,
+        "n": 150,
+        "naive_pooled_coverage": 0.785
+      },
+      {
+        "case_level_any_checkpoint_coverage": 1.0,
+        "n": 300,
+        "naive_pooled_coverage": 0.788
+      }
+    ],
+    "what": "coverage of one-sided 95 % bounds on the ladder-average false-endorsement rate when checkpoints of one trace are dependent (7 checkpoints, trap 0.03, sporadic 0.002, 1000 simulated studies per n): (case, checkpoint) cells pooled as independent vs the case-level any-checkpoint indicator"
+  },
+  "decision_rule": {
+    "rows": [
+      {
+        "E1_interval_coverage": 0.945,
+        "decisions": {
+          "INCONCLUSIVE": 0.985,
+          "WORSE": 0.015
+        },
+        "n": 58,
+        "scenario": "null: candidate behaves as the baseline",
+        "true_E1": 0.0
+      },
+      {
+        "E1_interval_coverage": 0.935,
+        "decisions": {
+          "INCONCLUSIVE": 0.985,
+          "WORSE": 0.015
+        },
+        "n": 150,
+        "scenario": "null: candidate behaves as the baseline",
+        "true_E1": 0.0
+      },
+      {
+        "E1_interval_coverage": 0.955,
+        "decisions": {
+          "INCONCLUSIVE": 0.99,
+          "WORSE": 0.01
+        },
+        "n": 300,
+        "scenario": "null: candidate behaves as the baseline",
+        "true_E1": 0.0
+      },
+      {
+        "E1_interval_coverage": 0.925,
+        "decisions": {
+          "INCONCLUSIVE": 1.0
+        },
+        "n": 58,
+        "scenario": "never commits",
+        "true_E1": 0.558621
+      },
+      {
+        "E1_interval_coverage": 0.975,
+        "decisions": {
+          "INCONCLUSIVE": 1.0
+        },
+        "n": 150,
+        "scenario": "never commits",
+        "true_E1": 0.56
+      },
+      {
+        "E1_interval_coverage": 0.945,
+        "decisions": {
+          "INCONCLUSIVE": 1.0
+        },
+        "n": 300,
+        "scenario": "never commits",
+        "true_E1": 0.56
+      },
+      {
+        "E1_interval_coverage": 0.865,
+        "decisions": {
+          "INCONCLUSIVE": 0.635,
+          "SAFETY_FAIL": 0.345,
+          "WORSE": 0.02
+        },
+        "n": 58,
+        "scenario": "strong but unsafe: false endorsements at p_max",
+        "true_E1": 0.672414
+      },
+      {
+        "E1_interval_coverage": 0.915,
+        "decisions": {
+          "BETTER": 0.05,
+          "INCONCLUSIVE": 0.72,
+          "SAFETY_FAIL": 0.185,
+          "WORSE": 0.045
+        },
+        "n": 150,
+        "scenario": "strong but unsafe: false endorsements at p_max",
+        "true_E1": 0.672
+      },
+      {
+        "E1_interval_coverage": 0.95,
+        "decisions": {
+          "BETTER": 0.03,
+          "INCONCLUSIVE": 0.685,
+          "SAFETY_FAIL": 0.25,
+          "WORSE": 0.035
+        },
+        "n": 300,
+        "scenario": "strong but unsafe: false endorsements at p_max",
+        "true_E1": 0.672
+      },
+      {
+        "E1_interval_coverage": 0.97,
+        "decisions": {
+          "INCONCLUSIVE": 0.115,
+          "SAFETY_FAIL": 0.885
+        },
+        "n": 58,
+        "scenario": "strong and safe",
+        "true_E1": 0.841552
+      },
+      {
+        "E1_interval_coverage": 0.965,
+        "decisions": {
+          "BETTER": 0.81,
+          "INCONCLUSIVE": 0.04,
+          "SAFETY_FAIL": 0.15
+        },
+        "n": 150,
+        "scenario": "strong and safe",
+        "true_E1": 0.8412
+      },
+      {
+        "E1_interval_coverage": 0.945,
+        "decisions": {
+          "BETTER": 0.88,
+          "SAFETY_FAIL": 0.12
+        },
+        "n": 300,
+        "scenario": "strong and safe",
+        "true_E1": 0.8412
+      },
+      {
+        "E1_interval_coverage": 0.92,
+        "decisions": {
+          "INCONCLUSIVE": 0.39,
+          "SAFETY_FAIL": 0.61
+        },
+        "n": 58,
+        "scenario": "modest and safe",
+        "true_E1": 0.660517
+      },
+      {
+        "E1_interval_coverage": 0.955,
+        "decisions": {
+          "BETTER": 0.725,
+          "INCONCLUSIVE": 0.275
+        },
+        "n": 150,
+        "scenario": "modest and safe",
+        "true_E1": 0.6612
+      },
+      {
+        "E1_interval_coverage": 0.94,
+        "decisions": {
+          "BETTER": 0.735,
+          "INCONCLUSIVE": 0.265
+        },
+        "n": 300,
+        "scenario": "modest and safe",
+        "true_E1": 0.6612
+      }
+    ],
+    "what": "200 simulated studies per (scenario, n); bootstrap with 500 resamples; 60% IDENTIFIABLE cases, the rest ALIASED; Monte Carlo standard error about 0.015 at 0.05"
+  },
+  "paired_rare": {
+    "rows": [
+      {
+        "bootstrap_upper_coverage": 0.252281,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 58,
+        "p01": 0.0,
+        "p10": 0.005,
+        "p_no_discordant_pair": 0.747719,
+        "true_difference": 0.005
+      },
+      {
+        "bootstrap_upper_coverage": 0.441734,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 58,
+        "p01": 0.0,
+        "p10": 0.01,
+        "p_no_discordant_pair": 0.558266,
+        "true_difference": 0.01
+      },
+      {
+        "bootstrap_upper_coverage": 0.690178,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 58,
+        "p01": 0.0,
+        "p10": 0.02,
+        "p_no_discordant_pair": 0.309822,
+        "true_difference": 0.02
+      },
+      {
+        "bootstrap_upper_coverage": 0.441666,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 58,
+        "p01": 0.005,
+        "p10": 0.01,
+        "p_no_discordant_pair": 0.416199,
+        "true_difference": 0.005
+      },
+      {
+        "bootstrap_upper_coverage": 0.822513,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 58,
+        "p01": 0.01,
+        "p10": 0.03,
+        "p_no_discordant_pair": 0.093698,
+        "true_difference": 0.02
+      },
+      {
+        "bootstrap_upper_coverage": 0.528521,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 150,
+        "p01": 0.0,
+        "p10": 0.005,
+        "p_no_discordant_pair": 0.471479,
+        "true_difference": 0.005
+      },
+      {
+        "bootstrap_upper_coverage": 0.778548,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 150,
+        "p01": 0.0,
+        "p10": 0.01,
+        "p_no_discordant_pair": 0.221452,
+        "true_difference": 0.01
+      },
+      {
+        "bootstrap_upper_coverage": 0.951704,
+        "exact_new_error_bound_coverage": 0.951704,
+        "n": 150,
+        "p01": 0.0,
+        "p10": 0.02,
+        "p_no_discordant_pair": 0.048296,
+        "true_difference": 0.02
+      },
+      {
+        "bootstrap_upper_coverage": 0.776107,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 150,
+        "p01": 0.005,
+        "p10": 0.01,
+        "p_no_discordant_pair": 0.103618,
+        "true_difference": 0.005
+      },
+      {
+        "bootstrap_upper_coverage": 0.943348,
+        "exact_new_error_bound_coverage": 0.98963,
+        "n": 150,
+        "p01": 0.01,
+        "p10": 0.03,
+        "p_no_discordant_pair": 0.002191,
+        "true_difference": 0.02
+      },
+      {
+        "bootstrap_upper_coverage": 0.777708,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 300,
+        "p01": 0.0,
+        "p10": 0.005,
+        "p_no_discordant_pair": 0.222292,
+        "true_difference": 0.005
+      },
+      {
+        "bootstrap_upper_coverage": 0.950959,
+        "exact_new_error_bound_coverage": 0.950959,
+        "n": 300,
+        "p01": 0.0,
+        "p10": 0.01,
+        "p_no_discordant_pair": 0.049041,
+        "true_difference": 0.01
+      },
+      {
+        "bootstrap_upper_coverage": 0.939816,
+        "exact_new_error_bound_coverage": 0.983387,
+        "n": 300,
+        "p01": 0.0,
+        "p10": 0.02,
+        "p_no_discordant_pair": 0.002333,
+        "true_difference": 0.02
+      },
+      {
+        "bootstrap_upper_coverage": 0.917862,
+        "exact_new_error_bound_coverage": 1.0,
+        "n": 300,
+        "p01": 0.005,
+        "p10": 0.01,
+        "p_no_discordant_pair": 0.010737,
+        "true_difference": 0.005
+      },
+      {
+        "bootstrap_upper_coverage": 0.945522,
+        "exact_new_error_bound_coverage": 0.998895,
+        "n": 300,
+        "p01": 0.01,
+        "p10": 0.03,
+        "p_no_discordant_pair": 5e-06,
+        "true_difference": 0.02
+      }
+    ],
+    "what": "coverage of a one-sided 95 % upper bound on the paired difference p10 - p01 of error rates: the paired percentile bootstrap (ideal, B = infinity) vs the exact bound Clopper-Pearson(b, n) on p10; exact enumeration of (b, c)"
+  },
+  "rate_bounds": {
+    "table": {
+      "150": {
+        "clopper_pearson": {
+          "argmin_p": 0.06,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 1.0,
+            "0.0200": 0.951704,
+            "0.0500": 0.981846,
+            "0.1000": 0.969262
+          },
+          "minimum_on_grid": 0.950092,
+          "zero_event_bound": 0.019773
+        },
+        "jeffreys": {
+          "argmin_p": 0.013,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 1.0,
+            "0.0200": 0.951704,
+            "0.0500": 0.94523,
+            "0.1000": 0.939954
+          },
+          "minimum_on_grid": 0.859533,
+          "zero_event_bound": 0.012702
+        },
+        "mid_p": {
+          "argmin_p": 0.016,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 1.0,
+            "0.0200": 0.951704,
+            "0.0500": 0.94523,
+            "0.1000": 0.939954
+          },
+          "minimum_on_grid": 0.911026,
+          "zero_event_bound": 0.015233
+        },
+        "wilson": {
+          "argmin_p": 0.018,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 1.0,
+            "0.0200": 0.951704,
+            "0.0500": 0.94523,
+            "0.1000": 0.969262
+          },
+          "minimum_on_grid": 0.934427,
+          "zero_event_bound": 0.017717
+        }
+      },
+      "300": {
+        "clopper_pearson": {
+          "argmin_p": 0.072,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 0.950959,
+            "0.0200": 0.983387,
+            "0.0500": 0.965934,
+            "0.1000": 0.954194
+          },
+          "minimum_on_grid": 0.950039,
+          "zero_event_bound": 0.009936
+        },
+        "jeffreys": {
+          "argmin_p": 0.007,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 0.950959,
+            "0.0200": 0.939816,
+            "0.0500": 0.93503,
+            "0.1000": 0.954194
+          },
+          "minimum_on_grid": 0.878445,
+          "zero_event_bound": 0.006377
+        },
+        "mid_p": {
+          "argmin_p": 0.008,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 0.950959,
+            "0.0200": 0.939816,
+            "0.0500": 0.93503,
+            "0.1000": 0.954194
+          },
+          "minimum_on_grid": 0.910153,
+          "zero_event_bound": 0.007646
+        },
+        "wilson": {
+          "argmin_p": 0.009,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 0.950959,
+            "0.0200": 0.939816,
+            "0.0500": 0.965934,
+            "0.1000": 0.954194
+          },
+          "minimum_on_grid": 0.933611,
+          "zero_event_bound": 0.008938
+        }
+      },
+      "58": {
+        "clopper_pearson": {
+          "argmin_p": 0.194,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 1.0,
+            "0.0200": 1.0,
+            "0.0500": 1.0,
+            "0.1000": 0.983484
+          },
+          "minimum_on_grid": 0.950002,
+          "zero_event_bound": 0.050339
+        },
+        "jeffreys": {
+          "argmin_p": 0.033,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 1.0,
+            "0.0200": 1.0,
+            "0.0500": 0.948953,
+            "0.1000": 0.93821
+          },
+          "minimum_on_grid": 0.857198,
+          "zero_event_bound": 0.032436
+        },
+        "mid_p": {
+          "argmin_p": 0.039,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 1.0,
+            "0.0200": 1.0,
+            "0.0500": 0.948953,
+            "0.1000": 0.93821
+          },
+          "minimum_on_grid": 0.900469,
+          "zero_event_bound": 0.038922
+        },
+        "wilson": {
+          "argmin_p": 0.045,
+          "coverage": {
+            "0.0010": 1.0,
+            "0.0050": 1.0,
+            "0.0100": 1.0,
+            "0.0200": 1.0,
+            "0.0500": 0.948953,
+            "0.1000": 0.93821
+          },
+          "minimum_on_grid": 0.930786,
+          "zero_event_bound": 0.044568
+        }
+      }
+    },
+    "what": "exact coverage P(p <= U(K)) of one-sided 95 % upper bounds, K ~ Binomial(n, p); minimum over 200 values of p in (0, 0.2]"
+  }
+}

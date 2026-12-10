@@ -356,6 +356,8 @@ def load_inputs(
     package_path: Path, sealed_path: Path, *, set_name: str | None
 ) -> tuple[hw.EnginePackage, hw.HiddenWorldSet]:
     """`set_name` None: the PUBLIC example. Otherwise the package must be the pinned set's."""
+    if set_name == "formal" and formal_set()["status"] != "PINNED":
+        raise KitRefused("the formal sealed set is not pinned yet (pin-set, then freeze)")
     catalog = ring_catalog()
     example = set_name is None
     package = hw.parse_engine_package(
