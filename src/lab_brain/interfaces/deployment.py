@@ -407,6 +407,9 @@ _QUEUES = "review_queue_policies"
 _MEASUREMENT_KEYS = "measurement_signing_keys, measurement_signing_key_revocations"
 #: Database-issued nonces and relayed runner signatures (`003f`): the services insert, never edit.
 _MEASUREMENT_RECORDS = "measurement_nonces, measurement_signatures"
+#: The automated signature verifier's tables (`003h`): the Owner's enrolments and retirements,
+#: and the verifier's verdicts. The services write none of them.
+_VERIFIER_TABLES = "signature_verdicts, signature_verifiers, signature_verifier_retirements"
 
 #: The belief tables the services write only through the gate (`011z`, G0 T-2).
 _BELIEF_TABLES = (
@@ -447,7 +450,9 @@ _ACCOUNT_COLUMNS = (
 )
 
 
-def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str]:
+def grant_database_roles(
+    c: Any, *, app_role: str, reader_role: str, verifier_role: str | None = None
+) -> list[str]:
     """Least-privilege database access: the services' role and an auditor's role (V1.1).
 
     WHY. Every rule the Causal Warrant Gate puts in the database is a trigger or a constraint, and a
@@ -480,12 +485,14 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
     Idempotent: privileges are revoked first and granted again, so running it twice, or after a
     migration added tables, leaves exactly this set.
     """
-    roles = (app_role, reader_role)
+    roles = (app_role, reader_role) + (() if verifier_role is None else (verifier_role,))
     for role in roles:
         if not _ROLE_NAME.match(role):
             raise OperatorRefused(f"a database role here is a plain lower-case name, not {role!r}")
-    if app_role == reader_role:
-        raise OperatorRefused("the services' role and the auditors' role are different roles")
+    if len(set(roles)) != len(roles):
+        raise OperatorRefused(
+            "the services' role, the auditors' role and the verifier's role are different roles"
+        )
     for role in roles:
         row = c.execute(
             "SELECT rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls,"
@@ -527,7 +534,7 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
                 f"{role} owns, or acts as a role that owns, objects in this database (or is a "
                 "member of a superuser): an owner can turn its own tables' triggers off"
             )
-    app, reader = (f'"{r}"' for r in roles)
+    app, reader = (f'"{r}"' for r in roles[:2])
     statements: tuple[str, ...] = (
         "REVOKE CREATE ON SCHEMA public FROM PUBLIC",
         f"GRANT USAGE ON SCHEMA public TO {app}, {reader}",
@@ -641,6 +648,31 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
             for f in _SPEND_OPERATIONS
             if c.execute("SELECT to_regprocedure(%s)", (f,)).fetchone()[0] is not None
         )
+    # The automated signature verifier (`003h`, G0 round 7) -- REQUIRES THE OWNER'S APPROVAL:
+    # the services lose every write on the verifier's tables (`003h`'s triggers refuse them
+    # anyway), and the verifier's own role, when named, reads what the auditors read and writes
+    # nothing but its verdicts -- so `003h`'s enrolment check (no write on what it judges) holds.
+    verified = (
+        c.execute("SELECT to_regclass('public.signature_verdicts')").fetchone()[0] is not None
+    )
+    if verified:
+        statements += (f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {_VERIFIER_TABLES} FROM {app}",)
+    if verifier_role is not None:
+        if not verified:
+            raise OperatorRefused("this database has no signature verifier (003h) to grant")
+        verifier = f'"{verifier_role}"'
+        statements += (
+            f"GRANT USAGE ON SCHEMA public TO {verifier}",
+            f"REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {verifier}",
+            f"REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM {verifier}",
+            f"GRANT SELECT ON ALL TABLES IN SCHEMA public TO {verifier}",
+            f"GRANT INSERT ON signature_verdicts TO {verifier}",
+            f"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO {verifier}",
+        )
+        if c.execute("SELECT to_regclass('public.accounts')").fetchone()[0] is not None:
+            statements += (
+                f"REVOKE SELECT ON accounts, account_sessions, account_tokens FROM {verifier}",
+            )
     try:
         with c.transaction():
             for statement in statements:
@@ -668,6 +700,11 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
         ),
         f"database role {reader_role}: reads them",
     ]
+    if verifier_role is not None:
+        lines.append(
+            f"database role {verifier_role}: reads them and records signature verdicts only "
+            "(003h); the Owner enrols it once with `lab-brain admin enrol-verifier`"
+        )
     if spend:
         lines.append(
             f"database role {app_role}: the spend tables are read-only to it; it reserves, settles "

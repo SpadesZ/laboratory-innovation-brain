@@ -506,3 +506,52 @@ def test_t1s_a_promotion_stops_counting_when_its_authorization_stops_counting(gu
     assert before == "SUPPORTED"
     assert python == "REFUSED:SUPPORT_UNVERIFIED"
     assert after is None
+
+
+def test_v2_the_deployments_verifier_role_is_accepted_and_the_services_lose_the_verdicts(
+    guarded, roles
+):
+    """`db-roles --verifier-role` (REQUIRES OWNER APPROVAL): the role it grants is one `003h`
+    accepts as the verifier -- it reads and records verdicts, nothing else -- and the services'
+    role holds no write on the verifier's tables."""
+    import secrets
+
+    from psycopg.conninfo import conninfo_to_dict, make_conninfo
+
+    from lab_brain.interfaces.deployment import grant_database_roles
+    from lab_brain.security.signature_verifier import enrol, run_once
+    from tests.integration.test_g0_spend_admin_postgres import _drop, _service_roles
+    from tests.postgres_fixtures import database_url
+
+    g = guarded
+    role, password = f"lbt_r7_ver_{secrets.token_hex(4)}", secrets.token_hex(24)
+    key = SigningKey.generate()
+    try:
+        _service_roles().ensure_verifier_role(g.db, password, role=role)
+        grant_database_roles(g.db, app_role=roles.app, reader_role=roles.reader, verifier_role=role)
+        ((writes,),) = g.db.execute(
+            "SELECT bool_or(has_table_privilege(%s, t, 'INSERT, UPDATE, DELETE, TRUNCATE'))"
+            " FROM unnest(ARRAY['signature_verdicts', 'signature_verifiers',"
+            " 'signature_verifier_retirements']) t",
+            (roles.app,),
+        ).fetchall()
+        assert writes is False
+        enrol(
+            g.db,
+            public_key=key.public_key,
+            db_role=role,
+            reason="the deployment's verifier role (G0 round 7)",
+            actor_id=g.actor,
+        )
+        with roles.connect(roles.app) as app:
+            from tests.e2e.test_g0_boundary_round6_postgres import _signed_run
+
+            run, _runner = _signed_run(g, app, "r7-deployed")
+        dsn = make_conninfo(
+            **{**conninfo_to_dict(database_url()), "user": role, "password": password}
+        )
+        with psycopg.connect(dsn, autocommit=True) as verifier:
+            judged = run_once(verifier, key, trust=g.keys.trust)
+        assert ("MEASUREMENT", run, "VERIFIED") in judged
+    finally:
+        _drop(g.db, role)
