@@ -262,27 +262,37 @@ def _signed_run(g: Guarded, app: Any, name: str) -> tuple[str, Any]:
 
 
 def test_t1r_the_services_cannot_record_a_verdict_or_edit_one(guarded, roles):
+    """Round 7 (`003h`): neither the services nor the Owner records a verdict -- only the
+    verifier the Owner enrolled, over its own role; and no verdict or mode is edited."""
     from lab_brain.security.measurement_provenance import set_mode, verify_run
+    from tests.signature_verifiers import shared_verifier
 
     g = guarded
+    verifier = shared_verifier(g.db)
     with roles.connect(roles.app) as app:
         run, _runner = _signed_run(g, app, "verdict")
-        refused = _write(lambda: verify_run(app, run, actor_id=g.actor))[1]
+        refused = _write(lambda: verify_run(app, run, key=verifier.key))[1]
         assert isinstance(refused, psycopg.errors.InsufficientPrivilege), refused
-        assert verify_run(g.db, run, actor_id=g.actor) == "VERIFIED"
+        refused = _write(lambda: verify_run(g.db, run, key=verifier.key))[1]
+        assert isinstance(refused, psycopg.errors.InsufficientPrivilege), refused
+        assert verify_run(verifier.connection, run, key=verifier.key) == "VERIFIED"
         set_mode(g.db, "enrolled", reason="the default, recorded (G0 round 6)", actor_id=g.actor)
         for statement in (
-            "UPDATE measurement_verifications SET status = 'VERIFIED'",
-            "DELETE FROM measurement_verifications",
+            "INSERT INTO measurement_verifications (run_id, verdict, key_id, signature, detail,"
+            f" verifier, actor_id, verified_at, recorded_by) VALUES ('{run}', 'VERIFIED', '',"
+            f" '', 'by the services', 'x', '{g.actor}', now(), '')",
+            "UPDATE signature_verdicts SET verdict = 'VERIFIED'",
+            "DELETE FROM signature_verdicts",
             "UPDATE measurement_provenance_modes SET mode = 'enrolled'",
         ):
             assert isinstance(_write(lambda s=statement: app.execute(s))[1], psycopg.Error)
 
 
-def test_t1r_residual_a_verdict_the_owner_writes_by_hand_is_counted_by_sql_only(guarded, roles):
-    """The owner is the trust root: a VERIFIED verdict the owner inserts for a signature that
-    does not verify is counted by SQL (which cannot check the signature) and refused by Python
-    (which re-verifies it). The direction is Python refusing more, never counting more."""
+def test_t1r_residual_a_verdict_the_owner_writes_by_hand_is_refused(guarded, roles):
+    """Round 6 left the owner as the trust root: a VERIFIED verdict the owner inserted for a
+    signature that does not verify was counted by SQL and refused by Python (this test asserted
+    that residual). Round 7 (`003h`, V-1) closes it: the owner's insert is refused and the
+    measurement stays uncounted in SQL and Python alike."""
     import dataclasses
     import datetime as dt
 
@@ -317,16 +327,20 @@ def test_t1r_residual_a_verdict_the_owner_writes_by_hand_is_counted_by_sql_only(
 
     with roles.connect(roles.app) as app:
         _job, run, _relation = _measure(g, app, "by-hand", sign=forged)
-    g.db.execute(
-        "INSERT INTO measurement_verifications (run_id, verdict, key_id, signature, detail,"
-        " verifier, actor_id, verified_at, recorded_by)"
-        " VALUES (%s, 'VERIFIED', '', '', 'written by hand', %s, %s, now(), '')",
-        (run, VERIFIER, g.actor),
-    )
+    refused = _write(
+        lambda: g.db.execute(
+            "INSERT INTO measurement_verifications (run_id, verdict, key_id, signature, detail,"
+            " verifier, actor_id, verified_at, recorded_by)"
+            " VALUES (%s, 'VERIFIED', '', '', 'written by hand', %s, %s, now(), '')",
+            (run, VERIFIER, g.actor),
+        )
+    )[1]
     ((sql,),) = g.db.execute("SELECT measurement_run_status(%s)", (run,)).fetchall()
     python = MeasurementProvenance(g.db).run(run).status.value
-    print(f"T-1r residual: owner's hand-written verdict -> SQL {sql}, Python {python}")
-    assert (sql, python) == ("VERIFIED", "BAD_SIGNATURE")
+    print(f"T-1r residual: owner's hand-written verdict {refused!r} -> SQL {sql}, Python {python}")
+    assert isinstance(refused, psycopg.errors.InsufficientPrivilege), refused
+    assert sql != "VERIFIED"
+    assert python == "BAD_SIGNATURE"
 
 
 def test_qr_an_owners_quarantine_records_who_and_why_and_stays(guarded):
@@ -488,14 +502,7 @@ def test_e1_the_episode_page_does_not_show_quarantined_evidence_as_counted(guard
 # =============================================================================================
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "T-1s open: SQL cannot verify a verification authorization's signature (011w); closing "
-        "it needs an owner-run verifier for authorizations, an Owner decision (see the round-6 "
-        "report)"
-    ),
-)
+# Closed in round 7 (`003h`): the strict xfail is removed, the test is unchanged.
 def test_t1s_the_sql_confirmation_rule_does_not_count_support_on_a_forged_authorization(
     guarded, roles
 ):
@@ -601,7 +608,10 @@ def test_t1r_the_owners_verifier_records_the_failure_it_finds(guarded, roles, ca
         _enrol(g, _runner())
     with roles.connect(roles.app) as app:
         _job, run, _relation = _measure(g, app, case, sign=_honest_signer(runner, case))
-    recorded = verify_run(g.db, run, actor_id=g.actor)
+    from tests.signature_verifiers import shared_verifier
+
+    verifier = shared_verifier(g.db)
+    recorded = verify_run(verifier.connection, run, key=verifier.key)
     expected = {
         "unknown_key": "UNKNOWN_KEY",
         "revoked": "KEY_REVOKED",

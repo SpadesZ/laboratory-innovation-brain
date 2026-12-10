@@ -45,9 +45,9 @@ from lab_brain.security.measurement_provenance import (
     relay,
     revoke,
     set_mode,
-    verify_pending,
 )
 from lab_brain.security.reviewer_identity import SigningKey
+from tests.signature_verifiers import verify_all
 from tests.e2e.test_g0_screening_independence_postgres import PROBE_METHOD, Guarded
 from tests.e2e.test_g0_screening_independence_postgres import guarded as guarded
 from tests.e2e.test_g0_screening_independence_postgres import standin as standin
@@ -221,8 +221,8 @@ def _honest_signer(runner: MeasurementRunner, name: str) -> Callable[[str, str, 
 
 
 def _status(g: Guarded, run_id: str) -> str:
-    """The run's provenance once the owner's verifier (`003g`) has judged what was relayed."""
-    verify_pending(g.db, actor_id=g.actor)
+    """The run's provenance once the enrolled verifier (`003h`) has judged what was relayed."""
+    verify_all(g.db, g.keys.trust)
     return MeasurementProvenance(g.db).run(run_id).status.value
 
 

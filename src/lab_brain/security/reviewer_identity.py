@@ -463,7 +463,10 @@ def grant_authenticator(
             trust.verify_grant(grant, enrolment, revocations)
         except IdentityUnverified as refused:
             return str(refused)
-        return None
+        # G0 round 7 (`003h`): a source that is the database also holds the enrolled verifier's
+        # verdict, which every SQL reader counts by; an answer counts here only on it too.
+        verdict = getattr(source, "answer_verdict_problem", None)
+        return None if verdict is None else verdict(grant.grant_id)
 
     return authenticate
 

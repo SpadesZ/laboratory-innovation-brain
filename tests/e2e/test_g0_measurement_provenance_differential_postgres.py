@@ -35,6 +35,7 @@ from lab_brain.security.measurement_provenance import (
     verify_run,
 )
 from lab_brain.security.reviewer_identity import SigningKey
+from tests.signature_verifiers import shared_verifier, verify_all
 from tests.e2e.test_g0_measurement_provenance_postgres import _export, _measure
 from tests.e2e.test_g0_screening_independence_postgres import guarded as guarded
 from tests.e2e.test_g0_screening_independence_postgres import standin as standin
@@ -127,9 +128,13 @@ def test_t1r_sql_python_and_an_oracle_count_the_same_measurements(guarded, roles
                 instrument=instrument,
             )
             if verdict:
-                verify_run(g.db, run, actor_id=g.actor)
+                verifier = shared_verifier(g.db)
+                verify_run(verifier.connection, run, key=verifier.key)
             runs[(enrolled, signature, verdict)] = (run, relation)
 
+    # The authorizations the runs were made under are judged (`003h`); the measurement
+    # signatures only where the case says a verdict exists.
+    verify_all(g.db, g.keys.trust, kinds=("VERIFICATION_AUTHORIZATION",))
     seen: set[tuple[bool, bool]] = set()
     for strict in (False, True):
         if strict:

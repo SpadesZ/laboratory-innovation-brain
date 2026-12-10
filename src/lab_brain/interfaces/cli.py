@@ -76,6 +76,7 @@ from lab_brain.interfaces.config import (
     read_settings,
 )
 from lab_brain.interfaces.review_cli import add_review_parser, run_keygen, run_review
+from lab_brain.interfaces.verifier_cli import add_verifier_parser, run_verifier
 from lab_brain.research.continuation import ContinuationRefused
 from lab_brain.research.literature import LiteratureRequest
 from lab_brain.research.reasoning import active_runtime_name
@@ -258,6 +259,7 @@ def build_parser() -> argparse.ArgumentParser:
     inbox.add_argument("--actor", required=True)
 
     add_review_parser(sub)
+    add_verifier_parser(sub)
     key_lifecycle.add_parser(sub)
 
     explain = sub.add_parser("explain", help="explain an error reference")
@@ -644,14 +646,29 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"the product vertical (an entry point in {ENTRY_POINT_GROUP}); "
         "default: the only one installed",
     )
-    verify_measurements = admin_sub.add_parser(
-        "verify-measurements",
+    enrol_verifier = admin_sub.add_parser(
+        "enrol-verifier",
         help=(
-            "003g: verify every relayed measurement signature not yet judged and record the "
-            "verdict the SQL readers count by (schema owner only; append-only)"
+            "003h: enrol, once, the automated signature verifier -- its public key and the "
+            "database role it connects as (not the Owner's, a superuser's or the services'); "
+            "every reader then counts a signed record only on its verdict (schema owner only)"
         ),
     )
-    verify_measurements.add_argument("--actor", required=True, help="the person who runs it")
+    enrol_verifier.add_argument("--public-key", required=True, help="as `review keygen` printed")
+    enrol_verifier.add_argument("--db-role", required=True, help="the verifier's database role")
+    enrol_verifier.add_argument("--reason", required=True, help="why (kept with the record)")
+    enrol_verifier.add_argument("--actor", required=True, help="the person who decided it")
+    retire_verifier = admin_sub.add_parser(
+        "retire-verifier",
+        help=(
+            "003h: retire a verifier; its verdicts recorded at or after --effective-at (default "
+            "now; may be earlier) count for nothing (schema owner only; append-only)"
+        ),
+    )
+    retire_verifier.add_argument("verifier_id")
+    retire_verifier.add_argument("--effective-at", help="ISO time with a zone (default: now)")
+    retire_verifier.add_argument("--reason", required=True, help="why (kept with the record)")
+    retire_verifier.add_argument("--actor", required=True, help="the person who decided it")
     measurement_mode = admin_sub.add_parser(
         "measurement-mode",
         help=(
@@ -943,6 +960,14 @@ def main(
         if args.command == "admin":
             connection.autocommit = True
             return run_admin(args, connection, out=stream)
+        if args.command == "verifier":
+            return run_verifier(
+                args,
+                connection,
+                out=stream,
+                trust=trust,
+                env=os.environ if env is None else env,
+            )
         if args.command == "review":
             # The resolve function writes three rows in one statement; autocommit, as the other
             # durable stores require.
@@ -1217,8 +1242,22 @@ def run_admin(args: argparse.Namespace, connection: Any, *, out: TextIO) -> int:
             lines = _register_policies(args, connection)
         elif args.admin_command == "quarantine":
             lines = [_quarantine(args, connection)]
-        elif args.admin_command == "verify-measurements":
-            lines = deployment.verify_measurements(connection, actor_id=args.actor)
+        elif args.admin_command == "enrol-verifier":
+            lines = deployment.enrol_verifier(
+                connection,
+                public_key=args.public_key,
+                db_role=args.db_role,
+                reason=args.reason,
+                actor_id=args.actor,
+            )
+        elif args.admin_command == "retire-verifier":
+            lines = deployment.retire_verifier(
+                connection,
+                args.verifier_id,
+                effective_at=args.effective_at,
+                reason=args.reason,
+                actor_id=args.actor,
+            )
         elif args.admin_command == "measurement-mode":
             lines = deployment.measurement_mode(
                 connection, args.mode, reason=args.reason, actor_id=args.actor

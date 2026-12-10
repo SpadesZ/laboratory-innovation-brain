@@ -740,15 +740,52 @@ def quarantine(
     )
 
 
-def verify_measurements(c: Any, *, actor_id: str) -> list[str]:
-    """The owner-run measurement verifier (`003g`): one verdict per relayed signature not yet
-    judged, recorded where the SQL readers read it. Refused for anyone but the schema owner."""
-    from lab_brain.security.measurement_provenance import verify_pending
+def enrol_verifier(
+    c: Any, *, public_key: str, db_role: str, reason: str, actor_id: str
+) -> list[str]:
+    """The Owner's one step (`003h`): enrol the automated signature verifier's key and role."""
+    from lab_brain.security.signature_verifier import enrol
 
-    recorded = _owner_call(c, lambda: verify_pending(c, actor_id=actor_id))
-    if not recorded:
-        return ["verified   nothing pending: every relayed signature has a verdict"]
-    return [f"verified   {run}  {status}" for run, status in recorded]
+    if len(reason.strip()) < 10:
+        raise OperatorRefused("an enrolment records why, in at least ten characters")
+    identity = _owner_call(
+        c,
+        lambda: enrol(
+            c, public_key=public_key, db_role=db_role, reason=reason.strip(), actor_id=actor_id
+        ),
+    )
+    return [
+        f"enrolled   verifier {identity} as database role {db_role}: every reader counts a "
+        "signed record only on its VERIFIED verdict"
+    ]
+
+
+def retire_verifier(
+    c: Any, verifier: str, *, effective_at: str | None, reason: str, actor_id: str
+) -> list[str]:
+    """The Owner's recovery (`003h`): a retired verifier's verdicts from `effective_at` on count
+    for nothing. It refuses; it never makes anything count."""
+    import datetime as dt
+
+    from lab_brain.security.signature_verifier import retire
+
+    if len(reason.strip()) < 10:
+        raise OperatorRefused("a retirement records why, in at least ten characters")
+    at = None
+    if effective_at:
+        try:
+            at = dt.datetime.fromisoformat(effective_at)
+        except ValueError as exc:
+            raise OperatorRefused(f"--effective-at: {exc}") from exc
+        if at.tzinfo is None:
+            raise OperatorRefused("--effective-at needs a time zone")
+    _owner_call(
+        c,
+        lambda: retire(
+            c, verifier=verifier, reason=reason.strip(), actor_id=actor_id, effective_at=at
+        ),
+    )
+    return [f"retired    verifier {verifier}: its verdicts from then on count for nothing"]
 
 
 def measurement_mode(c: Any, mode: str, *, reason: str, actor_id: str) -> list[str]:

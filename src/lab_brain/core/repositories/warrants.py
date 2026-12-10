@@ -314,6 +314,13 @@ class SqlDiagnosticWarrantStore:
 
     # -- answers -------------------------------------------------------------------------------
 
+    def answer_verdict_problem(self, grant_id: str) -> str | None:
+        """Why the database does not count this answer -- its `012p` frame or the enrolled
+        verifier's verdict (`003h`, `warrant_answer_status`) -- or None."""
+        from lab_brain.security.signature_verifier import ANSWER, verdict_problem
+
+        return verdict_problem(self._connection, ANSWER, grant_id)
+
     def grant(self, project_id: str, grant_id: str) -> DiagnosticWarrantGrant | None:
         row = self._connection.execute(
             f"SELECT {_GRANT_COLUMNS} FROM diagnostic_warrant_grants"

@@ -57,7 +57,6 @@ roles = _roles.roles
 # =============================================================================================
 
 
-@pytest.mark.xfail(strict=True, reason="T-1s (b) reproduction, before the fix")
 def test_t1s_b_the_sql_confirmation_rule_does_not_count_an_answer_python_refuses(db):
     from lab_brain.core.repositories.warrants import SqlDiagnosticWarrantStore
     from lab_brain.security.reviewer_identity import grant_authenticator
@@ -108,7 +107,6 @@ def _promoted_on_a_forged_authorization(g: Guarded, roles: Any) -> tuple[str, An
     return relation, (written, refused)
 
 
-@pytest.mark.xfail(strict=True, reason="T-1s (c) reproduction, before the fix")
 def test_t1s_c_the_sql_state_is_not_supported_on_a_forged_authorization(guarded, roles):
     g = guarded
     relation, (written, refused) = _promoted_on_a_forged_authorization(g, roles)
@@ -153,7 +151,6 @@ def _forged_measurement(g: Guarded, app: Any, name: str) -> str:
     return str(run)
 
 
-@pytest.mark.xfail(strict=True, reason="V-1 reproduction, before the fix")
 def test_v1_sql_does_not_count_a_verdict_the_owner_writes_by_hand(guarded, roles):
     """Whatever table holds the verdicts, the Owner's own hand-written VERIFIED for a signature
     that does not verify is not counted by SQL."""
@@ -198,7 +195,6 @@ def test_v1_sql_does_not_count_a_verdict_the_owner_writes_by_hand(guarded, roles
 # =============================================================================================
 
 
-@pytest.mark.xfail(strict=True, reason="V-2 reproduction, before the fix")
 def test_v2_a_signed_measurement_counts_without_any_owner_step(guarded, roles):
     """The Owner enrols a verifier once; after that a relayed signature is judged by the verifier
     -- a role that is neither the Owner nor the services -- and counts, with no Owner step."""
@@ -223,7 +219,6 @@ def test_v2_a_signed_measurement_counts_without_any_owner_step(guarded, roles):
 # =============================================================================================
 
 
-@pytest.mark.xfail(strict=True, reason="E-2 reproduction, before the fix")
 def test_e2_the_collector_reports_a_support_refused_on_measurement_provenance(guarded, roles):
     from lab_brain.evaluation.collect import support_provenance
     from tests.e2e.test_g0_boundary_round6_postgres import _owner_enrols_for

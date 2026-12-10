@@ -415,11 +415,18 @@ def bound_authorization_problem(
     observation_id: str,
     attestation_ids: Sequence[str],
     trust: ReviewerTrust | None = None,
+    require_verdict: bool = True,
 ) -> str | None:
     """For a support of post-screening `hypothesis_id` resting on `observation_id` and the cited
     attestations: why an authorization a basis run is bound to does not verify
     (`authorization_problem`), or None. None also when the hypothesis is not post-screening, or no
-    basis run is bound (the SQL rules report a missing authorization)."""
+    basis run is bound (the SQL rules report a missing authorization).
+
+    `require_verdict` (G0 round 7, `003h`): a reader that COUNTS support also requires the
+    database's verdict on each such authorization -- `verification_authorization_status`, i.e.
+    the enrolled verifier's VERIFIED -- the one definition every SQL reader applies; Python
+    refuses more, never counts more. The write path (`ProspectiveEvidenceSink`) does not wait for
+    the verifier: a SUPPORTS written before the verdict exists simply does not count until then."""
     conditioned = connection.execute(
         "SELECT 1 FROM screening_conditioned_hypotheses WHERE project_id = %s"
         " AND hypothesis_id = %s",
@@ -450,11 +457,20 @@ def bound_authorization_problem(
         problem = authorization_problem(connection, found, pinned)
         if problem is not None:
             return problem
+        if require_verdict:
+            from lab_brain.security.signature_verifier import AUTHORIZATION, verdict_problem
+
+            problem = verdict_problem(connection, AUTHORIZATION, authorization_id)
+            if problem is not None:
+                return problem
     return None
 
 
 def basis_authorization_problem(
-    connection: Any, relation: RelationJudgment, trust: ReviewerTrust | None = None
+    connection: Any,
+    relation: RelationJudgment,
+    trust: ReviewerTrust | None = None,
+    require_verdict: bool = True,
 ) -> str | None:
     """`bound_authorization_problem` for one SUPPORTS relation; None for any other relation."""
     if relation.relation_type is not RelationType.SUPPORTS:
@@ -466,11 +482,15 @@ def basis_authorization_problem(
         observation_id=relation.from_entity_id,
         attestation_ids=relation.supporting_attestation_ids,
         trust=trust,
+        require_verdict=require_verdict,
     )
 
 
 def support_problem(
-    connection: Any, relation: RelationJudgment, trust: ReviewerTrust | None = None
+    connection: Any,
+    relation: RelationJudgment,
+    trust: ReviewerTrust | None = None,
+    require_verdict: bool = True,
 ) -> str | None:
     """Why `011s`/`011w` would refuse `relation` as SUPPORT, or None (also None when it is not a
     SUPPORTS of a post-screening hypothesis). The database's own rules, asked before writing --
@@ -480,7 +500,7 @@ def support_problem(
     sql = _sql_support_problem(connection, relation)
     if sql is not None:
         return sql
-    return basis_authorization_problem(connection, relation, trust)
+    return basis_authorization_problem(connection, relation, trust, require_verdict)
 
 
 def prospective_support_verifier(
@@ -542,7 +562,8 @@ class ProspectiveEvidenceSink:
         self.downgraded: list[tuple[str, str]] = []
 
     def add_relation(self, relation: RelationJudgment) -> RelationJudgment:
-        problem = support_problem(self._c, relation, self._trust)
+        # Written now, counted once the verifier's verdict exists (`003h`).
+        problem = support_problem(self._c, relation, self._trust, require_verdict=False)
         if problem is None:
             return self._sink.add_relation(relation)  # type: ignore[no-any-return]
         self.downgraded.append((relation.relation_id, problem))

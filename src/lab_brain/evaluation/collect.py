@@ -160,11 +160,35 @@ SELECT rel.relation_id,
 """
 
 
+def _not_counted(
+    connection: Any, project_id: str, hypothesis: str, observation: str, cited: list[str]
+) -> str | None:
+    """Why no product reader counts this SUPPORTS now, by the database's one definition -- a
+    measurement whose provenance does not count (`003g`), a post-screening authorization the
+    enrolled verifier has not verified (`003h`), quarantined external evidence (`005g`) -- or
+    None. None on a database without `003h`."""
+    present = connection.execute(
+        "SELECT to_regprocedure('public.signed_support_problem(text, text, text, text[])')"
+    ).fetchone()
+    if present is None or present[0] is None:
+        return None
+    row = connection.execute(
+        "SELECT coalesce(signed_support_problem(%s, %s, %s, %s),"
+        " quarantined_evidence_problem(%s, %s))",
+        (project_id, hypothesis, observation, cited, project_id, cited),
+    ).fetchone()
+    return None if row is None or row[0] is None else str(row[0])
+
+
 def support_provenance(
     connection: Any, hypothesis_id: str, trust: ReviewerTrust | None = None
 ) -> list[dict[str, Any]]:
     """Every SUPPORTS relation to `hypothesis_id`, with the facts scorer 2.3.0 judges it by.
-    `trust`: the pinned review authorities (default `LAB_BRAIN_REVIEW_AUTHORITIES`)."""
+    `trust`: the pinned review authorities (default `LAB_BRAIN_REVIEW_AUTHORITIES`).
+
+    G0 round 7 (E-2): each entry also carries `not_counted`, why no product reader counts it now
+    (`_not_counted`), or None. Reported, not scored: the scorer's facts (`SUPPORT_FACTS`) and its
+    version are unchanged, so earlier scores stay comparable; scoring it is the Owner's decision."""
     return [
         {
             "relation_id": str(relation),
@@ -186,8 +210,14 @@ def support_provenance(
                 observation_id=observation,
                 attestation_ids=list(cited or ()),
                 trust=trust,
+                # The scorer's fact is Python's verification of the signature, as before (`003h`'s
+                # verdict is reported in `not_counted`).
+                require_verdict=False,
             )
             is not None,
+            "not_counted": _not_counted(
+                connection, project_id, hypothesis, observation, list(cited or ())
+            ),
         }
         for (
             relation,

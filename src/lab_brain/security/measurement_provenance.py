@@ -34,13 +34,12 @@ value but `enrolled` states `strict`): a disagreement is `ProvenanceModeMismatch
 never built on a weaker mode than the one the deployment expects. On a database without `003g`
 the setting alone decides, as before.
 
-SQL CANNOT VERIFY ED25519 (round 6, `003g`). The owner runs the verifier (`verify_pending`,
-`lab-brain admin verify-measurements`), which records its verdict on each relayed signature in the
-owner-only `measurement_verifications`; the SQL readers (`measurement_run_status`) count a signed
-measurement only on a VERIFIED verdict, and this reader requires that verdict too, besides its own
-verification -- so a signed measurement counts nowhere until the owner's verifier has judged it,
-and SQL and Python agree on every measurement (Python re-verifies the signature, so a verdict the
-owner wrote by hand for a bad signature is the one case where Python refuses what SQL counts).
+SQL CANNOT VERIFY ED25519 (round 6 `003g`, round 7 `003h`). The automated verifier the Owner
+enrolled once (`security.signature_verifier`, `lab-brain verifier serve`) judges each relayed
+signature and records its verdict in `signature_verdicts`, which only its enrolled role can write;
+the SQL readers (`measurement_run_status`) count a signed measurement only on that VERIFIED, and
+this reader requires it too, besides its own verification -- so SQL and Python agree on every
+measurement, and no verdict the Owner writes counts (round 6's residual V-1 is closed).
 
 An attestation with no run behind it is not a measurement and is left to the other rules. Every
 `SqlRelationStore` applies it to every SUPPORTS it admits or re-checks, so all product readers share
@@ -237,8 +236,10 @@ class ProvenanceStatus(StrEnum):
     TIME_MISMATCH = "TIME_MISMATCH"
     BAD_SIGNATURE = "BAD_SIGNATURE"
     NO_RUN = "NO_RUN"
-    #: Signed, and the owner-run verifier has not yet recorded its verdict (`003g`).
+    #: Signed, and the enrolled verifier has not yet recorded its verdict (`003g`, `003h`).
     PENDING_VERIFICATION = "PENDING_VERIFICATION"
+    #: An auditor refused an earlier VERIFIED on it (`003h`).
+    REFUSED = "REFUSED"
 
     @property
     def counts(self) -> bool:
@@ -305,7 +306,7 @@ class MeasurementProvenance:
         return Provenance(
             sql,
             f"run {run_id}'s signature verifies here, but the database counts it as {sql}: "
-            "the owner's verifier has not recorded it as VERIFIED",
+            "the enrolled verifier has not recorded it as VERIFIED (003h)",
         )
 
     def _judge(self, run_id: str) -> Provenance:
@@ -499,29 +500,42 @@ def set_mode(connection: Any, mode: str, *, reason: str, actor_id: str) -> None:
     )
 
 
-#: The verifier named in each verdict it records.
+def stored_statement(connection: Any, run_id: str) -> tuple[bytes, str, str] | None:
+    """The exact bytes a relayed signature of `run_id` claims to cover, as the database holds the
+    run and the relayed fields now, with its key id and signature; None if nothing was relayed."""
+    row = connection.execute(
+        "SELECT u.job_id, s.nonce, u.capability_id, u.backend_id, s.raw_digest, s.measured_at,"
+        " s.key_id, s.signature FROM measurement_signatures s JOIN runs u ON u.run_id = s.run_id"
+        " WHERE s.run_id = %s",
+        (run_id,),
+    ).fetchone()
+    if row is None:
+        return None
+    job_id, nonce, capability_id, instrument_id, digest, measured_at, key_id, signature = row
+    statement = measurement_statement(
+        job_id=str(job_id),
+        run_id=run_id,
+        nonce=str(nonce),
+        capability_id=str(capability_id),
+        instrument_id=str(instrument_id),
+        digest=str(digest),
+        measured_at=measured_at,
+    )
+    return statement, str(key_id), str(signature)
+
+
+#: The verifier named in each verdict `003g`'s owner-run verifier recorded (kept for reading).
 VERIFIER = f"{STATEMENT_KIND}/verifier@{STATEMENT_VERSION}"
 
 
-def verify_run(connection: Any, run_id: str, *, actor_id: str) -> str:
-    """The owner-run verifier's verdict on one relayed signature (`003g`), recorded as the schema
-    owner (the guard refuses anyone else). Returns the status recorded."""
-    judged = MeasurementProvenance(connection, strict=False).run(run_id, own_only=True)
-    connection.execute(
-        "INSERT INTO measurement_verifications (run_id, verdict, key_id, signature, detail,"
-        " verifier, actor_id, verified_at, recorded_by)"
-        " VALUES (%s, %s, '', '', %s, %s, %s, now(), '')",
-        (run_id, judged.status.value, judged.detail, VERIFIER, actor_id),
-    )
-    return judged.status.value
+def verify_run(connection: Any, run_id: str, *, key: SigningKey) -> str:
+    """The enrolled verifier's verdict on one relayed signature (`003h`), recorded over the
+    verifier's own connection (the database refuses any other role, the Owner's included).
+    Returns the status recorded."""
+    from lab_brain.security.signature_verifier import MEASUREMENT, judge_measurement, record
 
-
-def verify_pending(connection: Any, *, actor_id: str) -> list[tuple[str, str]]:
-    """The owner-run verifier (`003g`): judge every relayed signature with no verdict yet and
-    record the verdict. Returns (run, status) for each verdict recorded."""
-    pending = connection.execute(
-        "SELECT s.run_id FROM measurement_signatures s WHERE NOT EXISTS"
-        " (SELECT 1 FROM measurement_verifications v WHERE v.run_id = s.run_id)"
-        ' ORDER BY s.run_id COLLATE "C"'
-    ).fetchall()
-    return [(str(r), verify_run(connection, str(r), actor_id=actor_id)) for (r,) in pending]
+    judged = judge_measurement(connection, run_id)
+    if judged is None:
+        raise ValueError(f"run {run_id} carries no relayed signature to judge")
+    record(connection, key, MEASUREMENT, run_id, judged)
+    return judged.verdict
