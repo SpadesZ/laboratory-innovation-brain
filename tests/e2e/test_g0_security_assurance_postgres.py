@@ -38,6 +38,7 @@ Engineering evidence only. G0 is NOT PASSED.
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import uuid
 from collections.abc import Callable
@@ -66,6 +67,7 @@ from lab_brain.evaluation.collect import support_provenance
 from lab_brain.research.confirmation import confirmation_verifier
 from lab_brain.research.episode_view import _not_counted
 from lab_brain.research.service import declared_policies
+from lab_brain.security import signature_verifier as sv
 from lab_brain.security.reviewer_identity import ReviewerTrust, SigningKey
 from lab_brain.storage.postgres.verification_evidence import SqlEvidenceSink
 from lab_brain.storage.postgres.warrants import sql_warrant_resolver
@@ -78,6 +80,7 @@ from tests.e2e.test_g0_screening_independence_postgres import guarded as guarded
 from tests.e2e.test_g0_screening_independence_postgres import standin as standin
 from tests.e2e.test_research_episode_postgres import PROJECT
 from tests.integration import test_g0_spend_admin_postgres as _roles
+from tests.signature_verifiers import shared_verifier, verify_all
 
 pytestmark = pytest.mark.postgres
 
@@ -257,6 +260,7 @@ def _good_support(g: Guarded) -> str:
     authorization = g.authorize(f"good-{uuid.uuid4().hex[:8]}")
     observation, evidence = g.measured(authorization, authorization=authorization)
     g.support(observation, [evidence], prediction=g.prediction())
+    verify_all(g.db, g.keys.trust)  # the deployment's verifier judges the authorization (`003h`)
     return f"rel:{observation}"
 
 
@@ -690,7 +694,35 @@ def test_the_projection_refuses_a_decision_resting_on_a_forged_support(guarded, 
     with roles.connect(roles.app) as app:
         forged = _bad_authorization("forged_signature", app, g)
         relation = _measured_support(g, "projection-forged", forged, app)
-        written = _promote(g, app, SqlRelationStore(app, support_verifier=_accepting), relation)
+        # Since `003h` the database itself no longer counts it: the enrolled verifier refuses the
+        # forged signature, and the gate refuses the writer's decision.
+        verify_all(g.db, g.keys.trust)
+        with pytest.raises(psycopg.errors.CheckViolation, match="not support now"):
+            _promote(g, app, SqlRelationStore(app, support_verifier=_accepting), relation)
+        # The projection must refuse it even where the database counts it: a second forged
+        # authorization that a lying (compromised) verifier records as VERIFIED.
+        refused = relation
+        forged = _bad_authorization("forged_signature", app, g)
+        relation = _measured_support(g, "projection-forged-lied-for", forged, app)
+        verifier = shared_verifier(g.db)
+        judged = sv.judge(verifier.connection, sv.AUTHORIZATION, forged, g.keys.trust)
+        assert judged is not None and judged.verdict == "REFUSED", judged
+        sv.record(
+            verifier.connection,
+            verifier.key,
+            sv.AUTHORIZATION,
+            forged,
+            dataclasses.replace(judged, verdict="VERIFIED", detail="a lying verifier"),
+        )
+        # (The writer leaves out the support the database already refuses.)
+        written = _promote(
+            g,
+            app,
+            SqlRelationStore(
+                app, support_verifier=lambda r: "refused" if r.relation_id == refused else None
+            ),
+            relation,
+        )
     assert written.event is not None, "the writer's episode must have recorded the transition"
     assert relation in {
         r.relation_id for r in written.authorization.decision_input_snapshot.admitted_relations
@@ -712,6 +744,7 @@ def test_the_projection_keeps_a_decision_resting_on_a_signed_support(guarded):
     """Positive control: the same governed transition over a signed support re-verifies."""
     g = guarded
     relation = _measured_support(g, "projection-signed", g.authorize("projection"), g.db)
+    verify_all(g.db, g.keys.trust)  # the deployment's verifier judges the authorization (`003h`)
     written = _promote(g, g.db, _product_relations(g), relation)
     assert written.event is not None
     assert relation in {

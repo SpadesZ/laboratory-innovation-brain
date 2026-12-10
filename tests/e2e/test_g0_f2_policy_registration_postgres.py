@@ -80,6 +80,7 @@ from tests.e2e.test_g0_security_assurance_postgres import (
 from tests.e2e.test_research_episode_postgres import PROJECT
 from tests.integration import test_g0_spend_admin_postgres as _roles
 from tests.postgres_fixtures import database_url
+from tests.signature_verifiers import verify_all
 
 pytestmark = pytest.mark.postgres
 
@@ -350,6 +351,7 @@ def test_an_owner_registered_policy_still_governs_a_legitimate_transition(guarde
     g = guarded
     with roles.connect(roles.app) as app:
         relation = _measured_support(g, "f2-legitimate", g.authorize("f2-legitimate"), app)
+        verify_all(g.db, g.keys.trust)  # the deployment's verifier judges it (`003h`)
         relations = SqlRelationStore(
             app, support_verifier=prospective.prospective_support_verifier(app, g.keys.trust)
         )

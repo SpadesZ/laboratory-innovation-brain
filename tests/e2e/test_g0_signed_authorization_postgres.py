@@ -53,6 +53,7 @@ from tests.e2e.test_g0_screening_independence_postgres import Guarded
 from tests.e2e.test_g0_screening_independence_postgres import guarded as guarded
 from tests.e2e.test_g0_screening_independence_postgres import standin as standin
 from tests.e2e.test_research_episode_postgres import PROJECT
+from tests.signature_verifiers import verify_all
 
 pytestmark = pytest.mark.postgres
 
@@ -161,11 +162,13 @@ def test_an_unsigned_authorization_in_a_members_name_is_refused(guarded):
 
 def test_the_signed_path_still_supports(guarded):
     g = guarded
-    with g.db.transaction(force_rollback=True):
-        relation = _supported_by(g, g.authorize("signed"), "signed")
-        assert support_problem(g.db, relation) is None
-        (facts,) = support_provenance(g.db, g.hypothesis)
-        assert all(facts[f] is False for f in scoring.SUPPORT_FACTS), facts
+    # Committed, not rolled back: the deployment's verifier (`003h`) judges on its own connection,
+    # which sees only committed rows.
+    relation = _supported_by(g, g.authorize("signed"), "signed")
+    verify_all(g.db, g.keys.trust)
+    assert support_problem(g.db, relation) is None
+    (facts,) = support_provenance(g.db, g.hypothesis)
+    assert all(facts[f] is False for f in scoring.SUPPORT_FACTS), facts
 
 
 # -- the frame, in SQL --------------------------------------------------------------------------
@@ -383,12 +386,13 @@ def test_a_signature_replayed_onto_another_authorization_supports_nothing(guarde
 def test_with_no_authority_pinned_nothing_verifies(guarded, monkeypatch):
     g = guarded
     monkeypatch.delenv("LAB_BRAIN_REVIEW_AUTHORITIES", raising=False)
-    with g.db.transaction(force_rollback=True):
-        relation = _supported_by(g, g.authorize("unpinned"), "unpinned")
-        _python_refuses(g, relation, "pins no review authority")
-        # Given the pinned authority explicitly, the same row verifies.
-        assert support_problem(g.db, relation, g.keys.trust) is None
-        assert support_problem(g.db, relation, ReviewerTrust()) is not None
+    # Committed (see above); the verifier pins its own authorities, apart from the services.
+    relation = _supported_by(g, g.authorize("unpinned"), "unpinned")
+    verify_all(g.db, g.keys.trust)
+    _python_refuses(g, relation, "pins no review authority")
+    # Given the pinned authority explicitly, the same row verifies.
+    assert support_problem(g.db, relation, g.keys.trust) is None
+    assert support_problem(g.db, relation, ReviewerTrust()) is not None
 
 
 def test_the_store_signs_with_the_persons_key_only(guarded):

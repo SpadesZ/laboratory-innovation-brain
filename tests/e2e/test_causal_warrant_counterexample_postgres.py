@@ -49,10 +49,12 @@ from tests.postgres_fixtures import admit_hypothesis_identity, database_url, res
 from tests.reviewer_keys import (
     AUTHORITY,
     AUTHORITY_ACTOR,
+    TRUST,
     enrol,
     ensure_authority_actor,
     key_for,
 )
+from tests.signature_verifiers import verify_all
 from tests.vertical_fixtures import case_by_id, load_fixture, run_case
 
 pytestmark = pytest.mark.postgres
@@ -186,6 +188,7 @@ def test_a_person_can_warrant_an_uncatalogued_account_by_saying_which_mechanism_
         identifies_class_ref=DOMAIN_REF,
     )
     assert run.loop is not None and run.request is not None
+    verify_all(db, TRUST)  # the deployment's verifier judges the answer (`003h`)
     resumed = run.loop.run(run.request)
     assert resumed.stop_reason is StopReason.CONFIRMED
     # Recorded as the class the person said it is, so case memory groups it with that class; the
@@ -581,6 +584,7 @@ def test_an_unwarranted_falsifier_neither_vetoes_nor_is_ignored(db):
         resolved_at=T0,
     )
     assert run.loop is not None and run.request is not None
+    verify_all(db, TRUST)  # the deployment's verifier judges the answer (`003h`)
     resumed = run.loop.run(dataclasses.replace(run.request, available_inputs=frozenset()))
     assert resumed.stop_reason is StopReason.CONFIRMED
     assert resumed.confirmed_root_cause == contact

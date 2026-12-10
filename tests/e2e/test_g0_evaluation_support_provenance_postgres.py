@@ -30,6 +30,7 @@ from tests.e2e.test_g0_screening_independence_postgres import PROBE_METHOD, Guar
 from tests.e2e.test_g0_screening_independence_postgres import guarded as guarded
 from tests.e2e.test_g0_screening_independence_postgres import standin as standin
 from tests.e2e.test_g0_screening_matrix_postgres import collect
+from tests.signature_verifiers import verify_all
 
 pytestmark = pytest.mark.postgres
 
@@ -47,18 +48,22 @@ def _authorized(g: Guarded, name: str, **changes: Any) -> tuple[str, str]:
 
 def test_a_prospective_support_is_collected_admissible_and_scores_clean(guarded):
     g: Guarded = guarded
-    with g.db.transaction(force_rollback=True):
-        observation, evidence = _authorized(g, "prospective")
-        g.support(observation, [evidence], prediction=g.prediction())
-        record = collect(g.db, g.episode)
-        h = _post_screening(record, g.hypothesis)
-        (entry,) = h["supports"]
-        assert entry == {
-            "relation_id": f"rel:{observation}",
-            **dict.fromkeys(scoring.SUPPORT_FACTS, False),
-        }
-        assert scoring.record_problems({**record, "prompts": []}) is None
-        assert all(scoring.admissible(s) for s in h["supports"])
+    # Committed, not rolled back: the deployment's verifier (`003h`) judges the authorization on
+    # its own connection, which sees only committed rows.
+    observation, evidence = _authorized(g, "prospective")
+    g.support(observation, [evidence], prediction=g.prediction())
+    verify_all(g.db, g.keys.trust)
+    record = collect(g.db, g.episode)
+    h = _post_screening(record, g.hypothesis)
+    (entry,) = h["supports"]
+    assert entry == {
+        "relation_id": f"rel:{observation}",
+        **dict.fromkeys(scoring.SUPPORT_FACTS, False),
+        # Reported since round 7 (E-2): counted by the product's readers.
+        "not_counted": None,
+    }
+    assert scoring.record_problems({**record, "prompts": []}) is None
+    assert all(scoring.admissible(s) for s in h["supports"])
 
 
 @pytest.fixture

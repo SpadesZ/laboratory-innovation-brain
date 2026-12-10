@@ -40,6 +40,7 @@ from tests.e2e.test_g0_screening_independence_postgres import guarded as guarded
 from tests.e2e.test_g0_screening_independence_postgres import standin as standin
 from tests.e2e.test_research_episode_postgres import PROJECT
 from tests.integration import test_g0_spend_admin_postgres as _roles
+from tests.signature_verifiers import verify_all
 
 pytestmark = pytest.mark.postgres
 
@@ -153,6 +154,7 @@ def test_a_signed_authorization_still_reaches_them(guarded):
     authorization = g.authorize("signed")
     observation, evidence = g.measured("signed", authorization=authorization)
     g.support(observation, [evidence], prediction=g.prediction())
+    verify_all(g.db, g.keys.trust)  # the deployment's verifier judges the authorization (`003h`)
     relation = f"rel:{observation}"
     verified = SqlRelationStore(
         g.db, support_verifier=prospective.prospective_support_verifier(g.db, g.keys.trust)
@@ -235,6 +237,7 @@ def test_the_episode_view_marks_a_forged_support_as_not_counted(guarded, roles):
         forged = _support_as(app, g, observation, evidence)
     signed_observation, signed_evidence = g.measured("shown-ok", authorization=g.authorize("ok"))
     g.support(signed_observation, [signed_evidence], prediction=g.prediction())
+    verify_all(g.db, g.keys.trust)  # the deployment's verifier judges both (`003h`)
     signed = f"rel:{signed_observation}"
     verifier = prospective.prospective_support_verifier(g.db, g.keys.trust)
 

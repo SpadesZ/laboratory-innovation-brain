@@ -62,6 +62,7 @@ from tests.e2e.test_causal_warrant_counterexample_postgres import (
 )
 from tests.postgres_fixtures import database_url, reset_database
 from tests.reviewer_keys import AUTHORITY, AUTHORITY_ACTOR, TRUST, key_for
+from tests.signature_verifiers import verify_all
 from tests.vertical_fixtures import assert_rules_agree, case_by_id, load_fixture, run_case
 
 pytestmark = pytest.mark.postgres
@@ -318,6 +319,7 @@ def test_a_signed_answer_still_confirms_and_is_relied_on_only_where_it_verifies(
         identifies_class_ref=DOMAIN_REF,
     )
     assert run.loop is not None and run.request is not None
+    verify_all(db, TRUST)  # the deployment's verifier judges the answer (`003h`)
     resumed = run.loop.run(run.request)
     assert resumed.stop_reason is StopReason.CONFIRMED
     confirmed = resumed.failure_analysis.failure_analysis_id
@@ -1018,6 +1020,7 @@ def test_revoking_a_key_after_its_answer_moved_a_belief_withdraws_the_conclusion
         identifies_class_ref=DOMAIN_REF,
     )
     assert run.loop is not None and run.request is not None
+    verify_all(db, TRUST)  # the deployment's verifier judges the answer (`003h`)
     confirmed = run.loop.run(run.request)
     assert confirmed.stop_reason is StopReason.CONFIRMED
     cause = confirmed.confirmed_root_cause
@@ -1248,6 +1251,7 @@ def test_reuse_refuses_a_history_that_no_longer_reverifies(db):
         identifies_class_ref=DOMAIN_REF,
     )
     assert run.loop is not None and run.request is not None
+    verify_all(db, TRUST)  # the deployment's verifier judges the answer (`003h`)
     confirmed = run.loop.run(run.request)
     assert confirmed.stop_reason is StopReason.CONFIRMED
     assert _reuse_check(db)(confirmed.failure_analysis) is None
