@@ -101,3 +101,19 @@ alpha_adequacy 0.01, z_max 4 (all v1.4's).
 > (tau_risky at max_runs, under the declared noise and A's own predictive uncertainty) from A's
 > prediction. The evaluator reports which experiment classes each verdict still requires and why
 > every unmeasured class was excused.
+
+## 6. What the single clean held-out run says about the rule (F7 `b861432`, seeds 3195139000 / 3970872000)
+
+- Rule condition HELD: 0 SUPPORTED errors under v1.6 over B7, B8 and B9 (0 of 7392 runs; 0 of 352
+  cases per arm, exact case-level upper bound 0.0104 <= 0.02), aliased worlds included.
+- On the same clean runs the v1.4 rule would have endorsed 2 wrong answers (B7
+  `held_out-leakage.substrate-07`, caps 24 and 48); v1.6 withheld both.
+- Cost: v1.6 withholds 58-61 % of B7/B8's correct v1.4-SUPPORTED answers in control and about 35 %
+  in benchmark, mostly because a rival is still live inside its credible set on data already measured
+  (noise-limited), not because a class was left unmeasured.
+- The arm built for the rule (B9) did not beat B8 at the pre-registered standard (null), though it
+  had zero SUPPORTED errors and the highest kit-v2 utility.
+
+Recommendation to the lead: adopt R1-R5 as the SUPPORTED criterion for S35-ISSUE-23 if the spec
+prefers zero observed false endorsement to recall; record the abstention cost beside it. This is
+engineering evidence on developer-authored worlds only, not an independent validation.
