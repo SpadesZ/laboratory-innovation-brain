@@ -60,7 +60,7 @@ in_progress_branches:
   claude/lib-implementation-agent-47evs0-discovery-v16: from d74a28b; head 1910c33; pre-registered 9557b0c, design
     frozen b861432, held-out run once (seeds 3195139000 / 3970872000); credible-set rival rule v1.6 and arm B9;
     0 SUPPORTED errors for every arm (2464 runs each; case-level bound 0.0104); pre-registered efficiency outcome
-    NO IMPROVEMENT (B9 vs B8: 1 of 3 anchors above 0, needed 2); the rule withholds 58-61 % of correct control answers;
+    NO IMPROVEMENT (B9 vs B8 above 0 at 1 of 3 anchors, 2 needed); the rule withholds 58-61 % of correct control answers;
     engineering evidence on same-author worlds only
   claude/lib-implementation-agent-47evs0-independent-eval: from 0eac9b3; head f5ca411; evaluation kit frozen 607bd66
     (one trace per case and arm, evaluator-recomputed SUPPORTED at checkpoints 6-48, pinned arms B4/B6/B7, empty B8 slot,
