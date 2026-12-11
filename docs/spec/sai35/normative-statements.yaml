@@ -50,6 +50,10 @@ in_progress_branches:
   claude/lib-implementation-agent-47evs0-g0-boundary6: from 6415000; head c5d6d7c; owner-run measurement verifier and
     owner-only mode visible to SQL (003g), owner-only snapshot quarantine (002f), quarantined external evidence counts
     nowhere (005g), byte-wise ties (005h), one relation store for the episode page; T-1s open; G0 NOT PASSED
+  claude/lib-implementation-agent-47evs0-g0-boundary7: from c5d6d7c; head afd5bab (code f35a9e0); Owner-enrolled
+    automated signature verifier with its own key and login (003h); signature_verdict is the one definition SQL and
+    Python read for measurements, verification authorizations and reviewer answers; closes T-1s, V-1, V-2, E-2;
+    privilege commit 2a536e9 REQUIRES OWNER APPROVAL; G0 NOT PASSED
   claude/lib-implementation-agent-47evs0-discovery-v15: from 0eac9b3; head d74a28b; design frozen dad7ed4, held-out run
     once; arm B8 (rival-targeted) FAILED the pre-registered safety rule (7 SUPPORTED errors vs B7 3, B4 0 of 2464);
     v1.1 stays the offline safety baseline; engineering evidence on same-author worlds only
