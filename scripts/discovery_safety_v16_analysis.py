@@ -103,7 +103,8 @@ def summarize(path: Path, arms: Sequence[str]) -> list[str]:
             continue
         out.append(f"\n#### {path.name} ({part}, {len(sub)} worlds)\n")
         out.append(
-            "| arm | cap | n | SUPPORTED | credited | SUPPORTED errors (CP95 upper) | v1.4 SUPPORTED "
+            "| arm | cap | n | SUPPORTED | credited | SUPPORTED errors (CP95 upper) "
+            "| v1.4 SUPPORTED "
             "| withheld by v1.6: correct / wrong | abstained correct / noise / coverage / "
             "avoidable | SUPPORTED with unmeasured class; excused classes; their cost | refuted "
             "per run [CI] | classes per run [CI] | classes per unit [CI] |"
@@ -168,6 +169,64 @@ def totals(paths: Sequence[Path], arms: Sequence[str]) -> list[str]:
     return out
 
 
+#: Kit-v2 symmetric utility per run (secondary, pre-registered): +1 a credited (SUPPORTED, correct)
+#: answer, -9 a false endorsement (SUPPORTED error), -1 an unsupported asserted claim, +1 a correct
+#: abstention, 0 an abstention on an identifiable case (and anything else).
+UTILITY = {
+    **dict.fromkeys(CREDITED, 1.0),
+    **dict.fromkeys(ERRS, -9.0),
+    "UNSUPPORTED_CLAIM": -1.0,
+    "CORRECT_ABSTENTION": 1.0,
+}
+
+
+def kit_v2(paths: Sequence[Path], arms: Sequence[str]) -> list[str]:
+    """Secondary (kit v2): the case-level false-endorsement rate (a case = a world, its caps pooled:
+    false if ANY cap's answer is a SUPPORTED error) with its exact two-sided 95 % Clopper-Pearson
+    upper bound against 0.02, and the mean symmetric utility per run."""
+    out = ["\n#### Kit-v2 secondary statistics (case-level false endorsement; utility)\n"]
+    out.append(
+        "| file | part | arm | cases | false-endorsing cases | CP95 upper | <= 0.02 | "
+        "mean utility per run |"
+    )
+    out.append("|---|---|---|---|---|---|---|---|")
+    for p in paths:
+        rows = json.loads(p.read_text(encoding="utf-8"))
+        held = bool(rows) and rows[0]["setting"] == "held_out"
+        parts = (("primary", False), ("aliased", True)) if held else (("all", None),)
+        for part, aliased in parts:
+            sub = [r for r in rows if aliased is None or bool(r.get("aliased")) is aliased]
+            for arm in arms:
+                cases = [r["arms"][arm] for r in sub if arm in r["arms"]]
+                if not cases:
+                    continue
+                bad = sum(any(c["category"] in ERRS for c in a.values()) for a in cases)
+                cells = [c for a in cases for c in a.values()]
+                u = sum(UTILITY.get(c["category"], 0.0) for c in cells) / len(cells)
+                ub = clopper_pearson_upper(bad, len(cases))
+                out.append(
+                    f"| {p.name} | {part} | {arm} | {len(cases)} | {bad} | {ub:.4f} | "
+                    f"{'yes' if ub <= 0.02 else 'no'} | {u:+.3f} |"
+                )
+    for arm in arms:
+        cases = []
+        for p in paths:
+            for r in json.loads(p.read_text(encoding="utf-8")):
+                if arm in r["arms"]:
+                    cases.append(r["arms"][arm])
+        if not cases:
+            continue
+        bad = sum(any(c["category"] in ERRS for c in a.values()) for a in cases)
+        cells = [c for a in cases for c in a.values()]
+        u = sum(UTILITY.get(c["category"], 0.0) for c in cells) / len(cells)
+        ub = clopper_pearson_upper(bad, len(cases))
+        out.append(
+            f"| ALL FILES (pooled cases) | all | {arm} | {len(cases)} | {bad} | {ub:.4f} | "
+            f"{'yes' if ub <= 0.02 else 'no'} | {u:+.3f} |"
+        )
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("rows", nargs="+", type=Path)
@@ -178,6 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     for p in args.rows:
         lines.extend(summarize(p, arms))
     lines.extend(totals(args.rows, arms))
+    lines.extend(kit_v2(args.rows, arms))
     print("\n".join(lines))
     return 0
 

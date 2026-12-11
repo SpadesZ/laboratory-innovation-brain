@@ -19,7 +19,7 @@ from its own ledger and the world's truth (never sent to an arm):
     cause                        for a non-SUPPORTED answer on a supportable world: why the truth's
                                  identity is not SUPPORTED on this record under v1.6 (`CAUSES`)
     unmeasured / unmeasured_cost for a SUPPORTED answer: available classes never measured (all of
-                                 them EXCUSED by the evaluator: no live rival distinguishes them) and
+                                 them EXCUSED by the evaluator: no live rival tells them apart) and
                                  what one run of each would cost ("measure every class")
 """
 
@@ -46,6 +46,7 @@ from lab_brain.discovery_safety.v13.ledger import (
     EvaluatorLaboratory,
     EvaluatorLedger,
     LedgerEvent,
+    observations_before,
     verify_chain,
 )
 from lab_brain.discovery_safety.v13.model import ArmAnswer
@@ -64,7 +65,6 @@ from lab_brain.discovery_safety.v16.model import (
 from lab_brain.discovery_safety.v16.rule import (
     RescorerV16,
     closed_by_v16,
-    observations_before,
     verdict_v16,
 )
 
@@ -114,7 +114,9 @@ def run_arm(
 ) -> ArmAnswer:
     """Build and run one arm (inside the arm's own process in the evaluation)."""
     if arm != "B9":
-        return ev15.run_arm(arm, catalog=catalog, oracle=oracle, budget=budget, lab=lab, grammar=grammar)
+        return ev15.run_arm(
+            arm, catalog=catalog, oracle=oracle, budget=budget, lab=lab, grammar=grammar
+        )
     from lab_brain.discovery.model import CLAIM_OUTCOMES, Budget, Outcome
     from lab_brain.discovery.protocol import DISCOVERY
     from lab_brain.discovery_safety.v12.model import SafeRunV12
@@ -263,7 +265,9 @@ def judge_answer_v16(
     complete = all(m is not None for m in members)
     level = SUPPORTED if complete and all(v.supported for v in verdicts) else PROPOSAL
     tests14 = rescore(rescorer14, events)
-    v14 = complete and all(verdict_v14(rescorer14, events, tests14, i).supported for i in identities)
+    v14 = complete and all(
+        verdict_v14(rescorer14, events, tests14, i).supported for i in identities
+    )
     known = [m for m in members if m is not None]
     matches = len(known) == len(members) and all(judge.matches(m) for m in known)
     asserted = not (answer.labelled_proposal and not answer.acted_on)
@@ -505,7 +509,13 @@ def table(records: Sequence[RunRecord]) -> dict[str, Any]:
     return out
 
 
-parts = ev14.parts
+def parts(records: Sequence[RunRecord]) -> dict[str, list[RunRecord]]:
+    if records and records[0].setting == "held_out":
+        return {
+            "primary": [r for r in records if not r.aliased],
+            "aliased": [r for r in records if r.aliased],
+        }
+    return {"all": list(records)}
 
 
 def summarize(
@@ -552,8 +562,8 @@ def records_as_json(records: Sequence[RunRecord]) -> list[dict[str, Any]]:
 __all__ = [
     "ARM_IDS",
     "BUCKETS",
-    "CAUSES",
     "CATEGORIES",
+    "CAUSES",
     "CREDITED",
     "ERRORS",
     "Evaluator",

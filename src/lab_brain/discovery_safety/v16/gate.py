@@ -122,24 +122,27 @@ class _GateV16(_GateV15):
         if rival.kind != GRAMMAR:
             return None
         rs = self.rescorer_v16
-        fitted: FittedShape | PartialFit | None = rs._fit_shape(rs.shapes[rival.identity], data)
-        if fitted is None:
-            fitted = next(
+        full = rs._fit_shape(rs.shapes[rival.identity], data)
+        fitted: FittedShape | PartialFit | None = full
+        if full is None:
+            part = next(
                 (p for p in rs.partial_fits(data) if p.shape.fingerprint == rival.identity), None
             )
-            if fitted is None:
+            if part is None:
                 return None
-            k = len(fitted.theta)
+            fitted = part
+            k = len(part.theta)
             info = [[0.0] * k for _ in range(k)]
-            for lam, v in fitted.constrained:
+            for lam, v in part.constrained:
                 for i in range(k):
                     for j in range(k):
                         info[i][j] += lam * v[i] * v[j]
         else:
-            inverse = _invert([list(r) for r in fitted.covariance])
+            inverse = _invert([list(r) for r in full.covariance])
             if inverse is None:
                 return None
             info = inverse
+        assert fitted is not None
         k = len(fitted.theta)
         b = [math.fsum(info[i][j] * fitted.theta[j] for j in range(k)) for i in range(k)]
         return info, b, fitted
@@ -215,10 +218,10 @@ class _GateV16(_GateV15):
                 continue
             states[r.identity] = st
             live: list[str] = []
-            for x, preds in claim_by_x.items():
+            for x, cps in claim_by_x.items():
                 s = rs.credible_set(r.identity, data, rs.experiments[x])
                 if s is not None and any(
-                    is_live(s, p, rs.experiments[x], runs_max, rs.rule.tau_risky) for p in preds
+                    is_live(s, p, rs.experiments[x], runs_max, rs.rule.tau_risky) for p in cps
                 ):
                     live.append(x)
             live_now[r.identity] = live

@@ -138,7 +138,7 @@ def test_max_separation_is_the_maximum_over_the_credible_set():
     case = _case("held_out-thermo.ambient-00")
     x = ev13.all_experiments(case.full_catalog)["baseline"]
     names = tuple(e.entry_id for e in x.entries)
-    claim = ({n: 0.0 for n in names}, {n: 0.0 for n in names})
+    claim = (dict.fromkeys(names, 0.0), dict.fromkeys(names, 0.0))
     rng = random.Random(11)
     for k, nbox in ((0, 0), (1, 0), (2, 0), (1, 1), (2, 2)):
         for _ in range(5):
@@ -164,7 +164,9 @@ def test_max_separation_is_the_maximum_over_the_credible_set():
                     + sum(w[j] * s.box[j][i] for j in range(nbox))
                     for i, m in enumerate(s.mean)
                 ]
-                brute = max(brute, math.sqrt(sum((p / c) ** 2 for p, c in zip(point, scale))))
+                brute = max(
+                    brute, math.sqrt(sum((p / c) ** 2 for p, c in zip(point, scale, strict=True)))
+                )
             assert brute <= exact * (1 + 1e-6) + 1e-9
             assert exact <= brute * 1.02 + 1e-6
             for tau in (0.5 * exact, 0.99 * exact, 1.01 * exact, 2 * exact):
@@ -279,7 +281,9 @@ def test_a_rival_failing_only_at_the_single_test_level_is_not_closed_by_noise():
     ledger.register(claim.fingerprint, "radius_array", 1)
     ledger.record_measurement("radius_array", 50, ((entry, reading),))
     ledger.register(claim.fingerprint, "power_sweep", 1)
-    ledger.record_measurement("power_sweep", 51, case.lab_factory().measure("power_sweep", replicate=51, session=1))
+    ledger.record_measurement(
+        "power_sweep", 51, case.lab_factory().measure("power_sweep", replicate=51, session=1)
+    )
     events = ledger.events()
     tests = rescore(rescorer, events)
     assert closed_by_v16(rescorer, events, tests, claim.fingerprint, rival.identity) is None

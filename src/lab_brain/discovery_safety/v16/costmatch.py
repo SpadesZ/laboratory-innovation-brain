@@ -4,7 +4,7 @@
                                  refutations of an identity expressing the truth
     refuted_classes              the same, de-duplicated by identity class
     coverage_limited_abstention  a non-SUPPORTED run on a supportable world whose v1.6 cause is
-                                 RIVAL_UNMEASURED (an open rival live only on never-measured classes)
+                                 RIVAL_UNMEASURED (an open rival live only on unmeasured classes)
     avoidable_abstention         ... whose cause is in the AVOIDABLE bucket
     correct_abstention           ... whose cause is in the CORRECT bucket
 

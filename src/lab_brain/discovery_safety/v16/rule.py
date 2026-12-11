@@ -28,7 +28,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import lru_cache, partial
 
 from lab_brain.discovery.forward import fit
 from lab_brain.discovery.model import NULL_HYPOTHESIS, ExperimentSpec, Hypothesis, Observation
@@ -101,7 +101,9 @@ def _ball_max(b: Sequence[float], cols: Sequence[Sequence[float]], r: float) -> 
         for i in range(_ANGLES):
             t = 2.0 * math.pi * i / _ANGLES
             a0, a1 = r * math.cos(t), r * math.sin(t)
-            best = max(best, _norm2([x + a0 * y + a1 * z for x, y, z in zip(b, c0, c1, strict=True)]))
+            best = max(
+                best, _norm2([x + a0 * y + a1 * z for x, y, z in zip(b, c0, c1, strict=True)])
+            )
         # the grid misses the maximum by at most r^2 (dt^2 / 2) |M|^2 + r |b||M| dt^2 / 2
         dt = 2.0 * math.pi / _ANGLES
         m2 = _norm2(c0) + _norm2(c1)
@@ -118,11 +120,10 @@ def max_separation(
     if s.unbounded:
         return math.inf
     scale = [
-        math.sqrt(e.sigma**2 / runs + claim[1].get(e.entry_id, 0.0) ** 2) for e in experiment.entries
+        math.sqrt(e.sigma**2 / runs + claim[1].get(e.entry_id, 0.0) ** 2)
+        for e in experiment.entries
     ]
-    b = [
-        (m - claim[0].get(e, 0.0)) / sc for m, e, sc in zip(s.mean, s.entries, scale, strict=True)
-    ]
+    b = [(m - claim[0].get(e, 0.0)) / sc for m, e, sc in zip(s.mean, s.entries, scale, strict=True)]
     cols = [[v / sc for v, sc in zip(c, scale, strict=True)] for c in s.ellipse]
     if not s.box:
         return _ball_max(b, cols, s.radius)
@@ -144,11 +145,10 @@ def is_live(
     if s.unbounded:
         return True
     scale = [
-        math.sqrt(e.sigma**2 / runs + claim[1].get(e.entry_id, 0.0) ** 2) for e in experiment.entries
+        math.sqrt(e.sigma**2 / runs + claim[1].get(e.entry_id, 0.0) ** 2)
+        for e in experiment.entries
     ]
-    b = [
-        (m - claim[0].get(e, 0.0)) / sc for m, e, sc in zip(s.mean, s.entries, scale, strict=True)
-    ]
+    b = [(m - claim[0].get(e, 0.0)) / sc for m, e, sc in zip(s.mean, s.entries, scale, strict=True)]
     nb = math.sqrt(_norm2(b))
     cols = [math.sqrt(_norm2([v / sc for v, sc in zip(c, scale, strict=True)])) for c in s.ellipse]
     boxes = [math.sqrt(_norm2([v / sc for v, sc in zip(c, scale, strict=True)])) for c in s.box]
@@ -182,7 +182,7 @@ def _sym_eigen(m: Sequence[Sequence[float]]) -> list[tuple[float, tuple[float, .
     a, b, d = m[0][0], m[0][1], m[1][1]
     tr, det = a + d, a * d - b * b
     disc = math.sqrt(max(0.0, tr * tr / 4.0 - det))
-    out = []
+    out: list[tuple[float, tuple[float, ...]]] = []
     for lam in (tr / 2.0 + disc, tr / 2.0 - disc):
         if abs(b) > _EPS * max(1.0, abs(a), abs(d)):
             v = (lam - d, b)
@@ -288,8 +288,12 @@ class RescorerV16(RescorerV14):
             for o, y in zip(data, scaled, strict=True):
                 rows = dict(design[o.experiment_id])
                 for entry_id, yv in y.items():
-                    v = rows.get(entry_id)
-                    pred = math.fsum(t * c for t, c in zip(theta, v, strict=True)) if v else 0.0
+                    coeffs = rows.get(entry_id)
+                    pred = (
+                        math.fsum(t * c for t, c in zip(theta, coeffs, strict=True))
+                        if coeffs
+                        else 0.0
+                    )
                     worst = max(worst, abs(yv - pred))
             if p >= r.alpha_adequacy and worst <= r.z_adequacy:
                 out.append(
@@ -301,7 +305,9 @@ class RescorerV16(RescorerV14):
 
     # -- credible sets --------------------------------------------------------------------------
 
-    def _shape_columns(self, shape: CandidateShape, experiment: ExperimentSpec) -> list[list[float]]:
+    def _shape_columns(
+        self, shape: CandidateShape, experiment: ExperimentSpec
+    ) -> list[list[float]]:
         """Per entry, the shape's raw sensitivity per unit amplitude of each term."""
         tables = [{(e, n): c for e, n, c in t} for t in shape.tables]
         return [
@@ -314,7 +320,9 @@ class RescorerV16(RescorerV14):
     ) -> CredibleSet:
         rows = self._shape_columns(fitted.shape, experiment)
         k = len(fitted.shape.tables)
-        mean = tuple(math.fsum(a * b for a, b in zip(fitted.theta, row, strict=True)) for row in rows)
+        mean = tuple(
+            math.fsum(a * b for a, b in zip(fitted.theta, row, strict=True)) for row in rows
+        )
         directions: list[tuple[float, ...]] = []
         line: list[tuple[float, ...]] = []
         if isinstance(fitted, FittedShape):
@@ -368,7 +376,10 @@ class RescorerV16(RescorerV14):
         ellipse: list[tuple[float, ...]] = []
         if used:
             xtx = [
-                [math.fsum(a * b for a, b in zip(columns[i], columns[j], strict=True)) for j in used]
+                [
+                    math.fsum(a * b for a, b in zip(columns[i], columns[j], strict=True))
+                    for j in used
+                ]
                 for i in used
             ]
             from lab_brain.discovery_safety.v12.grammar import _invert
@@ -470,7 +481,8 @@ class RescorerV16(RescorerV14):
             return cached
         if not self.rule_v16.credible_rivals:  # v1.4's scope (for the adversarial comparison)
             result = tuple(
-                RivalV16(r.identity, r.label, r.kind, r.chi2) for r in self.rivals_v14(identity, data)
+                RivalV16(r.identity, r.label, r.kind, r.chi2)
+                for r in self.rivals_v14(identity, data)
             )
             self._rivals16[key] = result
             return result
@@ -504,14 +516,16 @@ class RescorerV16(RescorerV14):
                     continue
                 live = ()
             else:
-                live = self._live_on(
-                    lambda e, fp=h.fingerprint: self.credible_set(fp, data, e), mine, True
-                )
+                live = self._live_on(partial(self._identity_set, h.fingerprint, data), mine, True)
                 if not live:
                     continue
             out.append(
                 RivalV16(
-                    h.fingerprint, h.hypothesis_id, CATALOG, fit(h, data, self.experiments).chi2, live
+                    h.fingerprint,
+                    h.hypothesis_id,
+                    CATALOG,
+                    fit(h, data, self.experiments).chi2,
+                    live,
                 )
             )
         if self.rule_v16.grammar_rivals:
@@ -520,9 +534,7 @@ class RescorerV16(RescorerV14):
                 fp = fitted.shape.fingerprint
                 if fp == identity:
                     continue
-                live = self._live_on(
-                    lambda e, f=fitted: self._cached_set(f, data, e), mine, True
-                )
+                live = self._live_on(partial(self._cached_set, fitted, data), mine, True)
                 if live:
                     out.append(
                         RivalV16(
@@ -538,6 +550,11 @@ class RescorerV16(RescorerV14):
         self._rivals16[key] = result
         return result
 
+    def _identity_set(
+        self, identity: str, data: Sequence[Observation], e: ExperimentSpec
+    ) -> CredibleSet | None:
+        return self.credible_set(identity, data, e)
+
     def _cached_set(
         self, fitted: FittedShape | PartialFit, data: Sequence[Observation], e: ExperimentSpec
     ) -> CredibleSet:
@@ -548,7 +565,9 @@ class RescorerV16(RescorerV14):
             self._sets[key] = s
         return s
 
-    def live_classes(self, identity: str, rival: str, data: Sequence[Observation]) -> tuple[str, ...]:
+    def live_classes(
+        self, identity: str, rival: str, data: Sequence[Observation]
+    ) -> tuple[str, ...]:
         """Every available experiment on which `rival` is live against `identity` on `data`."""
         mine = self.claim_predictions(identity, data)
         if mine is None:
