@@ -1,0 +1,37 @@
+# round-7 mutation battery, Python half: 8 entries, base database g7_batpy
+head e81fa24
+8 mutations
+
+[KILLED ] round7_python_authorization_ignores_verdict
+           G0 round 7 T-1s -- Python's readers require 003h's verdict on an authorization
+           killed by FAILED tests/e2e/test_g0_signature_verdict_differential_postgres.py::test_authorizations_sql_python_
+
+[KILLED ] round7_python_answer_ignores_verdict
+           G0 round 7 T-1s -- Python's grant authenticator requires 003h's verdict
+           killed by FAILED tests/e2e/test_g0_signature_verdict_differential_postgres.py::test_answers_sql_python_and_an_
+
+[KILLED ] round7_verifier_verifies_every_authorization
+           G0 round 7 -- the verifier records its own judgement of an authorization
+           killed by FAILED tests/e2e/test_g0_signature_verdict_differential_postgres.py::test_authorizations_sql_python_
+
+[KILLED ] round7_audit_ignores_verifier_signature
+           G0 round 7 -- the audit checks each verdict's own signature
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_a_verdict_the_superuser_forces_in_is_f
+
+[KILLED ] round7_audit_does_not_rederive
+           G0 round 7 -- the audit re-derives every VERIFIED
+           killed by FAILED tests/e2e/test_g0_signature_verdict_differential_postgres.py::test_authorizations_sql_python_
+
+[KILLED ] round7_audit_records_nothing
+           G0 round 7 -- an auditing verifier appends a refusal for each finding
+           killed by FAILED tests/e2e/test_g0_signature_verdict_differential_postgres.py::test_authorizations_sql_python_
+
+[KILLED ] round7_serve_never_waits_for_notifications
+           G0 round 7 V-2 -- the serving verifier judges what is committed
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v2_the_verifier_process_judges_what_is_co
+
+[KILLED ] round7_collector_silent
+           G0 round 7 E-2 -- the collector reports why a support does not count
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_e2_the_collector_reports_a_support_refuse
+
+8/8 killed

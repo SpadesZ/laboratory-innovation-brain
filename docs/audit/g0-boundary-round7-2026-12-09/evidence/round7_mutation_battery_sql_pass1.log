@@ -1,0 +1,96 @@
+# round-7 mutation battery, SQL half, pass 1: 23 entries (18 round7_* + 5 retargets) at 4c5822d, base database g7_bat
+23 mutations
+
+[SURVIVED] round7_anyone_enrols_the_verifier
+           G0 round 7 V-1 -- 003h: only the schema owner enrols or retires a verifier
+           SURVIVED — tests still pass with the guard disabled
+
+[SURVIVED] round7_a_superuser_may_be_the_verifier
+           G0 round 7 V-1 -- 003h: a superuser role is not the verifier
+           SURVIVED — tests still pass with the guard disabled
+
+[KILLED ] round7_the_owner_may_be_the_verifier
+           G0 round 7 V-1 -- 003h: the schema owner (or a member) is not the verifier
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_the_owner_a_superuser_or_the_services_
+
+[KILLED ] round7_the_services_may_be_the_verifier
+           G0 round 7 V-1 -- 003h: a role that writes what it judges is not the verifier
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_the_owner_a_superuser_or_the_services_
+
+[KILLED ] round7_any_role_writes_a_verdict
+           G0 round 7 V-1 -- 003h: only the enrolled verifier role writes its verdicts
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_only_the_enrolled_role_writes_a_verdic
+
+[KILLED ] round7_role_not_rechecked_at_verdict
+           G0 round 7 V-1 -- 003h: a verifier later given write privileges is refused
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_only_the_enrolled_role_writes_a_verdic
+
+[KILLED ] round7_retired_verifier_records
+           G0 round 7 V-1 -- 003h: a retired verifier records nothing
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_the_owner_recovers_by_retiring_a_verif
+
+[KILLED ] round7_verdict_not_bound_to_signature
+           G0 round 7 -- 003h: a verdict judges the signature recorded, not another
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_only_the_enrolled_role_writes_a_verdic
+
+[KILLED ] round7_pending_counts
+           G0 round 7 T-1s/V-2 -- 003h: no verdict, no count
+           killed by FAILED tests/e2e/test_g0_signature_verdict_differential_postgres.py::test_authorizations_sql_python_
+
+[KILLED ] round7_refusal_does_not_outrank_verified
+           G0 round 7 -- 003h: a refusal outranks every VERIFIED (the audit's way to end a count)
+           killed by FAILED tests/e2e/test_g0_signature_verdict_differential_postgres.py::test_authorizations_sql_python_
+
+[KILLED ] round7_retired_verdicts_count
+           G0 round 7 -- 003h: a retired verifier's verdicts from its retirement on count for nothing
+           killed by FAILED tests/e2e/test_g0_signature_verdict_differential_postgres.py::test_authorizations_sql_python_
+
+[KILLED ] round7_authorization_status_skips_verdict
+           G0 round 7 T-1s -- 003h: an authorization counts in SQL only on the verifier's VERIFIED
+           killed by FAILED tests/e2e/test_g0_boundary_round6_postgres.py::test_t1s_the_sql_confirmation_rule_does_not_co
+
+[KILLED ] round7_answer_status_skips_verdict
+           G0 round 7 T-1s -- 003h: an answer counts in SQL only on the verifier's VERIFIED
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_t1s_b_the_sql_confirmation_rule_does_not_
+
+[KILLED ] round7_signed_support_ignores_authorizations
+           G0 round 7 T-1s -- 003h: cwg_evidence and the history check read the authorization half
+           killed by FAILED tests/e2e/test_g0_boundary_round6_postgres.py::test_t1s_the_sql_confirmation_rule_does_not_co
+
+[KILLED ] round7_authorization_support_ignores_status
+           G0 round 7 T-1s -- 003h: authorization_support_problem refuses a status other than VERIFIED
+           killed by FAILED tests/e2e/test_g0_boundary_round6_postgres.py::test_t1s_the_sql_confirmation_rule_does_not_co
+
+[KILLED ] round7_counted_grant_ignores_verdict
+           G0 round 7 T-1s (b) -- 003h: cwg_counted_grant counts an answer only by the one definition
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_t1s_b_the_sql_confirmation_rule_does_not_
+
+[KILLED ] round7_gate_ignores_authorizations
+           G0 round 7 T-1s (c) -- 003h: the 011z gate refuses a snapshot counting an uncounted authorization
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_t1s_c_the_sql_state_is_not_supported_on_a
+
+[KILLED ] round7_history_ignores_authorizations
+           G0 round 7 T-1s -- 003h: a promotion whose authorization stops counting is refused whole
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_t1s_a_promotion_stops_counting_when_its_a
+
+[KILLED ] round6_sql_ignores_enrolment_in_003h
+           G0 round 6 T-1r -- 003g (live in 003h): an unsigned measurement of an enrolled pair is UNSIGNED in SQL
+           killed by FAILED tests/e2e/test_g0_measurement_provenance_differential_postgres.py::test_t1r_sql_python_and_an
+
+[KILLED ] round6_sql_ignores_mode_in_003h
+           G0 round 6 T-1r -- 003g (live in 003h): strict mode makes an unsigned measurement UNSIGNED in SQL
+           killed by FAILED tests/e2e/test_g0_measurement_provenance_differential_postgres.py::test_t1r_sql_python_and_an
+
+[KILLED ] round6_cwg_evidence_ignores_measurement_provenance_in_003h
+           G0 round 6 T-1r -- 003g (live in 003h): cwg_evidence leaves out a SUPPORTS whose measurement does not count
+           killed by FAILED tests/e2e/test_g0_measurement_provenance_differential_postgres.py::test_t1r_sql_python_and_an
+
+[KILLED ] round6_cwg_evidence_admits_quarantined_evidence_in_003h
+           G0 round 6 Q-x -- 005g (live in 003h): cwg_evidence leaves out a relation on quarantined evidence
+           killed by FAILED tests/e2e/test_g0_boundary_round6_postgres.py::test_qx_a_relation_on_a_quarantined_snapshot_i
+
+[KILLED ] sql_a_revoked_answer_counts_in_003h
+           Causal Warrant Gate V1.1 (012p, live in 003h) -- an answer from a key revoked before it was given counts for nothing
+           killed by FAILED tests/e2e/test_causal_warrant_v1_1_postgres.py::test_revoking_a_key_after_its_answer_moved_a_
+
+21/23 killed

@@ -1,0 +1,13 @@
+# round-7 mutation battery, SQL half, pass 2: the 2 pass-1 survivors after test commit f35a9e0
+# head f35a9e0
+2 mutations
+
+[KILLED ] round7_anyone_enrols_the_verifier
+           G0 round 7 V-1 -- 003h: only the schema owner enrols or retires a verifier
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_the_owner_a_superuser_or_the_services_
+
+[KILLED ] round7_a_superuser_may_be_the_verifier
+           G0 round 7 V-1 -- 003h: a superuser role is not the verifier
+           killed by FAILED tests/e2e/test_g0_boundary_round7_postgres.py::test_v1_the_owner_a_superuser_or_the_services_
+
+2/2 killed
