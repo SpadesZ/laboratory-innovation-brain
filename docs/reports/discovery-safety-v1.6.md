@@ -13,7 +13,7 @@ and G-D: NOT PASSED. v1.1 (arm B4) stays the offline baseline.
 | run | ONE run, `scripts/discovery_safety_v16_eval.py --design-freeze b861432… --jobs 4`, 2026-12-11 05:12-09:18 UTC, uninterrupted (no resume used) |
 | evidence | `docs/audit/discovery-safety-v1.6-2026-12-09/evidence/` (committed unchanged, `a018b09`) |
 | determinism | 5 finished world tasks re-run from nothing in boundary mode: identical (`…/determinism/`) |
-| `--check` | see "Reproduction" below |
+| `--check` | evidence is current (byte-identical), `suite/heldout-check-42d077b.log` |
 | full suite | 3936 passed, 4 skipped (fresh `d7_v16full`) |
 
 ## 1. Pre-registered outcome (exactly as defined)
@@ -196,7 +196,8 @@ failed predictions at alpha/m; seed-domain derivation; checkpoint resume.
 - Determinism: 5 finished world tasks (held-out removed and control, benchmark) re-run from nothing in
   boundary mode in a fresh process and compared with the checkpoints the run wrote: all identical
   (`determinism/`). The run itself was never interrupted, so no checkpoint was used.
-- `--check`: RESULT_CHECK.
+- `--check` (commit `42d077b`, every task re-run from nothing, 4 workers): **"evidence is current"**,
+  EXIT 0, 2 h 54 min; every evidence file reproduced byte-identically (`suite/heldout-check-42d077b.log`).
 - Full PostgreSQL suite on a fresh database `d7_v16full` (migrated twice, `LAB_BRAIN_TEST_POSTGRES=1`,
   commit `42d077b`): **3936 passed, 4 skipped** (live model, Lumerical, network, Windows credential
   store), EXIT 0, 42 min (`suite/full-postgres-suite-42d077b.log`). Two earlier attempts are not
