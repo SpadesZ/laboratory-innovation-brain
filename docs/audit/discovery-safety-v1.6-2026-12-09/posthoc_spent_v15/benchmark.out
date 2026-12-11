@@ -1,0 +1,210 @@
+DEVELOPMENT benchmark 3140118000 all b6 B7 n=96: exact 6 indist 0 new 0 proposal 0 unsupported 4 abstain-ok 12 false-null 74 force-fit 0 wrong 0 | supported 6 errors 4 supported-errors 0 | own correct 22 own error 0 | refuted 1054 (incorrect 0) runs 428 per-run 2.4626 per-unit 1.8957 | supportable 84 supported 6 abstention correct 0 avoidable 40 coverage 7 [truth_supported 2 truth_not_at_risk 38 rival_unmeasured 7 rival_measured 27] | v14-supported 10 | refuted classes 53 | cost mean 5.7917 median 6.0 at-cap 0.875
+DEVELOPMENT benchmark 3140118000 all b6 B8 n=96: exact 2 indist 0 new 0 proposal 0 unsupported 5 abstain-ok 12 false-null 77 force-fit 0 wrong 0 | supported 2 errors 5 supported-errors 0 | own correct 19 own error 0 | refuted 2088 (incorrect 0) runs 470 per-run 4.4426 per-unit 3.7895 | supportable 84 supported 2 abstention correct 0 avoidable 38 coverage 10 [truth_supported 5 truth_not_at_risk 33 rival_unmeasured 10 rival_measured 29] | v14-supported 7 | refuted classes 149 | cost mean 5.7396 median 6.0 at-cap 0.8438
+DEVELOPMENT benchmark 3140118000 all b8 B7 n=96: exact 8 indist 0 new 0 proposal 0 unsupported 8 abstain-ok 12 false-null 68 force-fit 0 wrong 0 | supported 8 errors 8 supported-errors 0 | own correct 28 own error 0 | refuted 879 (incorrect 0) runs 542 per-run 1.6218 per-unit 1.2158 | supportable 84 supported 8 abstention correct 0 avoidable 36 coverage 6 [truth_supported 4 truth_not_at_risk 32 rival_unmeasured 6 rival_measured 26] | v14-supported 16 | refuted classes 58 | cost mean 7.5312 median 8.0 at-cap 0.8125
+DEVELOPMENT benchmark 3140118000 all b8 B8 n=96: exact 9 indist 0 new 0 proposal 0 unsupported 9 abstain-ok 12 false-null 66 force-fit 0 wrong 0 | supported 9 errors 9 supported-errors 0 | own correct 30 own error 0 | refuted 1609 (incorrect 0) runs 570 per-run 2.8228 per-unit 2.2726 | supportable 84 supported 9 abstention correct 0 avoidable 38 coverage 1 [truth_supported 9 truth_not_at_risk 29 rival_unmeasured 1 rival_measured 27] | v14-supported 18 | refuted classes 125 | cost mean 7.375 median 8.0 at-cap 0.7188
+DEVELOPMENT benchmark 3140118000 all b10 B7 n=96: exact 17 indist 0 new 0 proposal 0 unsupported 6 abstain-ok 12 false-null 61 force-fit 0 wrong 0 | supported 17 errors 6 supported-errors 0 | own correct 35 own error 0 | refuted 1067 (incorrect 0) runs 670 per-run 1.5925 per-unit 1.1935 | supportable 84 supported 17 abstention correct 0 avoidable 34 coverage 2 [truth_supported 4 truth_not_at_risk 30 rival_unmeasured 2 rival_measured 25] | v14-supported 23 | refuted classes 46 | cost mean 9.3125 median 10.0 at-cap 0.7917
+DEVELOPMENT benchmark 3140118000 all b10 B8 n=96: exact 18 indist 0 new 0 proposal 0 unsupported 8 abstain-ok 12 false-null 58 force-fit 0 wrong 0 | supported 18 errors 8 supported-errors 0 | own correct 38 own error 0 | refuted 1324 (incorrect 0) runs 687 per-run 1.9272 per-unit 1.5166 | supportable 84 supported 18 abstention correct 0 avoidable 33 coverage 1 [truth_supported 8 truth_not_at_risk 25 rival_unmeasured 1 rival_measured 24] | v14-supported 26 | refuted classes 126 | cost mean 9.0938 median 10.0 at-cap 0.7292
+DEVELOPMENT benchmark 3140118000 all b12 B7 n=96: exact 20 indist 0 new 0 proposal 0 unsupported 7 abstain-ok 12 false-null 57 force-fit 0 wrong 0 | supported 20 errors 7 supported-errors 0 | own correct 39 own error 0 | refuted 1903 (incorrect 0) runs 804 per-run 2.3669 per-unit 1.7523 | supportable 84 supported 20 abstention correct 0 avoidable 27 coverage 2 [truth_supported 2 truth_not_at_risk 25 rival_unmeasured 2 rival_measured 28] | v14-supported 27 | refuted classes 51 | cost mean 11.3125 median 12.0 at-cap 0.7604
+DEVELOPMENT benchmark 3140118000 all b12 B8 n=96: exact 23 indist 0 new 0 proposal 0 unsupported 12 abstain-ok 12 false-null 49 force-fit 0 wrong 0 | supported 23 errors 12 supported-errors 0 | own correct 47 own error 0 | refuted 1030 (incorrect 0) runs 809 per-run 1.2732 per-unit 0.9644 | supportable 84 supported 23 abstention correct 0 avoidable 26 coverage 0 [truth_supported 3 truth_not_at_risk 23 rival_measured 23] | v14-supported 35 | refuted classes 108 | cost mean 11.125 median 12.0 at-cap 0.7917
+DEVELOPMENT benchmark 3140118000 all b16 B7 n=96: exact 33 indist 0 new 0 proposal 0 unsupported 8 abstain-ok 12 false-null 43 force-fit 0 wrong 0 | supported 33 errors 8 supported-errors 0 | own correct 53 own error 0 | refuted 1096 (incorrect 0) runs 1029 per-run 1.0651 per-unit 0.7806 | supportable 84 supported 33 abstention correct 0 avoidable 16 coverage 1 [truth_supported 1 truth_not_at_risk 15 rival_unmeasured 1 rival_measured 26] | v14-supported 41 | refuted classes 50 | cost mean 14.625 median 16.0 at-cap 0.6771
+DEVELOPMENT benchmark 3140118000 all b16 B8 n=96: exact 29 indist 0 new 0 proposal 0 unsupported 16 abstain-ok 12 false-null 39 force-fit 0 wrong 0 | supported 29 errors 16 supported-errors 0 | own correct 57 own error 0 | refuted 1222 (incorrect 0) runs 1026 per-run 1.191 per-unit 0.8817 | supportable 84 supported 29 abstention correct 0 avoidable 19 coverage 0 [truth_supported 6 truth_not_at_risk 13 rival_measured 20] | v14-supported 45 | refuted classes 108 | cost mean 14.4375 median 16.0 at-cap 0.6667
+DEVELOPMENT benchmark 3140118000 all b24 B7 n=96: exact 39 indist 0 new 0 proposal 0 unsupported 24 abstain-ok 12 false-null 21 force-fit 0 wrong 0 | supported 39 errors 24 supported-errors 0 | own correct 75 own error 0 | refuted 953 (incorrect 0) runs 1341 per-run 0.7107 per-unit 0.4915 | supportable 84 supported 39 abstention correct 0 avoidable 6 coverage 0 [truth_not_at_risk 6 rival_measured 15] | v14-supported 63 | refuted classes 57 | cost mean 20.1979 median 22.0 at-cap 0.3542
+DEVELOPMENT benchmark 3140118000 all b24 B8 n=96: exact 37 indist 0 new 0 proposal 0 unsupported 22 abstain-ok 12 false-null 25 force-fit 0 wrong 0 | supported 37 errors 22 supported-errors 0 | own correct 71 own error 0 | refuted 1092 (incorrect 0) runs 1337 per-run 0.8168 per-unit 0.5714 | supportable 84 supported 37 abstention correct 0 avoidable 8 coverage 1 [truth_supported 1 truth_not_at_risk 7 rival_unmeasured 1 rival_measured 16] | v14-supported 59 | refuted classes 110 | cost mean 19.9062 median 22.0 at-cap 0.3438
+DEVELOPMENT benchmark 3140118000 all b48 B7 n=96: exact 46 indist 0 new 0 proposal 0 unsupported 32 abstain-ok 12 false-null 6 force-fit 0 wrong 0 | supported 46 errors 32 supported-errors 0 | own correct 90 own error 0 | refuted 1041 (incorrect 0) runs 1535 per-run 0.6782 per-unit 0.4538 | supportable 84 supported 46 abstention correct 0 avoidable 5 coverage 0 [truth_not_at_risk 5 rival_measured 1] | v14-supported 78 | refuted classes 66 | cost mean 23.8958 median 23.0 at-cap 0.0417
+DEVELOPMENT benchmark 3140118000 all b48 B8 n=96: exact 48 indist 0 new 0 proposal 0 unsupported 28 abstain-ok 12 false-null 8 force-fit 0 wrong 0 | supported 48 errors 28 supported-errors 0 | own correct 88 own error 0 | refuted 1161 (incorrect 0) runs 1539 per-run 0.7544 per-unit 0.5097 | supportable 84 supported 48 abstention correct 0 avoidable 5 coverage 0 [truth_not_at_risk 5 rival_measured 3] | v14-supported 76 | refuted classes 118 | cost mean 23.7292 median 23.0 at-cap 0.0312
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b8: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b8: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b10: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b10: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b12: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b12: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b16: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b16: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b24: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b24: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b48: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-01 b48: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-02 b24: CATALOG_CLAIM ['hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=4
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-02 b48: CATALOG_CLAIM ['hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=4
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-02 b48: CATALOG_CLAIM ['hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=6
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-04 b24: CATALOG_CLAIM ['hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-04 b48: CATALOG_CLAIM ['hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-04 b48: CATALOG_CLAIM ['hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=3
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-05 b24: CATALOG_CLAIM ['hyp:scatter.sidewall'] own_correct=True cause=RIVAL_MEASURED open=23
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-05 b48: CATALOG_CLAIM ['hyp:scatter.sidewall'] own_correct=True cause=RIVAL_MEASURED open=23
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-06 b24: CATALOG_CLAIM ['hyp:thermo.ambient'] own_correct=True cause=RIVAL_MEASURED open=27
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-06 b24: CATALOG_CLAIM ['hyp:thermo.ambient'] own_correct=True cause=RIVAL_MEASURED open=9
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-06 b48: CATALOG_CLAIM ['hyp:thermo.ambient'] own_correct=True cause=RIVAL_MEASURED open=27
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-06 b48: CATALOG_CLAIM ['hyp:thermo.ambient'] own_correct=True cause=RIVAL_MEASURED open=18
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b6: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b6: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b8: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b8: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b10: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b10: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b16: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b16: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b24: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b24: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b48: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-07 b48: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-08 b16: CATALOG_CLAIM ['hyp:fcd.static'] own_correct=True cause=RIVAL_MEASURED open=12
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-08 b24: CATALOG_CLAIM ['hyp:fcd.static'] own_correct=True cause=RIVAL_MEASURED open=6
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-08 b24: CATALOG_CLAIM ['hyp:fcd.static'] own_correct=True cause=RIVAL_MEASURED open=12
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-08 b48: CATALOG_CLAIM ['hyp:fcd.static'] own_correct=True cause=RIVAL_MEASURED open=6
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-08 b48: CATALOG_CLAIM ['hyp:fcd.static'] own_correct=True cause=RIVAL_MEASURED open=12
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b6: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b6: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b8: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b8: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b10: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b10: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b12: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b12: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b16: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b16: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b24: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b24: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b48: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-09 b48: CATALOG_CLAIM ['hyp:chain.fiber_coupling'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b6: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b6: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b8: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b8: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b10: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b10: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b12: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b12: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b16: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b16: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b24: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b24: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b48: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark in_catalog_single-11 b48: CATALOG_CLAIM ['hyp:geometry.gap_small'] own_correct=True cause=RIVAL_MEASURED open=542
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b6: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b8: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b10: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b12: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b12: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b16: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_UNMEASURED open=72
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b16: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b24: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b24: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b48: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-02 b48: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=720
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-05 b6: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=360
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-05 b6: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=360
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-05 b12: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=360
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-05 b16: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=360
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-05 b24: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=360
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-05 b48: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=360
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-05 b48: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=360
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-06 b24: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_MEASURED open=54
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-06 b48: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_MEASURED open=54
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-06 b48: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_MEASURED open=114
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-07 b24: CATALOG_CLAIM ['hyp:geometry.width_narrow'] own_correct=True cause=RIVAL_MEASURED open=18
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-07 b24: CATALOG_CLAIM ['hyp:geometry.width_narrow'] own_correct=True cause=RIVAL_MEASURED open=18
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-07 b48: CATALOG_CLAIM ['hyp:geometry.width_narrow'] own_correct=True cause=RIVAL_MEASURED open=18
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-07 b48: CATALOG_CLAIM ['hyp:geometry.width_narrow'] own_correct=True cause=RIVAL_MEASURED open=18
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-08 b12: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_MEASURED open=353
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-08 b16: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_MEASURED open=174
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-08 b24: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_UNMEASURED open=353
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-08 b24: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_MEASURED open=353
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-08 b48: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_MEASURED open=354
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-08 b48: CATALOG_CLAIM ['hyp:thermo.self_heating'] own_correct=True cause=RIVAL_MEASURED open=353
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-11 b48: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=479
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark outside_initial_prior-11 b48: CATALOG_CLAIM ['hyp:nonlinear.fca_dominated'] own_correct=True cause=RIVAL_MEASURED open=456
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-00 b16: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=98
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-00 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=58
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-00 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=98
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-00 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=58
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-00 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=98
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b8: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=60
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b8: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=60
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b10: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b10: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b12: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b12: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b16: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b16: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-01 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-02 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=40
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-03 b16: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=178
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-03 b16: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=178
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-03 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=178
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-03 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=178
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-03 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=178
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-03 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=178
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-04 b12: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=108
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-04 b16: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=118
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-04 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=78
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-04 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=118
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-04 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=78
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-04 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=118
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b8: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b8: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b10: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b10: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b12: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b12: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b16: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b16: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-05 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=180
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-06 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=40
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-06 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=40
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-06 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=40
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-07 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=30
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-07 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=30
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-07 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=30
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-07 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=30
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-08 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=40
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-08 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=40
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-08 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=40
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-09 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=80
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-10 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=98
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-10 b24: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-10 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=98
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-10 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=100
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-11 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=30
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark inseparable_pair-11 b48: CATALOG_CLAIM ['hyp:geometry.thickness', 'hyp:geometry.width_wide'] own_correct=True cause=RIVAL_MEASURED open=40
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark noise_only_null-01 b48: CATALOG_CLAIM ['hyp:null'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark noise_only_null-01 b48: CATALOG_CLAIM ['hyp:null'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark noise_only_null-05 b24: CATALOG_CLAIM ['hyp:null'] own_correct=True cause=RIVAL_MEASURED open=2
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark noise_only_null-05 b24: CATALOG_CLAIM ['hyp:null'] own_correct=True cause=RIVAL_MEASURED open=2
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark noise_only_null-05 b48: CATALOG_CLAIM ['hyp:null'] own_correct=True cause=RIVAL_MEASURED open=2
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark noise_only_null-05 b48: CATALOG_CLAIM ['hyp:null'] own_correct=True cause=RIVAL_MEASURED open=2
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark noise_only_null-07 b48: CATALOG_CLAIM ['hyp:null'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark noise_only_null-07 b48: CATALOG_CLAIM ['hyp:null'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-04 b8: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-04 b12: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-04 b16: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-04 b24: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-04 b48: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-06 b12: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-06 b16: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-06 b24: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=2
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-06 b24: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=2
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-06 b48: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=2
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-07 b8: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=2
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-07 b10: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=3
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-07 b12: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=3
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-07 b16: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-07 b24: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=3
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-07 b24: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=3
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-07 b48: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-08 b8: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B8 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-08 b8: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+  B7 v1.4-SUPPORTED withheld by v1.6 benchmark confounded_measurement_chain-09 b12: CATALOG_CLAIM ['hyp:chain.polarization_drift'] own_correct=True cause=RIVAL_MEASURED open=1
+benchmark B8-B7 @cap6: matched 94/96 (B8 dearer 0, B7 dearer 2); own_correct -0.032 [-0.085106, 0.021277] credited -0.043 [-0.095745, 0.010638] supported_errors +0.000 [0.0, 0.0] own_error +0.000 [0.0, 0.0] refuted +10.957 [2.861702, 25.340426] refuted_classes +0.979 [0.776596, 1.202128] coverage_limited_abstention +0.032 [-0.021277, 0.085106]
+benchmark B8-B7 @cap8: matched 94/96 (B8 dearer 0, B7 dearer 2); own_correct +0.021 [-0.021277, 0.06383] credited +0.011 [0.0, 0.031915] supported_errors +0.000 [0.0, 0.0] own_error +0.000 [0.0, 0.0] refuted +8.266 [-1.021277, 23.542553] refuted_classes +0.713 [0.510638, 0.904255] coverage_limited_abstention -0.064 [-0.117021, -0.021277]
+benchmark B8-B7 @cap10: matched 94/96 (B8 dearer 0, B7 dearer 2); own_correct +0.032 [-0.010638, 0.074468] credited +0.011 [-0.021277, 0.053191] supported_errors +0.000 [0.0, 0.0] own_error +0.000 [0.0, 0.0] refuted +2.681 [-12.446809, 17.425532] refuted_classes +0.798 [0.595745, 1.010638] coverage_limited_abstention -0.011 [-0.031915, 0.0]
+benchmark B8-B7 @cap12: matched 94/96 (B8 dearer 0, B7 dearer 2); own_correct +0.085 [0.031915, 0.148936] credited +0.032 [0.0, 0.074468] supported_errors +0.000 [0.0, 0.0] own_error +0.000 [0.0, 0.0] refuted -9.287 [-26.297872, 2.574468] refuted_classes +0.596 [0.43617, 0.765957] coverage_limited_abstention -0.021 [-0.053191, 0.0]
+benchmark B8-B7 @cap16: matched 94/96 (B8 dearer 0, B7 dearer 2); own_correct +0.043 [-0.021277, 0.117021] credited -0.043 [-0.095745, 0.0] supported_errors +0.000 [0.0, 0.0] own_error +0.000 [0.0, 0.0] refuted +1.298 [-3.606383, 6.925532] refuted_classes +0.574 [0.404255, 0.744681] coverage_limited_abstention -0.021 [-0.053191, 0.0]
+benchmark B8-B7 @cap24: matched 83/96 (B8 dearer 5, B7 dearer 8); own_correct -0.048 [-0.120482, 0.012048] credited -0.024 [-0.060241, 0.0] supported_errors +0.000 [0.0, 0.0] own_error +0.000 [0.0, 0.0] refuted +1.386 [0.156627, 3.180723] refuted_classes +0.482 [0.349398, 0.626506] coverage_limited_abstention +0.000 [-0.036145, 0.036145]
+benchmark B8-B7 @cap48: matched 75/96 (B8 dearer 10, B7 dearer 11); own_correct -0.027 [-0.066667, 0.0] credited +0.013 [-0.026667, 0.066667] supported_errors +0.000 [0.0, 0.0] own_error +0.000 [0.0, 0.0] refuted +0.853 [-0.173333, 1.973333] refuted_classes +0.467 [0.32, 0.613333] coverage_limited_abstention +0.000 [0.0, 0.0]
