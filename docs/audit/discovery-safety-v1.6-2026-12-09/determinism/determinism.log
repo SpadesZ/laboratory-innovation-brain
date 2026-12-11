@@ -1,0 +1,6 @@
+_held_out_task task=(3195139000, 8, 5, True) world=held_out-chain.fiber_coupling-05 runs=28 key=a34009d153a068f181847f1fb5b1d053 identical=True (11s)
+_held_out_task task=(3195139000, 8, 77, False) world=held_out-geometry.width_wide-05 runs=28 key=e53cd07dd48dcae5bf99f10509504d0d identical=True (49s)
+_held_out_task task=(3195139000, 8, 120, True) world=held_out-thermo.self_heating-00 runs=28 key=a1abbdb505f8286b64f898c03a7f6494 identical=True (798s)
+_benchmark_task task=(3970872000, 12, 3, (6, 8, 10, 12, 16, 24, 48)) world=in_catalog_single-03 runs=28 key=8bb8c798a5daad9fa5f780984f881383 identical=True (93s)
+_benchmark_task task=(3970872000, 12, 40, (6, 8, 10, 12, 16, 24, 48)) world=noise_glitch-04 runs=28 key=76fbef352d4124bd4890bff7967dc089 identical=True (11s)
+DETERMINISM PASS
