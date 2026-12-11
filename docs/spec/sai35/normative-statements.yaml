@@ -56,6 +56,11 @@ in_progress_branches:
   claude/lib-implementation-agent-47evs0-independent-eval: from 0eac9b3; head f5ca411; evaluation kit frozen 607bd66
     (one trace per case and arm, evaluator-recomputed SUPPORTED at checkpoints 6-48, pinned arms B4/B6/B7, empty B8 slot,
     pre-registered plan with bootstrap plus exact McNemar); dry run on the public example only; never run on the sealed set
+  claude/lib-implementation-agent-47evs0-independent-eval2: from f5ca411; head 17a6bb4; kit v2 and formal protocol v1.0
+    frozen e16a73d (exact case-level false-endorsement bound <= 0.02, symmetric utility with a never-committing arm,
+    evaluator-side ambiguity classes); formal sealed set PENDING; round-5 cases exploratory only
+  claude/lib-implementation-agent-47evs0-independent-benchmark: from f5ca411; head 220aec7; brief, standalone author tool
+    and custody protocol for an independent author; no case written or sealed
   claude/lib-implementation-agent-47evs0-discovery: from d7ec9f2; head 0928602; offline out-of-catalog safety gate (engineering
     evidence on same-author worlds only); not connected to research execution
 spec_document: docs/spec/SAI_3.5.md
