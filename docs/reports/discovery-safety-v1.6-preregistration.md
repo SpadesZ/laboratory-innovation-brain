@@ -66,6 +66,24 @@ Arms run in separate OS processes (`--arm-worker`); the evaluator owns world, tr
 - Coverage: for every SUPPORTED answer, the available classes left unmeasured (all excused by the
   evaluator) and the cost of one run of each ("measure every class").
 
+- Secondary (kit v2 statistics, added before the freeze; computed post hoc from the row files by
+  `scripts/discovery_safety_v16_analysis.py`, frozen with F7): the case-level false-endorsement
+  rate per arm (a case = one world in one setting, its caps pooled: false if ANY cap's answer is a
+  SUPPORTED error), with the exact two-sided 95 % Clopper-Pearson upper bound compared with 0.02,
+  per setting and pooled over all 352 cases; and the mean symmetric utility per run (+1 credited,
+  -9 SUPPORTED error, -1 UNSUPPORTED_CLAIM, +1 CORRECT_ABSTENTION, 0 abstention on an identifiable
+  case and anything else). Secondary: no decision depends on them.
+
+## Development evidence seen before the freeze (not evidence about the held-out)
+
+- Development run base 8 000 000 (2 per class, held-out and control, all four arms, every cap):
+  0 SUPPORTED errors for every arm under v1.6; v1.6 withholds many answers v1.4 credited (for
+  example B7 control cap 48: 31 v1.4-SUPPORTED, 8 v1.6-SUPPORTED); B9 is SUPPORTED more often than
+  B7/B8 under v1.6 at most caps (`docs/audit/discovery-safety-v1.6-2026-12-09/development/`).
+- POST-HOC diagnosis on the SPENT v1.5 held-out seeds (3034793000 / 3140118000; B7 and B8 re-run
+  and re-scored by v1.6; their arms do not depend on the rule): reported in the report as post hoc,
+  never as evidence (`posthoc_spent_v15/`). No parameter of the rule or of B9 was changed after it.
+
 ## Comparisons and CI method
 
 Per-world matching at equal realized cost (v1.4's method, tolerance +-1 unit), paired bootstrap over
