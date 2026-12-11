@@ -14,7 +14,7 @@ and G-D: NOT PASSED. v1.1 (arm B4) stays the offline baseline.
 | evidence | `docs/audit/discovery-safety-v1.6-2026-12-09/evidence/` (committed unchanged, `a018b09`) |
 | determinism | 5 finished world tasks re-run from nothing in boundary mode: identical (`…/determinism/`) |
 | `--check` | see "Reproduction" below |
-| full suite | see "Reproduction" below |
+| full suite | 3936 passed, 4 skipped (fresh `d7_v16full`) |
 
 ## 1. Pre-registered outcome (exactly as defined)
 
@@ -194,10 +194,14 @@ failed predictions at alpha/m; seed-domain derivation; checkpoint resume.
 ## 6. Reproduction
 
 - Determinism: 5 finished world tasks (held-out removed and control, benchmark) re-run from nothing in
-  boundary mode in a fresh process and compared with the checkpoints the run wrote:
-  RESULT_DETERMINISM.
+  boundary mode in a fresh process and compared with the checkpoints the run wrote: all identical
+  (`determinism/`). The run itself was never interrupted, so no checkpoint was used.
 - `--check`: RESULT_CHECK.
-- Full PostgreSQL suite on a fresh database `d7_v16full` (migrated twice): RESULT_SUITE.
+- Full PostgreSQL suite on a fresh database `d7_v16full` (migrated twice, `LAB_BRAIN_TEST_POSTGRES=1`,
+  commit `42d077b`): **3936 passed, 4 skipped** (live model, Lumerical, network, Windows credential
+  store), EXIT 0, 42 min (`suite/full-postgres-suite-42d077b.log`). Two earlier attempts are not
+  counted: one without `LAB_BRAIN_TEST_POSTGRES=1` (PostgreSQL tests skipped) and one stopped by the
+  session's background time limit at 74 %.
 - Per-setting tables: `scripts/discovery_safety_v16_analysis.py evidence/*rows.json` (output saved in
   `docs/audit/discovery-safety-v1.6-2026-12-09/analysis.md`; post-hoc in `posthoc_spent_v15/analysis.md`).
 
