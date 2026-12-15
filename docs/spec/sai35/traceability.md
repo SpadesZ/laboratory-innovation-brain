@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix K: Traceability matrix (requirement → component → test → gate → phase)
 
-Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Every row is generated from, and checked against, the
 [registry](normative-statements.yaml) by the [candidate checker](check_candidate.py). Supersedes the
 `3.5.0-discovery-candidate.1` version of this file (kept in git history).
@@ -13,6 +13,9 @@ Authority: normative. Every row is generated from, and checked against, the
   [SAI 3.5](../SAI_3.5.md) §3. Planned tests are obligations, never evidence; none is implemented.
 - **Gates**: the SAI 3.4 G gates and SAI 3.5 G-D levels whose evidence would show the requirement in
   operation. A gate here is never satisfied by the requirement's test alone.
+- **L gates**: `L0-GATE` to `L5-GATE` and `LR-GATE` are the Owner gates at which each L stage of
+  the [roadmap](roadmap.md) §5 ends (S35-COM-002); they name an Owner decision, never test
+  evidence, and the evidence each requires is decided under OD-21 (candidate.9, LIB-C8 M-4).
 - **Phase**: the [roadmap](roadmap.md) phase in which the requirement must be built.
 - **Status**: complete, partial, proposed, blocked or untested, with evidence in
   [implementation status](implementation-status.md).
@@ -131,6 +134,14 @@ Authority: normative. Every row is generated from, and checked against, the
 | S35-SEC-022 | `sec.signature_status_dimensions` | GovernancePlane | T-S35-SEC-022 | L4-GATE | P35-4 | proposed |
 | S35-SEC-023 | `sec.compromise_quarantine` | GovernancePlane | T-S35-SEC-023 | L4-GATE | P35-4 | proposed |
 | S35-SEC-024 | `sec.authority_adversarial_acceptance` | GovernancePlane | T-S35-SEC-024 | L4-GATE | P35-4 | proposed |
+| S35-SEC-025 | `sec.possession_identity_separation` | GovernancePlane | T-S35-SEC-025 | L4-GATE | P35-4 | proposed |
+| S35-SEC-026 | `sec.identity_binding_out_of_band` | GovernancePlane | T-S35-SEC-026 | L4-GATE | P35-4 | proposed |
+| S35-SEC-027 | `sec.owner_key_change_procedures` | GovernancePlane | T-S35-SEC-027 | L4-GATE | P35-4 | proposed |
+| S35-SEC-028 | `sec.bounded_emergency_suspension` | GovernancePlane | T-S35-SEC-028 | L4-GATE | P35-4 | proposed |
+| S35-SEC-029 | `sec.threshold_narrowing_bounded_holds` | GovernancePlane | T-S35-SEC-029 | L4-GATE | P35-4 | proposed |
+| S35-SEC-030 | `sec.checkpoint_log_startup_validity` | GovernancePlane | T-S35-SEC-030 | L4-GATE | P35-4 | proposed |
+| S35-SEC-031 | `sec.purpose_key_enrolment` | GovernancePlane | T-S35-SEC-031 | L4-GATE | P35-4 | proposed |
+| S35-SEC-032 | `sec.owner_narrowing_session` | GovernancePlane | T-S35-SEC-032 | L4-GATE | P35-4 | proposed |
 | S35-COM-001 | `com.positioning` | SpecMaintenance | T-S35-COM-001 | L0-GATE | P35-0 | proposed |
 | S35-COM-002 | `com.phase_sequence` | SpecMaintenance | T-S35-COM-002 | L0-GATE | P35-0 | proposed |
 | S35-COM-003 | `com.phase_exit_evidence` | SpecMaintenance | T-S35-COM-003 | L0-GATE | P35-0 | proposed |
@@ -198,6 +209,7 @@ Authority: normative. Every row is generated from, and checked against, the
 | S35-UXP-040 | `uxp.evidence_graph` | ResearcherWorkspace | T-S35-UXP-040 | L4-GATE | P35-4 | proposed |
 | S35-UXP-041 | `uxp.help_and_problem_reports` | ResearcherWorkspace | T-S35-UXP-041 | L4-GATE | P35-4 | proposed |
 | S35-UXP-042 | `uxp.suspect_investigation` | ResearcherWorkspace | T-S35-UXP-042 | L4-GATE | P35-4 | proposed |
+| S35-UXP-043 | `uxp.custodian_suspension_roles` | ResearcherWorkspace | T-S35-UXP-043 | L4-GATE | P35-4 | proposed |
 | S35-FEN-001 | `fen.progressive_enhancement` | ResearcherWorkspace | T-S35-FEN-001 | L4-GATE | P35-4 | proposed |
 | S35-FEN-002 | `fen.csp` | ResearcherWorkspace | T-S35-FEN-002 | L4-GATE | P35-4 | proposed |
 | S35-FEN-003 | `fen.cookies` | ResearcherWorkspace | T-S35-FEN-003 | L4-GATE | P35-4 | proposed |

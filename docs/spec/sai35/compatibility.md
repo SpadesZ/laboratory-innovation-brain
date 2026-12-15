@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix M: Compatibility with SAI 3.3 and SAI 3.4
 
-Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Refines S35-GOV-001 of [SAI 3.5](../SAI_3.5.md). The requirement table of §4
 is checked against the [registry](normative-statements.yaml).
 
@@ -169,6 +169,14 @@ runs unmodified (OD-10 proposal A', [decisions](decisions-and-review.md)).
 | S35-SEC-022 | — | — | new |
 | S35-SEC-023 | — | — | new |
 | S35-SEC-024 | — | — | new |
+| S35-SEC-025 | — | — | new |
+| S35-SEC-026 | — | — | new |
+| S35-SEC-027 | — | — | new |
+| S35-SEC-028 | — | — | new |
+| S35-SEC-029 | — | — | new |
+| S35-SEC-030 | — | — | new |
+| S35-SEC-031 | — | — | new |
+| S35-SEC-032 | — | — | new |
 | S35-COM-001 | — | — | new |
 | S35-COM-002 | — | — | new |
 | S35-COM-003 | — | — | new |
@@ -236,6 +244,7 @@ runs unmodified (OD-10 proposal A', [decisions](decisions-and-review.md)).
 | S35-UXP-040 | — | SYS-001 | new |
 | S35-UXP-041 | — | UX-003 | new |
 | S35-UXP-042 | — | — | new |
+| S35-UXP-043 | — | — | new |
 | S35-FEN-001 | — | — | new |
 | S35-FEN-002 | — | — | new |
 | S35-FEN-003 | — | — | new |
@@ -304,3 +313,9 @@ runs unmodified (OD-10 proposal A', [decisions](decisions-and-review.md)).
 5. **SAI 3.3 §14.2 Novelty Audit mode versus automatic prior-art search.** Automatic search uses
    only PUBLIC sanitized queries through authorized adapters, as the Novelty Audit mode requires
    (S35-NOV-003); S35-ISSUE-09.
+6. **Owner authority lifecycle versus the G0 trust boundaries (L4; LIB-C8 L-3).** The G0 rules
+   for the pinned review authorities, the automated signature verifier (`003h`), measurement keys
+   and reviewer enrolments are unchanged. The lifecycle adds only two tightenings at L4: an
+   enrolment or pin created by an Owner-signed record inside a SUSPECT window is SUSPECT too
+   (S35-SEC-015), and an Owner-signed purpose-key enrolment waits 24 hours and can be held
+   (S35-SEC-031). Neither opens a path that a G0 rule closes.

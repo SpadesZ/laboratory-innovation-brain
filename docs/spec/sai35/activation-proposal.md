@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix N: Activation proposal
 
-Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: informative. This is a proposal; none of its steps has been taken. It refines the
 activation boundary of [SAI 3.5](../SAI_3.5.md) §5 and S35-GOV-005.
 
@@ -77,7 +77,7 @@ An Owner approval of this candidate is valid only for the exact content it names
 
 | Item | Content |
 |---|---|
-| version | `3.5.0-master-candidate.8` (stage FINAL_ACTIVATION_CANDIDATE) |
+| version | `3.5.0-master-candidate.9` (stage FINAL_ACTIVATION_CANDIDATE) |
 | content identity | the full 40-hex-digit commit SHA of the specification line; while the candidate cannot be pushed (S35-SEC-008), the SHA-256 root hash of the specification bundle manifest, the full base commit SHA (`a6035768921311b6f256e540eafd138b4027a694`) and the SHA-256 of the patch |
 | normative references | the SHA-256 of every file in the registry's `activation_binding.normative_references` |
 | acceptance criteria | §7, as confirmed by the Owner |

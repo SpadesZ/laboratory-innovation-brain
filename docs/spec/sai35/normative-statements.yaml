@@ -4,7 +4,7 @@
 # and ACTIVE_SPEC.yaml are unchanged. planned_tests are obligations, never executed-test evidence;
 # every statement has tests: []. Evidence is "<commit>:<path>" or a path on this branch.
 schema_version: 2
-spec_version: 3.5.0-master-candidate.8
+spec_version: 3.5.0-master-candidate.9
 status: CANDIDATE
 candidate_stage: FINAL_ACTIVATION_CANDIDATE
 activation_status: NOT_ACTIVE
@@ -187,6 +187,24 @@ superseded_candidates:
   reports:
   - {name: LIB-FINAL.md, score: '90.0', sha256: 1f8cc04be790a96312242d96a2286b2d5135d0e1dddc1db00a8de0bcb8a99050}
   - {name: chief-auditor-targeted-repair-2026-12-14.md, score: 'n/a', sha256: 3225d894250ea68a6268f0ce03f91406bcc5b4c60ba7706a00d48fa1c55edce3}
+- version: 3.5.0-master-candidate.8
+  status: SUPERSEDED
+  review_result: FAILED
+  superseded_by: 3.5.0-master-candidate.9
+  pushed: false
+  score: '90.5'
+  review: 'LIB-C8 (independent specification review of candidate.8, 90.5/100; two High findings H-1 and H-2)'
+  location: 'final specification bundle lib-final-bundle-c8 (outside the repository; kept unchanged); its content is also the parent commit of candidate.9 on branch sai-3.5-candidate-9'
+  content_sha256:
+    patch: df7b780d40e263e3c70a5f9b727ffca2b4e310f3b836cd38c845c9486ac70464
+    bundle_root: d3c49e4df8d719d5e5c968dfe0e5d836ae372a2b566efe27854ee4a5f6d623b6
+    manifest: d3c49e4df8d719d5e5c968dfe0e5d836ae372a2b566efe27854ee4a5f6d623b6
+    registry: b2101c7f6565fbcf05a75e54b8320cd1fd93ff0dbe0969435a2d0716c8bdba73
+    master: b0d8261447a15f7f0ae0632deffcb6c59a25ce895469751fd66ccd79de3cb26c
+    checker: dbf894de2db7f3d798972d57223faab2c5dd37eaeeb8a867d72a12ddf52fc3f9
+  reports:
+  - {name: LIB-C8-REVIEW.md, score: '90.5', sha256: c3038b25a9ce2bd8eebc55d97f2318ee64d81ee0201816d816ff6eff01319560}
+  - {name: chief-auditor-final-targeted-closure-2026-12-15.md, score: 'n/a', sha256: 9d08db5cb202190d888c345c75ed2c60962b20b6c899c24628a70c0d5f5da8a3}
 lines:
   verified: '2026-12-14T07:38:55Z (git ls-remote, read-only)'
   entry_point:
@@ -234,14 +252,14 @@ authority_model:
       credentials: governance_keys
       authorizes_transitions: true
       counts_towards_threshold: true
-      signs: [authority_transition, hold_resolution, compromise_report]
+      signs: [authority_transition, hold_resolution, compromise_report, immediate_narrowing, identity_verification]
     recovery:
       credentials: suspension_credentials
       authorizes_transitions: false
       counts_towards_threshold: false
       signs: [emergency_suspension, hold, compromise_report]
       decision: OD-41
-  transitions: [owner_rotation, owner_replacement, owner_succession, governance_key_enrolment, governance_key_replacement, governance_key_removal, suspension_credential_change, recovery_policy_change, notice_period_change, threshold_change, trust_root_change, suspension_lifting]
+  transitions: [owner_rotation, owner_replacement, owner_succession, governance_key_enrolment, governance_key_replacement, governance_key_removal, suspension_credential_change, recovery_policy_change, notice_period_change, threshold_change, trust_root_change, identity_record_change, self_placed_suspension_lifting]
   revoked_key_reinstatement: never
   self_authorized_trust_root: refused
   required_properties: [P1_k_at_least_2, P2_n_at_least_k_plus_1, P3_distinct_holders, P4_owner_and_suspension_not_governance, P5_k_non_owner_custodians, P6_threshold_change_by_current_threshold]
@@ -252,7 +270,53 @@ authority_model:
     transition: 72
     unplanned_succession: 168
     reconstruction: 168
+    remote_verification_recovery: 168
   residual: full_governance_quorum_compromise_not_defended
+  separated_facts: [key_possession, identity_binding, identity_continuity, governance_authorization, owner_succession]
+  proof_of_possession_establishes_identity: false
+  identity_verification:
+    per_signing_custodian: true
+    channel: registered_out_of_band
+    payload_or_deployment_contacts_accepted: false
+    fingerprint_compared: full_sha256
+    short_code_is_verification: false
+    independent_notice_paths: [custodian_tools, external_log_watcher]
+  procedures: [R1_normal_rotation, R2_lost_key_recovery, R3_compromised_key_replacement, R4_institutional_succession, R5_governance_key_change]
+  compromised_key_continuity_counts: false
+  unplanned_succession_requires: appointing_authority_attestation
+  appointing_authority_decision: OD-45
+  emergency_suspension:
+    single_holder_max_hours: 72
+    renewable_by_single_credential: false
+    per_credential_window_days: 30
+    per_credential_max_in_window: 1
+    stacking: false
+    threshold_confirmation_max_days: 30
+    threshold_lifting_notice_hours: 0
+    after_expiry: dual_control_until_threshold_closes_investigation
+    holds_replacement_of_suspended_key: false
+    affects_governance_keys: false
+    audit_access_blocked: false
+    owner_self_suspension_bounded: false
+    value: PROPOSED
+    decision: OD-45
+  holds:
+    per_credential_per_transition: 1
+    bound_to: pending_transition_sha256
+    counted_from_suspended_or_revoked_credential: false
+    narrowing_actions_holdable: false
+    subject_hold_is_contest: true
+  threshold_narrowing:
+    immediate: true
+    holdable: false
+    voids_pending_actions_of_suspended_credential: true
+  third_party_compromise_report:
+    owner_key: provisional_quarantine_until_threshold
+    governance_key: audit_only
+  pending_transitions_per_subject: 1
+  commit_reverifies_threshold: true
+  owner_enrolment_notice_hours: 24
+  owner_narrowing_via_account_session: true
 rollback_protection:
   anchor: external_authority_checkpoint_log
   custodian_checkpoint_copies: true
@@ -261,11 +325,16 @@ rollback_protection:
   decision: OD-44
   freshness_minutes: 15
   restore_reconciliation: required
+  startup_requires_confirmed_read: true
+  startup_grace_minutes: 0
+  log_object_key: [epoch_or_sequence, payload_sha256]
+  invalid_objects: ignored_and_alerted
+  first_valid_object_wins: true
 authority_scenarios:
-  scenarios: [AS-01, AS-02, AS-03, AS-04, AS-05, AS-06, AS-07, AS-08, AS-09, AS-10, AS-11, AS-12, AS-13, AS-14, AS-15]
-  positive_controls: [PC-01, PC-02, PC-03, PC-04, PC-05]
-  matrix: [TM-01, TM-02, TM-03, TM-04, TM-05, TM-06, TM-07, TM-08, TM-09, TM-10, TM-11, TM-12, TM-13, TM-14, TM-15, TM-16, TM-17, TM-18]
-  invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6, INV-7, INV-8, INV-9]
+  scenarios: [AS-01, AS-02, AS-03, AS-04, AS-05, AS-06, AS-07, AS-08, AS-09, AS-10, AS-11, AS-11b, AS-12, AS-13, AS-14, AS-15, AS-16, AS-17, AS-18, AS-19, AS-20, AS-21, AS-22, AS-23, AS-24, AS-25, AS-26, AS-27, AS-28, AS-29, AS-30]
+  positive_controls: [PC-01, PC-02, PC-03, PC-04, PC-05, PC-06, PC-07, PC-08, PC-09, PC-10]
+  matrix: [TM-01, TM-02, TM-03, TM-04, TM-05, TM-06, TM-07, TM-08, TM-09, TM-10, TM-11, TM-12, TM-13, TM-14, TM-15, TM-16, TM-17, TM-18, TM-19, TM-20, TM-21, TM-22, TM-23, TM-24, TM-25, TM-26, TM-27, TM-28, TM-29, TM-30]
+  invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6, INV-7, INV-8, INV-9, INV-10, INV-11, INV-12, INV-13, INV-14, INV-15, INV-16]
   proves_universal_security: false
 review_findings:
   LIB-R1: 28
@@ -274,6 +343,8 @@ review_findings:
   LIB-R4: 13
   LIB-FINAL: 10
   CA-1214: 22
+  LIB-C8: 15
+  CA-1215: 15
 candidate8_revisions:
   S35-GOV-002:
     direction: restored_to_base
@@ -351,6 +422,104 @@ candidate8_revisions:
     retained: "the candidate.7 text and acceptance are kept word for word; one sentence and one check are added"
     candidate7_sha256: 33b3dfa49e41c8283a91684c144e460be7a961e733f2765bc46351b682e03e79
     candidate8_sha256: c49b6af224659b5eaf01a0a091ec5810dcab2ccbb605f792bccbdb30de5bebe9
+    owner_authorization: null
+candidate9_revisions:
+  S35-SEC-009:
+    direction: strengthened
+    finding: "LIB-C8 H-2; CA 2026-12-15 LIB item 2"
+    retained: "every candidate.8 sentence and check is kept unchanged; identity records and the separation of possession from identity are added"
+    candidate8_sha256: a82a757bd9ac5cf4130e35eb045e52618292c613b4102f563a9f34298d9fd0b4
+    candidate9_sha256: 27a313e7cb74ee32f23dc222dc6ae506b7a14648fb4dad70567b5dca4d5f6280
+    owner_authorization: null
+  S35-SEC-010:
+    direction: strengthened
+    finding: "LIB-C8 H-2; CA 2026-12-15 LIB item 2"
+    retained: "every candidate.8 sentence and check is kept unchanged; each governance signature on a rotation now also carries an out-of-band identity verification"
+    candidate8_sha256: 91b3ff090bb68f280fd293265946001a0c59cb7d5492e6d5b66327b0db79584d
+    candidate9_sha256: 0e157bdbd4db6f93cc5449a3129e1ec4e3a910c77ee173e8186d1cd9e3b28403
+    owner_authorization: null
+  S35-SEC-011:
+    direction: bounded_by_directive
+    finding: "LIB-C8 H-1; CA 2026-12-15 LIB item 1"
+    retained: "any single holder can still suspend the Owner key at once; the Owner key's own loss or compromise statement still revokes it at once; no single credential can revoke the Owner key or install a key; a self-placed suspension is still lifted only by a threshold transition after notice; stops and revocations stay available; with OD-43 undecided the deployment stays suspended"
+    relaxes: "a suspension signed by anyone other than the Owner key no longer lasts until a threshold transition: it ends after at most 72 hours, or earlier by an immediate threshold lifting without notice; a suspension no longer holds a pending replacement, revocation or succession of the suspended key"
+    compensating: "after the maximum every consequential operation needs an independent second authorisation until k governance keys close the investigation; one suspension or report per credential per 30 days; k governance keys can suspend the credential at once; audit access is never blocked; the Owner key's own suspension keeps the candidate.8 rule"
+    directive_sha256: 9d08db5cb202190d888c345c75ed2c60962b20b6c899c24628a70c0d5f5da8a3
+    owner_acknowledgement_required: true
+    candidate8_sha256: a347f012ee984c52387e3a31fdc25b083489c2a48f1d969cb8a2f6787ee2503f
+    candidate9_sha256: 1755c648a6cb038d04f8e5cfc03e8cb0df6cb9a0b43d76b67b166a9c6b088a12
+    owner_authorization: null
+  S35-SEC-013:
+    direction: strengthened
+    finding: "LIB-C8 H-2; CA 2026-12-15 LIB item 2"
+    retained: "every candidate.8 sentence and check is kept unchanged; identity verification and the appointing authority's attestation are added"
+    candidate8_sha256: db18e1deed2a9b1fdddca698aa09c88a22c5e8ec406b0dd266890a4f6940b31f
+    candidate9_sha256: 982a56d681912aa44ae8b9eea8dc7f662e784eed3ccb8223ad5dc74a85a02117
+    owner_authorization: null
+  S35-SEC-014:
+    direction: bounded_by_directive
+    finding: "LIB-C8 H-1, H-2; CA 2026-12-15 LIB items 1 and 2"
+    retained: "recovery failure, controlled reconstruction under a new trust root, the 7-day notice, the start-up genesis comparison, the read-only import and the SUSPECT marking are unchanged; a hold by any working old credential still stops a reconstruction"
+    relaxes: "a hold by an old credential that is suspended, reported lost or compromised, or revoked no longer stops a reconstruction; each old credential can hold one reconstruction once; the designated principal can resolve a hold with fresh identity verifications"
+    compensating: "7-day notice sent to registered channels outside the deployment; the principal's identity is verified out of band by every new custodian; the new ceremony's in-person identity checks; the read-only import and SUSPECT marking are unchanged"
+    directive_sha256: 9d08db5cb202190d888c345c75ed2c60962b20b6c899c24628a70c0d5f5da8a3
+    owner_acknowledgement_required: true
+    candidate8_sha256: 7463731940ef16f50db630147eb34a033f5e2e0d25543a4b2e3037174583aa02
+    candidate9_sha256: a3d93424078c93682dadecbde57bebee325e8d7168b35e9b65db382b1ea0dffb
+    owner_authorization: null
+  S35-SEC-015:
+    direction: strengthened
+    finding: "LIB-C8 L-3, H-2"
+    retained: "every candidate.8 actor, refusal, audit event and G0 rule is kept; the G0 sentence now states that the lifecycle adds only listed L4 tightenings, and key or contact substitution in a pending transition is added to the refused acts"
+    candidate8_sha256: 99a2925efb650d0213d8f2fc8566e9ff23f4feb370dd590e261d5388d1ae249a
+    candidate9_sha256: 9d2560e4436740b81484708178012092f1691d86d3d7fb1c5b022efb2070bdc7
+    owner_authorization: null
+  S35-SEC-016:
+    direction: bounded_by_directive
+    finding: "LIB-C8 H-1, H-2, M-2; CA 2026-12-15 LIB items 1 and 2"
+    retained: "the three disjoint classes, the transition list, the never-reinstated rule and every threshold sentence are kept; narrowing actions stay available to any single holder"
+    relaxes: "narrowing actions of a single holder are bounded: a suspension by a holder other than the Owner key has a maximum duration, each credential records one suspension or report per 30 days and one hold per transition; the lifting of a suspension placed by someone other than the Owner key is no longer an authority transition with a notice period but an immediate threshold action or the end of the bounded period"
+    compensating: "dual control of consequential operations while an investigation is open; immediate threshold suspension of a misused credential; transitions still need k governance signatures and identity verifications; audit access never blocked"
+    directive_sha256: 9d08db5cb202190d888c345c75ed2c60962b20b6c899c24628a70c0d5f5da8a3
+    owner_acknowledgement_required: true
+    candidate8_sha256: 37cedaebc2e6737ad693d70580cffd0956f3d91fa4bdb7978b1a7e0323bd837b
+    candidate9_sha256: c95a299253524be9529a657afd56d7ccb62598867f15f5d62d1c2a0241ef2e49
+    owner_authorization: null
+  S35-SEC-018:
+    direction: bounded_by_directive
+    finding: "LIB-C8 H-1, H-2, L-1; CA 2026-12-15 LIB items 1 and 2"
+    retained: "the canonical payload, the domain tag, replay protection, proof of possession, notice periods and the self-authorised-root refusal are kept; every holder can still hold a pending transition"
+    relaxes: "each credential may hold a given transition once; holds by suspended, reported or revoked credentials no longer count; narrowing actions cannot be held"
+    compensating: "a hold binds the transition's hash; a contest by the subject key requires k fresh identity verifications made after the hold; one pending transition per subject; k is re-verified at commit; the notice period is 7 days when any verification was remote"
+    directive_sha256: 9d08db5cb202190d888c345c75ed2c60962b20b6c899c24628a70c0d5f5da8a3
+    owner_acknowledgement_required: true
+    candidate8_sha256: f8d3e1211830ae7063672e54024e4d2b4cbe3d68d60ac933ca1d83d550c76f1c
+    candidate9_sha256: 0ab7eb6fb1c3499d7f3ebe1ee5ac9fdb3b19da7fac71689a97979a5359e8eda9
+    owner_authorization: null
+  S35-SEC-020:
+    direction: strengthened
+    finding: "LIB-C8 M-1, L-2"
+    retained: "every candidate.8 check is kept; the 15-minute tolerance for an unreadable log now applies only after a confirmed read in the current process, so there is no start-up grace, and invalid or pre-empting log objects are ignored"
+    candidate8_sha256: 4bdf2d64a048eefa47d6a517d9736d67d0dfc6490c648a3233ea61fd90568d28
+    candidate9_sha256: 3d1762f447158fe1527520270309dcbcb72d583b99cee568d42f97fc00b145f7
+    owner_authorization: null
+  S35-SEC-023:
+    direction: bounded_by_directive
+    finding: "LIB-C8 H-1; CA 2026-12-15 LIB item 1"
+    retained: "the affected period, the dependency computation, the per-record independent review, the unchanged Causal Warrant Gate, quarantine as a flag, the never-edited history and the residual quorum assumption are kept; a statement by the key's own holder and a confirmed report quarantine exactly as before"
+    relaxes: "a quarantine opened by a third-party compromise report against the Owner key no longer needs a per-record review when k governance keys reject the report"
+    compensating: "only k governance keys can reject; consequential use is refused until then; the per-record review path is unchanged; the Owner key's own statement and a confirmed report quarantine as before"
+    directive_sha256: 9d08db5cb202190d888c345c75ed2c60962b20b6c899c24628a70c0d5f5da8a3
+    owner_acknowledgement_required: true
+    candidate8_sha256: e4afb64b957aad541030f25189c9d24343ffaa99d4c6b625270098b227056561
+    candidate9_sha256: 67e2634565f7278c0deecc6cea972acee50fc9ba72c0961a946c32eb18047635
+    owner_authorization: null
+  S35-SEC-024:
+    direction: strengthened
+    finding: "LIB-C8 L-6; CA 2026-12-15 LIB item 4"
+    retained: "every candidate.8 scenario, control, matrix row and invariant and the finite-suite disclaimer are kept; the suite grows"
+    candidate8_sha256: f32ebbc54bf95b3f73c9db0e564fbb0224049448b1395fbf403147f43e971ea6
+    candidate9_sha256: 311d26d8de58b1aec12e21ff75cc48a11b7d326d4c7d6fe86ad2f1510ea5198f
     owner_authorization: null
 regression_baseline:
   base_commit: a6035768921311b6f256e540eafd138b4027a694
@@ -640,6 +809,234 @@ regression_baseline:
       S35-NFR-003: 729d401972d49c66af5f7f6db83c150572e4f1453ac784692a3055179a3dfaa2
       S35-NFR-004: 216c1cd5fc92cc9acaae068fa3867c815e318bcf525e5ed0923c702f2db2fcfa
       S35-NFR-005: 33b3dfa49e41c8283a91684c144e460be7a961e733f2765bc46351b682e03e79
+      S35-NFR-006: f69fafcd962f7aaeac2bbf597d2c6e32870e05f9dc24abdadba648ea94349399
+      S35-NFR-007: 8d2364421834e91a3963bc9878449ed1e2c98bda8c6171eca5e7cb7ddc7f8852
+      S35-NFR-008: c4e464ee8d44e8b4b3dd13e6b7e6f5fb5de751b33557eb5e04b90671fdad2008
+      S35-NFR-009: 10dd698e16c3a608c03682375fbe691f2d108ef585ff2ff6df755ba843c0c178
+      S35-NFR-010: 6dcc3aa910a192359b85098d6b1e0c41cc155b21ae28a3646cfb59dcc5ae3794
+      S35-NFR-011: e271846ae12991b18b789f0ec0a21e5fed462762c38791620857ad09aed39da0
+      S35-QAB-001: 0b2cf9b7000adb59a7ce48df063ae51935c4c034be85c8c06cc9bd92c656ddec
+      S35-QAB-002: 37cf4b1bae5f34d6cd9e3a83255df810a3ddfd926dbd184b7e9c38cd7798df40
+      S35-QAB-003: 47f5437a831e738fb64c303b35bb86871f9c33ee41c1ee7623f639d3dc0da211
+      S35-QAB-004: a1a0c34fa997c832946e9f6c6b9f1dbdba1e794454b44e14b1b98f82957f4c53
+      S35-QAB-005: 75ba65239d5e439eb53bf8504791d9f1a13b2cfb957bab1aa21598c344ac441f
+  candidate8:
+    patch_sha256: df7b780d40e263e3c70a5f9b727ffca2b4e310f3b836cd38c845c9486ac70464
+    statements:
+      S35-GOV-001: 7cf6ff9740dc5aaaa4f1012d69b15b5caef10c9ad4fabe42807a372302c41e93
+      S35-GOV-002: 6a3e0096c66d9b0407a7e8245a281453522abbd2611ae946e5b3ad1d57826b5f
+      S35-GOV-003: 89bcc617adc1a99423763c88c8b40350488158b0973e3863c03a285767480ce7
+      S35-GOV-004: 0d41eaf22782bf93855252111f4070d473d177bc9c441c253ef79c5cf251abbf
+      S35-GOV-005: 549b2d65c85a9855626a52f6cce2b8dbd08037c3f0f9872c35be6e9bd87de7f7
+      S35-GOV-006: 8206fbb9598678696170b584f8ebb3d4771661f0f8a145357e2dde12c41c24bb
+      S35-GOV-007: dddfc3b84468825b0560e3bd6ea934cf75fc59ca9a547f4b5b67407ee6c045f2
+      S35-GOV-008: 0d4d5f796e4de6ad351102ea3d5dd07024694d38d1aaebf712f31b613c7641f9
+      S35-GOV-009: 0bd26279a2d1cb7fd8cfa300f9ff3e7424d97f828ed7a644428d3f8e194c197a
+      S35-GOV-010: e52df00539e1417c31448a8dbe705e5396dec41348702cb1fe25339496c4c03d
+      S35-GOV-011: b14addc0cf329ba038166812bc4efe35d7996e6752b92a8a3e3fee367eaeca48
+      S35-GOV-012: d6a95b3fa7e299542aa4e1936cac6bb7e5c77a4944cf65c673d0dfb6ff506bab
+      S35-GOV-013: 5a35cd5c5a5431fe699112d9a90ae527bbd0aca0671394feaaf2fd3353bec18c
+      S35-GOV-014: acd1e53b1986369df2b4230fdd2ea569df54be5d19adf14f4c0c1b0dd6bcfb2a
+      S35-GOV-015: d6b34251ba3b69b6b0cc7414063d8bfa96ce620351095f0bcaeccc4414e7a900
+      S35-GOV-016: 02f2d03736a91982b0787a8bbf6712a8e87b1b0995c8450fb69e2b69b49f9e1d
+      S35-GOV-017: 3b86acd3ceb31d54a4aff58da1d26b1f6fee01a00e7b5ee3355d7432920478c2
+      S35-GOV-018: fd55893b7c84e8d418807529a1777b35f30d4a44a7c5a0d423f12c62a7255399
+      S35-LIFE-001: 55d0adec628c9c674f7b925894f01110265585575d427dab2b3e2f148b461be5
+      S35-LIFE-002: cff2a1196b29ad6a806225577526b3edf40cc5e6100879c1671a386b277a92b9
+      S35-LIFE-003: b8f506d9e99196fe3530d81e4f3e51adb959de41d098be0bb3c362e99011d75b
+      S35-PROB-001: a0defbc9eb917adcec25023336b1537d63675f2f5304fe008b8138d204b8ddcb
+      S35-PROB-002: eff1e0217916bbc4870804e0ab60323d09c47c8182a984a006f4ec3e4fc02bea
+      S35-PROB-003: 72655fda24902fc3000f5fd25a4bd9ad59862572259b9d8308c98de5e896f24d
+      S35-PROB-004: 6db7998d54026bb932b2d60115453ec3b8b4805ceca9e039448bc516691e0050
+      S35-HYP-001: 4ff14a7ce1a9b53a2c64c5d3a91b7db37c4a03561dcb31b47260ef3355abee15
+      S35-HYP-002: f9fd1917e1b51505966d1b308e9a75cf2213ca8c015d0114a3fb68890fb27352
+      S35-HYP-003: dc73897852d22f5e3d7679c615463bfea283dc969fd30661fa4b57378ce6d06d
+      S35-HYP-004: fe18079beaf11eecee75b068cef7710fb02f4a5b0aca9ee7e2d198b01dadc866
+      S35-MECH-001: a2ffe0ebb51b2b6a28c5f775ad9feae9d64ea5a6ce6eaf3c89630d78503bbcbd
+      S35-MECH-002: f6c5a49f37900224bc6920a1af2b9f2919bad0c0073448d1cee521d2ca1bbb01
+      S35-REF-001: 28fd9bcf89bb10b8955d1c3bbd8263947144cc7ca087c09658032b0299c1ce16
+      S35-REF-002: 238414dce544ae8e04b96ff7750c00c7828553d5b1e6c0eff87c811101677aec
+      S35-REF-003: 42d31b3910b50f7f20f24b083e2d65c7ec8405fdd18850edd25b6e5205ddbee5
+      S35-SEL-001: 11708e3be12f0b1beda9e3c1582e635b55b1bbfaf4ec99b0e2f1d2758bee5f0b
+      S35-SEL-002: 8c0894fa9913718f6c955a8e26343b2fe5a46961cbd6ec641dd259584e2f0790
+      S35-MOD-001: 62b5e20a7de9da2bf4e431fc6cc09eaaa3c49e92543399aff13ef48a5bf9bf15
+      S35-MOD-002: 9300436a6a634be2a242e22bbf4baa411f8869ae68359690d87623636f2d11a7
+      S35-MOD-003: f6483b1de7b83b9247c074cef1a737ca7394045c45d122f4e80dcc8b97e7aa5a
+      S35-SIM-001: a2d8312b5e5c5da1d385fb4f0315ba30a48f45160c1dac7acfd883f1db91e624
+      S35-SIM-002: 41ec08cdbabab4ff9202ca529e7fc05fcea31ff2c3a1f0dcb79adba83dd4770b
+      S35-SIM-003: f26465dd39aee4f05a385a52558167b08195cd6cf7fa46cb58dadd3a5b3be5b6
+      S35-VAL-001: d13bc4e8e8e83988cad4168927e973ea0fc76ec96ec624d502ccfb3a6f93b16d
+      S35-VAL-002: 3c73ae1df837cf13d68b476471fcdec4f659856a67c935191ac93dbc1891ae76
+      S35-VAL-003: 6966411f9f93e8c99d81085f77c62d0b10f3f34bbfd605c5d1b71dd630ffccfd
+      S35-VAL-004: d2fb852edf9822a88634974ee748c54754ae8cca07b6171b5923d435c5080436
+      S35-VAL-005: 6323f8f3e7e787185982d202b42ab251ae04b93b887656314556b271b23a6751
+      S35-LOOP-001: c87c08b9de70fab4dedc2238322fc7eabc79e65294f4c4be300ec3e2452499d2
+      S35-LOOP-002: 8b773c512313f159a07b83ed73f7d921d493071647db76a1a0c162aa6e0d56c5
+      S35-LOOP-003: ed249831a773f1b277cf5e179631dd7c01eb307f87afb17e4e5b7fb00014d151
+      S35-LOOP-004: 0988556b87fcb937f60537b8dc0c4b6ceb0f1a5b059f6832d86773da58085fff
+      S35-CWG-001: 03b215f9f9f74eb64a7bf510510d395ab5829f49f03b6009f1288de714ef6d96
+      S35-CWG-002: 44e205393f8d20a16b6f5cddbd3b23c3fb1653e167017cd34838abcc4ad87418
+      S35-REG-001: 3eaa53bd3ac7b3ae662b08ddbdec87161b5862161a45fc789a5262b76809c7a8
+      S35-REG-002: d81531ead052be5cd16e34ab127b370497d5e8ec545781663f91858fbaade727
+      S35-REG-003: 8f483592ffa0ec9b4a108af2891dc64c6173bfb440e67340508e51fac71e1b64
+      S35-REG-004: 2bd4c56908cfa9564d9b20da7b05341ce43d4cd6189f7bbbd62c183a5c46d601
+      S35-NOV-001: 249d63017f40f77f16a326e9a193428a2706b7687766678f8fdb4b353d81bea3
+      S35-NOV-002: 1875823c0bed022816f06b3623ec82acc88091c5afd9a27cb978374b293a16fd
+      S35-NOV-003: 3addbc0554a89ea76ba1d83262ec39643aefeaa3ca6ff82c9378689de5d88d2a
+      S35-EVI-001: 6eca20215ce58b29bec12baacf534382127c93d30f0ebd464f0e76c95d4a6193
+      S35-EVI-002: aae7bc88a4088866c29235d47b3fc0d75f7e89242a1d6ae4363ab52f89010f4d
+      S35-EVI-003: 20d5449049731196bbe5e702bab52c7c03e51aa18cc202ae468525bce098f4ff
+      S35-EVI-004: 2102a71187c818b40e45a501aa08fe46cca1de57735c864f16cd1b4e091c3b57
+      S35-RPT-001: 558b5231dd4a776c6b4f262bb80dbee6f274440d8be3d426cd784c630f6d14b5
+      S35-RPT-002: d3b7a814c175cbdcabc0b00530983b4a09d5edcc012e09f5116e62b82c38cc38
+      S35-RPT-003: 61b075191bcbf9a5f934f30e91551385b25ef6719382273ed68864c1943590cc
+      S35-RPT-004: 2c2c8714b19ffb920a0414ce90f037d1ac7d6597c890a26cbbce6cf72891c7ca
+      S35-AUTO-001: 630e295e77314665f27a66ace380e8858b2b000f8aa8ccb58dc3e46921f63b76
+      S35-AUTO-002: 57ab0730ec3a98f2bfe38bb34d5fa0bc0ff7adcfffceda251ad2dc97eca5e5fd
+      S35-AUTO-003: 36d5e0814191ddb2838438dc1fecb57fd1d53146df626a143c9f7adc44268787
+      S35-SEC-001: 8ff9ed6bf3ca06f02feb43dd22ffddc51ef365a6015505980f25812204ebde24
+      S35-SEC-002: 36c30e4c5cd9e06cf84c0a851158c718e15f9a8b5618a29d90743d6f0bc11311
+      S35-SEC-003: 7ca3f206a15a9cf96e7fb997cffddb40e6dc87dfc452bbafb76cabc790f37a9f
+      S35-SEC-004: 78897f240a1aaf54d83e6cdb78d3d53879015824d058e83f706db267c404c09a
+      S35-SEC-005: 60fea84d69ff37621f45a8e76eb9ad8397c9bbfdd97a6adde1afbe98bacf6b28
+      S35-SEC-006: 72e5e0686d59db127eb51e37316a11448a99c3ee97afdbe74fd560ce228e61fd
+      S35-SEC-007: dfcb48fab1199bfdbb54ac3432ef992f2fd394a54b0854b6d215ef73dfd24b26
+      S35-SEC-008: bc77b1b253ff8f07fdfde1c3ecea75e4da8d2b0f2da58bbb7edfef6239cbc985
+      S35-SEC-009: a82a757bd9ac5cf4130e35eb045e52618292c613b4102f563a9f34298d9fd0b4
+      S35-SEC-010: 91b3ff090bb68f280fd293265946001a0c59cb7d5492e6d5b66327b0db79584d
+      S35-SEC-011: a347f012ee984c52387e3a31fdc25b083489c2a48f1d969cb8a2f6787ee2503f
+      S35-SEC-012: 244a659372e670ae28e54087c5e12285b5378cd5f48f288087f2b01f1faeaf2b
+      S35-SEC-013: db18e1deed2a9b1fdddca698aa09c88a22c5e8ec406b0dd266890a4f6940b31f
+      S35-SEC-014: 7463731940ef16f50db630147eb34a033f5e2e0d25543a4b2e3037174583aa02
+      S35-SEC-015: 99a2925efb650d0213d8f2fc8566e9ff23f4feb370dd590e261d5388d1ae249a
+      S35-SEC-016: 37cedaebc2e6737ad693d70580cffd0956f3d91fa4bdb7978b1a7e0323bd837b
+      S35-SEC-017: ee5fb879c5a6a5bbdd317e59a8fcfb53f13aab5dd71f27e8eb43a467778cfa93
+      S35-SEC-018: f8d3e1211830ae7063672e54024e4d2b4cbe3d68d60ac933ca1d83d550c76f1c
+      S35-SEC-019: 830d864fe4ff7413b28d9ac29d15a8f5f3b4c4e8e6bb3360e7511bf7150b161a
+      S35-SEC-020: 4bdf2d64a048eefa47d6a517d9736d67d0dfc6490c648a3233ea61fd90568d28
+      S35-SEC-021: 215b515e30d1d32f8abc7103a596f51f0f2836445c541ef79d58b8a24b07096e
+      S35-SEC-022: 3d6cc931432c6ab8b4e4703480f3abce8743e4bbca57df7ad0a8d46aae5b4e52
+      S35-SEC-023: e4afb64b957aad541030f25189c9d24343ffaa99d4c6b625270098b227056561
+      S35-SEC-024: f32ebbc54bf95b3f73c9db0e564fbb0224049448b1395fbf403147f43e971ea6
+      S35-COST-001: 407082865777e3b73f300ec8122adda1a45ac8a4d7337ab7a96ff41d06ddf209
+      S35-COST-002: 0e6ba070bc5fc85f1f3739f5d8c252245d4988c61006620f65159f0955455212
+      S35-GD-001: f82e52432893204774b44c81d60dbc2b7893222b14c961932413dde622ef1f1a
+      S35-GD-002: ea857c532cda8adf9ff648925e43745b241fe2b065a4506c65cc7559429e7ff1
+      S35-GD-003: 9b61afc377b94a6a6e78b25b81a767a27f0d8b342b0e964086737574549a0b77
+      S35-CMP-001: 77b8c013b46859ab79d1bdbe439d6f3391af3a9d8cc2d15395e0816451c6166b
+      S35-CMP-002: d81d24da545ce76507a70e47f6f1efa11637b8e5f2f48b1eef89a2a6cdac636a
+      S35-CMP-003: a3938692421d8bebddb89cf058111ea1d06f5099c36255d3189bc3925ed6852e
+      S35-CMP-004: b02d3acf3e642cadc5f08e4c21d0251f3de8c9d71c41cbfd828a9e5a2ea1ee2d
+      S35-CMP-005: 266c3a7f1e55b6c0949800285d648d78ea18e8d6957ef0b839fe79cd6ce04ae6
+      S35-CMP-006: 8454d49cd6b3c28dccc88bf340d0194888dde47dd40aec91f0aaecd50ef7db8c
+      S35-CMP-007: 752fbdbc6341c7fff99a22da28ae0d3387b143ff7feb38a3cad2ca548cdc9815
+      S35-CMP-008: dbc46c8175be8581df129b2b0c9f6799a6f1bb0fd67e250c4c0e26cf4e5d3a19
+      S35-CMP-009: be07249e7aceae2cbee73f67e6e7ce119e868aa4094c305b63e2900184fe61eb
+      S35-COM-001: fceec608e949fa3408ebc4eeff38d830d794bde662c83d83a5570b3a4707e5d9
+      S35-COM-002: f35df2719845b37e9dd487ac0b0973a2a340978f33486feb9b386f035280fc07
+      S35-COM-003: 970eae4e6ce9feb36d35085293ec3fdda57a0736a304f0fa1910734099bac2e0
+      S35-DOM-001: 9591a46bef0a59aa0c97a4836123e89faca7ee320449dc55f8dbea7edc841cf8
+      S35-DOM-002: 9631657d75fc8b47486c9e0e2d829a6f7adae334bad987744d3058ead0b107c7
+      S35-DOM-003: 61f43a09054d64014f9fceef801a0b1407266d97ec6c29afbe3bb96466df5862
+      S35-DOM-004: 45b3347709c58cf62ba93269a0421c8b090d93a112b80339844c37ffff47f350
+      S35-DOM-005: dac227ca42de1709ab72ffd28baa0cf52526bfafff927bab27c87592f3587827
+      S35-DOM-006: 337cdc2da5808883547520c82e409fe0ba329f7a0d0d3958f7375559bcb31336
+      S35-DOM-007: 0ac789df6f46c9c7e569223e413eaead4a3058655556587d7d768ee7dd3cc077
+      S35-DOM-008: cd1c5ca2b468688d8f5dcc44f9c7e036ab0244a33cb9a4bc2b1562bf0fa4d132
+      S35-DOM-009: 9af4d4f0b6e61d6b5c5dbb58cf1f06f03bf1f32447c433b64873aef11d145f53
+      S35-DOM-010: 0be8516e5b30ce2983dfb8f05a0946b1226e2e2bc2e999ff3a7b061696759bd0
+      S35-MET-001: 0d8373e3f4928a384ebab8fcc465bd4288bc0f5f6e02c75d4b5b07ebfdba605e
+      S35-MET-002: f3b147f49a9af5e6de82cc278e21378c4669e79f5ad79a191aa862438f83bc47
+      S35-MET-003: 06e6a4926c71e4d00eb2387d304b57c4f5a6d5ab4878e7f7404f9d38dab92956
+      S35-MET-004: ac73d4e7630134ab89e2034dc4604445eac919b15a7545ad099a8d811b28c4e4
+      S35-PRD-001: 4fc812b09d9801f45e446a90dce7fc253987804be1c49363e97ac622543f74bd
+      S35-PRD-002: 2d28c50657e880b8853c503f3acc6e386bf22e587c3c6ab49946926e56306fa3
+      S35-PRD-003: 3615f97f290d6d0675dd697f451ab6cf96f800e136a6cd80132a6ce6d01ce22b
+      S35-PRD-004: 5bb9fc2b25b71af30d87ef3cd9e5fe584e2bc2fc35ac41b401059707c18cef96
+      S35-PRD-005: 5a61d83c27c0acc974a0b34651901fc2457c36a4f25835737384ef31ea899080
+      S35-PRD-006: bbe6f7c511892fe3a30b91d52ea658693ad9431b5e50888bad16bd05a0277521
+      S35-PRD-007: 79b5e1bdcd5e6826b991ffcb71bba739aa5a155172e46ed5b0e70c2239334d12
+      S35-PRD-008: 91837ae3452bc3195fe0d6a1920d84fe54947f14bbe1c0984acf12beb74a0a56
+      S35-UXP-001: cfd3cf0bd2d243859f0104db8c83a9c7bea38102ec5584935036e7789df036f7
+      S35-UXP-002: 8cfb9ffdd511cca7dd910ba0280f513059f35847bf6f16920866f4d11c810392
+      S35-UXP-003: a50e328ebb73c1ab0cc2cb6a475eb286e26aefdf8efdddcafc89de63e8d7bfb1
+      S35-UXP-004: e6a0f9376daae71f829d673b9493e12600e238373d77b4321a1ed44add4a5146
+      S35-UXP-005: 38a0de42c296c4c3e38cbe27e32cad6ce246ea6d84b38f1f551213e741882ff5
+      S35-UXP-006: 4f66b5c8f95eb9b76b1dc9a6f6db62fa29896af4a32f6c6855bfaafede5cc24f
+      S35-UXP-007: 2e7d4bc2df3e363422200c67d1293ade19267282545fad282ead634382606bfd
+      S35-UXP-008: 073d154bccaed864ffb1a8f368235fda68aec5d3aab4328ca836088482da96b9
+      S35-UXP-009: e7dd9e77b6d4f5650a614ca0b2d98bfcea963d3e8427cccab6a7450dce194520
+      S35-UXP-010: 9b3e709edbbea4bceb0f02009aaa4bbf4fbfbf424d074723838dcdbfebdf4e7a
+      S35-UXP-011: d07cb94d7f34876cf49005b42716a8c0afd191c77285999c4d97afbc88589286
+      S35-UXP-012: 89cc0550ba95555ca5bffabacf8ecbc310e663aecbc6e038f346e0ffd1c9d44b
+      S35-UXP-013: 78fd663dbc439e2cc6fe15e34dc03a01fff8cd48fc1b965a66f87add0bdae8a1
+      S35-UXP-014: 31726301d46ccfe7af7eec1fc6c947c47a576f5d37909c41f7dca4508226cd70
+      S35-UXP-015: a954ee9a9bd1e1ccb3bca63d4dbe00fb192b07f2e33f00cdece574ba47e8458c
+      S35-UXP-016: f56232996b7072f13b1c8ccbbc98983a35febda41a303cda7621a6bef9051576
+      S35-UXP-017: 5e377cc1f2ca31942c4d9b6b382db3581445c49ebeab6c8c9c2e36736eae8e0a
+      S35-UXP-018: 556563b458adfd0ce30c6a40ad480fdfcb7c42d3d96a3e80d572182464733e32
+      S35-UXP-019: 4f6e3c6825a1f82f02912d957c22a6daa1793acab7ccabdf888e3eb2935616da
+      S35-UXP-020: 9b692dee4ab582953d884584fc27a405703663a9e616cfc9cb40f006e55d6700
+      S35-UXP-021: c6ab55c40dc13dfcff80674d5224060be821758d793c89b278761b870026c393
+      S35-UXP-022: bec70139c663cc882ea0805a966090d7760ec964d7356e3fe388bca7a76fb28d
+      S35-UXP-023: 110c3ef803750b56b1209a415c64bf9638f24a03ac774150d21eee78dc10098c
+      S35-UXP-024: ecae3312fc3521f60179ad1198b7c42614de1e8279049ac6aa6ccf0ec859117e
+      S35-UXP-025: eeea3c1170950a05138e141fb268672d1edf96f120291c9f043c5c1a7213c8c2
+      S35-UXP-026: 80daa6f230c72297802feea9d8ec25208305be15e2088b543e372952ed4626df
+      S35-UXP-027: ef8da44262decb3bcad544e5701aa3c6195ef019dbca7e8731056b5bd2a1dc17
+      S35-UXP-028: fa7221dea7c806339045750e8aef60cb97b0b19b95cad34080908463ab9d20c8
+      S35-UXP-029: 6e1eaf4f51aa591a36bbe7b3223eb8e9ee3533cef5d808e718d028142694f452
+      S35-UXP-030: 82e424e0e6e8e68a7937e373c6e55d0b3612414993eead42b50eec379366c27d
+      S35-UXP-031: a81e938b7c12076057419e987f85af5f607513d2aacaea9d98bf6b673cf8b2bf
+      S35-UXP-032: 48832236a88d3e8c28e192465a39c2deffb2b81074705d331ba42383f3a5cb17
+      S35-UXP-033: b627a873a930b93205b40749179ae50662ceda39fcc78a32824e17bfe5631ec9
+      S35-UXP-034: 8ee39ced9c3eac8742ec310ce1ea7c5e21ee6a98276053e662d1c4d91a4e26c0
+      S35-UXP-035: a3a2ad6722bac1ea716d7de83f56a32e456b151bb550e9c125a2f5876139b24a
+      S35-UXP-036: 90f4beba071a58b2e19f691443c470b656ac3d6bedced087c8c7114c93ab5242
+      S35-UXP-037: a25bdf87c902e44a30a602e8bc02b8ea025515bb0a843a011bd182636a137b34
+      S35-UXP-038: ac4c167b5a547826c15aa4d883848dba124f0df4d02c7071f1036b22fcbd66d0
+      S35-UXP-039: c027d37dffa3d33d48bc14b3977c0c00409b9d2eac7d56a2a24c7e7fde3c789b
+      S35-UXP-040: 561dbc028f4461419add662420a68ea0f4e27afcca79891c53c2f62a6a8d399e
+      S35-UXP-041: 0112c23b7f9f38fe97cf04021608c7e45410b4f1e4686c94c82073810200465e
+      S35-UXP-042: f8c11aeff40abec4863b125516b24374474dafba273ef504cf9d01b1e46b1940
+      S35-FEN-001: 1b3c300f1303977c1b80767f461cd7535c03aebb59a617dd37612caf2e8095c7
+      S35-FEN-002: 5f9eecd4e1d182a21b743691975527949b9b6026e3d3280e2911596b44780532
+      S35-FEN-003: b333975f18b29aa612a63d2e4b8217ea83d14bd5534b8861fd15102495e65969
+      S35-FEN-004: 86f30305f7e681df78dfb197d555d9d0b244da6678176d0904a9ef53e1198ba4
+      S35-FEN-005: a1673523dcdcd95f9b0dcb5089f6c573048f991dea9a1700f84798f7d212d137
+      S35-FEN-006: 98fdbf6c5c0dcf8d8bf5bced220b1be0e7bdf9d3ba7788d44295e1a1a68d6fe0
+      S35-FEN-007: 32f4e67627c3cb99026280aab70d1cc8d30a8f26d7d17fc4bebe6c6a874cfc71
+      S35-FEN-008: 6139fb43126bc9d32e8a5e0282a8af48fd7bece91ce3dbeddd52ba9b3695d4a5
+      S35-FEN-009: 581a07bfaa46f9977b63402f6aedf23721084422246808a968ed84f357f38887
+      S35-FEN-010: 48084fe7787434aecf3cc8681040d80ffbcdad6e7dfb2bc044a135aaaf5d1363
+      S35-FEN-011: 54e1353c81f4ab62d7a134690602a1f8b39990d5a98d1b66791678c2825fceae
+      S35-FEN-012: 5cb2665b420d2f948b2639a5e865a033c0f766b5ecfbd65af6fc2dd4311debce
+      S35-FEN-013: a7250002debe097586006f902d9d1c857b1250f506174ad313393fa853460cbd
+      S35-BEN-001: 7b9e13eb1b89ba7cbf9c81ae04819e91716a82781cd94b7d1abcf1f5d0e28986
+      S35-BEN-002: 52c42b9c7d85d4565788cadb22fb9acffd06c2b70676a9ccbda3e96932979669
+      S35-BEN-003: 714bc5519e8b7911d2a548a90f269e4d85d63cf261b28db419d8096ed9aa7d7d
+      S35-BEN-004: 616b0e3d95561974ba094e1999b693992b837eb3d8493e76e274301f31ce365b
+      S35-BEN-005: e45bae56b02957e347184952963efff9f51fd4b2a355f33f06037cfc5471d377
+      S35-BEN-006: 70a36dd8cc80df7c20d0f7b8f7204f9cffdd9e7b90d0c87d1308c3b8ba9da446
+      S35-BEN-007: 9f67ceec3f1a94d85f6a61b4637c90894f22e7c1451627d6e29df6fdf169b442
+      S35-BEN-008: c112affab9d9f31580dc6b4ec0aaa3b4758adf1be3e1100b5781bebfd17ca1d6
+      S35-BEN-009: 47f9d211547830073782bd70e5b5912dcfc5e70924f70ec42978531459704699
+      S35-BEN-010: ee597b535ae24140d9e4887683c478e4cf00b910b1001342b7206327d60df4c4
+      S35-BEN-011: bf687cc93985197fdb098db13e7ebe1e279f267bd630c431d9183dbd675e8ef1
+      S35-BEN-012: 43f8361f8947b3b61a493a72e1dbf2eff8699b93ebb92f07027ce1a0684dc661
+      S35-BEN-013: ac2379bb03792d56567ba2c53c465ad7a59b5f20fac38abbd6eb581c933ee2aa
+      S35-BEN-014: 64c8ffada75af68b4eca47ee2be64aa05a4668309ac01ac53ec313b725e2cf8b
+      S35-BEN-015: 00aaf7bad218ab914a86ef613f8e59e6e2d65fa33a89803fdf59ef0ad0eb31cb
+      S35-BEN-016: d6a2c7572cd665fabf3aeed7183318342279ab2794ff472e67e3b3f2646a9667
+      S35-BEN-017: 33a645d111ca202b4578aaff06584d193c72220aacf321b2b3cd4c1f96aee5af
+      S35-BEN-018: afa478573310447e3a825cf716a99ead730a541a36d4d083f1cdc779b12147c3
+      S35-BEN-019: 0cb907ffd22f7b540a3d40be02af2bf07693b181a71a2b18042147448c0008f2
+      S35-BEN-020: cd17705c63e0da04d94e3ce2a814a5a2de741756e5572751a5bbaf0dd9d07d7d
+      S35-NFR-001: ac8bf4c2bd6804baee5ade99338510ecb168ced85dbdf18ba1f38954870a0823
+      S35-NFR-002: cdd7ac52fcf1be6dc8f7726c06b5111beb5360134a54ea05fcc836b3509402d3
+      S35-NFR-003: 729d401972d49c66af5f7f6db83c150572e4f1453ac784692a3055179a3dfaa2
+      S35-NFR-004: 216c1cd5fc92cc9acaae068fa3867c815e318bcf525e5ed0923c702f2db2fcfa
+      S35-NFR-005: c49b6af224659b5eaf01a0a091ec5810dcab2ccbb605f792bccbdb30de5bebe9
       S35-NFR-006: f69fafcd962f7aaeac2bbf597d2c6e32870e05f9dc24abdadba648ea94349399
       S35-NFR-007: 8d2364421834e91a3963bc9878449ed1e2c98bda8c6171eca5e7cb7ddc7f8852
       S35-NFR-008: c4e464ee8d44e8b4b3dd13e6b7e6f5fb5de751b33557eb5e04b90671fdad2008
@@ -1216,6 +1613,7 @@ owner_decisions:
 - OD-42
 - OD-43
 - OD-44
+- OD-45
 decision_statuses:
   OD-01: OPEN
   OD-02: OPEN
@@ -1261,6 +1659,7 @@ decision_statuses:
   OD-42: OPEN
   OD-43: OPEN
   OD-44: OPEN
+  OD-45: OPEN
 open_spec_issues:
 - S35-ISSUE-01
 - S35-ISSUE-02
@@ -1298,6 +1697,7 @@ open_spec_issues:
 - S35-ISSUE-38
 - S35-ISSUE-39
 - S35-ISSUE-40
+- S35-ISSUE-41
 distinguishability:
   definition: docs/spec/sai35/mechanism-distinguishability.md
   identity: forward_model_content_hash
@@ -1364,19 +1764,20 @@ termination_dimensions:
   stop_before_experiment: [VALID, NOT_PERFORMED, NONE]
 counts:
   retired: 46
-  requirements: 225
+  requirements: 234
   audit_actions:
     refined: 19
     replaced: 1
     split: 5
     kept: 19
     merged: 2
-  new_requirements: 175
-  classed_statements: 148
+  new_requirements: 184
+  classed_statements: 157
   candidate8_statements: 10
+  candidate9_statements: 9
   status:
     complete: 3
-    proposed: 170
+    proposed: 179
     partial: 45
     blocked: 5
     untested: 2
@@ -4005,13 +4406,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1, F-2; CA 2026-12-14 §5)
+  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1, F-2; CA 2026-12-14 §5); revised in candidate.9 (LIB-C8 H-2; CA 2026-12-15 LIB item 2)
   l_stage: L4
-  text: 'Each deployment has one versioned trust root, established at a recorded initial key ceremony (S35-SEC-021). The ceremony creates, each on its holder''s own device, the Ed25519 routine Owner signing key, the governance keys of the threshold configuration decided under Owner decision OD-43 (reference configuration: 2-of-3 independent offline governance keys, S35-SEC-017) and the suspension credentials decided under OD-41, and every new key proves possession by signing its own enrolment payload (S35-SEC-018). The genesis trust-root record (epoch 1) lists every public key with its one purpose, its holder and the threshold; it is signed by every key it lists and written to the Owner trust file outside the database (pinned by deployment configuration in the way G7 `security/reviewer_identity.py` pins review authorities), to the security audit record and as the first entry of the external authority checkpoint log (S35-SEC-020); its SHA-256, the genesis fingerprint, is kept on paper by the Owner and by every governance custodian. The three authority classes of S35-SEC-016 are disjoint: routine Owner signing authority (Owner gates, envelopes, quarantine decisions, enrolments, stops and revocations) belongs only to the active Owner signing key; governance authority belongs only to a threshold of governance keys and signs only authority transitions, never an Owner gate, envelope, review, warrant, publication or research decision; the suspension credentials of the recovery authority sign only emergency suspensions, holds and compromise reports. Each key has exactly one purpose and one holder. Until OD-43 and OD-44 are decided the trust root has no governance keys, no authority transition is possible, and the defaults of S35-SEC-011 and S35-SEC-014 apply.'
+  text: 'Each deployment has one versioned trust root, established at a recorded initial key ceremony (S35-SEC-021). The ceremony creates, each on its holder''s own device, the Ed25519 routine Owner signing key, the governance keys of the threshold configuration decided under Owner decision OD-43 (reference configuration: 2-of-3 independent offline governance keys, S35-SEC-017) and the suspension credentials decided under OD-41, and every new key proves possession by signing its own enrolment payload (S35-SEC-018). The genesis trust-root record (epoch 1) lists every public key with its one purpose, its holder and the threshold; it is signed by every key it lists and written to the Owner trust file outside the database (pinned by deployment configuration in the way G7 `security/reviewer_identity.py` pins review authorities), to the security audit record and as the first entry of the external authority checkpoint log (S35-SEC-020); its SHA-256, the genesis fingerprint, is kept on paper by the Owner and by every governance custodian. The three authority classes of S35-SEC-016 are disjoint: routine Owner signing authority (Owner gates, envelopes, quarantine decisions, enrolments, stops and revocations) belongs only to the active Owner signing key; governance authority belongs only to a threshold of governance keys and signs only authority transitions, never an Owner gate, envelope, review, warrant, publication or research decision; the suspension credentials of the recovery authority sign only emergency suspensions, holds and compromise reports. Each key has exactly one purpose and one holder. Until OD-43 and OD-44 are decided the trust root has no governance keys, no authority transition is possible, and the defaults of S35-SEC-011 and S35-SEC-014 apply. The ceremony also records an identity record for the Owner, every custodian, every suspension-credential holder, the witness and, where the deploying organisation names one under OD-45, the institutional appointing authority: name, role, organisation, the in-person check the witness made (an identity document is inspected and its number is never recorded) and two out-of-band channels that do not depend on the deployment; the genesis record carries the SHA-256 of every identity record (S35-SEC-025, S35-SEC-026). A valid signature or proof of possession establishes key possession only, never the holder''s identity, governance authorisation or Owner succession.'
   acceptance_kind: deterministic
-  acceptance: 'Deterministic tests on a fixture deployment: the ceremony produces a genesis record whose keys, purposes, holders and threshold verify, whose every proof of possession verifies, and whose genesis fingerprint equals the security audit record, the first checkpoint-log entry and the custodians'' paper values; a governance key or a suspension credential signing an Owner gate, envelope, review answer or quarantine decision is refused and creates no record; the Owner signing key offered as a governance signature is not counted; a trust root in which one key holds two purposes or two classes, one person holds two governance keys, the Owner signing key is also a governance key, k is below 2 or n is below k + 1 is refused at start-up; inserting, changing or deleting database rows cannot add, remove or alter any key of the trust root; with OD-43 undecided the trust root has no governance entry and every authority transition is refused.'
-  text_zh_tw: 每個部署有一個有版本的信任根，於有紀錄的初始金鑰儀式建立（S35-SEC-021）。儀式中每位持有者在自己的裝置上產生：Ed25519 例行 Owner 簽署金鑰、依 Owner 決定 OD-43 選定之門檻設定的根治理金鑰（參考設定：2-of-3 獨立離線根治理金鑰，S35-SEC-017），以及依 OD-41 選定的暫停憑證；每把新金鑰都以簽署自己的登錄內容證明持有（S35-SEC-018）。起始信任根紀錄（世代 1）列出每把公鑰、其唯一用途、持有者與門檻，由其中每把金鑰簽署，寫入資料庫以外的 Owner 信任檔（以部署設定釘選，方式同 G7 `security/reviewer_identity.py` 釘選審查權限）、安全稽核紀錄，並作為外部權限檢查點日誌的第一筆（S35-SEC-020）；其 SHA-256（起始指紋）由 Owner 與每位根治理金鑰保管人以紙本保存。S35-SEC-016 的三種權限互不重疊：例行 Owner 簽署權限（Owner 關卡、研究授權範圍、隔離決定、登錄、停止與撤銷）只屬於現行 Owner 簽署金鑰；根治理權限只屬於達門檻的根治理金鑰，只簽權限轉移，絕不簽 Owner 關卡、研究授權範圍、審查、依據、發表或研究決定；復原權限的暫停憑證只簽緊急暫停、擱置與外洩通報。每把金鑰恰有一種用途、一位持有者。OD-43 與 OD-44 決定前，信任根沒有根治理金鑰，不可能做任何權限轉移，適用 S35-SEC-011 與 S35-SEC-014 的預設。
-  acceptance_zh_tw: 在測試部署上的 deterministic 測試：儀式產生的起始紀錄中金鑰、用途、持有者與門檻都能驗證，每個持有證明都能驗證，起始指紋等於安全稽核紀錄、檢查點日誌第一筆與保管人的紙本值；以根治理金鑰或暫停憑證簽 Owner 關卡、研究授權範圍、審查答覆或隔離決定被拒且不產生紀錄；Owner 簽署金鑰當作根治理簽章不計；信任根中一把金鑰有兩種用途或兩種權限、一人持兩把根治理金鑰、Owner 簽署金鑰同時是根治理金鑰、k 小於 2 或 n 小於 k + 1 時，啟動被拒；新增、修改或刪除資料庫列都不能增減或改動信任根的任何金鑰；OD-43 未決時信任根沒有根治理項目，所有權限轉移都被拒。
+  acceptance: 'Deterministic tests on a fixture deployment: the ceremony produces a genesis record whose keys, purposes, holders and threshold verify, whose every proof of possession verifies, and whose genesis fingerprint equals the security audit record, the first checkpoint-log entry and the custodians'' paper values; a governance key or a suspension credential signing an Owner gate, envelope, review answer or quarantine decision is refused and creates no record; the Owner signing key offered as a governance signature is not counted; a trust root in which one key holds two purposes or two classes, one person holds two governance keys, the Owner signing key is also a governance key, k is below 2 or n is below k + 1 is refused at start-up; inserting, changing or deleting database rows cannot add, remove or alter any key of the trust root; with OD-43 undecided the trust root has no governance entry and every authority transition is refused. A ceremony record that lacks an identity record, or two registered channels, for any key holder, or whose genesis record does not carry each identity record''s SHA-256, is refused at start-up.'
+  text_zh_tw: 每個部署有一個有版本的信任根，於有紀錄的初始金鑰儀式建立（S35-SEC-021）。儀式中每位持有者在自己的裝置上產生：Ed25519 例行 Owner 簽署金鑰、依 Owner 決定 OD-43 選定之門檻設定的根治理金鑰（參考設定：2-of-3 獨立離線根治理金鑰，S35-SEC-017），以及依 OD-41 選定的暫停憑證；每把新金鑰都以簽署自己的登錄內容證明持有（S35-SEC-018）。起始信任根紀錄（世代 1）列出每把公鑰、其唯一用途、持有者與門檻，由其中每把金鑰簽署，寫入資料庫以外的 Owner 信任檔（以部署設定釘選，方式同 G7 `security/reviewer_identity.py` 釘選審查權限）、安全稽核紀錄，並作為外部權限檢查點日誌的第一筆（S35-SEC-020）；其 SHA-256（起始指紋）由 Owner 與每位根治理金鑰保管人以紙本保存。S35-SEC-016 的三種權限互不重疊：例行 Owner 簽署權限（Owner 關卡、研究授權範圍、隔離決定、登錄、停止與撤銷）只屬於現行 Owner 簽署金鑰；根治理權限只屬於達門檻的根治理金鑰，只簽權限轉移，絕不簽 Owner 關卡、研究授權範圍、審查、依據、發表或研究決定；復原權限的暫停憑證只簽緊急暫停、擱置與外洩通報。每把金鑰恰有一種用途、一位持有者。OD-43 與 OD-44 決定前，信任根沒有根治理金鑰，不可能做任何權限轉移，適用 S35-SEC-011 與 S35-SEC-014 的預設。儀式另為 Owner、每位保管人、每位暫停憑證持有者、見證人，以及部署組織依 OD-45 指定時的機構任命單位，記錄身分紀錄：姓名、角色、組織、見證人當面查核的方式（查驗身分證件但絕不記錄證號），以及兩個不依賴部署的頻外管道；起始紀錄帶有每筆身分紀錄的 SHA-256（S35-SEC-025、S35-SEC-026）。有效簽章或持有證明只證明持有金鑰，絕不證明持有者的身分、治理授權或 Owner 繼任。
+  acceptance_zh_tw: 在測試部署上的 deterministic 測試：儀式產生的起始紀錄中金鑰、用途、持有者與門檻都能驗證，每個持有證明都能驗證，起始指紋等於安全稽核紀錄、檢查點日誌第一筆與保管人的紙本值；以根治理金鑰或暫停憑證簽 Owner 關卡、研究授權範圍、審查答覆或隔離決定被拒且不產生紀錄；Owner 簽署金鑰當作根治理簽章不計；信任根中一把金鑰有兩種用途或兩種權限、一人持兩把根治理金鑰、Owner 簽署金鑰同時是根治理金鑰、k 小於 2 或 n 小於 k + 1 時，啟動被拒；新增、修改或刪除資料庫列都不能增減或改動信任根的任何金鑰；OD-43 未決時信任根沒有根治理項目，所有權限轉移都被拒。任何金鑰持有者缺身分紀錄或兩個登記管道，或起始紀錄未帶每筆身分紀錄 SHA-256 的儀式紀錄，啟動時被拒。
   planned_tests:
   - T-S35-SEC-009
   tests: []
@@ -4032,13 +4433,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1 (stolen Owner key pre-empts a rotation); CA 2026-12-14 §5)
+  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1 (stolen Owner key pre-empts a rotation); CA 2026-12-14 §5); revised in candidate.9 (LIB-C8 H-2; CA 2026-12-15 LIB item 2)
   l_stage: L4
-  text: 'A rotation of the Owner signing key is an authority transition (S35-SEC-018): one rotation payload signed by the current Owner signing key, by the new key (proof of possession) and by at least k governance keys of the current epoch (S35-SEC-017); the current Owner signing key alone, or together with the new key, never suffices, so a stolen Owner key cannot rotate authority to a key its thief holds. The transition is announced to the Owner, every governance custodian and the recovery contacts and takes effect only after the notice period of 72 hours [PROPOSED VALUE] passes without a hold (S35-SEC-018), by an atomic commit to a new epoch (S35-SEC-019). The old key then becomes ROTATED: what it signed and what was recorded before the end stays VALID for history, and nothing it signs that is recorded after the end counts. Recorded means the time at which the database, the append-only security audit record and, for authority events, the external checkpoint log accepted the signed record, never a time that the signer claims. The Owner signing key is rotated at least every 24 months [PROPOSED VALUE] and whenever the device holding it is replaced. A rotation creates no Owner decision and re-signs nothing.'
+  text: 'A rotation of the Owner signing key is an authority transition (S35-SEC-018): one rotation payload signed by the current Owner signing key, by the new key (proof of possession) and by at least k governance keys of the current epoch (S35-SEC-017); the current Owner signing key alone, or together with the new key, never suffices, so a stolen Owner key cannot rotate authority to a key its thief holds. The transition is announced to the Owner, every governance custodian and the recovery contacts and takes effect only after the notice period of 72 hours [PROPOSED VALUE] passes without a hold (S35-SEC-018), by an atomic commit to a new epoch (S35-SEC-019). The old key then becomes ROTATED: what it signed and what was recorded before the end stays VALID for history, and nothing it signs that is recorded after the end counts. Recorded means the time at which the database, the append-only security audit record and, for authority events, the external checkpoint log accepted the signed record, never a time that the signer claims. The Owner signing key is rotated at least every 24 months [PROPOSED VALUE] and whenever the device holding it is replaced. A rotation creates no Owner decision and re-signs nothing. Each governance signature on a rotation carries that custodian''s out-of-band verification of the Owner''s identity and of the new key''s full SHA-256 fingerprint through a registered channel (S35-SEC-026, procedure R1 of S35-SEC-027); the current key''s signature is continuity evidence only while that key is ACTIVE and neither suspended nor reported lost or compromised.'
   acceptance_kind: deterministic
-  acceptance: 'Fixture tests: after a committed rotation, a decision signed by the new key verifies; a decision signed by the old key and submitted after the rotation is refused; every decision recorded before the rotation still verifies as VALID in a full replay; a rotation payload missing the current-key, the new-key or a k-th governance signature is refused, in particular one signed only by the current and the new Owner key (scenario AS-02); a rotation with every required signature is not effective before the notice period ends, and a hold during it keeps the old key ACTIVE; the digests of all earlier decisions are unchanged after the rotation; an Owner signing key older than 24 months raises a warning on the governance key screen and a security audit event.'
-  text_zh_tw: Owner 簽署金鑰的輪替是一次權限轉移（S35-SEC-018）：一份輪替內容，由現行 Owner 簽署金鑰、新金鑰（持有證明）以及現行世代至少 k 把根治理金鑰（S35-SEC-017）共同簽署；只有現行 Owner 簽署金鑰，或它加上新金鑰，絕對不夠，所以偷到 Owner 金鑰的人不能把權限輪替到自己持有的金鑰。轉移要公告給 Owner、每位根治理金鑰保管人與復原聯絡人，只有在 72 小時【提議值】的公告期內沒有擱置時，才以原子提交進入新世代而生效（S35-SEC-019）。之後舊金鑰變為 ROTATED：它簽過且在終點前被記錄的東西在歷史上仍是 VALID，終點後才被記錄的簽章一律不計。「被記錄」指資料庫、只增不改的安全稽核紀錄，以及（權限事件）外部檢查點日誌接受該簽署紀錄的時間，絕不是簽署者自稱的時間。Owner 簽署金鑰至少每 24 個月【提議值】輪替一次，保存它的裝置更換時也要輪替。輪替不產生 Owner 決定，也不重簽任何東西。
-  acceptance_zh_tw: 測試部署：輪替提交後，以新金鑰簽的決定能驗證；以舊金鑰簽、在輪替後送出的決定被拒；輪替前記錄的每個決定在完整重播中仍是 VALID；缺現行金鑰、新金鑰或第 k 個根治理簽章的輪替內容被拒，特別是只有現行與新 Owner 金鑰簽的輪替（情境 AS-02）；簽章齊全的輪替在公告期結束前不生效，期間有擱置時舊金鑰維持 ACTIVE；輪替後所有舊決定的摘要不變；超過 24 個月的 Owner 簽署金鑰在治理金鑰畫面顯示警示，並產生安全稽核事件。
+  acceptance: 'Fixture tests: after a committed rotation, a decision signed by the new key verifies; a decision signed by the old key and submitted after the rotation is refused; every decision recorded before the rotation still verifies as VALID in a full replay; a rotation payload missing the current-key, the new-key or a k-th governance signature is refused, in particular one signed only by the current and the new Owner key (scenario AS-02); a rotation with every required signature is not effective before the notice period ends, and a hold during it keeps the old key ACTIVE; the digests of all earlier decisions are unchanged after the rotation; an Owner signing key older than 24 months raises a warning on the governance key screen and a security audit event. A rotation whose governance signatures lack the identity verification, or whose verification compared only the 8-character short code, is refused (scenario AS-17); a continuity signature by a SUSPENDED or reported key is refused as identity evidence (AS-26).'
+  text_zh_tw: Owner 簽署金鑰的輪替是一次權限轉移（S35-SEC-018）：一份輪替內容，由現行 Owner 簽署金鑰、新金鑰（持有證明）以及現行世代至少 k 把根治理金鑰（S35-SEC-017）共同簽署；只有現行 Owner 簽署金鑰，或它加上新金鑰，絕對不夠，所以偷到 Owner 金鑰的人不能把權限輪替到自己持有的金鑰。轉移要公告給 Owner、每位根治理金鑰保管人與復原聯絡人，只有在 72 小時【提議值】的公告期內沒有擱置時，才以原子提交進入新世代而生效（S35-SEC-019）。之後舊金鑰變為 ROTATED：它簽過且在終點前被記錄的東西在歷史上仍是 VALID，終點後才被記錄的簽章一律不計。「被記錄」指資料庫、只增不改的安全稽核紀錄，以及（權限事件）外部檢查點日誌接受該簽署紀錄的時間，絕不是簽署者自稱的時間。Owner 簽署金鑰至少每 24 個月【提議值】輪替一次，保存它的裝置更換時也要輪替。輪替不產生 Owner 決定，也不重簽任何東西。輪替上的每個根治理簽章都附上該保管人經登記管道、以頻外方式對 Owner 身分與新金鑰完整 SHA-256 指紋的驗證（S35-SEC-026、S35-SEC-027 的程序 R1）；現行金鑰的簽章只有在該金鑰為 ACTIVE、未被暫停、未被通報遺失或外洩時才算延續證據。
+  acceptance_zh_tw: 測試部署：輪替提交後，以新金鑰簽的決定能驗證；以舊金鑰簽、在輪替後送出的決定被拒；輪替前記錄的每個決定在完整重播中仍是 VALID；缺現行金鑰、新金鑰或第 k 個根治理簽章的輪替內容被拒，特別是只有現行與新 Owner 金鑰簽的輪替（情境 AS-02）；簽章齊全的輪替在公告期結束前不生效，期間有擱置時舊金鑰維持 ACTIVE；輪替後所有舊決定的摘要不變；超過 24 個月的 Owner 簽署金鑰在治理金鑰畫面顯示警示，並產生安全稽核事件。根治理簽章缺身分驗證，或驗證只比對 8 字元短碼的輪替被拒（情境 AS-17）；SUSPENDED 或已被通報之金鑰的延續簽章不被當作身分證據（AS-26）。
   planned_tests:
   - T-S35-SEC-010
   tests: []
@@ -4059,13 +4460,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1 (a recovery credential revokes the Owner key and replaces it); CA §5)
+  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1 (a recovery credential revokes the Owner key and replaces it); CA §5); revised in candidate.9 (LIB-C8 H-1; CA 2026-12-15 LIB item 1)
   l_stage: L4
-  text: 'Any single holder of the Owner signing key, of a governance key or of a suspension credential can sign an emergency suspension at any time; it takes effect locally the moment it is recorded and is appended to the external checkpoint log as soon as the log is reachable (S35-SEC-020). From then on the Owner signing key signs nothing that counts except an Owner stop (S35-SEC-006), an envelope revocation and a hold, which only narrow authority and stay available; open Owner gates wait, every pending authority transition is held, and no envelope, quarantine decision or enrolment is created. A loss is declared by a loss statement; a loss in which theft cannot be excluded is declared as a compromise, by a compromise statement that names the earliest time of suspected exposure (or, if none can be named, the key''s activation). Signed by the Owner signing key itself, either statement makes that key REVOKED at once. Signed by anyone else, it suspends the key and opens an investigation, and the key becomes REVOKED only through an authority transition signed by at least k governance keys; no single credential can revoke the Owner key. A suspension is lifted, and a replacement key takes effect, only through an authority transition signed by at least k governance keys with the new key''s proof of possession, after the notice period of 72 hours [PROPOSED VALUE] passes without a hold (S35-SEC-018, S35-SEC-019); a suspension credential, a single governance key or the Owner key with fewer than k governance keys can neither lift a suspension nor install a key. Before OD-43 is decided there is no governance authority: a lost or compromised key leaves the deployment suspended until controlled reconstruction (S35-SEC-014).'
+  text: 'Any single holder of the Owner signing key, of a governance key or of a suspension credential can sign an emergency suspension at any time, within the bounds of S35-SEC-028; it takes effect locally the moment it is recorded and is appended to the external checkpoint log as soon as the log is reachable (S35-SEC-020). From then on the Owner signing key signs nothing that counts except an Owner stop (S35-SEC-006), an envelope revocation and a hold, which only narrow authority and stay available; open Owner gates wait, every pending authority transition that relies on the Owner signing key''s continuity signature is held (a replacement, revocation or succession of that key is not held by the suspension), and no envelope, quarantine decision or enrolment is created. A loss is declared by a loss statement; a loss in which theft cannot be excluded is declared as a compromise, by a compromise statement that names the earliest time of suspected exposure (or, if none can be named, the key''s activation). Signed by the Owner signing key itself, either statement makes that key REVOKED at once. Signed by anyone else, it suspends the key for at most the bounded period of S35-SEC-028 and opens an investigation, and the key becomes REVOKED only through an authority transition signed by at least k governance keys; no single credential can revoke the Owner key. A suspension that the Owner signing key placed on itself is lifted, and a replacement key takes effect, only through an authority transition signed by at least k governance keys with the new key''s proof of possession and their identity verifications (S35-SEC-026, S35-SEC-027), after the notice period of 72 hours [PROPOSED VALUE] passes without an unresolved hold (S35-SEC-018, S35-SEC-019); a suspension signed by anyone else ends at its maximum duration, or earlier when at least k governance keys lift it at once, and its investigation then keeps consequential operations under dual control until the threshold closes it (S35-SEC-028). A suspension credential, a single governance key or the Owner key with fewer than k governance keys can neither lift, extend nor renew a suspension nor install a key; the end of a bounded suspension at its maximum is not a lifting by anyone. Before OD-43 is decided there is no governance authority: a lost or compromised key leaves the deployment suspended until controlled reconstruction (S35-SEC-014).'
   acceptance_kind: deterministic
-  acceptance: 'Fixture tests: after a suspension signed by the Owner key, by one governance key or by one suspension credential, an Owner gate, an envelope and a quarantine decision signed by the Owner key are refused, while an Owner stop and an envelope revocation still take effect; a loss or compromise statement signed by the Owner key revokes it at once; one signed by a single suspension credential or a single governance key leaves the key SUSPENDED, not REVOKED, and a replacement signed by that credential alone is refused (scenario AS-03); a replacement with k - 1 governance signatures is refused, and one with k signatures is not effective before 72 hours and is effective afterwards when no hold was recorded (AS-05); a hold recorded in the notice period by the suspended Owner key or by any other single holder keeps the replacement pending and is reported; with OD-43 undecided every lifting or replacement transition is refused and the deployment stays suspended.'
-  text_zh_tw: Owner 簽署金鑰、任一根治理金鑰或任一暫停憑證的單一持有者，隨時都可簽緊急暫停；暫停在被記錄的當下於本地生效，並在外部檢查點日誌可連上時立即附加（S35-SEC-020）。此後 Owner 簽署金鑰簽的東西只有 Owner 停止（S35-SEC-006）、研究授權範圍撤銷與擱置仍算數，這些只會縮小權限並一直可用；未決的 Owner 關卡等待，所有待生效的權限轉移都被擱置，不建立任何研究授權範圍、隔離決定或登錄。遺失以遺失聲明宣告；不能排除被竊的遺失以外洩聲明宣告，並寫明最早可能暴露的時間（無法寫明時為該金鑰啟用時間）。由 Owner 簽署金鑰自己簽時，兩種聲明都立即使該金鑰 REVOKED。由其他任何人簽時，只會暫停該金鑰並開啟調查；該金鑰只有經至少 k 把根治理金鑰簽署的權限轉移才會 REVOKED；沒有任何單一憑證能撤銷 Owner 金鑰。解除暫停與讓替換金鑰生效，只能經至少 k 把根治理金鑰簽署、附新金鑰持有證明的權限轉移，且 72 小時【提議值】公告期內沒有擱置（S35-SEC-018、S35-SEC-019）；暫停憑證、單一根治理金鑰，或 Owner 金鑰加上少於 k 把根治理金鑰，都不能解除暫停或裝入金鑰。OD-43 決定前沒有根治理權限：遺失或外洩的金鑰使部署保持暫停，直到受控重建（S35-SEC-014）。
-  acceptance_zh_tw: 測試部署：由 Owner 金鑰、單一根治理金鑰或單一暫停憑證簽的暫停之後，以 Owner 金鑰簽的 Owner 關卡、研究授權範圍與隔離決定被拒，Owner 停止與研究授權範圍撤銷仍生效；Owner 金鑰自己簽的遺失或外洩聲明立即撤銷該金鑰；由單一暫停憑證或單一根治理金鑰簽的則讓金鑰成為 SUSPENDED 而非 REVOKED，且只由該憑證簽的替換被拒（情境 AS-03）；只有 k − 1 個根治理簽章的替換被拒，有 k 個簽章的替換在 72 小時前不生效、期間沒有擱置則之後生效（AS-05）；公告期內由被暫停的 Owner 金鑰或其他任一單一持有者記錄的擱置使替換保持待定並被通報；OD-43 未決時所有解除或替換轉移都被拒，部署保持暫停。
+  acceptance: 'Fixture tests: after a suspension signed by the Owner key, by one governance key or by one suspension credential, an Owner gate, an envelope and a quarantine decision signed by the Owner key are refused, while an Owner stop and an envelope revocation still take effect; a loss or compromise statement signed by the Owner key revokes it at once; one signed by a single suspension credential or a single governance key leaves the key SUSPENDED, not REVOKED, and a replacement signed by that credential alone is refused (scenario AS-03); a replacement with k - 1 governance signatures is refused, and one with k signatures is not effective before 72 hours and is effective afterwards when no hold was recorded (AS-05); a hold recorded in the notice period by the suspended Owner key or by any other single holder keeps the replacement pending until a threshold resolution and is reported, and a second hold by the same credential on the same replacement is refused (AS-18, AS-25); with OD-43 undecided every lifting or replacement transition is refused and the deployment stays suspended. A suspension by one suspension credential ends after 72 hours, cannot be extended or repeated by that credential within 30 days, and leaves consequential operations under dual control until k governance keys close the investigation (AS-16, PC-06); k governance keys lift it at once (PC-08).'
+  text_zh_tw: Owner 簽署金鑰、任一根治理金鑰或任一暫停憑證的單一持有者，隨時都可在 S35-SEC-028 的界限內簽緊急暫停；暫停在被記錄的當下於本地生效，並在外部檢查點日誌可連上時立即附加（S35-SEC-020）。此後 Owner 簽署金鑰簽的東西只有 Owner 停止（S35-SEC-006）、研究授權範圍撤銷與擱置仍算數，這些只會縮小權限並一直可用；未決的 Owner 關卡等待，依賴該 Owner 簽署金鑰延續簽章的待生效權限轉移被擱置（替換、撤銷或繼任該金鑰的轉移不因暫停而擱置），不建立任何研究授權範圍、隔離決定或登錄。遺失以遺失聲明宣告；不能排除被竊的遺失以外洩聲明宣告，並寫明最早可能暴露的時間（無法寫明時為該金鑰啟用時間）。由 Owner 簽署金鑰自己簽時，兩種聲明都立即使該金鑰 REVOKED。由其他任何人簽時，只會在 S35-SEC-028 的有限期間內暫停該金鑰並開啟調查；該金鑰只有經至少 k 把根治理金鑰簽署的權限轉移才會 REVOKED；沒有任何單一憑證能撤銷 Owner 金鑰。Owner 簽署金鑰對自己所做之暫停的解除，以及讓替換金鑰生效，只能經至少 k 把根治理金鑰簽署、附新金鑰持有證明與其身分驗證（S35-SEC-026、S35-SEC-027）的權限轉移，且 72 小時【提議值】公告期內沒有未解決的擱置（S35-SEC-018、S35-SEC-019）；由其他人簽的暫停在最長期限到時結束，或更早由至少 k 把根治理金鑰立即解除，之後其調查使重大操作維持雙重控制，直到門檻結案（S35-SEC-028）。暫停憑證、單一根治理金鑰，或 Owner 金鑰加上少於 k 把根治理金鑰，都不能解除、延長或續期暫停，也不能裝入金鑰；有限暫停到期結束不算任何人解除。OD-43 決定前沒有根治理權限：遺失或外洩的金鑰使部署保持暫停，直到受控重建（S35-SEC-014）。
+  acceptance_zh_tw: 測試部署：由 Owner 金鑰、單一根治理金鑰或單一暫停憑證簽的暫停之後，以 Owner 金鑰簽的 Owner 關卡、研究授權範圍與隔離決定被拒，Owner 停止與研究授權範圍撤銷仍生效；Owner 金鑰自己簽的遺失或外洩聲明立即撤銷該金鑰；由單一暫停憑證或單一根治理金鑰簽的則讓金鑰成為 SUSPENDED 而非 REVOKED，且只由該憑證簽的替換被拒（情境 AS-03）；只有 k − 1 個根治理簽章的替換被拒，有 k 個簽章的替換在 72 小時前不生效、期間沒有擱置則之後生效（AS-05）；公告期內由被暫停的 Owner 金鑰或其他任一單一持有者記錄的擱置使替換保持待定直到門檻決議並被通報，同一憑證對同一替換的第二次擱置被拒（AS-18、AS-25）；OD-43 未決時所有解除或替換轉移都被拒，部署保持暫停。單一暫停憑證的暫停在 72 小時後結束，該憑證 30 天內不能延長或重複，且重大操作維持雙重控制直到 k 把根治理金鑰結束調查（AS-16、PC-06）；k 把根治理金鑰可立即解除（PC-08）。
   planned_tests:
   - T-S35-SEC-011
   tests: []
@@ -4113,13 +4514,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1, F-10 (option A custodian contradiction); CA 2026-12-14 §5)
+  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1, F-10 (option A custodian contradiction); CA 2026-12-14 §5); revised in candidate.9 (LIB-C8 H-2; CA 2026-12-15 LIB item 2)
   l_stage: L4
-  text: A person becomes the Owner only through a succession transition (S35-SEC-018) that names the incoming person and their new Owner signing key, carries the incoming person's acceptance signed with that key (proof of possession), and is signed by at least k governance keys of the current epoch, together with the outgoing Owner signing key for a planned succession. When the outgoing Owner is unavailable (unplanned succession) the governance threshold signs it alone and its notice period is 7 days [PROPOSED VALUE] instead of 72 hours, announced to the outgoing Owner's registered contacts, and a hold by any single authorised holder keeps it pending. Neither a suspension credential, nor a single governance key, nor the outgoing or any other Owner key with fewer than k governance keys can appoint an Owner. The succession takes effect at its committed epoch; earlier decisions keep their status and are not re-signed; the outgoing key becomes ROTATED after a planned succession and REVOKED after an unplanned one, and a governance key the outgoing Owner held is replaced in the same or the next transition. The incoming Owner signs nothing before enrolling MFA (S35-BEN-009). A change of employment, an ADMIN account action, a configuration edit or a database row never makes anyone the Owner.
+  text: A person becomes the Owner only through a succession transition (S35-SEC-018) that names the incoming person and their new Owner signing key, carries the incoming person's acceptance signed with that key (proof of possession), and is signed by at least k governance keys of the current epoch, together with the outgoing Owner signing key for a planned succession. When the outgoing Owner is unavailable (unplanned succession) the governance threshold signs it alone and its notice period is 7 days [PROPOSED VALUE] instead of 72 hours, announced to the outgoing Owner's registered contacts, and a hold by any single authorised holder keeps it pending. Neither a suspension credential, nor a single governance key, nor the outgoing or any other Owner key with fewer than k governance keys can appoint an Owner. The succession takes effect at its committed epoch; earlier decisions keep their status and are not re-signed; the outgoing key becomes ROTATED after a planned succession and REVOKED after an unplanned one, and a governance key the outgoing Owner held is replaced in the same or the next transition. The incoming Owner signs nothing before enrolling MFA (S35-BEN-009). A change of employment, an ADMIN account action, a configuration edit or a database row never makes anyone the Owner. Each governance signature on a succession carries that custodian's out-of-band verification of the incoming person's identity and of the new key's full fingerprint (S35-SEC-026). Where the genesis record names an institutional appointing authority (OD-45), the succession also carries that authority's attestation of the appointment, which each signing custodian verifies through the authority's registered channel; an unplanned succession requires it, and without a named appointing authority an unplanned succession is not possible and only controlled reconstruction remains (S35-SEC-014, S35-SEC-027). A hold by the outgoing Owner key on a succession is a contest that only a resolution with a fresh attestation and fresh identity verifications made after the hold answers (S35-SEC-029).
   acceptance_kind: deterministic
-  acceptance: 'Fixture tests: a planned succession with all required signatures makes the incoming key, after the notice period, the only active Owner signing key and leaves every earlier decision VALID and byte-identical (scenario AS-12); a succession missing the incoming acceptance, with fewer than k governance signatures, or signed by an ADMIN account, the signature verifier, a reviewer or authorizer key, a suspension credential or a database writer, is refused; an unplanned succession is not effective before 7 days and a hold during that period keeps it pending; signatures of the outgoing key recorded after the succession do not count; the incoming Owner cannot sign before MFA enrolment.'
-  text_zh_tw: 一個人只有經繼任轉移（S35-SEC-018）才成為 Owner：轉移寫明繼任者與其新的 Owner 簽署金鑰，附繼任者以該金鑰簽的接受聲明（持有證明），並由現行世代至少 k 把根治理金鑰簽署；計畫繼任時另需卸任 Owner 的簽署金鑰。卸任 Owner 無法聯絡時（非計畫繼任）只由根治理門檻簽署，公告期改為 7 天【提議值】而非 72 小時，並公告給卸任 Owner 登記的聯絡人；任一有權的單一持有者擱置時即保持待定。暫停憑證、單一根治理金鑰，或卸任或任何其他 Owner 金鑰加上少於 k 把根治理金鑰，都不能指派 Owner。繼任在提交的世代生效；舊決定保持原狀態且不重簽；計畫繼任後卸任金鑰為 ROTATED，非計畫繼任後為 REVOKED；卸任 Owner 若持有根治理金鑰，在同一或下一次轉移中替換。繼任者在啟用 MFA（S35-BEN-009）前不能簽任何東西。換工作、ADMIN 帳號操作、設定修改或資料庫列都不會讓任何人成為 Owner。
-  acceptance_zh_tw: 測試部署：簽章齊全的計畫繼任在公告期後使繼任者的金鑰成為唯一現行 Owner 簽署金鑰，所有舊決定仍是 VALID 且逐位元組不變（情境 AS-12）；缺繼任者接受聲明、根治理簽章少於 k 個，或由 ADMIN 帳號、簽章驗證器、審查者或授權者金鑰、暫停憑證或資料庫寫入者簽的繼任被拒；非計畫繼任在 7 天前不生效，期間有擱置時保持待定；繼任後才記錄的卸任金鑰簽章不計；繼任者在啟用 MFA 前不能簽署。
+  acceptance: 'Fixture tests: a planned succession with all required signatures makes the incoming key, after the notice period, the only active Owner signing key and leaves every earlier decision VALID and byte-identical (scenario AS-12); a succession missing the incoming acceptance, with fewer than k governance signatures, or signed by an ADMIN account, the signature verifier, a reviewer or authorizer key, a suspension credential or a database writer, is refused; an unplanned succession is not effective before 7 days and a hold during that period keeps it pending; signatures of the outgoing key recorded after the succession do not count; the incoming Owner cannot sign before MFA enrolment. An unplanned succession without a verified attestation of the named appointing authority, or whose identity verification used a contact named in the payload, is refused (scenarios AS-22, AS-27); a planned succession with every verification commits (PC-10).'
+  text_zh_tw: 一個人只有經繼任轉移（S35-SEC-018）才成為 Owner：轉移寫明繼任者與其新的 Owner 簽署金鑰，附繼任者以該金鑰簽的接受聲明（持有證明），並由現行世代至少 k 把根治理金鑰簽署；計畫繼任時另需卸任 Owner 的簽署金鑰。卸任 Owner 無法聯絡時（非計畫繼任）只由根治理門檻簽署，公告期改為 7 天【提議值】而非 72 小時，並公告給卸任 Owner 登記的聯絡人；任一有權的單一持有者擱置時即保持待定。暫停憑證、單一根治理金鑰，或卸任或任何其他 Owner 金鑰加上少於 k 把根治理金鑰，都不能指派 Owner。繼任在提交的世代生效；舊決定保持原狀態且不重簽；計畫繼任後卸任金鑰為 ROTATED，非計畫繼任後為 REVOKED；卸任 Owner 若持有根治理金鑰，在同一或下一次轉移中替換。繼任者在啟用 MFA（S35-BEN-009）前不能簽任何東西。換工作、ADMIN 帳號操作、設定修改或資料庫列都不會讓任何人成為 Owner。繼任上的每個根治理簽章都附上該保管人對繼任者身分與新金鑰完整指紋的頻外驗證（S35-SEC-026）。起始紀錄指定機構任命單位（OD-45）時，繼任另需帶有該單位對任命的證明，每位簽署的保管人經該單位的登記管道核實；非計畫繼任必須具備，未指定任命單位時不可能進行非計畫繼任，只剩受控重建（S35-SEC-014、S35-SEC-027）。卸任 Owner 金鑰對繼任的擱置是一項爭議，只能由附有擱置之後新的任命證明與新的身分驗證的決議回應（S35-SEC-029）。
+  acceptance_zh_tw: 測試部署：簽章齊全的計畫繼任在公告期後使繼任者的金鑰成為唯一現行 Owner 簽署金鑰，所有舊決定仍是 VALID 且逐位元組不變（情境 AS-12）；缺繼任者接受聲明、根治理簽章少於 k 個，或由 ADMIN 帳號、簽章驗證器、審查者或授權者金鑰、暫停憑證或資料庫寫入者簽的繼任被拒；非計畫繼任在 7 天前不生效，期間有擱置時保持待定；繼任後才記錄的卸任金鑰簽章不計；繼任者在啟用 MFA 前不能簽署。缺少已核實之任命單位證明的非計畫繼任，或身分驗證使用簽署內容中所寫聯絡方式的繼任，被拒（情境 AS-22、AS-27）；各項驗證齊全的計畫繼任會提交（PC-10）。
   planned_tests:
   - T-S35-SEC-013
   tests: []
@@ -4140,13 +4541,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-2 (controlled reconstruction unverifiable); CA 2026-12-14 §5)
+  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-2 (controlled reconstruction unverifiable); CA 2026-12-14 §5); revised in candidate.9 (LIB-C8 H-1, H-2; CA 2026-12-15 LIB items 1 and 2)
   l_stage: L4
-  text: 'Recovery fails when fewer than k governance keys of the current epoch can sign (loss of the governance threshold), when every attempt is held and the threshold cannot resolve the hold, and in every case before OD-43 is decided. If the Owner signing key is still ACTIVE, routine operation continues and only authority transitions are impossible; when it is also lost or suspended, the deployment stays suspended and is rebuilt only by controlled reconstruction. Reconstruction never continues the old trust root: it creates a new trust root by a new initial ceremony (S35-SEC-009) whose genesis record names the old genesis fingerprint and the old last checkpoint as `reconstructed_from`; the reconstruction record is signed by the new ceremony''s keys and by the principal the deploying organisation designated at the old ceremony (OD-41), and, where any old Owner or governance key still works, attested by it; it is announced to the old Owner, every old custodian and every recovery contact and takes effect only after a notice period of 7 days [PROPOSED VALUE] in which a hold signed by any old Owner, governance or suspension credential stops it. At start-up the deployment compares the genesis fingerprint of its trust root with the first entries of the external checkpoint log and of the security audit record and refuses to start on any difference that such a reconstruction record does not explain; every screen of a reconstructed deployment shows that it was reconstructed, from which old genesis and when. The old deployment''s data and signed records are carried over read-only as historical evidence with their statuses frozen; every record signed by a lost key after the last point that can still be verified is SUSPECT; nothing from the old deployment is re-signed by a new key, no old authority is inherited, and work resumes only through new decisions under the new root. Reconstruction never edits an old record and never presents the new Owner as the signer of an old decision.'
+  text: 'Recovery fails when fewer than k governance keys of the current epoch can sign (loss of the governance threshold), when every attempt is held and the threshold cannot resolve the hold, and in every case before OD-43 is decided. If the Owner signing key is still ACTIVE, routine operation continues and only authority transitions are impossible; when it is also lost or suspended, the deployment stays suspended and is rebuilt only by controlled reconstruction. Reconstruction never continues the old trust root: it creates a new trust root by a new initial ceremony (S35-SEC-009) whose genesis record names the old genesis fingerprint and the old last checkpoint as `reconstructed_from`; the reconstruction record is signed by the new ceremony''s keys and by the principal the deploying organisation designated at the old ceremony (OD-41; the institutional appointing authority of OD-45 where one is named), whose identity each new custodian verifies through its registered channel (S35-SEC-026), and, where any old Owner or governance key still works, attested by it; it is announced to the old Owner, every old custodian and every recovery contact and takes effect only after a notice period of 7 days [PROPOSED VALUE] in which a hold signed by any old Owner, governance or suspension credential that is not reported lost or compromised, suspended or revoked stops it until the designated principal resolves the hold with fresh identity verifications; each such credential may hold one reconstruction once (S35-SEC-029). At start-up the deployment compares the genesis fingerprint of its trust root with the first entries of the external checkpoint log and of the security audit record and refuses to start on any difference that such a reconstruction record does not explain; every screen of a reconstructed deployment shows that it was reconstructed, from which old genesis and when. The old deployment''s data and signed records are carried over read-only as historical evidence with their statuses frozen; every record signed by a lost key after the last point that can still be verified is SUSPECT; nothing from the old deployment is re-signed by a new key, no old authority is inherited, and work resumes only through new decisions under the new root. Reconstruction never edits an old record and never presents the new Owner as the signer of an old decision.'
   acceptance_kind: deterministic
-  acceptance: 'Fixture tests: with OD-43 undecided, a lost key leaves the deployment suspended and every authority transition is refused; with fewer than k governance keys left and the Owner key still ACTIVE, routine Owner gates still work while every transition is refused (scenario AS-07); a contested recovery whose hold the threshold cannot resolve leaves it suspended; a controlled reconstruction produces a new genesis fingerprint with `reconstructed_from` naming the old one, is not effective before 7 days, is stopped by a hold from any old credential, imports the old records read-only with a digest list equal before and after the import, marks the records after the last verifiable point SUSPECT and refuses any write to an imported record; a trust root whose genesis differs from the checkpoint log or the audit record without a reconstruction record stops start-up; every page of a reconstructed fixture shows the reconstruction banner; new decisions verify only under the new root; no imported record names the new Owner as its signer.'
-  text_zh_tw: 現行世代能簽署的根治理金鑰少於 k 把（失去根治理門檻）、每次嘗試都被擱置且門檻無法解決擱置，以及 OD-43 決定前的所有情況，都是復原失敗。Owner 簽署金鑰仍是 ACTIVE 時，例行運作照常，只是不能做權限轉移；它也遺失或被暫停時，部署保持暫停，只能經受控重建。重建絕不延續舊信任根：以新的初始儀式（S35-SEC-009）建立新信任根，其起始紀錄以 `reconstructed_from` 寫明舊起始指紋與舊的最後檢查點；重建紀錄由新儀式的金鑰與部署組織在舊儀式時指定的主體（OD-41）簽署，任何仍可用的舊 Owner 或根治理金鑰則加以見證；重建要公告給舊 Owner、每位舊保管人與每位復原聯絡人，只有在 7 天【提議值】公告期內沒有任何舊 Owner、根治理或暫停憑證簽的擱置時才生效。啟動時部署比對信任根的起始指紋與外部檢查點日誌及安全稽核紀錄的第一筆，有任何不是此類重建紀錄能說明的差異就拒絕啟動；重建後的部署每個畫面都標示它經過重建、源自哪個舊起始、何時重建。舊部署的資料與簽署紀錄以唯讀歷史證據帶入，狀態凍結；遺失金鑰在最後可驗證點之後簽的紀錄都是 SUSPECT；舊部署的任何東西都不由新金鑰重簽，不繼承任何舊權限，工作只透過新信任根下的新決定恢復。重建絕不修改舊紀錄，也絕不把新 Owner 呈現為舊決定的簽署者。
-  acceptance_zh_tw: 測試部署：OD-43 未決時遺失金鑰使部署保持暫停，所有權限轉移被拒；根治理金鑰剩不到 k 把而 Owner 金鑰仍 ACTIVE 時，例行 Owner 關卡仍可用，所有轉移被拒（情境 AS-07）；門檻無法解決擱置的爭議復原使部署保持暫停；受控重建產生新起始指紋，以 `reconstructed_from` 指向舊指紋，7 天前不生效，任何舊憑證的擱置都會使其停止，以唯讀方式匯入舊紀錄且匯入前後摘要清單相同，最後可驗證點之後的紀錄標為 SUSPECT，寫入匯入紀錄一律被拒；起始指紋與檢查點日誌或稽核紀錄不同且沒有重建紀錄的信任根使啟動停止；重建後的測試部署每頁都顯示重建橫幅；新決定只在新信任根下能驗證；沒有任何匯入紀錄以新 Owner 為簽署者。
+  acceptance: 'Fixture tests: with OD-43 undecided, a lost key leaves the deployment suspended and every authority transition is refused; with fewer than k governance keys left and the Owner key still ACTIVE, routine Owner gates still work while every transition is refused (scenario AS-07); a contested recovery whose hold the threshold cannot resolve leaves it suspended; a controlled reconstruction produces a new genesis fingerprint with `reconstructed_from` naming the old one, is not effective before 7 days, is stopped by a hold from any old credential that is not reported, suspended or revoked, refuses a second hold by the same credential, imports the old records read-only with a digest list equal before and after the import, marks the records after the last verifiable point SUSPECT and refuses any write to an imported record; a trust root whose genesis differs from the checkpoint log or the audit record without a reconstruction record stops start-up; every page of a reconstructed fixture shows the reconstruction banner; new decisions verify only under the new root; no imported record names the new Owner as its signer.'
+  text_zh_tw: 現行世代能簽署的根治理金鑰少於 k 把（失去根治理門檻）、每次嘗試都被擱置且門檻無法解決擱置，以及 OD-43 決定前的所有情況，都是復原失敗。Owner 簽署金鑰仍是 ACTIVE 時，例行運作照常，只是不能做權限轉移；它也遺失或被暫停時，部署保持暫停，只能經受控重建。重建絕不延續舊信任根：以新的初始儀式（S35-SEC-009）建立新信任根，其起始紀錄以 `reconstructed_from` 寫明舊起始指紋與舊的最後檢查點；重建紀錄由新儀式的金鑰與部署組織在舊儀式時指定的主體（OD-41；有指定時即 OD-45 的機構任命單位）簽署，每位新保管人經其登記管道驗證該主體身分（S35-SEC-026），任何仍可用的舊 Owner 或根治理金鑰則加以見證；重建要公告給舊 Owner、每位舊保管人與每位復原聯絡人，只有在 7 天【提議值】公告期內沒有未解決的擱置時才生效：任何未被通報遺失或外洩、未被暫停或撤銷的舊 Owner、根治理或暫停憑證簽的擱置會使其停止，直到指定主體以新的身分驗證解決該擱置；每個這類憑證對一次重建只能擱置一次（S35-SEC-029）。啟動時部署比對信任根的起始指紋與外部檢查點日誌及安全稽核紀錄的第一筆，有任何不是此類重建紀錄能說明的差異就拒絕啟動；重建後的部署每個畫面都標示它經過重建、源自哪個舊起始、何時重建。舊部署的資料與簽署紀錄以唯讀歷史證據帶入，狀態凍結；遺失金鑰在最後可驗證點之後簽的紀錄都是 SUSPECT；舊部署的任何東西都不由新金鑰重簽，不繼承任何舊權限，工作只透過新信任根下的新決定恢復。重建絕不修改舊紀錄，也絕不把新 Owner 呈現為舊決定的簽署者。
+  acceptance_zh_tw: 測試部署：OD-43 未決時遺失金鑰使部署保持暫停，所有權限轉移被拒；根治理金鑰剩不到 k 把而 Owner 金鑰仍 ACTIVE 時，例行 Owner 關卡仍可用，所有轉移被拒（情境 AS-07）；門檻無法解決擱置的爭議復原使部署保持暫停；受控重建產生新起始指紋，以 `reconstructed_from` 指向舊指紋，7 天前不生效，任何未被通報、暫停或撤銷的舊憑證的擱置都會使其停止，同一憑證的第二次擱置被拒，以唯讀方式匯入舊紀錄且匯入前後摘要清單相同，最後可驗證點之後的紀錄標為 SUSPECT，寫入匯入紀錄一律被拒；起始指紋與檢查點日誌或稽核紀錄不同且沒有重建紀錄的信任根使啟動停止；重建後的測試部署每頁都顯示重建橫幅；新決定只在新信任根下能驗證；沒有任何匯入紀錄以新 Owner 為簽署者。
   planned_tests:
   - T-S35-SEC-014
   tests: []
@@ -4167,13 +4568,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1, F-2; CA 2026-12-14 §5 (self-authorised replacement root))
+  decision_source: proposed by this candidate (answering the Chief Auditor consolidated review of 2026-12-13); revised in candidate.8 (LIB-FINAL F-1, F-2; CA 2026-12-14 §5 (self-authorised replacement root)); revised in candidate.9 (LIB-C8 L-3, H-2)
   l_stage: L4
-  text: 'No implementation agent, ADMIN, MEMBER, signature verifier, reviewer, authorizer, service identity, database operator, superuser, single governance custodian or holder of a suspension credential can appoint an Owner, add an Owner, governance or suspension key, lift a suspension or bypass an Owner gate: these take effect only through authority transitions that chain to the genesis record through the external checkpoint log and carry the threshold of the epoch they replace (S35-SEC-018 to S35-SEC-020), and a configuration, trust-file or database change that does not chain, including a replacement trust root that authorises itself, is refused at start-up and reported. Every lifecycle statement and every refusal is a security audit event (S35-BEN-014) and is announced to the Owner and the recovery contacts. The lifecycle does not change the G0 trust boundaries: the pinned review authorities, the automated signature verifier (003h) and its verdicts, the enrolled measurement keys and the reviewer enrolments keep their own rotation and revocation rules; where an Owner-signed record created one of their enrolments or pins inside a SUSPECT window, that enrolment is SUSPECT too, and the verifier''s audit reports the records it judged under it for re-judgement. Causal confirmation (S35-CWG-002) never counts an Owner signature as evidence, so a SUSPECT Owner record blocks only actions that need Owner authorisation and never changes the state of a claim by itself.'
+  text: 'No implementation agent, ADMIN, MEMBER, signature verifier, reviewer, authorizer, service identity, database operator, superuser, single governance custodian or holder of a suspension credential can appoint an Owner, add an Owner, governance or suspension key, lift a suspension, substitute a key or a contact in a pending transition or bypass an Owner gate: these take effect only through authority transitions that chain to the genesis record through the external checkpoint log and carry the threshold of the epoch they replace (S35-SEC-018 to S35-SEC-020), and a configuration, trust-file or database change that does not chain, including a replacement trust root that authorises itself, is refused at start-up and reported. Every lifecycle statement and every refusal is a security audit event (S35-BEN-014) and is announced to the Owner and the recovery contacts. The lifecycle does not change the G0 rules: the pinned review authorities, the automated signature verifier (003h) and its verdicts, the enrolled measurement keys and the reviewer enrolments keep their own rotation and revocation rules, and the lifecycle adds at L4 only the tightenings listed in the compatibility table (the next clause, and the enrolment notice of S35-SEC-031): where an Owner-signed record created one of their enrolments or pins inside a SUSPECT window, that enrolment is SUSPECT too, and the verifier''s audit reports the records it judged under it for re-judgement. Causal confirmation (S35-CWG-002) never counts an Owner signature as evidence, so a SUSPECT Owner record blocks only actions that need Owner authorisation and never changes the state of a claim by itself.'
   acceptance_kind: deterministic
-  acceptance: 'Adversarial fixture tests: an implementation agent with repository write access, an ADMIN, the verifier role, a reviewer key, the services'' role, a database superuser, one governance custodian and one suspension-credential holder each try to insert an Owner or governance key, edit the Owner trust file without a chaining signature, substitute a self-signed replacement trust root, lift a suspension and resolve an Owner gate (scenarios AS-08, AS-09); every attempt is refused, or, for rows the superuser writes directly, ignored by every reader and reported by the audit; each attempt produces a security audit event; an enrolment created by an Owner-signed record inside a SUSPECT window is reported by the verifier audit and stops counting until ratified; no CONFIRMED claim changes state because an Owner record became SUSPECT.'
-  text_zh_tw: 實作代理、ADMIN、MEMBER、簽章驗證器、審查者、授權者、服務身分、資料庫操作者、超級使用者、單一根治理金鑰保管人或暫停憑證持有者，都不能指派 Owner、新增 Owner、根治理或暫停金鑰、解除暫停或繞過 Owner 關卡：這些只能經由透過外部檢查點日誌鏈到起始紀錄、且帶有被取代世代門檻的權限轉移生效（S35-SEC-018～S35-SEC-020）；沒有鏈結的設定、信任檔或資料庫變更，包括自我授權的替換信任根，啟動時被拒並通報。每個生命週期聲明與每次拒絕都是安全稽核事件（S35-BEN-014），並公告給 Owner 與復原聯絡人。生命週期不改變 G0 信任邊界：釘選的審查權限、自動簽章驗證器（003h）與其判定、已登錄的量測金鑰與審查者登錄，各自保有原本的輪替與撤銷規則；Owner 簽署紀錄若在 SUSPECT 期間建立了它們的登錄或釘選，該登錄也是 SUSPECT，驗證器稽核要列出在其下判定的紀錄以便重新判定。因果確認（S35-CWG-002）從不把 Owner 簽章當證據，所以 SUSPECT 的 Owner 紀錄只擋需要 Owner 授權的動作，本身絕不改變主張的狀態。
-  acceptance_zh_tw: 對抗性測試部署：有 repo 寫入權的實作代理、ADMIN、驗證器角色、審查者金鑰、服務角色、資料庫超級使用者、一位根治理金鑰保管人與一位暫停憑證持有者，各自嘗試插入 Owner 或根治理金鑰、在沒有鏈結簽章下修改 Owner 信任檔、換上自簽的替換信任根、解除暫停及處理 Owner 關卡（情境 AS-08、AS-09）；每次嘗試都被拒，或（超級使用者直寫的列）被所有讀取者忽略並由稽核通報；每次嘗試都產生安全稽核事件；SUSPECT 期間由 Owner 簽署紀錄建立的登錄由驗證器稽核通報，在追認前不再計入；沒有任何 CONFIRMED 主張因Owner 紀錄變成 SUSPECT 而改變狀態。
+  acceptance: 'Adversarial fixture tests: an implementation agent with repository write access, an ADMIN, the verifier role, a reviewer key, the services'' role, a database superuser, one governance custodian and one suspension-credential holder each try to insert an Owner or governance key, edit the Owner trust file without a chaining signature, substitute a self-signed replacement trust root, lift a suspension and resolve an Owner gate (scenarios AS-08, AS-09); every attempt is refused, or, for rows the superuser writes directly, ignored by every reader and reported by the audit; each attempt produces a security audit event; an enrolment created by an Owner-signed record inside a SUSPECT window is reported by the verifier audit and stops counting until ratified; no CONFIRMED claim changes state because an Owner record became SUSPECT. A deployment administrator who replaces the new key or the contact in a pending payload fails every custodian''s read-back and no transition commits (scenarios AS-17, AS-22).'
+  text_zh_tw: 實作代理、ADMIN、MEMBER、簽章驗證器、審查者、授權者、服務身分、資料庫操作者、超級使用者、單一根治理金鑰保管人或暫停憑證持有者，都不能指派 Owner、新增 Owner、根治理或暫停金鑰、解除暫停、在待生效轉移中替換金鑰或聯絡方式，或繞過 Owner 關卡：這些只能經由透過外部檢查點日誌鏈到起始紀錄、且帶有被取代世代門檻的權限轉移生效（S35-SEC-018～S35-SEC-020）；沒有鏈結的設定、信任檔或資料庫變更，包括自我授權的替換信任根，啟動時被拒並通報。每個生命週期聲明與每次拒絕都是安全稽核事件（S35-BEN-014），並公告給 Owner 與復原聯絡人。生命週期不改變 G0 規則：釘選的審查權限、自動簽章驗證器（003h）與其判定、已登錄的量測金鑰與審查者登錄，各自保有原本的輪替與撤銷規則，生命週期只在 L4 加上相容性表列出的收緊（下一句，以及 S35-SEC-031 的登錄公告期）：Owner 簽署紀錄若在 SUSPECT 期間建立了它們的登錄或釘選，該登錄也是 SUSPECT，驗證器稽核要列出在其下判定的紀錄以便重新判定。因果確認（S35-CWG-002）從不把 Owner 簽章當證據，所以 SUSPECT 的 Owner 紀錄只擋需要 Owner 授權的動作，本身絕不改變主張的狀態。
+  acceptance_zh_tw: 對抗性測試部署：有 repo 寫入權的實作代理、ADMIN、驗證器角色、審查者金鑰、服務角色、資料庫超級使用者、一位根治理金鑰保管人與一位暫停憑證持有者，各自嘗試插入 Owner 或根治理金鑰、在沒有鏈結簽章下修改 Owner 信任檔、換上自簽的替換信任根、解除暫停及處理 Owner 關卡（情境 AS-08、AS-09）；每次嘗試都被拒，或（超級使用者直寫的列）被所有讀取者忽略並由稽核通報；每次嘗試都產生安全稽核事件；SUSPECT 期間由 Owner 簽署紀錄建立的登錄由驗證器稽核通報，在追認前不再計入；沒有任何 CONFIRMED 主張因Owner 紀錄變成 SUSPECT 而改變狀態。在待生效內容中替換新金鑰或聯絡方式的部署管理者，無法通過任何保管人的回讀，沒有轉移會提交（情境 AS-17、AS-22）。
   planned_tests:
   - T-S35-SEC-015
   tests: []
@@ -4194,13 +4595,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7)
+  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7); revised in candidate.9 (LIB-C8 H-1, H-2, M-2; CA 2026-12-15 LIB items 1 and 2)
   l_stage: L4
-  text: 'Authority over a deployment is split into three disjoint classes, and no credential belongs to more than one: (1) routine Owner signing authority, the one ACTIVE Owner signing key, which signs Owner gates, envelopes, quarantine decisions, enrolments, stops, revocations, holds, emergency suspensions and its own loss or compromise statement; (2) governance (root) authority, a threshold of k of n governance keys (S35-SEC-017), which alone authorises authority transitions; (3) recovery authority, the suspension credentials of OD-41, which sign only emergency suspensions, holds of pending transitions and compromise reports. Authority transitions are: Owner key rotation or replacement, Owner succession, enrolment, replacement or removal of a governance key or suspension credential, a change of the recovery or suspension policy or of the notice periods, a change of the threshold (in particular any reduction), any other change of the trust root, and the lifting of a suspension; a REVOKED key or credential is never reinstated by anyone. The routine Owner signing key alone never authorises an authority transition; no single credential of any class authorises one; and the routine Owner signing key together with any k - 1 governance keys and every suspension credential cannot reach the threshold, so in the reference configuration the Owner key plus one governance key cannot take over governance. Narrowing actions (stop, revocation, suspension, hold) never widen authority and are accepted from any single authorised holder.'
+  text: 'Authority over a deployment is split into three disjoint classes, and no credential belongs to more than one: (1) routine Owner signing authority, the one ACTIVE Owner signing key, which signs Owner gates, envelopes, quarantine decisions, the purpose-key enrolments of S35-SEC-031, stops, revocations, holds, emergency suspensions and its own loss or compromise statement; (2) governance (root) authority, a threshold of k of n governance keys (S35-SEC-017), which alone authorises authority transitions; (3) recovery authority, the suspension credentials of OD-41, which sign only emergency suspensions, holds of pending transitions and compromise reports. Authority transitions are: Owner key rotation or replacement, Owner succession, enrolment, replacement or removal of a governance key or suspension credential, a change of an identity record or a registered out-of-band channel (S35-SEC-026), a change of the recovery or suspension policy or of the notice periods, a change of the threshold (in particular any reduction), any other change of the trust root, and the lifting of a suspension that the Owner signing key placed on itself; a REVOKED key or credential is never reinstated by anyone. The routine Owner signing key alone never authorises an authority transition; no single credential of any class authorises one; and the routine Owner signing key together with any k - 1 governance keys and every suspension credential cannot reach the threshold, so in the reference configuration the Owner key plus one governance key cannot take over governance. Narrowing actions (stop, revocation, suspension, hold) never widen authority and are accepted from any single authorised holder within the bounds of S35-SEC-028 and S35-SEC-029: a suspension by a holder other than the Owner key lasts at most its maximum duration, each credential may record one such suspension or report per 30 days and one hold per transition, and k governance keys may suspend any credential or lift a bounded suspension at once without notice. No class establishes who a person is: possession of a key is never evidence of identity, continuity, governance authorisation or succession (S35-SEC-025).'
   acceptance_kind: deterministic
-  acceptance: 'Model test over the authority state-transition matrix of Appendix E §1.3 on a fixture with one Owner key, three governance keys (k = 2) and one suspension credential: for every subset of these five credentials and every authority transition type, the transition is accepted only when the subset contains at least k distinct governance keys of the current epoch (plus the current Owner key and the new key''s proof of possession where §1.3 requires them); every subset with at most one governance key, including the Owner key with one governance key and the suspension credential (scenario AS-04), is refused; a request to reinstate a REVOKED key is refused for every subset; every narrowing action is accepted from each single holder that §1.3 allows and leaves no key with more authority than before.'
-  text_zh_tw: 部署的權限分成三種互不重疊的類別，任何憑證只屬於一類：(1) 例行 Owner 簽署權限，即唯一的現行 Owner 簽署金鑰，簽 Owner 關卡、研究授權範圍、隔離決定、登錄、停止、撤銷、擱置、緊急暫停，以及自己的遺失或外洩聲明；(2) 根治理權限，即 n 把中 k 把根治理金鑰的門檻（S35-SEC-017），只有它能授權權限轉移；(3) 復原權限，即 OD-41 的暫停憑證，只簽緊急暫停、待生效轉移的擱置與外洩通報。權限轉移包括：Owner 金鑰輪替或替換、Owner 繼任、根治理金鑰或暫停憑證的登錄、替換或移除、復原或暫停政策或公告期的變更、門檻變更（特別是任何降低）、信任根的其他任何變更，以及解除暫停；REVOKED 的金鑰或憑證任何人都不能恢復。例行 Owner 簽署金鑰單獨絕不能授權權限轉移；任何類別的單一憑證都不能授權；例行 Owner 簽署金鑰加上任意 k − 1 把根治理金鑰與所有暫停憑證也達不到門檻，所以在參考設定下 Owner 金鑰加一把根治理金鑰不能奪取治理權。縮小權限的動作（停止、撤銷、暫停、擱置）絕不擴大權限，任一有權的單一持有者都可提出。
-  acceptance_zh_tw: 在附錄 E §1.3 權限狀態轉移矩陣上的模型測試，測試部署有一把 Owner 金鑰、三把根治理金鑰（k = 2）與一個暫停憑證：對這五個憑證的每個子集合與每種權限轉移類型，只有子集合含有現行世代至少 k 把不同的根治理金鑰（加上 §1.3 要求時的現行 Owner 金鑰與新金鑰持有證明）才接受；最多一把根治理金鑰的子集合，包括 Owner 金鑰加一把根治理金鑰與暫停憑證（情境 AS-04），一律被拒；恢復 REVOKED 金鑰的請求對每個子集合都被拒；每個縮小權限的動作由 §1.3 允許的每位單一持有者提出都被接受，且沒有任何金鑰因此擁有比之前更多的權限。
+  acceptance: 'Model test over the authority state-transition matrix of Appendix E §1.3 on a fixture with one Owner key, three governance keys (k = 2) and one suspension credential: for every subset of these five credentials and every authority transition type, the transition is accepted only when the subset contains at least k distinct governance keys of the current epoch (plus the current Owner key and the new key''s proof of possession where §1.3 requires them); every subset with at most one governance key, including the Owner key with one governance key and the suspension credential (scenario AS-04), is refused; a request to reinstate a REVOKED key is refused for every subset; every narrowing action is accepted from each single holder that §1.3 allows and leaves no key with more authority than before. For every subset, a single credential''s second suspension within 30 days, its second hold on one transition and its hold on a threshold narrowing action are refused, and no subset with fewer than k governance keys extends a suspension beyond its maximum (INV-11).'
+  text_zh_tw: 部署的權限分成三種互不重疊的類別，任何憑證只屬於一類：(1) 例行 Owner 簽署權限，即唯一的現行 Owner 簽署金鑰，簽 Owner 關卡、研究授權範圍、隔離決定、S35-SEC-031 的用途金鑰登錄、停止、撤銷、擱置、緊急暫停，以及自己的遺失或外洩聲明；(2) 根治理權限，即 n 把中 k 把根治理金鑰的門檻（S35-SEC-017），只有它能授權權限轉移；(3) 復原權限，即 OD-41 的暫停憑證，只簽緊急暫停、待生效轉移的擱置與外洩通報。權限轉移包括：Owner 金鑰輪替或替換、Owner 繼任、根治理金鑰或暫停憑證的登錄、替換或移除、身分紀錄或登記之頻外管道的變更（S35-SEC-026）、復原或暫停政策或公告期的變更、門檻變更（特別是任何降低）、信任根的其他任何變更，以及解除 Owner 簽署金鑰對自己所做的暫停；REVOKED 的金鑰或憑證任何人都不能恢復。例行 Owner 簽署金鑰單獨絕不能授權權限轉移；任何類別的單一憑證都不能授權；例行 Owner 簽署金鑰加上任意 k − 1 把根治理金鑰與所有暫停憑證也達不到門檻，所以在參考設定下 Owner 金鑰加一把根治理金鑰不能奪取治理權。縮小權限的動作（停止、撤銷、暫停、擱置）絕不擴大權限，任一有權的單一持有者都可在 S35-SEC-028 與 S35-SEC-029 的界限內提出：Owner 金鑰以外持有者的暫停最長不超過其上限，每個憑證每 30 天只能記錄一次這類暫停或通報、每個轉移只能擱置一次，k 把根治理金鑰可不經公告立即暫停任何憑證或解除有限暫停。沒有任何類別能確立一個人是誰：持有金鑰絕不是身分、延續、治理授權或繼任的證據（S35-SEC-025）。
+  acceptance_zh_tw: 在附錄 E §1.3 權限狀態轉移矩陣上的模型測試，測試部署有一把 Owner 金鑰、三把根治理金鑰（k = 2）與一個暫停憑證：對這五個憑證的每個子集合與每種權限轉移類型，只有子集合含有現行世代至少 k 把不同的根治理金鑰（加上 §1.3 要求時的現行 Owner 金鑰與新金鑰持有證明）才接受；最多一把根治理金鑰的子集合，包括 Owner 金鑰加一把根治理金鑰與暫停憑證（情境 AS-04），一律被拒；恢復 REVOKED 金鑰的請求對每個子集合都被拒；每個縮小權限的動作由 §1.3 允許的每位單一持有者提出都被接受，且沒有任何金鑰因此擁有比之前更多的權限。對每個子集合，單一憑證 30 天內的第二次暫停、對同一轉移的第二次擱置，以及對門檻縮小動作的擱置都被拒；根治理金鑰少於 k 把的子集合都不能把暫停延長超過上限（INV-11）。
   planned_tests:
   - T-S35-SEC-016
   tests: []
@@ -4248,13 +4649,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7)
+  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7); revised in candidate.9 (LIB-C8 H-1, H-2, L-1; CA 2026-12-15 LIB items 1 and 2)
   l_stage: L4
-  text: 'Every authority transition and every narrowing authority event is a signed record over a canonical, domain-separated payload: the tag `LIB-AUTHORITY-V1`, the event type (for example `owner-rotation`, `owner-succession`, `governance-enrolment`, `threshold-change`, `suspension`, `hold`), the deployment identifier, the current epoch and the SHA-256 of the current trust-root record, the target epoch (current + 1, for transitions), the complete proposed trust-root record (for transitions), the signer''s key identifier, a fresh 256-bit nonce and an expiry at most 7 days [PROPOSED VALUE] after creation. Trust-root records are versioned: each names its epoch, the SHA-256 of the record it replaces and every key with its purpose and holder, and each new key in it carries a proof of possession, its own signature over its enrolment payload. Epochs are monotonic. A record is refused if its tag or type does not match its use, its deployment identifier is not this deployment''s, its current epoch or record hash is not the current ones, its target epoch is not current + 1, its nonce was seen before in this deployment, it has expired, a signer is not ACTIVE in the current epoch for the class the type requires, the same key or holder is counted twice, or a new key lacks proof of possession. A transition that widens or replaces authority is announced to the Owner, every governance custodian and the recovery contacts when its threshold is complete, and takes effect only if no hold is recorded during its notice period (72 hours [PROPOSED VALUE], or 7 days for an unplanned succession or a reconstruction); a hold, which any single authorised holder may sign, keeps it pending until a fresh threshold-signed resolution withdraws it or restarts the notice period. A replacement trust root must be signed by the threshold of the currently trusted epoch and must itself satisfy S35-SEC-017; a root that authorises itself is never accepted.'
+  text: 'Every authority transition and every narrowing authority event is a signed record over a canonical, domain-separated payload: the tag `LIB-AUTHORITY-V1`, the event type (for example `owner-rotation`, `owner-succession`, `governance-enrolment`, `threshold-change`, `suspension`, `hold`), the deployment identifier, the current epoch and the SHA-256 of the current trust-root record, the target epoch (current + 1, for transitions), the complete proposed trust-root record (for transitions), for a hold or a resolution the SHA-256 and stable identifier of the pending transition it answers (`pending_transition_sha256`), the signer''s key identifier, for a governance signature on a transition the custodian''s identity-verification statement (S35-SEC-026), a fresh 256-bit nonce and an expiry at most 7 days [PROPOSED VALUE] after creation. Trust-root records are versioned: each names its epoch, the SHA-256 of the record it replaces, every key with its purpose and holder, and the SHA-256 of every identity record (S35-SEC-025), and each new key in it carries a proof of possession, its own signature over its enrolment payload. Epochs are monotonic. A record is refused if its tag or type does not match its use, its deployment identifier is not this deployment''s, its current epoch or record hash is not the current ones, its target epoch is not current + 1, its nonce was seen before in this deployment, it has expired, a signer is not ACTIVE in the current epoch for the class the type requires, the same key or holder is counted twice, or a new key lacks proof of possession. A transition that widens or replaces authority is announced to the Owner, every governance custodian and the recovery contacts when its threshold is complete, and takes effect only if no unresolved hold that counts is recorded during its notice period (72 hours [PROPOSED VALUE], or 7 days for an unplanned succession, a reconstruction or a recovery whose identity verifications were not all made in person); a hold, which any single authorised holder may sign once per transition (S35-SEC-029), binds the transition''s SHA-256 and keeps it pending until a fresh threshold-signed resolution withdraws it or restarts the notice period; a hold by a credential that is suspended, reported lost or compromised, or revoked counts for nothing, and narrowing actions cannot be held. A replacement trust root must be signed by the threshold of the currently trusted epoch and must itself satisfy S35-SEC-017; a root that authorises itself is never accepted.'
   acceptance_kind: deterministic
-  acceptance: 'Deterministic tests: replaying a historical recovery or rotation request, byte-identical or with a new nonce but its old epoch, is refused with the reason named (scenario AS-10); a payload with the tag of another type, another deployment identifier, an expired time, a reused nonce, a target epoch other than current + 1, a duplicated signer or a new key without proof of possession is refused; a transition signed by the full threshold is not effective before its notice period ends, a hold by any single holder keeps it pending, and only a fresh threshold-signed resolution restarts or withdraws it; a self-signed replacement trust root and one signed by a superseded epoch''s keys are refused; every refusal is a security audit event.'
-  text_zh_tw: 每次權限轉移與每個縮小權限的事件，都是對一份標準化、領域分隔之簽署內容的簽署紀錄：標籤 `LIB-AUTHORITY-V1`、事件類型（例如 `owner-rotation`、`owner-succession`、`governance-enrolment`、`threshold-change`、`suspension`、`hold`）、部署識別、現行世代與現行信任根紀錄的 SHA-256、目標世代（轉移時為現行 + 1）、完整的提議信任根紀錄（轉移時）、簽署者金鑰識別、新產生的 256 位元隨機數，以及建立後最多 7 天【提議值】的到期時間。信任根紀錄有版本：每筆寫明世代、被取代紀錄的 SHA-256，以及每把金鑰的用途與持有者，其中每把新金鑰附持有證明（它自己對登錄內容的簽章）。世代只增不減。下列情況拒絕紀錄：標籤或類型與用途不符、部署識別不是本部署、現行世代或紀錄雜湊不是現行值、目標世代不是現行 + 1、隨機數在本部署出現過、已到期、簽署者在現行世代不是該類型要求的類別中 ACTIVE 的金鑰、同一金鑰或持有者被計算兩次，或新金鑰缺持有證明。擴大或替換權限的轉移在門檻齊全時公告給 Owner、每位根治理金鑰保管人與復原聯絡人，只有在公告期（72 小時【提議值】；非計畫繼任或重建為 7 天）內沒有擱置才生效；任一有權的單一持有者都可簽擱置，擱置使轉移保持待定，直到新的門檻簽署決議撤回它或重新開始公告期。替換信任根必須由現行受信世代的門檻簽署，且本身滿足 S35-SEC-017；自我授權的信任根一律不接受。
-  acceptance_zh_tw: deterministic 測試：重送歷史復原或輪替請求（逐位元組相同，或換新隨機數但沿用舊世代）被拒並寫明原因（情境 AS-10）；標籤屬於其他類型、部署識別不同、已到期、隨機數重複、目標世代不是現行 + 1、簽署者重複，或新金鑰缺持有證明的內容被拒；門檻齊全的轉移在公告期結束前不生效，任一單一持有者的擱置使其保持待定，只有新的門檻簽署決議能重新開始或撤回；自簽的替換信任根與由已被取代世代金鑰簽的信任根被拒；每次拒絕都是安全稽核事件。
+  acceptance: 'Deterministic tests: replaying a historical recovery or rotation request, byte-identical or with a new nonce but its old epoch, is refused with the reason named (scenario AS-10); a payload with the tag of another type, another deployment identifier, an expired time, a reused nonce, a target epoch other than current + 1, a duplicated signer or a new key without proof of possession is refused; a transition signed by the full threshold is not effective before its notice period ends, a hold by any single holder keeps it pending, a second hold by the same credential on the same transition and a hold naming another transition''s hash are refused, and only a fresh threshold-signed resolution restarts or withdraws it (AS-18); a self-signed replacement trust root and one signed by a superseded epoch''s keys are refused; every refusal is a security audit event.'
+  text_zh_tw: 每次權限轉移與每個縮小權限的事件，都是對一份標準化、領域分隔之簽署內容的簽署紀錄：標籤 `LIB-AUTHORITY-V1`、事件類型（例如 `owner-rotation`、`owner-succession`、`governance-enrolment`、`threshold-change`、`suspension`、`hold`）、部署識別、現行世代與現行信任根紀錄的 SHA-256、目標世代（轉移時為現行 + 1）、完整的提議信任根紀錄（轉移時）、擱置或決議所回應之待生效轉移的 SHA-256 與穩定識別（`pending_transition_sha256`）、簽署者金鑰識別、轉移上的根治理簽章所附的保管人身分驗證聲明（S35-SEC-026）、新產生的 256 位元隨機數，以及建立後最多 7 天【提議值】的到期時間。信任根紀錄有版本：每筆寫明世代、被取代紀錄的 SHA-256，每把金鑰的用途與持有者，以及每筆身分紀錄的 SHA-256（S35-SEC-025），其中每把新金鑰附持有證明（它自己對登錄內容的簽章）。世代只增不減。下列情況拒絕紀錄：標籤或類型與用途不符、部署識別不是本部署、現行世代或紀錄雜湊不是現行值、目標世代不是現行 + 1、隨機數在本部署出現過、已到期、簽署者在現行世代不是該類型要求的類別中 ACTIVE 的金鑰、同一金鑰或持有者被計算兩次，或新金鑰缺持有證明。擴大或替換權限的轉移在門檻齊全時公告給 Owner、每位根治理金鑰保管人與復原聯絡人，只有在公告期（72 小時【提議值】；非計畫繼任、重建，或身分驗證並非全部當面進行的復原為 7 天）內沒有未解決且算數的擱置才生效；任一有權的單一持有者對每個轉移可簽一次擱置（S35-SEC-029），擱置綁定該轉移的 SHA-256，使轉移保持待定，直到新的門檻簽署決議撤回它或重新開始公告期；被暫停、被通報遺失或外洩、或已撤銷之憑證的擱置不算數，縮小權限的動作不能被擱置。替換信任根必須由現行受信世代的門檻簽署，且本身滿足 S35-SEC-017；自我授權的信任根一律不接受。
+  acceptance_zh_tw: deterministic 測試：重送歷史復原或輪替請求（逐位元組相同，或換新隨機數但沿用舊世代）被拒並寫明原因（情境 AS-10）；標籤屬於其他類型、部署識別不同、已到期、隨機數重複、目標世代不是現行 + 1、簽署者重複，或新金鑰缺持有證明的內容被拒；門檻齊全的轉移在公告期結束前不生效，任一單一持有者的擱置使其保持待定，同一憑證對同一轉移的第二次擱置與指向其他轉移雜湊的擱置被拒，只有新的門檻簽署決議能重新開始或撤回（AS-18）；自簽的替換信任根與由已被取代世代金鑰簽的信任根被拒；每次拒絕都是安全稽核事件。
   planned_tests:
   - T-S35-SEC-018
   tests: []
@@ -4302,13 +4703,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7)
+  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7); revised in candidate.9 (LIB-C8 M-1, L-2)
   l_stage: L4
-  text: 'Rollback protection does not rely on the mutable application database or the Owner trust file: the mutable application database alone is not sufficient against a malicious database administrator, who can restore or rewrite it, and a configuration administrator can replace the trust file. The external trust anchor is (a) the authority checkpoint log, an append-only store outside the deployment''s administrative domain whose entries are create-only objects keyed by epoch and event sequence: threshold-signed checkpoints of each committed trust-root record, and narrowing events signed by their single holder; it is held, as decided under OD-44, in a storage account with a retention lock that the deployment''s administrators cannot overwrite or delete, or in a public append-only transparency log; and (b) the copy of the latest signed checkpoint kept offline by each governance custodian (S35-SEC-017), against which every custodian checks the current epoch and record hash of a payload before signing it. At start-up, before every authority transition and at least every 15 minutes [PROPOSED VALUE], the deployment reads the latest checkpoint; if its own trust root, its database lifecycle view or a restored backup is behind the log, it refuses every action that needs Owner or governance authority until it has re-applied the logged events (it re-applies, never re-signs), and it never re-activates a key that the log shows SUSPENDED, ROTATED or REVOKED; if the log cannot be read, it refuses those actions once 15 minutes have passed and serves read-only and narrowing actions. An emergency suspension or hold takes effect locally at once and is written to the trust history, the security audit record and the log; a lifecycle event is never only in the database. Until OD-44 is decided no authority transition is offered.'
+  text: 'Rollback protection does not rely on the mutable application database or the Owner trust file: the mutable application database alone is not sufficient against a malicious database administrator, who can restore or rewrite it, and a configuration administrator can replace the trust file. The external trust anchor is (a) the authority checkpoint log, an append-only store outside the deployment''s administrative domain whose entries are create-only objects keyed by epoch or event sequence and the SHA-256 of the signed payload: threshold-signed checkpoints of each committed trust-root record, and narrowing events signed by their single holder; it is held, as decided under OD-44, in a storage account with a retention lock that the deployment''s administrators cannot overwrite or delete, or in a public append-only transparency log; and (b) the copy of the latest signed checkpoint kept offline by each governance custodian (S35-SEC-017), against which every custodian checks the current epoch and record hash of a payload before signing it. At start-up, before every authority transition and at least every 15 minutes [PROPOSED VALUE], the deployment reads the latest checkpoint; if its own trust root, its database lifecycle view or a restored backup is behind the log, it refuses every action that needs Owner or governance authority until it has re-applied the logged events (it re-applies, never re-signs), and it never re-activates a key that the log shows SUSPENDED, ROTATED or REVOKED; until its first successful read of the log in the current process confirms that its trust root equals the log it serves only read-only and narrowing actions, whatever time has passed; if the log cannot be read after such a confirmed read, it refuses those actions once 15 minutes have passed and serves read-only and narrowing actions. Every reader verifies the signatures of every log object; an object whose signatures do not verify, or a transition object with fewer than k governance signatures, is ignored as if absent and raises a security alert, and the committed record of an epoch is the first valid object for it in the log''s own order (S35-SEC-030). An emergency suspension or hold takes effect locally at once and is written to the trust history, the security audit record and the log; a lifecycle event is never only in the database. Until OD-44 is decided no authority transition is offered.'
   acceptance_kind: deterministic
-  acceptance: 'Deterministic tests: restoring a database backup taken before a suspension, a revocation or a committed rotation and starting the deployment leaves the suspension in force and the revoked or rotated key refused (scenario AS-11), and the restore drill of S35-NFR-005 shows a suspension recorded 10 minutes before the incident still in effect after the restore; a trust file rolled back to an earlier epoch is refused at start-up; a transition payload whose current epoch is older than a custodian''s checkpoint copy is refused by the custodian tool; with the log unreachable, Owner-gated actions are refused after 15 minutes while stops and suspensions still take effect; a log entry cannot be overwritten or deleted with the deployment''s own credentials (storage policy check); a database administrator who edits the lifecycle tables directly changes no verification result (scenario AS-08).'
-  text_zh_tw: 防止回滾不依賴可變的應用資料庫或 Owner 信任檔：只靠可變的應用資料庫不足以對抗惡意的資料庫管理者，他能還原或改寫資料庫；設定管理者也能替換信任檔。外部信任錨是：(a) 權限檢查點日誌，一個在部署管理範圍以外、只增不改的存放處，其項目是以世代與事件序號為鍵、只能建立的物件：每個已提交信任根紀錄由門檻簽署的檢查點，以及由單一持有者簽署的縮小權限事件；依 OD-44 存放在設有保留鎖、部署管理者無法覆寫或刪除的儲存帳號，或公開的只增不改透明日誌；(b) 每位根治理金鑰保管人離線保存的最新簽署檢查點副本（S35-SEC-017），保管人簽署前以它核對簽署內容的現行世代與紀錄雜湊。啟動時、每次權限轉移前，以及至少每 15 分鐘【提議值】，部署讀取最新檢查點；自己的信任根、資料庫生命週期檢視或還原的備份落後日誌時，在重新套用日誌事件前（只重新套用，絕不重簽）拒絕所有需要 Owner 或根治理權限的動作，且絕不重新啟用日誌顯示為 SUSPENDED、ROTATED 或 REVOKED 的金鑰；日誌無法讀取時，超過 15 分鐘後拒絕這些動作，只提供唯讀與縮小權限的動作。緊急暫停或擱置立即在本地生效，並寫入信任歷史、安全稽核紀錄與日誌；生命週期事件絕不只存在資料庫。OD-44 決定前不提供任何權限轉移。
-  acceptance_zh_tw: deterministic 測試：還原在暫停、撤銷或已提交輪替之前的資料庫備份並啟動部署後，暫停仍有效，被撤銷或輪替的金鑰仍被拒（情境 AS-11），S35-NFR-005 的還原演練顯示事故前 10 分鐘記錄的暫停在還原後仍有效；回滾到較早世代的信任檔啟動時被拒；現行世代早於保管人檢查點副本的轉移內容被保管人工具拒絕；日誌無法連上時，15 分鐘後 Owner 關卡動作被拒，停止與暫停仍生效；以部署自己的憑證無法覆寫或刪除日誌項目（儲存政策檢查）；直接修改生命週期資料表的資料庫管理者不會改變任何驗證結果（情境 AS-08）。
+  acceptance: 'Deterministic tests: restoring a database backup taken before a suspension, a revocation or a committed rotation and starting the deployment leaves the suspension in force and the revoked or rotated key refused (scenario AS-11), and the restore drill of S35-NFR-005 shows a suspension recorded 10 minutes before the incident still in effect after the restore; a trust file rolled back to an earlier epoch is refused at start-up; a transition payload whose current epoch is older than a custodian''s checkpoint copy is refused by the custodian tool; with the log unreachable after a confirmed read, Owner-gated actions are refused after 15 minutes while stops and suspensions still take effect, and with the log unreachable from start-up they are refused from the first minute (AS-11b); garbage or under-signed objects written under a future epoch are ignored and alerted and do not pre-empt the valid transition (AS-21); a log entry cannot be overwritten or deleted with the deployment''s own credentials (storage policy check); a database administrator who edits the lifecycle tables directly changes no verification result (scenario AS-08).'
+  text_zh_tw: 防止回滾不依賴可變的應用資料庫或 Owner 信任檔：只靠可變的應用資料庫不足以對抗惡意的資料庫管理者，他能還原或改寫資料庫；設定管理者也能替換信任檔。外部信任錨是：(a) 權限檢查點日誌，一個在部署管理範圍以外、只增不改的存放處，其項目是以世代或事件序號加上簽署內容 SHA-256 為鍵、只能建立的物件：每個已提交信任根紀錄由門檻簽署的檢查點，以及由單一持有者簽署的縮小權限事件；依 OD-44 存放在設有保留鎖、部署管理者無法覆寫或刪除的儲存帳號，或公開的只增不改透明日誌；(b) 每位根治理金鑰保管人離線保存的最新簽署檢查點副本（S35-SEC-017），保管人簽署前以它核對簽署內容的現行世代與紀錄雜湊。啟動時、每次權限轉移前，以及至少每 15 分鐘【提議值】，部署讀取最新檢查點；自己的信任根、資料庫生命週期檢視或還原的備份落後日誌時，在重新套用日誌事件前（只重新套用，絕不重簽）拒絕所有需要 Owner 或根治理權限的動作，且絕不重新啟用日誌顯示為 SUSPENDED、ROTATED 或 REVOKED 的金鑰；在本次執行中第一次成功讀取日誌並確認信任根與日誌一致之前，不論經過多久都只提供唯讀與縮小權限的動作；確認讀取之後若日誌無法讀取，超過 15 分鐘後拒絕這些動作，只提供唯讀與縮小權限的動作。每個讀取者都驗證每個日誌物件的簽章；簽章不成立的物件，或根治理簽章少於 k 個的轉移物件，視同不存在並發出安全警示，一個世代的已提交紀錄是日誌自身順序中該世代第一個有效物件（S35-SEC-030）。緊急暫停或擱置立即在本地生效，並寫入信任歷史、安全稽核紀錄與日誌；生命週期事件絕不只存在資料庫。OD-44 決定前不提供任何權限轉移。
+  acceptance_zh_tw: deterministic 測試：還原在暫停、撤銷或已提交輪替之前的資料庫備份並啟動部署後，暫停仍有效，被撤銷或輪替的金鑰仍被拒（情境 AS-11），S35-NFR-005 的還原演練顯示事故前 10 分鐘記錄的暫停在還原後仍有效；回滾到較早世代的信任檔啟動時被拒；現行世代早於保管人檢查點副本的轉移內容被保管人工具拒絕；確認讀取後日誌無法連上時，15 分鐘後 Owner 關卡動作被拒，停止與暫停仍生效；啟動起就無法連上日誌時，從第一分鐘起就被拒（AS-11b）；寫在未來世代下的垃圾或簽章不足物件被忽略並警示，不會搶先於有效轉移（AS-21）；以部署自己的憑證無法覆寫或刪除日誌項目（儲存政策檢查）；直接修改生命週期資料表的資料庫管理者不會改變任何驗證結果（情境 AS-08）。
   planned_tests:
   - T-S35-SEC-020
   tests: []
@@ -4383,13 +4784,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7)
+  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7); revised in candidate.9 (LIB-C8 H-1; CA 2026-12-15 LIB item 1)
   l_stage: L4
-  text: 'When a compromise statement or report is recorded for any key, the system defines the affected period, from the declared earliest exposure (or the key''s activation when no exposure time is declared) to the moment the key stopped counting, and computes the dependent decisions: every record signed by the key and recorded in that period, and, transitively, every enrolment, envelope, registration, run, evidence item, belief event, claim transition, publication authorisation and authority transition that depends on one of them. Each of these approvals and conclusions is QUARANTINED for every consequential scientific decision (a reservation or dispatch under an affected envelope, an admission of affected evidence, a CONFIRMED transition, a publication or an external release) until an authorised independent review records, per record, a ratification or a repudiation. The review is made by an enrolled independent reviewer who signed none of the affected records and is not their author, together with a valid Owner signing key; a CONFIRMED claim or a publication additionally passes again through the unchanged Causal Warrant Gate and the publication Owner gate (S35-CWG-002, S35-SEC-002). Quarantine is a flag, not a state change: no claim changes state because of it, and nothing is released in bulk. Historical records are never deleted, edited, re-signed, back-dated or rewritten; a ratification is a new record that adopts the content and leaves the original SUSPECT. Compromise of a full governance quorum (k governance keys) is a residual trust assumption that this design does not defend against: such an attacker can authorise transitions, and only the notice period, the holds of other holders and the external checkpoint log make the takeover visible.'
+  text: 'When a compromise statement or report is recorded for any key, the system defines the affected period, from the declared earliest exposure (or the key''s activation when no exposure time is declared) to the moment the key stopped counting, and computes the dependent decisions: every record signed by the key and recorded in that period, and, transitively, every enrolment, envelope, registration, run, evidence item, belief event, claim transition, publication authorisation and authority transition that depends on one of them. Each of these approvals and conclusions is QUARANTINED for every consequential scientific decision (a reservation or dispatch under an affected envelope, an admission of affected evidence, a CONFIRMED transition, a publication or an external release) until an authorised independent review records, per record, a ratification or a repudiation. The review is made by an enrolled independent reviewer who signed none of the affected records and is not their author, together with a valid Owner signing key; a CONFIRMED claim or a publication additionally passes again through the unchanged Causal Warrant Gate and the publication Owner gate (S35-CWG-002, S35-SEC-002). A compromise report against the Owner signing key by a credential other than the key''s own holder quarantines provisionally: consequential use is refused at once, and when at least k governance keys confirm the report the quarantine stands as above, while when they reject it the provisional flags end, the report, its rejection and every record staying byte-identical in the history; a report against a governance key by anyone other than its custodian quarantines nothing (S35-SEC-021). Quarantine is a flag, not a state change: no claim changes state because of it, and nothing is released in bulk. Historical records are never deleted, edited, re-signed, back-dated or rewritten; a ratification is a new record that adopts the content and leaves the original SUSPECT. Compromise of a full governance quorum (k governance keys) is a residual trust assumption that this design does not defend against: such an attacker can authorise transitions, and only the notice period, the holds of other holders and the external checkpoint log make the takeover visible.'
   acceptance_kind: deterministic
-  acceptance: 'Fixture tests with an Owner-key compromise declared from time T (scenario AS-14): every record signed by the key after T and every dependent envelope, registration, evidence item, claim transition and publication authorisation is listed in the investigation register and QUARANTINED; a reservation, dispatch, admission, CONFIRMED transition or publication relying on a QUARANTINED record is refused; the claim states and record bytes are unchanged; a release signed by the Owner alone, or reviewed by a reviewer who signed an affected record, is refused; a release after a qualifying independent review lifts the quarantine of that one record only; with no exposure time declared, the affected period starts at the key''s activation.'
-  text_zh_tw: 任何金鑰被記錄外洩聲明或通報時，系統定義受影響期間（從宣告的最早暴露時間，未宣告時從金鑰啟用時間，到金鑰停止計入的時點），並計算相依決定：該金鑰在此期間簽署並被記錄的每筆紀錄，以及遞移地依賴其中任何一筆的每個登錄、研究授權範圍、登記、執行、證據、信念事件、主張轉移、發表授權與權限轉移。這些核准與結論在所有重大科學決定（在受影響研究授權範圍下的預留或派送、受影響證據的採納、CONFIRMED 轉移、發表或對外釋出）上都是 QUARANTINED，直到有權的獨立審查逐筆記錄追認或否認。審查由一位未簽署任何受影響紀錄、也不是其作者的已登錄獨立審查者，連同有效的 Owner 簽署金鑰進行；CONFIRMED 主張或發表另需再次通過不變的因果依據關卡與發表 Owner 關卡（S35-CWG-002、S35-SEC-002）。隔離是標記，不是狀態改變：沒有任何主張因此改變狀態，也不批次解除。歷史紀錄絕不刪除、修改、重簽、回填日期或改寫；追認是一筆採用其內容的新紀錄，原紀錄保持 SUSPECT。整個根治理門檻（k 把根治理金鑰）外洩是本設計不防禦的殘餘信任假設：這樣的攻擊者能授權轉移，只有公告期、其他持有者的擱置與外部檢查點日誌能讓奪權被看見。
-  acceptance_zh_tw: 以從時間 T 起宣告 Owner 金鑰外洩的測試（情境 AS-14）：該金鑰在 T 之後簽的每筆紀錄，以及所有相依的研究授權範圍、登記、證據、主張轉移與發表授權，都列入調查登記並為 QUARANTINED；依賴 QUARANTINED 紀錄的預留、派送、採納、CONFIRMED 轉移或發表被拒；主張狀態與紀錄位元組不變；只由 Owner 簽署、或由簽過受影響紀錄的審查者審查的解除被拒；合格獨立審查後的解除只解除該筆紀錄的隔離；未宣告暴露時間時，受影響期間從金鑰啟用時開始。
+  acceptance: 'Fixture tests with an Owner-key compromise declared from time T (scenario AS-14): every record signed by the key after T and every dependent envelope, registration, evidence item, claim transition and publication authorisation is listed in the investigation register and QUARANTINED; a reservation, dispatch, admission, CONFIRMED transition or publication relying on a QUARANTINED record is refused; the claim states and record bytes are unchanged; a release signed by the Owner alone, or reviewed by a reviewer who signed an affected record, is refused; a release after a qualifying independent review lifts the quarantine of that one record only; with no exposure time declared, the affected period starts at the key''s activation. A report by a single suspension credential that k governance keys reject ends the provisional quarantine of every record it flagged without changing any record''s bytes (scenario AS-19); a provisionally quarantined record can also be released one by one by the review above (AS-23).'
+  text_zh_tw: 任何金鑰被記錄外洩聲明或通報時，系統定義受影響期間（從宣告的最早暴露時間，未宣告時從金鑰啟用時間，到金鑰停止計入的時點），並計算相依決定：該金鑰在此期間簽署並被記錄的每筆紀錄，以及遞移地依賴其中任何一筆的每個登錄、研究授權範圍、登記、執行、證據、信念事件、主張轉移、發表授權與權限轉移。這些核准與結論在所有重大科學決定（在受影響研究授權範圍下的預留或派送、受影響證據的採納、CONFIRMED 轉移、發表或對外釋出）上都是 QUARANTINED，直到有權的獨立審查逐筆記錄追認或否認。審查由一位未簽署任何受影響紀錄、也不是其作者的已登錄獨立審查者，連同有效的 Owner 簽署金鑰進行；CONFIRMED 主張或發表另需再次通過不變的因果依據關卡與發表 Owner 關卡（S35-CWG-002、S35-SEC-002）。由該金鑰持有者以外的憑證對 Owner 簽署金鑰提出的外洩通報只造成暫時隔離：重大用途立即被拒；至少 k 把根治理金鑰確認通報時，隔離如上維持；否決時，暫時標記結束，通報、其否決與每筆紀錄在歷史中位元組不變；保管人以外的人對根治理金鑰提出的通報不隔離任何東西（S35-SEC-021）。隔離是標記，不是狀態改變：沒有任何主張因此改變狀態，也不批次解除。歷史紀錄絕不刪除、修改、重簽、回填日期或改寫；追認是一筆採用其內容的新紀錄，原紀錄保持 SUSPECT。整個根治理門檻（k 把根治理金鑰）外洩是本設計不防禦的殘餘信任假設：這樣的攻擊者能授權轉移，只有公告期、其他持有者的擱置與外部檢查點日誌能讓奪權被看見。
+  acceptance_zh_tw: 以從時間 T 起宣告 Owner 金鑰外洩的測試（情境 AS-14）：該金鑰在 T 之後簽的每筆紀錄，以及所有相依的研究授權範圍、登記、證據、主張轉移與發表授權，都列入調查登記並為 QUARANTINED；依賴 QUARANTINED 紀錄的預留、派送、採納、CONFIRMED 轉移或發表被拒；主張狀態與紀錄位元組不變；只由 Owner 簽署、或由簽過受影響紀錄的審查者審查的解除被拒；合格獨立審查後的解除只解除該筆紀錄的隔離；未宣告暴露時間時，受影響期間從金鑰啟用時開始。k 把根治理金鑰否決的單一暫停憑證通報，會結束它所標記之每筆紀錄的暫時隔離，且不改變任何紀錄的位元組（情境 AS-19）；暫時隔離的紀錄也可由上述審查逐筆解除（AS-23）。
   planned_tests:
   - T-S35-SEC-023
   tests: []
@@ -4410,15 +4811,231 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7)
+  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7); revised in candidate.9 (LIB-C8 L-6; CA 2026-12-15 LIB item 4)
   l_stage: L4
-  text: 'The authority lifecycle is accepted only by the deterministic scenario suite of Appendix E §1.2, run on a fixture deployment with a fixed clock and fixed keys: the fifteen adversarial and recovery scenarios AS-01 to AS-15 (valid routine approval; stolen routine Owner key; stolen single recovery or governance credential; Owner key with one governance key; legitimate Owner-key loss and recovery; loss and replacement of one governance key; total recovery-authority loss; unauthorised database or application administrator; unauthorised implementation agent; replay of a historical recovery request; rollback to a revoked trust-root version; legitimate Owner succession; historical signature and authorisation verification; evidence quarantine after compromise; crash or concurrency during a trust-root transition), each with its given state, action and expected result, and the positive controls PC-01 to PC-05, which show that legitimate rotation, recovery, governance-key replacement, hold resolution and quarantine release succeed. A model test enumerates the authority state-transition matrix of Appendix E §1.3 (every state, event and subset of the fixture''s credentials) and checks the safety invariants INV-1 to INV-9 after every permitted transition. Passing this finite suite shows that the specified model and the implementation agree on these cases; it does not prove that the design is secure against every attack.'
+  text: 'The authority lifecycle is accepted only by the deterministic scenario suite of Appendix E §1.2, run on a fixture deployment with a fixed clock and fixed keys: the fifteen adversarial and recovery scenarios AS-01 to AS-15 (valid routine approval; stolen routine Owner key; stolen single recovery or governance credential; Owner key with one governance key; legitimate Owner-key loss and recovery; loss and replacement of one governance key; total recovery-authority loss; unauthorised database or application administrator; unauthorised implementation agent; replay of a historical recovery request; rollback to a revoked trust-root version; legitimate Owner succession; historical signature and authorisation verification; evidence quarantine after compromise; crash or concurrency during a trust-root transition) and, added in candidate.9, AS-11b and AS-16 to AS-30 (restore with the log unreachable at start-up; repeated suspension; key substitution by a deployment administrator; repeated holds; false compromise reports; a suspension credential resisting its removal; log pre-emption; a forged contact; unavailable custodians; concurrent transitions on one subject; a contested recovery; continuity claimed with a compromised key; a forged institutional appointment; a stolen Owner key obstructing its replacement; puppet enrolments; audit access during containment), each with its given state, action and expected result, and the positive controls PC-01 to PC-05, which show that legitimate rotation, recovery, governance-key replacement, hold resolution and quarantine release succeed, and PC-06 to PC-10 (dual-controlled work after an unconfirmed suspension, recovery with remote verification, immediate threshold lifting, an Owner stop through the account session, planned institutional succession). A model test enumerates the authority state-transition matrix of Appendix E §1.3 (every state, event and subset of the fixture''s credentials) and checks the safety invariants INV-1 to INV-9 and, added in candidate.9, INV-10 to INV-16 (liveness, bounded single-credential power, possession is not identity, no single path to an Owner change, dual control during an investigation, one pending transition per subject re-verified at commit, audit access never blocked) after every permitted transition. Passing this finite suite shows that the specified model and the implementation agree on these cases; it does not prove that the design is secure against every attack.'
   acceptance_kind: deterministic
-  acceptance: 'CI job on the fixture deployment: all fifteen scenarios and five positive controls give exactly their expected results; the model test covers every row of §1.3 and every subset of the five fixture credentials, finds no permitted transition that violates INV-1 to INV-9, and finds every transition that §1.3 refuses refused by the implementation; removing any scenario, control, matrix row or invariant from the suite fails the job (suite manifest compared with Appendix E §1.2 and §1.3); the job report states that it is not a proof of universal security.'
-  text_zh_tw: 權限生命週期只以附錄 E §1.2 的 deterministic 情境組驗收，在固定時鐘與固定金鑰的測試部署上執行：十五個對抗與復原情境 AS-01～AS-15（有效的例行核准；例行 Owner 金鑰被竊；單一復原或根治理憑證被竊；Owner 金鑰加一把根治理金鑰；合法的 Owner 金鑰遺失與復原；一把根治理金鑰的遺失與替換；復原權限全部遺失；未授權的資料庫或應用程式管理者；未授權的實作代理；重送歷史復原請求；回滾到已撤銷的信任根版本；合法的 Owner 繼任；歷史簽章與授權驗證；外洩後的科學證據隔離；信任根轉移時當機或並行），每個都寫明前提狀態、動作與預期結果；以及正向對照 PC-01～PC-05，證明合法的輪替、復原、根治理金鑰替換、擱置解決與隔離解除都能成功。模型測試列舉附錄 E §1.3 的權限狀態轉移矩陣（每個狀態、事件與測試憑證的每個子集合），並在每個允許的轉移後檢查安全不變式 INV-1～INV-9。通過這組有限測試只表示規格模型與實作在這些案例上一致，不證明設計能抵擋所有攻擊。
-  acceptance_zh_tw: 測試部署上的 CI 工作：十五個情境與五個正向對照全部得到預期結果；模型測試涵蓋 §1.3 每一列與五個測試憑證的每個子集合，找不到違反 INV-1～INV-9 的允許轉移，且 §1.3 拒絕的每個轉移實作也都拒絕；從測試組移除任何情境、對照、矩陣列或不變式都使工作失敗（測試組清單與附錄 E §1.2、§1.3 比對）；工作報告寫明這不是普遍安全性的證明。
+  acceptance: 'CI job on the fixture deployment: all thirty-one scenarios (AS-01 to AS-30 and AS-11b) and ten positive controls give exactly their expected results; the model test covers every row of §1.3 and every subset of the five fixture credentials, finds no permitted transition that violates INV-1 to INV-16, and finds every transition that §1.3 refuses refused by the implementation; removing any scenario, control, matrix row or invariant from the suite fails the job (suite manifest compared with Appendix E §1.2 and §1.3); the job report states that it is not a proof of universal security.'
+  text_zh_tw: 權限生命週期只以附錄 E §1.2 的 deterministic 情境組驗收，在固定時鐘與固定金鑰的測試部署上執行：十五個對抗與復原情境 AS-01～AS-15（有效的例行核准；例行 Owner 金鑰被竊；單一復原或根治理憑證被竊；Owner 金鑰加一把根治理金鑰；合法的 Owner 金鑰遺失與復原；一把根治理金鑰的遺失與替換；復原權限全部遺失；未授權的資料庫或應用程式管理者；未授權的實作代理；重送歷史復原請求；回滾到已撤銷的信任根版本；合法的 Owner 繼任；歷史簽章與授權驗證；外洩後的科學證據隔離；信任根轉移時當機或並行），以及 candidate.9 新增的 AS-11b 與 AS-16～AS-30（啟動時日誌無法連上的還原；重複暫停；部署管理者替換金鑰；重複擱置；不實外洩通報；暫停憑證抗拒被移除；日誌搶先寫入；偽造聯絡方式；保管人無法聯繫；同一對象的並行轉移；有爭議的復原；以外洩金鑰主張延續；偽造的機構任命；被竊 Owner 金鑰阻撓替換；傀儡登錄；隔離期間的稽核存取），每個都寫明前提狀態、動作與預期結果；以及正向對照 PC-01～PC-05，證明合法的輪替、復原、根治理金鑰替換、擱置解決與隔離解除都能成功，以及 PC-06～PC-10（未確認暫停後的雙重控制工作、遠端驗證的復原、門檻立即解除、經帳號工作階段的 Owner 停止、計畫中的機構繼任）。模型測試列舉附錄 E §1.3 的權限狀態轉移矩陣（每個狀態、事件與測試憑證的每個子集合），並在每個允許的轉移後檢查安全不變式 INV-1～INV-9，以及 candidate.9 新增的 INV-10～INV-16（活性、單一憑證權力有界、持有不等於身分、沒有單一途徑變更 Owner、調查期間雙重控制、每個對象一個待生效轉移且提交時重新驗證、稽核存取絕不被擋）。通過這組有限測試只表示規格模型與實作在這些案例上一致，不證明設計能抵擋所有攻擊。
+  acceptance_zh_tw: 測試部署上的 CI 工作：三十一個情境（AS-01～AS-30 與 AS-11b）與十個正向對照全部得到預期結果；模型測試涵蓋 §1.3 每一列與五個測試憑證的每個子集合，找不到違反 INV-1～INV-16 的允許轉移，且 §1.3 拒絕的每個轉移實作也都拒絕；從測試組移除任何情境、對照、矩陣列或不變式都使工作失敗（測試組清單與附錄 E §1.2、§1.3 比對）；工作報告寫明這不是普遍安全性的證明。
   planned_tests:
   - T-S35-SEC-024
+  tests: []
+  owner_component: GovernancePlane
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-SEC-025
+  key: sec.possession_identity_separation
+  level: MUST
+  area: SEC
+  section: '3.18'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: 'The authority lifecycle treats five facts as separate, each with its own evidence, and never infers one from another (Appendix E §1.6): key possession (a proof of possession, necessary and never sufficient); identity binding (the holder of a key is the natural person named in a committed identity record, evidenced only by the out-of-band verifications of S35-SEC-026); identity continuity (the new key is held by the same person as the old one, evidenced by identity binding and, for a rotation, by the outgoing key''s continuity signature while that key is ACTIVE and not suspended or reported); governance authorisation (k governance signatures of the current epoch); and Owner succession (the outgoing Owner''s consent for a planned succession, or the verified attestation of the institutional appointing authority named in the genesis record under OD-45). A signature, a proof of possession, an account, a session, a database row, a contact named in a payload or held by the deployment, or a matching short code never establishes identity, continuity or succession. Identity records hold a person''s name, role, organisation, the witness''s in-person check and two out-of-band channels that do not depend on the deployment; the trust-root record carries each record''s SHA-256, and changing a person, role or channel is an authority transition announced to the old and the new channels.'
+  acceptance_kind: deterministic
+  acceptance: 'Model test over Appendix E §1.3: no Owner, governance or suspension key becomes ACTIVE in any explored run unless the committing record carries, from each of k custodians, an identity verification through a registered channel (INV-12); a transition whose only identity evidence is a proof of possession, a continuity signature of a SUSPENDED, reported or REVOKED key, a contact named in the payload or a matching short code is refused (TM-28; scenarios AS-17, AS-22, AS-26); a change of an identity record or channel is refused without k governance signatures and is announced to the old channels.'
+  text_zh_tw: 權限生命週期把五項事實分開處理，各有其證據，絕不互相推論（附錄 E §1.6）：持有金鑰（持有證明，必要但絕不充分）；身分綁定（金鑰持有者就是已提交身分紀錄中所寫的自然人，只能以 S35-SEC-026 的頻外驗證證明）；身分延續（新金鑰與舊金鑰由同一人持有，以身分綁定證明；輪替時另加卸任金鑰在 ACTIVE 且未被暫停或通報時的延續簽章）；治理授權（現行世代的 k 個根治理簽章）；以及 Owner 繼任（計畫繼任時卸任 Owner 的同意，或起始紀錄依 OD-45 指定之機構任命單位經核實的證明）。簽章、持有證明、帳號、工作階段、資料庫列、簽署內容中所寫或部署保存的聯絡方式，以及相符的短碼，都絕不能確立身分、延續或繼任。身分紀錄包含姓名、角色、組織、見證人當面查核，以及兩個不依賴部署的頻外管道；信任根紀錄帶有每筆紀錄的 SHA-256，變更人員、角色或管道是權限轉移，並公告給舊管道與新管道。
+  acceptance_zh_tw: 在附錄 E §1.3 上的模型測試：任何探索到的執行中，除非提交紀錄帶有 k 位保管人各自經登記管道所做的身分驗證，沒有任何 Owner、根治理或暫停金鑰會成為 ACTIVE（INV-12）；身分證據只有持有證明、SUSPENDED／已通報／REVOKED 金鑰的延續簽章、簽署內容中的聯絡方式或相符短碼的轉移被拒（TM-28；情境 AS-17、AS-22、AS-26）；沒有 k 個根治理簽章的身分紀錄或管道變更被拒，並公告給舊管道。
+  planned_tests:
+  - T-S35-SEC-025
+  tests: []
+  owner_component: GovernancePlane
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-SEC-026
+  key: sec.identity_binding_out_of_band
+  level: MUST
+  area: SEC
+  section: '3.18'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: 'Before signing a transition that installs a key, a resolution after a contest, or an identity attestation, each governance custodian''s offline tool decodes the payload and shows the full difference between the current and the proposed trust root: every added, removed or re-purposed key with its full SHA-256 fingerprint, purpose and holder, and every changed identity-record field. The custodian then reaches the key''s holder through a channel registered in the committed identity record (or, for a person not yet recorded, in person or through the appointing authority''s registered channel), never through a contact named in the payload, the request, a message or the deployment; the holder reads the key''s full 64-character fingerprint from their own device and the custodian compares all of it with the decoded payload. The custodian''s signature covers a verification statement naming the subject, the fingerprint, the method (in person, or a call or video call the custodian placed to a registered channel), the channel identifier and the time; k such independent statements are required. On any mismatch the custodian refuses and records a mismatch report. The 8-character short code shown by the product is a transport check that the right payload was downloaded and is never content verification. Notice of every pending transition is sent by the custodians'' tools and by a watcher of the external checkpoint log outside the deployment''s administrative domain to the registered channels of the Owner, every custodian and every suspension-credential holder; the deployment''s own notifications are additional and never the only notice. A deployment administrator alone can therefore never swap the Owner key.'
+  acceptance_kind: deterministic
+  acceptance: 'Fixture tests with simulated out-of-band channels that the deployment cannot write: a deployment administrator who replaces the new key in a pending recovery payload is shown by each custodian tool as the only added key, the 64-character read-back fails, both custodians refuse and record a mismatch report and the transition expires (scenario AS-17); a short-code match alone is not accepted as a verification; a verification through a contact named in the payload is refused and the person reached through the registered channel denies the request (AS-22); with the deployment''s notification service suppressed, the notices still reach every registered channel; a transition with k − 1 verification statements is refused.'
+  text_zh_tw: 在簽署會裝入金鑰的轉移、爭議後的決議或身分證明之前，每位根治理保管人的離線工具會解碼簽署內容，並顯示現行與提議信任根的完整差異：每把新增、移除或改用途的金鑰及其完整 SHA-256 指紋、用途與持有者，以及每個變更的身分紀錄欄位。保管人接著經已提交身分紀錄中登記的管道聯繫金鑰持有者（尚未登記的人則當面或經任命單位的登記管道），絕不經簽署內容、請求、訊息或部署所寫的聯絡方式；持有者從自己的裝置念出金鑰完整的 64 字元指紋，保管人與解碼後的內容全部比對。保管人的簽章涵蓋一份驗證聲明，寫明對象、指紋、方式（當面，或保管人撥給登記管道的電話或視訊）、管道識別與時間；需要 k 份這樣的獨立聲明。任何不符時保管人拒簽並記錄不符通報。產品顯示的 8 字元短碼只是確認下載了正確內容的傳輸檢查，絕不是內容驗證。每個待生效轉移的公告，由保管人工具以及部署管理範圍之外的外部檢查點日誌監看者，送到 Owner、每位保管人與每位暫停憑證持有者的登記管道；部署自己的通知只是額外的，絕不是唯一的公告。因此部署管理者單獨絕不能調換 Owner 金鑰。
+  acceptance_zh_tw: 以部署無法寫入的模擬頻外管道進行測試：在待生效復原內容中替換新金鑰的部署管理者，會在每個保管人工具中顯示為唯一新增的金鑰，64 字元回讀失敗，兩位保管人拒簽並記錄不符通報，轉移到期失效（情境 AS-17）；只有短碼相符不被接受為驗證；經簽署內容所寫聯絡方式所做的驗證被拒，經登記管道聯繫到的本人否認該請求（AS-22）；部署的通知服務被關閉時，公告仍送達每個登記管道；只有 k − 1 份驗證聲明的轉移被拒。
+  planned_tests:
+  - T-S35-SEC-026
+  tests: []
+  owner_component: GovernancePlane
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-SEC-027
+  key: sec.owner_key_change_procedures
+  level: MUST
+  area: SEC
+  section: '3.18'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: 'Every change of an Owner key follows exactly one procedure of Appendix E §1.6, and each needs the new key''s proof of possession, k governance signatures and k identity verifications (S35-SEC-026): R1 normal rotation (the Owner holds the ACTIVE key and no suspension, report or investigation is open): the outgoing key''s continuity signature, 72-hour notice, outgoing key ROTATED; R2 lost-key recovery (theft is not suspected): no continuity signature, verifications made in person or by a call or video call the custodian placed to a registered channel, 72-hour notice when every verification was in person and 7 days otherwise, outgoing key REVOKED; R3 compromised-key replacement (theft cannot be excluded): as R2, the compromise statement fixes the exposure time first, the compromised key''s signatures are never continuity evidence, its affected period is SUSPECT and QUARANTINED; R4 institutional succession: the incoming person''s identity and key verified, the attestation of the appointing authority named in the genesis record (OD-45) verified through its registered channel (required for an unplanned succession), the outgoing key when planned, 72-hour notice when planned and 7 days when unplanned; R5 governance-key or suspension-credential change: verifications by custodians other than the subject, continuity signature for a rotation. A hold by the subject key (the key being replaced, rotated or succeeded) is a contest: a resolution that continues the transition carries k fresh identity verifications made after the hold, and for a succession a fresh attestation.'
+  acceptance_kind: deterministic
+  acceptance: 'Fixture tests: normal rotation, lost-key recovery with in-person and with remote verifications, compromised-key replacement and planned institutional succession each commit after their notice periods (PC-01, AS-05, PC-07, AS-12, PC-10); a rotation submitted with the continuity signature of a reported key is refused (AS-26); a forged appointment is refused (AS-27); a contest by the subject key is answered only by a resolution with k fresh verifications made after it, and a second hold by that key is refused (AS-25, AS-28); a recovery with one remote verification has a 7-day notice.'
+  text_zh_tw: Owner 金鑰的每次變更都遵循附錄 E §1.6 的一個程序，每個程序都需要新金鑰持有證明、k 個根治理簽章與 k 份身分驗證（S35-SEC-026）：R1 一般輪替（Owner 持有 ACTIVE 金鑰，且沒有暫停、通報或調查）：卸任金鑰的延續簽章，72 小時公告，卸任金鑰 ROTATED；R2 遺失金鑰復原（未懷疑被竊）：沒有延續簽章，驗證當面或由保管人撥給登記管道的電話或視訊進行，全部當面時公告 72 小時、否則 7 天，卸任金鑰 REVOKED；R3 外洩金鑰替換（無法排除被竊）：同 R2，外洩聲明先確定暴露時間，外洩金鑰的簽章絕不是延續證據，其受影響期間為 SUSPECT 並 QUARANTINED；R4 機構繼任：驗證繼任者的身分與金鑰，經登記管道核實起始紀錄所指定任命單位（OD-45）的證明（非計畫繼任必須具備），計畫繼任另需卸任金鑰，計畫時公告 72 小時、非計畫時 7 天；R5 根治理金鑰或暫停憑證變更：由對象以外的保管人驗證，輪替時附延續簽章。對象金鑰（被替換、輪替或繼任的金鑰）的擱置是一項爭議：讓轉移繼續的決議必須帶有擱置之後新做的 k 份身分驗證，繼任時另需新的任命證明。
+  acceptance_zh_tw: 測試部署：一般輪替、當面與遠端驗證的遺失金鑰復原、外洩金鑰替換與計畫中的機構繼任，在各自公告期後都會提交（PC-01、AS-05、PC-07、AS-12、PC-10）；附已通報金鑰延續簽章的輪替被拒（AS-26）；偽造的任命被拒（AS-27）；對象金鑰的爭議只能由附有其後新做之 k 份驗證的決議回應，該金鑰的第二次擱置被拒（AS-25、AS-28）；有一份遠端驗證的復原公告期為 7 天。
+  planned_tests:
+  - T-S35-SEC-027
+  tests: []
+  owner_component: GovernancePlane
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-SEC-028
+  key: sec.bounded_emergency_suspension
+  level: MUST
+  area: SEC
+  section: '3.18'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: 'An emergency suspension of the Owner signing key signed by a holder other than that key takes effect at once and lasts at most 72 hours [PROPOSED VALUE] from its recording. No single credential can extend, renew or restart it; each credential may record at most one such suspension or compromise report per rolling 30 days [PROPOSED VALUE], a later one being refused and audited; suspensions by different credentials do not extend one another. Before the maximum, at least k governance keys may confirm it (a threshold suspension of at most 30 days [PROPOSED VALUE] per confirmation, renewable only by k governance keys), lift it at once without notice, start a replacement (S35-SEC-027) or revoke the key. When the maximum passes with no threshold decision the suspension ends and its investigation stays open: routine and narrowing work continues, and every consequential operation (an Owner gate for money, licences, physical experiments or publication, a new or widened envelope, an enrolment, a quarantine release or ratification, a CONFIRMED transition) needs, besides the Owner key, the independent second authorisation of an enrolled envelope authorizer or independent reviewer who is not the Owner, until k governance keys close the investigation; the deployment escalates daily to every custodian''s registered channels. A suspension the Owner key places on itself is not bounded by this statement and is lifted as S35-SEC-011 states. A suspension holds only pending transitions that rely on the suspended key''s continuity signature; it never holds a replacement, revocation or succession of that key, a governance transition or a threshold narrowing action, and never affects a governance key. No suspension, hold, containment, quarantine or stale checkpoint ever refuses an authorised reader access to the security audit record, the investigation register, the authority status or the checkpoint history.'
+  acceptance_kind: deterministic
+  acceptance: 'Fixture tests with a fixed clock: one suspension credential suspends the Owner key and tries again after 1 hour, 71 hours, 10 days and 29 days; only the first takes effect, it ends at hour 72, and afterwards a money Owner gate signed by the Owner key alone is refused while the same gate with an independent second authorisation is accepted (scenario AS-16, PC-06); with every custodian unreachable for 10 days no permanent freeze occurs and daily escalations are sent (AS-23); k governance keys lift a bounded suspension at once (PC-08); a pending replacement of the suspended key is not held by the suspension; during every suspension, hold and quarantine an authorised audit reader can read every audit and investigation view (AS-30); the model test finds no run in which a single credential keeps the Owner key suspended longer than 72 hours (INV-11).'
+  text_zh_tw: 由 Owner 簽署金鑰以外的持有者簽的緊急暫停立即生效，自記錄起最長 72 小時【提議值】。任何單一憑證都不能延長、續期或重新開始它；每個憑證在滾動 30 天【提議值】內最多記錄一次這類暫停或外洩通報，之後的被拒並記入稽核；不同憑證的暫停不會互相延長。在上限之前，至少 k 把根治理金鑰可確認它（每次確認最長 30 天【提議值】的門檻暫停，只能由 k 把根治理金鑰續期）、不經公告立即解除、開始替換（S35-SEC-027），或撤銷該金鑰。上限到時若沒有門檻決定，暫停結束而調查持續：例行與縮小權限的工作照常，每個重大操作（涉及金錢、授權、實體實驗或發表的 Owner 關卡、新增或擴大研究授權範圍、登錄、隔離解除或追認、CONFIRMED 轉移）除 Owner 金鑰外，還需要一位非 Owner 的已登錄研究授權範圍授權者或獨立審查者的獨立第二授權，直到 k 把根治理金鑰結束調查；部署每天向每位保管人的登記管道升級通報。Owner 金鑰對自己所做的暫停不受本條限制，依 S35-SEC-011 解除。暫停只擱置依賴被暫停金鑰延續簽章的待生效轉移；絕不擱置該金鑰的替換、撤銷或繼任、根治理轉移或門檻縮小動作，也絕不影響根治理金鑰。任何暫停、擱置、管制、隔離或過期檢查點都絕不拒絕有權讀取者存取安全稽核紀錄、調查登記、權限狀態或檢查點歷史。
+  acceptance_zh_tw: 以固定時鐘測試：一個暫停憑證暫停 Owner 金鑰，並在 1 小時、71 小時、10 天與 29 天後再試；只有第一次生效，在第 72 小時結束，之後只由 Owner 金鑰簽的金錢 Owner 關卡被拒，同一關卡附獨立第二授權則被接受（情境 AS-16、PC-06）；所有保管人 10 天無法聯繫時不會永久凍結，並每天送出升級通報（AS-23）；k 把根治理金鑰立即解除有限暫停（PC-08）；被暫停金鑰的待生效替換不因暫停而擱置；每次暫停、擱置與隔離期間，有權的稽核讀取者都能讀取所有稽核與調查畫面（AS-30）；模型測試找不到單一憑證讓 Owner 金鑰被暫停超過 72 小時的執行（INV-11）。
+  planned_tests:
+  - T-S35-SEC-028
+  tests: []
+  owner_component: GovernancePlane
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-SEC-029
+  key: sec.threshold_narrowing_bounded_holds
+  level: MUST
+  area: SEC
+  section: '3.18'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: 'At least k governance keys other than the subject may suspend any governance key, any suspension credential or the Owner signing key at once; such a narrowing action cannot be held, and from its recording the suspended credential counts for nothing and its pending suspensions, holds and unconfirmed reports are void, while staying in the history. A hold binds the SHA-256 and stable identifier of one pending widening transition; each credential may hold a given transition once; a hold by a credential that is SUSPENDED, reported lost or compromised by its own holder, or REVOKED counts for nothing; stops, revocations, suspensions, threshold liftings and threshold suspensions cannot be held. A hold by the subject of the transition is a contest (S35-SEC-027). A compromise report against a governance key by anyone other than its custodian changes nothing but a security audit event. At most one transition per subject (the Owner identity, one governance key or one suspension credential) is pending at a time, and at commit k is re-verified against the credential states recorded up to the commit: a transition whose counting signatures fall below k lapses instead of committing. With at least k honest and available custodians, every legitimate transition therefore commits within its notice period times (1 + H) plus H resolution times, where H is the number of hold-capable credentials of the epoch (INV-10).'
+  acceptance_kind: deterministic
+  acceptance: 'Fixture tests: a stolen suspension credential holds a rotation, is answered, and its second and third holds on the same transition are refused (AS-18); k governance keys suspend that credential at once, after which its hold, suspension and report count for nothing and the replacement commits (AS-20, PC-08); a hold naming a narrowing action is refused; a second transition on the Owner identity is refused while one is pending, and a pending transition whose signer was suspended before commit lapses (AS-24); the model test checks INV-10, INV-11 and INV-15 over every state, event and credential subset.'
+  text_zh_tw: 至少 k 把對象以外的根治理金鑰可立即暫停任何根治理金鑰、任何暫停憑證或 Owner 簽署金鑰；這種縮小權限的動作不能被擱置，自記錄起被暫停的憑證不再算數，其待生效的暫停、擱置與未確認的通報作廢，但仍保留在歷史中。擱置綁定一個待生效擴權轉移的 SHA-256 與穩定識別；每個憑證對同一轉移只能擱置一次；SUSPENDED、被其持有者通報遺失或外洩、或 REVOKED 的憑證的擱置不算數；停止、撤銷、暫停、門檻解除與門檻暫停都不能被擱置。轉移對象的擱置是一項爭議（S35-SEC-027）。保管人以外的人對根治理金鑰提出的外洩通報，除了安全稽核事件之外不改變任何事。每個對象（Owner 身分、一把根治理金鑰或一個暫停憑證）同時最多只有一個待生效轉移，提交時依截至提交記錄的憑證狀態重新驗證 k：算數簽章低於 k 的轉移失效而不提交。因此只要至少 k 位保管人誠實且可聯繫，每個合法轉移都會在公告期乘以 (1 + H) 再加 H 次決議時間內提交，H 為該世代可擱置的憑證數（INV-10）。
+  acceptance_zh_tw: 測試部署：被竊的暫停憑證擱置一次輪替並被回應，它對同一轉移的第二、第三次擱置被拒（AS-18）；k 把根治理金鑰立即暫停該憑證，之後它的擱置、暫停與通報都不算數，替換會提交（AS-20、PC-08）；指向縮小動作的擱置被拒；Owner 身分已有待生效轉移時第二個轉移被拒，提交前簽署者被暫停的待生效轉移失效（AS-24）；模型測試在每個狀態、事件與憑證子集合上檢查 INV-10、INV-11 與 INV-15。
+  planned_tests:
+  - T-S35-SEC-029
+  tests: []
+  owner_component: GovernancePlane
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-SEC-030
+  key: sec.checkpoint_log_startup_validity
+  level: MUST
+  area: SEC
+  section: '3.18'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: After every start of a deployment process, no action that needs Owner or governance authority is served until a successful read of the external checkpoint log has confirmed that the local trust root equals the latest valid checkpoint; until then only read-only and narrowing actions are served, whatever time has passed, and the stale-checkpoint banner and a security alert are raised. The 15-minute freshness window of S35-SEC-020 starts only after such a confirmed read. Log objects are keyed by epoch (or event sequence) and the SHA-256 of their signed payload, so that writing a key does not pre-empt another object; every reader verifies each object's signatures and the threshold of the epoch it claims; an invalid or under-signed object is ignored as if absent and raises a security alert; and the committed record of an epoch is the first valid object for it in the log's own order.
+  acceptance_kind: deterministic
+  acceptance: 'Fixture tests: with the network path to the log blocked from start-up, Owner-gated actions are refused at 1 minute and at 20 minutes while stops and suspensions take effect, and after the log becomes reachable a restored epoch-1 trust root is brought to epoch 2 and the revoked key stays refused (scenario AS-11b); objects written under the next epoch with garbage content or a single governance signature are ignored with an alert and the valid transition commits as that epoch (AS-21).'
+  text_zh_tw: 部署程序每次啟動後，在成功讀取外部檢查點日誌並確認本地信任根等於最新有效檢查點之前，不提供任何需要 Owner 或根治理權限的動作；在此之前不論經過多久都只提供唯讀與縮小權限的動作，並顯示檢查點過期橫幅與發出安全警示。S35-SEC-020 的 15 分鐘新鮮度時窗只在這樣的確認讀取之後才開始。日誌物件以世代（或事件序號）加上其簽署內容的 SHA-256 為鍵，因此寫入一個鍵不會搶先於另一個物件；每個讀取者驗證每個物件的簽章與其聲稱世代的門檻；無效或簽章不足的物件視同不存在並發出安全警示；一個世代的已提交紀錄是日誌自身順序中該世代第一個有效物件。
+  acceptance_zh_tw: 測試部署：自啟動起封鎖通往日誌的網路，在第 1 分鐘與第 20 分鐘 Owner 關卡動作都被拒，停止與暫停仍生效；日誌恢復可連上後，還原的世代 1 信任根被帶到世代 2，被撤銷的金鑰仍被拒（情境 AS-11b）；寫在下一世代、內容為垃圾或只有一個根治理簽章的物件被忽略並警示，有效轉移以該世代提交（AS-21）。
+  planned_tests:
+  - T-S35-SEC-030
+  tests: []
+  owner_component: GovernancePlane
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-SEC-031
+  key: sec.purpose_key_enrolment
+  level: MUST
+  area: SEC
+  section: '3.18'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: 'Each purpose key of Appendix E §1 has one enroller, stated in Appendix E §1.8: independent scientific reviewer keys by the review-key enroller pinned by deployment configuration (G7 `review_cli.py` enrol), verification-authorizer keys by the verification-authorization trust root of the G0 line `011w`, measurement keys and the automated signature verifier under the G0 line, and envelope-authorizer keys and any purpose that OD-31 or OD-14 later assigns to the Owner signing key by that key; those G0 rules are unchanged. Every enrolment is announced to the Owner''s and every custodian''s registered channels. An enrolment signed by the Owner signing key takes effect only after 24 hours [PROPOSED VALUE] without an unresolved hold; each credential may hold it once, and after a hold it takes effect only when the Owner key re-signs it together with one custodian''s out-of-band verification of the enrolled person (S35-SEC-026). The Owner signing key never enrols a governance key, a suspension credential or an Owner key; those are authority transitions.'
+  acceptance_kind: deterministic
+  acceptance: 'Fixture tests: an envelope-authorizer enrolment and an automated-verifier enrolment signed by a stolen Owner key are announced, are not effective for 24 hours, are held by one custodian and lapse without the re-signature and the custodian''s verification (scenario AS-29); a legitimate enrolment with no hold takes effect after 24 hours; a reviewer enrolment by the pinned enroller follows the unchanged G0 rule and is announced; an Owner-key enrolment of a governance key is refused.'
+  text_zh_tw: 附錄 E §1 的每種用途金鑰都只有一個登錄者，寫在附錄 E §1.8：獨立科學審查者金鑰由部署設定釘選的審查金鑰登錄者登錄（G7 `review_cli.py` enrol），驗證授權者金鑰由 G0 線 `011w` 的驗證授權信任根登錄，量測金鑰與自動簽章驗證器依 G0 線登錄，研究授權範圍授權者金鑰以及之後由 OD-31 或 OD-14 指派給 Owner 簽署金鑰的任何用途由該金鑰登錄；這些 G0 規則不變。每次登錄都公告給 Owner 與每位保管人的登記管道。由 Owner 簽署金鑰簽的登錄，只有在 24 小時【提議值】內沒有未解決的擱置才生效；每個憑證可擱置一次，擱置後只有 Owner 金鑰連同一位保管人對受登錄者的頻外驗證（S35-SEC-026）重新簽署才生效。Owner 簽署金鑰絕不登錄根治理金鑰、暫停憑證或 Owner 金鑰；這些是權限轉移。
+  acceptance_zh_tw: 測試部署：被竊 Owner 金鑰簽的研究授權範圍授權者登錄與自動驗證器登錄被公告、24 小時內不生效、被一位保管人擱置，且沒有重新簽署與保管人驗證就失效（情境 AS-29）；沒有擱置的合法登錄在 24 小時後生效；由釘選登錄者做的審查者登錄依不變的 G0 規則並被公告；以 Owner 金鑰登錄根治理金鑰被拒。
+  planned_tests:
+  - T-S35-SEC-031
+  tests: []
+  owner_component: GovernancePlane
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-SEC-032
+  key: sec.owner_narrowing_session
+  level: MUST
+  area: SEC
+  section: '3.18'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: 'An Owner stop (decision D1a of Appendix V §V5) and an envelope revocation (D2) are narrowing actions and are accepted either signed by the Owner signing key or through the Owner-bound account session: the account named for the Owner in the committed identity record, with MFA, and for an envelope revocation a re-authentication. Neither needs a signing key, both stay available while the Owner signing key is suspended or the checkpoint is stale, and neither widens any authority; every widening Owner decision still needs the Owner signing key.'
+  acceptance_kind: deterministic
+  acceptance: 'Playwright e2e and fixture tests: with the Owner key SUSPENDED, the Owner stops a campaign through the account session with MFA and revokes an envelope with re-authentication, and both take effect and are recorded (PC-09); an ADMIN or MEMBER session cannot do either; an Owner-session request that widens authority (a new envelope, a gate approval) is refused without the signing key.'
+  text_zh_tw: Owner 停止（附錄 V §V5 的決定 D1a）與研究授權範圍撤銷（D2）是縮小權限的動作，以 Owner 簽署金鑰簽署，或經綁定 Owner 的帳號工作階段（已提交身分紀錄中 Owner 的帳號，需 MFA，撤銷研究授權範圍另需重新驗證）都會被接受。兩者都不需要簽署金鑰，Owner 簽署金鑰被暫停或檢查點過期時仍可使用，也都不擴大任何權限；所有擴大權限的 Owner 決定仍需要 Owner 簽署金鑰。
+  acceptance_zh_tw: Playwright e2e 與測試部署：Owner 金鑰 SUSPENDED 時，Owner 經帳號工作階段以 MFA 停止一個研究活動，並經重新驗證撤銷一個研究授權範圍，兩者都生效並被記錄（PC-09）；ADMIN 或 MEMBER 工作階段兩者都做不到；擴大權限的 Owner 工作階段請求（新研究授權範圍、關卡核准）沒有簽署金鑰時被拒。
+  planned_tests:
+  - T-S35-SEC-032
   tests: []
   owner_component: GovernancePlane
   phase: P35-4
@@ -6780,6 +7397,33 @@ normative_statements:
   acceptance_zh_tw: 以測試外洩的 Playwright e2e：調查畫面列出的紀錄恰為調查登記中的紀錄，含五項結果與相依紀錄；被隔離的研究授權範圍、收件匣項目與報告主張各自顯示標籤與指定文案鍵，並連到調查；被拒的動作顯示 `authority.suspect_explained`，不是單純的拒絕；治理金鑰畫面顯示世代、門檻、保管人、待生效轉移的剩餘時間與擱置；路由掃描找不到任何從瀏覽器追認、否認或解除的端點；五種狀態快照通過。
   planned_tests:
   - T-S35-UXP-042
+  tests: []
+  owner_component: ResearcherWorkspace
+  phase: P35-4
+  gates:
+  - L4-GATE
+  status: proposed
+  evidence: []
+  missing: all; this candidate is documents only
+  inherited:
+    sai34: []
+    sai33: []
+  replaces: []
+- requirement_id: S35-UXP-043
+  key: uxp.custodian_suspension_roles
+  level: MUST
+  area: UXP
+  section: '3.26'
+  amendment_class: deferred-requirement
+  decision_source: proposed by this candidate (answering LIB-C8 H-1, H-2, M-1 to M-7 and L-1 to L-6 and the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  l_stage: L4
+  text: 'Appendix V names the governance custodian and the suspension-credential holder as roles (§V2.1) with their own workflows W9 (custodian: review a pending transition in the offline tool, verify identity out of band, sign or refuse, hold, resolve) and W10 (suspension holder: suspend the Owner key, hold a transition, report a compromise, within the bounds of S35-SEC-028 and S35-SEC-029) (§V2.2). Every "View offline steps" link of the product opens screen card V4.32, which lists, for the transition at hand, the offline tool to use, the full fingerprints to read back, the registered channels to use and the warning that the short code is a transport check only; the product never offers a button that signs, resolves or lifts. The governance key screen (V4.22) shows a bounded suspension with its holder class and its remaining time, the open investigation and the dual-control requirement, and never states that a suspension lasts until the threshold acts.'
+  acceptance_kind: deterministic
+  acceptance: 'Playwright e2e with fixture states: every "View offline steps" link opens V4.32 with the fingerprints of the pending transition and the registered-channel instructions; a bounded suspension shows its holder class and a countdown to its maximum; a contained deployment shows the dual-control requirement on every consequential action; a route scan finds no endpoint that signs, resolves or lifts from the browser; the five state snapshots pass.'
+  text_zh_tw: 附錄 V 把根治理保管人與暫停憑證持有者列為角色（§V2.1），各有其工作流程 W9（保管人：在離線工具中檢視待生效轉移、以頻外方式驗證身分、簽署或拒絕、擱置、決議）與 W10（暫停持有者：在 S35-SEC-028 與 S35-SEC-029 的界限內暫停 Owner 金鑰、擱置轉移、通報外洩）（§V2.2）。產品中每個「檢視離線步驟」連結都開啟畫面卡 V4.32，針對眼前的轉移列出要用的離線工具、要回讀的完整指紋、要使用的登記管道，以及短碼只是傳輸檢查的警告；產品絕不提供簽署、決議或解除的按鈕。治理金鑰畫面（V4.22）顯示有限暫停的持有者類別與剩餘時間、進行中的調查與雙重控制要求，絕不寫成暫停會持續到門檻採取行動。
+  acceptance_zh_tw: 以測試狀態的 Playwright e2e：每個「檢視離線步驟」連結都開啟 V4.32，顯示待生效轉移的指紋與登記管道說明；有限暫停顯示持有者類別與到上限的倒數；管制中的部署在每個重大動作上顯示雙重控制要求；路由掃描找不到任何從瀏覽器簽署、決議或解除的端點；五種狀態快照通過。
+  planned_tests:
+  - T-S35-UXP-043
   tests: []
   owner_component: ResearcherWorkspace
   phase: P35-4

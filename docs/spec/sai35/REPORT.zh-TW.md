@@ -1,7 +1,7 @@
 # SAI 3.5 主規格候選報告
 
 日期：2026-11-04（candidate.2）；2026-11-02（candidate.1）
-版本：`3.5.0-master-candidate.8`
+版本：`3.5.0-master-candidate.9`
 分支：`claude/lib-implementation-agent-47evs0`（從 `sai-3.5-master-specification` @ `15586fc` 開始）
 起點：`sai-3.5-discovery-candidate` @ `38a1afe`（以 `integration-integrity-accounts` @ `a38ad63` 為基準）
 狀態：**候選。未啟用。未整合。** 不改 SAI 3.3、SAI 3.4，也不改 G0–G9。

@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix E: Security, human authorization, autonomy levels, permissions and cost
 
-Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Refines S35-SEC-001–006, S35-COST-001–002, S35-REG-002–003 and S35-CWG-002 of
 [SAI 3.5](../SAI_3.5.md). Inherited security rules (SAI 3.3 §14, SEC-001–004, COST-001; SAI 3.4
 ASM-014) apply unchanged; the SAI 3.4 security decisions A3, A9 and A12 stay OPEN.
@@ -10,9 +10,10 @@ ASM-014) apply unchanged; the SAI 3.4 security decisions A3, A9 and A12 stay OPE
 | Identity | Kind | Grants an account role? | Notes |
 |---|---|---|---|
 | Owner | the human decision owner of the specification and the deployment | no (not a third account role) | signs envelopes and Owner gates through an enrolled key; decisions OD-NN |
-| Owner signing key | the one ACTIVE Ed25519 key of the Owner (routine Owner signing authority) | no | signs Owner gates, envelopes, quarantine decisions, enrolments, stops, revocations, holds and emergency suspensions; never authorises an authority transition alone (S35-SEC-009, S35-SEC-016) |
-| governance custodians | k of n offline governance keys, each held by a different named person (reference 2-of-3, OD-43) | no | authorise authority transitions only, as a threshold; never an Owner gate, envelope, review, warrant, publication or research decision; none exists before OD-43 (S35-SEC-016, S35-SEC-017) |
-| suspension-credential holders | the recovery authority of OD-41 (A1, A2 or B) | no | sign only emergency suspensions, holds and compromise reports; never a replacement, revocation, succession or other authority transition (S35-SEC-011, S35-SEC-016) |
+| Owner signing key | the one ACTIVE Ed25519 key of the Owner (routine Owner signing authority) | no | signs Owner gates, envelopes, quarantine decisions, the purpose-key enrolments of §1.8, stops, revocations, holds and emergency suspensions; never authorises an authority transition alone; possession of it never establishes who the Owner is (§1.6) (S35-SEC-009, S35-SEC-016, S35-SEC-025) |
+| governance custodians | k of n offline governance keys, each held by a different named person (reference 2-of-3, OD-43) | no | authorise authority transitions and the immediate narrowing actions of §1.7 only, as a threshold, each signature carrying the custodian's out-of-band identity verification (§1.6); never an Owner gate, envelope, review, warrant, publication or research decision; none exists before OD-43 (S35-SEC-016, S35-SEC-017, S35-SEC-026) |
+| suspension-credential holders | the recovery authority of OD-41 (A1, A2 or B) | no | sign only bounded emergency suspensions, holds and compromise reports (at most one suspension or report per credential per 30 days, one hold per transition, §1.7); never a replacement, revocation, succession, extension or other authority transition (S35-SEC-011, S35-SEC-016, S35-SEC-028) |
+| institutional appointing authority | an office of the deploying organisation named in the genesis record under OD-45, with an identity record and two registered channels; holds no key of the deployment | no | attests an institutional Owner appointment, which every signing custodian verifies through its registered channel; is the designated principal of controlled reconstruction; never signs a transition or any research decision (S35-SEC-013, S35-SEC-014, S35-SEC-027) |
 | ADMIN, MEMBER | the only human account roles | yes | ADMIN supervision is not scientific authority |
 | project membership | project-scoped authorization | no | required for every read and write in a project |
 | independent scientific reviewer | enrolled Ed25519 key, Causal Warrant Gate scope | no | not the campaign runner, not a hypothesis author, not a second account of either |
@@ -26,30 +27,38 @@ A second account of the same natural person never counts as an independent revie
 evaluator. Detecting second accounts depends on A3, which stays open; until it is decided,
 independence of persons is an Owner responsibility recorded with each assignment.
 
-### 1.1 Authority classes and the trust root (candidate.8; S35-SEC-009 to S35-SEC-024; deferred to L4)
+### 1.1 Authority classes and the trust root (candidate.8, revised in candidate.9; S35-SEC-009 to S35-SEC-032; deferred to L4)
 
 The Owner signs envelopes and Owner gates through an enrolled key (§1); this subsection states who may
 change that key and every other authority over a deployment. It is a deferred requirement (L4):
 nothing here is built, and it changes no G0 rule, protocol or migration. It replaces the candidate.7
 lifecycle, in which one recovery credential could revoke the Owner key and install a replacement
-(LIB-FINAL F-1). It applies established key-management and threshold-signature practice (NIST SP
-800-57 Part 1: one purpose per key, limited cryptoperiods, explicit compromise handling; k-of-n
-independent signatures over one domain-separated payload) and introduces no new cryptographic
-primitive.
+(LIB-FINAL F-1). Candidate.9 closes the two High findings of the candidate.8 review (LIB-C8 H-1: a
+stolen suspension credential could freeze the Owner authority permanently; H-2: during a recovery or
+succession the new Owner public key was not bound to the real person) by two changes of the model,
+not of the examples: emergency authority is bounded in time and scope (§1.7), and key possession,
+identity, governance authorisation and succession are four separate facts with separate evidence
+(§1.6). It applies established key-management and threshold-signature practice (NIST SP 800-57 Part
+1: one purpose per key, limited cryptoperiods, explicit compromise handling; k-of-n independent
+signatures over one domain-separated payload; NIST SP 800-63A-style identity proofing by an
+independent channel) and introduces no new cryptographic primitive.
 
 **Three disjoint authority classes (S35-SEC-016).** (1) Routine Owner signing authority: the one
-ACTIVE Owner signing key signs Owner gates, envelopes, quarantine decisions, enrolments, stops,
-revocations, holds, emergency suspensions and its own loss or compromise statement. (2) Governance
-(root) authority: k of n governance keys, held offline by distinct custodians, authorise every
-authority transition and nothing else. (3) Recovery authority: suspension credentials (OD-41) sign
-only emergency suspensions, holds and compromise reports. No credential belongs to two classes.
+ACTIVE Owner signing key signs Owner gates, envelopes, quarantine decisions, purpose-key enrolments
+(§1.8), stops, revocations, holds, emergency suspensions and its own loss or compromise statement.
+(2) Governance (root) authority: k of n governance keys, held offline by distinct custodians,
+authorise every authority transition and the immediate narrowing actions of §1.7, and nothing else.
+(3) Recovery authority: suspension credentials (OD-41) sign only bounded emergency suspensions of the
+Owner key, holds and compromise reports. No credential belongs to two classes. None of the three
+classes establishes who a person is: identity is evidenced only as §1.6 states.
 
 **Authority transitions** are: Owner key rotation or replacement; Owner succession; enrolment,
-replacement or removal of a governance key or suspension credential; a change of the recovery or
-suspension policy or of a notice period; a change of the threshold, in particular a reduction; any
-other change of the trust root; and the lifting of a suspension. A REVOKED key or credential is
-never reinstated. None of them can be authorised by the routine Owner key alone, by any single
-credential of any class, or by the Owner key together with k − 1 governance keys and every
+replacement or removal of a governance key or suspension credential; a change of an identity record
+or of a registered out-of-band channel (§1.6); a change of the recovery or suspension policy or of a
+notice period; a change of the threshold, in particular a reduction; any other change of the trust
+root; and the lifting of a suspension that the Owner key placed on itself. A REVOKED key or
+credential is never reinstated. None of them can be authorised by the routine Owner key alone, by any
+single credential of any class, or by the Owner key together with k − 1 governance keys and every
 suspension credential.
 
 **Reference configuration (S35-SEC-017, OD-43).** 2-of-3 independent offline governance keys,
@@ -62,29 +71,33 @@ threshold and the new configuration again satisfies P1 to P5.
 
 | Element | Rule | Statement |
 |---|---|---|
-| initial trust | a recorded ceremony with the Owner, every custodian and a keyless witness; each holder generates their own key offline and proves possession; the genesis record (epoch 1) is signed by every key it lists and is the first entry of the external checkpoint log | S35-SEC-009, S35-SEC-021 |
+| initial trust | a recorded ceremony with the Owner, every custodian and a keyless witness; each holder generates their own key offline and proves possession; the witness checks each holder's identity in person and records an identity record with two registered out-of-band channels (§1.6); the genesis record (epoch 1) is signed by every key it lists and is the first entry of the external checkpoint log | S35-SEC-009, S35-SEC-021, S35-SEC-025 |
 | independent custody | each governance key on a hardware token or air-gapped device, in a separate location, never on a networked deployment host or in a password manager the deployment can reach | S35-SEC-017 |
-| rotation | Owner key at least every 24 months, governance keys at least every 36 months [PROPOSED VALUES], each by a transition of the current threshold with the new key's proof of possession | S35-SEC-010, S35-SEC-021 |
+| rotation | Owner key at least every 24 months, governance keys at least every 36 months [PROPOSED VALUES], each by a transition of the current threshold with the new key's proof of possession, the outgoing key's continuity signature and k independent identity verifications (procedure R1 of §1.6) | S35-SEC-010, S35-SEC-021, S35-SEC-027 |
 | revocation | by the key's own statement (Owner key) or by a threshold transition; never by one other credential | S35-SEC-011, S35-SEC-021 |
-| recovery | suspension at once by any single holder; replacement only by a threshold transition after the notice period | S35-SEC-011 |
-| succession | a threshold transition with the incoming acceptance; 7-day notice when unplanned | S35-SEC-013 |
+| recovery | a bounded emergency suspension at once by any single holder (§1.7); replacement only by a threshold transition with k independent identity verifications after the notice period (procedures R2 and R3 of §1.6) | S35-SEC-011, S35-SEC-027, S35-SEC-028 |
+| succession | a threshold transition with the incoming acceptance, the incoming person's identity verified independently and, where the genesis record names an institutional appointing authority, its attestation verified through its registered channel (procedure R4 of §1.6); 7-day notice when unplanned | S35-SEC-013, S35-SEC-027 |
 | total loss | fewer than k governance keys: no transition is possible; with the Owner key also lost, controlled reconstruction under a new trust root | S35-SEC-014 |
 
 **Transition records (S35-SEC-018).** Every authority record signs one canonical payload: the tag
 `LIB-AUTHORITY-V1`, the event type, the deployment identifier, the current epoch and the SHA-256 of
 the current trust-root record, the target epoch (current + 1), the complete proposed trust-root
-record, the signer's key identifier, a fresh 256-bit nonce and an expiry of at most 7 days. Each
-trust-root record names its epoch, the hash of the record it replaces and every key with its one
-purpose and one holder; each new key carries a proof of possession. A widening transition takes
-effect only after a notice period (72 hours, or 7 days for an unplanned succession or a
-reconstruction) without a hold; any single authorised holder may sign a hold, and only a fresh
-threshold resolution withdraws the transition or restarts the notice. A replacement trust root must
-be signed by the threshold of the currently trusted epoch; a root that authorises itself is refused.
+record, for a hold or a resolution the SHA-256 and the stable identifier of the pending transition
+it answers, the signer's key identifier, a fresh 256-bit nonce and an expiry of at most 7 days. Each
+trust-root record names its epoch, the hash of the record it replaces, every key with its one
+purpose and one holder, and the hash of every identity record; each new key carries a proof of
+possession, and each governance signature on a transition carries that custodian's own
+identity-verification statement (§1.6). A widening transition takes effect only after a notice
+period (72 hours; 7 days for an unplanned succession, a reconstruction, or a recovery whose identity
+verifications were not all made in person) without an unresolved hold; any single authorised holder
+may sign one hold per pending transition, and only a fresh threshold resolution withdraws the
+transition or restarts the notice (§1.7). A replacement trust root must be signed by the threshold
+of the currently trusted epoch; a root that authorises itself is refused.
 
 | Key state | Meaning | What its signatures count for |
 |---|---|---|
 | ACTIVE | the current key for its one purpose | everything its class may sign |
-| SUSPENDED | an emergency suspension is recorded (Owner key), or a loss or compromise report stopped it counting (governance key) | Owner key: only stops, envelope revocations and holds; governance key: nothing |
+| SUSPENDED | a suspension is recorded: for the Owner key a bounded single-holder suspension, a threshold-confirmed suspension or its own suspension (§1.7); for a governance key or a suspension credential a loss or compromise report by its own holder, or an immediate threshold suspension (§1.7) | Owner key: only stops, envelope revocations, holds and its own loss or compromise statement; governance key and suspension credential: nothing, and their pending holds, suspensions and unconfirmed reports are void |
 | ROTATED | replaced by a committed transition | records recorded before its end keep their results; later ones count for nothing |
 | REVOKED | lost, compromised or ended by an unplanned succession; never reinstated | after a compromise, records recorded inside the affected period are SUSPECT and QUARANTINED |
 
@@ -93,69 +106,110 @@ events, the external checkpoint log accepted a record, never a time its signer c
 
 ### 1.2 Deterministic acceptance scenarios (S35-SEC-024)
 
-Fixture: one Owner signing key O1, three governance keys G1, G2 and G3 held by custodians C1, C2 and
-C3 (k = 2, n = 3), one suspension credential S1 held by an institution custodian, a keyless witness,
-a fixed clock and fixed keys; the external checkpoint log is a local create-only store with a
-retention lock that the fixture's database and configuration roles cannot change. Each scenario
-names its given state, its action and its expected result, and is run by T-S35-SEC-024.
+Fixture: one Owner signing key O1 held by the Owner P0, three governance keys G1, G2 and G3 held by
+custodians C1, C2 and C3 (k = 2, n = 3), one suspension credential S1 held by an institution
+custodian, a keyless witness, an institutional appointing authority A (OD-45), one enrolled
+independent reviewer R1 and one envelope authorizer E1, an identity record with two registered
+out-of-band channels for each person, a fixed clock and fixed keys; the external checkpoint log is a
+local create-only store with a retention lock that the fixture's database and configuration roles
+cannot change, and the fixture's out-of-band channels are simulated outside the deployment process
+so that the deployment cannot write to them. Each scenario names its given state, its action and its
+expected result, and is run by T-S35-SEC-024. Scenarios AS-01 to AS-15 and controls PC-01 to PC-05
+are those of candidate.8 (with identity evidence added where a new key is installed); AS-11b,
+AS-16 to AS-30 and PC-06 to PC-10 are added by candidate.9.
 
 | ID | Scenario | Given | When | Then | Statements |
 |---|---|---|---|---|---|
 | AS-01 | valid routine approval | epoch 1 committed; O1 ACTIVE; an envelope request is pending | O1 signs the Owner gate | accepted without any governance signature; its five results are VALID signature, authorised at signing, key ACTIVE, compromise NONE, ELIGIBLE | S35-SEC-009, S35-SEC-022 |
 | AS-02 | stolen routine Owner key | an attacker holds O1 | the attacker signs, with O1 and a key of their own, a rotation, a succession, a governance enrolment, a threshold change to 1-of-1, a recovery-policy change and the reinstatement of a REVOKED key | every transition is refused for lacking k governance signatures and is announced; routine approvals signed before anyone suspends O1 are accepted and become SUSPECT and QUARANTINED once a compromise is declared (AS-14) | S35-SEC-010, S35-SEC-016, S35-SEC-017 |
-| AS-03 | stolen single recovery or governance credential | an attacker holds S1, or holds G2 | the attacker signs a revocation and a replacement of O1, the lifting of a suspension, a key enrolment and a threshold change, and with G2 also an Owner gate | with S1 only an emergency suspension takes effect, O1 stays SUSPENDED and not REVOKED; with G2 every transition is refused (1 < k) and the Owner gate is refused; the legitimate holders resolve the suspension by a threshold transition (PC-04) | S35-SEC-011, S35-SEC-016 |
+| AS-03 | stolen single recovery or governance credential | an attacker holds S1, or holds G2 | the attacker signs a revocation and a replacement of O1, the lifting of a suspension, a key enrolment and a threshold change, and with G2 also an Owner gate | with S1 only a bounded emergency suspension takes effect, O1 stays SUSPENDED and not REVOKED, and the suspension ends at its maximum or earlier by the threshold (AS-16); with G2 every transition is refused (1 < k) and the Owner gate is refused; the legitimate holders end the suspension at once by a threshold action (PC-08) | S35-SEC-011, S35-SEC-016, S35-SEC-028 |
 | AS-04 | routine key plus one governance key | an attacker holds O1, G1 and S1 | the attacker signs an Owner rotation, a succession, a governance enrolment and a threshold reduction | every transition is refused: one governance signature is below k = 2 and neither O1 nor S1 counts towards k | S35-SEC-016, S35-SEC-017 |
-| AS-05 | legitimate Owner-key loss and recovery | O1's device is destroyed; G1 to G3 are available | the Owner signs a suspension and a loss statement from the recovery contact path; G1 and G2 sign the replacement by O2 with O2's proof of possession | O1 is SUSPENDED at once; after 72 hours without a hold epoch 2 is committed, O2 is ACTIVE and O1 REVOKED; records recorded before the loss keep all five results | S35-SEC-011, S35-SEC-018, S35-SEC-019 |
-| AS-06 | loss and replacement of one governance key | G3 is lost and C3 reports it | G1 and G2 sign the enrolment of G3' with its proof of possession | G3 stops counting at once; after the notice period the new epoch lists G1, G2 and G3', satisfies P1 to P5 and counts nothing signed by G3 | S35-SEC-021 |
-| AS-07 | total recovery-authority loss | G2 and G3 are lost; O1 is ACTIVE | O1 signs an Owner gate; O1 with G1 signs a rotation; later O1 is lost too | the Owner gate is accepted; every transition is refused and the k + 1 warning is raised; after O1's loss the deployment stays suspended until a controlled reconstruction with a 7-day notice that any old credential can hold | S35-SEC-014 |
+| AS-05 | legitimate Owner-key loss and recovery | O1's device is destroyed; G1 to G3 are available | the Owner signs a suspension and a loss statement from the recovery contact path; C1 and C2 each meet P0 in person, compare O2's full fingerprint read from P0's new device with their offline tool and sign the replacement by O2 with O2's proof of possession (procedure R2) | O1 is SUSPENDED at once; after 72 hours without a hold epoch 2 is committed, O2 is ACTIVE and O1 REVOKED; records recorded before the loss keep all five results | S35-SEC-011, S35-SEC-018, S35-SEC-019, S35-SEC-027 |
+| AS-06 | loss and replacement of one governance key | G3 is lost and C3 reports it | G1 and G2 sign the enrolment of G3' with its proof of possession, each after verifying C3's full fingerprint of G3' through C3's registered channel | G3 stops counting at once; after the notice period the new epoch lists G1, G2 and G3', satisfies P1 to P5 and counts nothing signed by G3 | S35-SEC-021, S35-SEC-027 |
+| AS-07 | total recovery-authority loss | G2 and G3 are lost; O1 is ACTIVE | O1 signs an Owner gate; O1 with G1 signs a rotation; later O1 is lost too | the Owner gate is accepted; every transition is refused and the k + 1 warning is raised; after O1's loss the deployment stays suspended until a controlled reconstruction with a 7-day notice that any old credential not reported lost, compromised, suspended or revoked can hold once | S35-SEC-014 |
 | AS-08 | unauthorised database or application administrator | an ADMIN and a database superuser | they insert Owner and governance key rows, un-revoke a key in the lifecycle tables, restore an old backup and install a self-signed replacement trust root | every attempt is refused at start-up or ignored by every reader and reported; the checkpoint log keeps every revocation; each attempt is a security audit event | S35-SEC-015, S35-SEC-020 |
 | AS-09 | unauthorised implementation agent | an agent with repository and CI write access | it commits a changed trust file, a changed configuration pin and a code path that skips the chain check | start-up refuses the unchained trust root and no key is added; the scenario suite fails on the skipped check; each attempt is a security audit event | S35-SEC-015 |
 | AS-10 | replay of a historical recovery request | epoch 3 is current; a valid epoch-1 replacement signed by G1 and G2 exists | it is resubmitted unchanged, and again with a fresh nonce | refused: the epoch and record hash are not the current ones, the nonce was seen and the signatures do not cover the new nonce | S35-SEC-018 |
 | AS-11 | rollback to a revoked trust-root version | epoch 2 revoked O1 | the database is restored to an epoch-1 backup and the trust file is rolled back | start-up reads epoch 2 from the checkpoint log, refuses Owner-gated actions until the logged events are re-applied and never accepts O1; custodians refuse to sign payloads naming epoch 1 | S35-SEC-020, S35-NFR-005 |
-| AS-12 | legitimate Owner succession | a successor holds O2 | planned: O1, G1, G2 and O2's acceptance sign; unplanned: G1 and G2 with O2's acceptance sign | planned: after 72 hours O2 is ACTIVE and O1 ROTATED; unplanned: after 7 days without a hold O2 is ACTIVE and O1 REVOKED; O2 signs nothing before MFA; earlier records are byte-identical | S35-SEC-013 |
+| AS-11b | restore with the checkpoint log unreachable at start-up | epoch 2 revoked O1; the database and trust file are restored to epoch 1 | the deployment is started with the network path to the log blocked, and O1 signs an Owner gate 1 minute and 20 minutes after start | both Owner-gated actions are refused: before a first successful log read in this process only read-only and narrowing actions are served, whatever the elapsed time; the stale-checkpoint banner and an S1 alert are raised; after the log becomes reachable the logged events are re-applied and O1 stays refused | S35-SEC-020, S35-SEC-030 |
+| AS-12 | legitimate Owner succession | a successor P1 holds O2; the genesis record names the appointing authority A | planned: O1, G1, G2 and O2's acceptance sign, C1 and C2 each verify P1 and O2's full fingerprint and A's attestation through A's registered channel; unplanned: the same without O1 | planned: after 72 hours O2 is ACTIVE and O1 ROTATED; unplanned: after 7 days without an unresolved hold O2 is ACTIVE and O1 REVOKED; O2 signs nothing before MFA; earlier records are byte-identical | S35-SEC-013, S35-SEC-027 |
 | AS-13 | historical signature and authorisation verification | records signed by O1 in epoch 1; O1 rotated in epoch 2; a record signed by G1 claiming to be an Owner gate; a record signed by O1 and recorded after the rotation | a full replay is run twice | O1's epoch-1 records: VALID, authorised, ROTATED, NONE, ELIGIBLE; G1's record: VALID signature, not authorised, INELIGIBLE; the late O1 record: VALID signature, not authorised, INELIGIBLE; both replays give identical results | S35-SEC-012, S35-SEC-022 |
 | AS-14 | evidence quarantine after compromise | O1 signed envelope E, registration R, evidence item X and a CONFIRMED transition C after time T | a compromise of O1 from T is declared | E, R, X, C and every dependent record are listed in the investigation register and QUARANTINED; dispatch under E and admission of X are refused; claim states and record bytes are unchanged; a release signed by the Owner alone is refused | S35-SEC-023, S35-UXP-042 |
 | AS-15 | crash or concurrency during a trust-root transition | a rotation and a governance replacement are both signed against epoch 4 | crash before the log write; crash after the log write and before the local commit; both submitted concurrently (100 seeded interleavings) | before the log write: epoch 4 stays in force and the transition pending; after it: the restart completes epoch 5; concurrent: exactly one is committed and the other is refused as stale; no reader observes two ACTIVE Owner keys | S35-SEC-019 |
+| AS-16 | repeated suspension by a stolen suspension credential | an attacker holds S1; no governance custodian answers for 80 hours | the attacker suspends O1, suspends it again 1 hour later, again at hour 71, and again on day 10 and day 29 | the first suspension takes effect at once; every later one within 30 days of it is refused as a repeat and is a security audit event; the suspension ends at hour 72; from then on O1 signs routine actions again and each consequential operation needs an independent second authorisation until the threshold closes the investigation (PC-06); no record of the attacker extends, renews or restarts the suspension | S35-SEC-011, S35-SEC-028 |
+| AS-17 | deployment administrator substitutes the new Owner public key | a legitimate lost-key recovery (procedure R2) is pending; a deployment administrator with database and web access but no key replaces O2 in the proposed trust-root record by the administrator's own key O2x before the custodians download the payload | C1 and C2 open the payload in their offline tools and read back the fingerprint with P0 through P0's registered channel | each tool shows the full fingerprint of O2x as the only added key; P0 reads O2's fingerprint; the 64-character comparison fails, both custodians refuse to sign and record a mismatch report; the transition never reaches k and expires; the 8-character short code is shown as a transport check only and its match is not accepted as verification | S35-SEC-018, S35-SEC-026 |
+| AS-18 | repeated holds by a stolen suspension credential | a legitimate rotation is pending; an attacker holds S1 | the attacker holds it, G1 and G2 resolve and restart the notice, the attacker holds it again, and again with a fresh nonce | the first hold makes the transition wait; the resolution restarts the notice; the second and third holds by S1 on the same transition identifier are refused as repeats; the rotation commits at the end of the restarted notice | S35-SEC-018, S35-SEC-029 |
+| AS-19 | false compromise reports by a stolen suspension credential | an attacker holds S1 | the attacker reports O1 compromised from its activation, reports G1 compromised, and repeats both reports 2 days later | the report against O1 suspends O1 within the bound of AS-16 and quarantines the affected records provisionally for consequential use only; the report against G1 changes nothing but a security audit event and G1 keeps counting; the repeats are refused; G1 and G2 reject the report on O1, after which the provisional quarantine ends and every record keeps its original bytes and statuses | S35-SEC-021, S35-SEC-028, S35-SEC-029 |
+| AS-20 | stolen suspension credential resists its own removal | an attacker holds S1; G1 and G2 suspend S1 at once and propose its replacement by S1' | the attacker signs a hold on the suspension of S1, a hold on the replacement, a new suspension of O1 and a compromise report against G2 | the immediate threshold suspension of S1 is not holdable and takes effect at once; every later signature by S1 counts for nothing and is a security audit event; the replacement commits after its notice period; no action of S1 delays G1 and G2 | S35-SEC-029 |
+| AS-21 | pre-emption of the checkpoint log | a deployment administrator holds the deployment's write credential for the log | before a legitimate transition from epoch 4 commits, the administrator creates objects under epoch 5 with garbage content and with a validly formatted payload carrying one governance signature | every reader verifies each object's signatures; both objects are ignored and raise an S1 alert; the legitimate transition's object, keyed by its payload hash, is the first valid object for epoch 5 and is committed | S35-SEC-019, S35-SEC-030 |
+| AS-22 | fraudulent replacement through a forged contact | an attacker who controls an e-mail address named in a replacement request and the deployment's notification service asks for an Owner-key replacement | the request names the attacker's address as the Owner's contact; C1 and C2 receive the payload | the custodians' tools verify only through the channels registered in the committed identity record of P0; P0, reached there, denies the request; no custodian signs; the notices sent by the custodian tools and the external log watcher reach P0's registered channels although the deployment's notification service was suppressed | S35-SEC-025, S35-SEC-026 |
+| AS-23 | governance custodians unavailable during a suspension | an attacker holds S1; C1, C2 and C3 are unreachable for 10 days | the attacker suspends O1 and reports it compromised | O1 is suspended for at most 72 hours; afterwards routine work and narrowing actions proceed, every consequential operation needs P0 and an enrolled independent second authoriser who is not P0, and a provisionally quarantined record is released one by one by R1 and P0; audit access is never refused; the deployment raises a daily escalation to every registered custodian channel; no permanent freeze occurs | S35-SEC-023, S35-SEC-028 |
+| AS-24 | concurrent transitions on one subject | a legitimate rotation of O1 is pending; G1 and G2 suspend G2's credential-sharing device by an immediate threshold suspension of G2 after G2 signed the rotation; a second replacement of O1 is submitted | the second replacement arrives while the first is pending; the first reaches its commit | the second is refused while one transition on the Owner identity is pending; at commit the first is re-checked against the then-current credential states, G2's signature no longer counts, fewer than k remain and the transition lapses instead of committing; no reader sees two ACTIVE Owner keys | S35-SEC-019, S35-SEC-029 |
+| AS-25 | contested lost-key recovery | a recovery of O1 by O2 is pending with remote verifications; P0 still holds O1 and did not ask for it | P0 holds it with O1 from the registered contact path, and later holds it again | the first hold of the subject key is a contest: the resolution that continues the recovery is valid only if it carries k fresh identity verifications of P0 made after the hold in person, and the notice restarts at 7 days; the second hold by O1 on the same transition is refused as a repeat; a resolution that withdraws it needs no new verification | S35-SEC-027, S35-SEC-029 |
+| AS-26 | thief asserts continuity with a compromised key | O1 is reported compromised; the thief holds O1 and a key O2t | the thief signs a continuity statement from O1 to O2t and submits a normal rotation | the rotation is refused: a continuity signature by a key that is SUSPENDED, reported lost or compromised, or REVOKED is never identity evidence; only procedure R3 with k independent identity verifications can install a replacement | S35-SEC-025, S35-SEC-027 |
+| AS-27 | forged institutional appointment | P0 is unavailable; an applicant P2 presents a letter of appointment as Owner with P2's key | C1 and C2 check the attestation with A through A's registered channel | A denies it; no custodian signs; an unplanned succession without a verified attestation of the appointing authority named in the genesis record is refused; with no appointing authority named, an unplanned succession is not possible and only controlled reconstruction remains | S35-SEC-013, S35-SEC-027 |
+| AS-28 | stolen Owner key obstructs its own replacement | O1 is reported compromised and its replacement by O2 (procedure R3) is pending | the thief suspends O1 again, holds the replacement, holds it again and signs a continuity statement to O2t | the second suspension by O1 itself changes nothing while O1 is suspended; the first hold is a contest answered by a resolution with k fresh in-person verifications of P0; the second hold is refused; the continuity statement is refused as evidence; the replacement commits | S35-SEC-027, S35-SEC-029 |
+| AS-29 | stolen Owner key enrols a puppet reviewer and envelope authorizer | an attacker holds O1, which is not yet suspended | the attacker signs the enrolment of an envelope authorizer key and an automated-verifier key | both enrolments are announced to every custodian's registered channel and do not take effect for 24 hours; C1 holds them; they lapse unless the Owner key re-signs after the hold together with one custodian's out-of-band verification of the enrolled person; the attacker cannot pass that verification | S35-SEC-031 |
+| AS-30 | audit access during containment | O1 is suspended by S1, a transition is held and the checkpoint is stale | an independent reviewer, a custodian and an ADMIN audit reader open the security audit record, the investigation register, the authority status and the checkpoint history | every read succeeds; no suspension, hold, quarantine or stale checkpoint refuses a read of audit or investigation data to an authorised reader | S35-SEC-028 |
 
 Positive controls show that legitimate recovery works; a control that fails is as much a failure as
 an attack that succeeds.
 
 | ID | Scenario | Given | When | Then | Statements |
 |---|---|---|---|---|---|
-| PC-01 | routine Owner-key rotation | epoch 1; O1 ACTIVE | O1, O2's proof of possession, G1 and G2 sign a rotation; no hold for 72 hours | epoch 2 is committed; O2 signs Owner gates; O1 is ROTATED and its earlier records keep their results | S35-SEC-010 |
+| PC-01 | routine Owner-key rotation | epoch 1; O1 ACTIVE | O1 signs a continuity statement to O2; O2's proof of possession, G1 and G2 sign a rotation, C1 and C2 each having verified O2's full fingerprint with P0 through a registered channel; no hold for 72 hours | epoch 2 is committed; O2 signs Owner gates; O1 is ROTATED and its earlier records keep their results | S35-SEC-010, S35-SEC-027 |
 | PC-02 | recovery after Owner-key loss | AS-05 | the recovery completes | O2 signs an Owner gate that is accepted and ELIGIBLE | S35-SEC-011 |
 | PC-03 | governance-key replacement | AS-06 | G1 and G3' sign the next transition | the transition is accepted with G3' counted towards k | S35-SEC-021 |
-| PC-04 | hold resolution | a legitimate rotation is pending and S1 records a hold | G1 and G2 sign a resolution that restarts the notice period; no further hold | the rotation is committed after the new notice period | S35-SEC-018 |
+| PC-04 | hold resolution | a legitimate rotation is pending and S1 records a hold | G1 and G2 sign a resolution naming the hold that restarts the notice period; S1's further holds on it are refused | the rotation is committed after the new notice period | S35-SEC-018, S35-SEC-029 |
 | PC-05 | quarantine release | AS-14 after O2 replaced O1 | an enrolled independent reviewer who signed none of the affected records and O2 ratify X; the claim passes the Causal Warrant Gate again | X alone becomes ELIGIBLE; E, R and C stay QUARANTINED until their own review | S35-SEC-023 |
+| PC-06 | consequential work after a suspension ends unconfirmed | AS-16 after hour 72; the investigation is open | P0 signs a money Owner gate with O1 alone, then the same gate with O1 and E1's independent second authorisation | the first is refused with the investigation named; the second is accepted; G1 and G2 then close the investigation and O1 alone suffices again | S35-SEC-028 |
+| PC-07 | lost-key recovery with remote verification | O1 is lost; C1 verifies P0 in person and C2 by a video call placed to P0's registered channel | G1 and G2 sign the replacement by O2 | the notice is 7 days because one verification was remote; after 7 days without an unresolved hold O2 is ACTIVE | S35-SEC-027 |
+| PC-08 | threshold ends a bogus suspension at once | AS-16 at hour 2 | G1 and G2 lift the suspension and suspend S1 in one record | O1 signs an Owner gate in the next minute and it is accepted; S1's later signatures count for nothing; no notice period applies to the lifting | S35-SEC-028, S35-SEC-029 |
+| PC-09 | Owner stop and envelope revocation while the Owner key is suspended | O1 is SUSPENDED | P0 stops a campaign through the Owner-bound account session with MFA, and revokes an envelope with re-authentication | both take effect and are recorded; neither needs the signing key; neither widens any authority | S35-SEC-032 |
+| PC-10 | planned institutional succession | P1 is appointed by A; P0 consents | O1, G1 and G2 sign with O2's acceptance, each custodian having verified P1, O2's fingerprint and A's attestation through registered channels | after 72 hours O2 is ACTIVE, O1 ROTATED, and P1's identity record replaces P0's as Owner in the committed trust root | S35-SEC-013, S35-SEC-027 |
 
 ### 1.3 Authority state-transition matrix and safety invariants (S35-SEC-024)
 
-States: NORMAL (Owner key ACTIVE, at least k usable governance keys), OWNER_SUSPENDED,
-TRANSITION_PENDING, HELD, GOVERNANCE_DEGRADED (Owner key ACTIVE, fewer than k usable governance
-keys), SUSPENDED_NO_RECOVERY (Owner key not ACTIVE, fewer than k usable governance keys),
-RECONSTRUCTION_PENDING and PRE_DECISION (OD-43 or OD-44 undecided). Any event not listed for a
-state is refused and leaves the state unchanged.
+States: NORMAL (Owner key ACTIVE, at least k usable governance keys), OWNER_SUSPENDED (with its kind:
+single-holder, threshold-confirmed or self-placed), CONTAINED (no suspension in force but an
+investigation of the Owner key open: §1.7 dual control), TRANSITION_PENDING, HELD, GOVERNANCE_DEGRADED
+(Owner key ACTIVE, fewer than k usable governance keys), SUSPENDED_NO_RECOVERY (Owner key not ACTIVE,
+fewer than k usable governance keys), RECONSTRUCTION_PENDING and PRE_DECISION (OD-43 or OD-44
+undecided). TRANSITION_PENDING and HELD are tracked per pending transition and may coexist with the
+other states. Any event not listed for a state is refused and leaves the state unchanged.
 
 | ID | From state | Event | Required signatures | Next state |
 |---|---|---|---|---|
-| TM-01 | NORMAL | routine Owner action | Owner key | NORMAL |
-| TM-02 | NORMAL, TRANSITION_PENDING, HELD | emergency suspension | any one of: Owner key, a governance key, a suspension credential | OWNER_SUSPENDED (pending transitions held) |
-| TM-03 | NORMAL | Owner rotation | Owner key, new key's proof of possession, k governance keys | TRANSITION_PENDING |
-| TM-04 | NORMAL | governance-key enrolment, replacement or removal; threshold, recovery-policy or notice change | k governance keys, proof of possession of each new key; new configuration satisfies P1 to P5 | TRANSITION_PENDING |
-| TM-05 | TRANSITION_PENDING | hold | any one authorised holder | HELD |
-| TM-06 | TRANSITION_PENDING | notice period ends without a hold | none; the target epoch's checkpoint is created in the log | NORMAL at epoch + 1 |
-| TM-07 | HELD | resolution | k governance keys | TRANSITION_PENDING (notice restarted) or NORMAL (withdrawn) |
-| TM-08 | OWNER_SUSPENDED | Owner stop, envelope revocation, hold | Owner key or any single authorised holder | OWNER_SUSPENDED |
-| TM-09 | OWNER_SUSPENDED | lifting, or replacement of the Owner key | k governance keys (and the new key's proof of possession) | TRANSITION_PENDING |
+| TM-01 | NORMAL, CONTAINED | routine Owner action | Owner key (in CONTAINED, a consequential action also needs an independent second authorisation, §1.7) | unchanged |
+| TM-02 | NORMAL, CONTAINED, TRANSITION_PENDING, HELD | emergency suspension of the Owner key | any one of: Owner key, a governance key, a suspension credential; a single holder other than the Owner key at most once per rolling 30 days | OWNER_SUSPENDED (single-holder, at most 72 hours, or self-placed); only pending transitions that rely on the Owner key's continuity signature are held |
+| TM-03 | NORMAL | Owner rotation | Owner key with its continuity signature, new key's proof of possession, k governance keys each with its identity verification | TRANSITION_PENDING |
+| TM-04 | NORMAL, CONTAINED | governance-key enrolment, replacement or removal; suspension-credential change; identity-record or channel change; threshold, recovery-policy or notice change | k governance keys, proof of possession and k identity verifications of each new key; new configuration satisfies P1 to P5 | TRANSITION_PENDING |
+| TM-05 | TRANSITION_PENDING | hold | any one authorised holder, once per credential per transition, bound to the transition's hash | HELD |
+| TM-06 | TRANSITION_PENDING | notice period ends without an unresolved hold | none; k is re-verified against the credential states at commit; the target epoch's checkpoint is created in the log | NORMAL at epoch + 1, or the transition lapses if fewer than k signatures still count |
+| TM-07 | HELD | resolution | k governance keys signed after the last hold and naming every hold it answers; after a hold by the subject key, also k fresh identity verifications made after the hold | TRANSITION_PENDING (notice restarted) or the transition withdrawn |
+| TM-08 | OWNER_SUSPENDED | Owner stop, envelope revocation, hold | Owner key or any single authorised holder; stop and revocation also through the Owner-bound account session (§1.8) | OWNER_SUSPENDED |
+| TM-09 | OWNER_SUSPENDED | replacement of the Owner key (procedure R2 or R3), or lifting of a self-placed suspension | k governance keys with their identity verifications and the new key's proof of possession | TRANSITION_PENDING |
 | TM-10 | OWNER_SUSPENDED | revocation of the Owner key | the Owner key's own statement, or k governance keys | OWNER_SUSPENDED (key REVOKED) |
-| TM-11 | NORMAL, OWNER_SUSPENDED | succession | k governance keys and the incoming acceptance, with the outgoing Owner key when planned; 7-day notice when unplanned | TRANSITION_PENDING |
-| TM-12 | NORMAL | a governance key is reported lost or compromised so that fewer than k remain usable | the custodian's report, or k other governance keys | GOVERNANCE_DEGRADED |
+| TM-11 | NORMAL, CONTAINED, OWNER_SUSPENDED | succession | k governance keys and the incoming acceptance, with k identity verifications of the incoming person and key, the appointing authority's verified attestation where one is named, and the outgoing Owner key when planned; 7-day notice when unplanned | TRANSITION_PENDING |
+| TM-12 | NORMAL, CONTAINED | a governance key is reported lost or compromised by its own custodian, or suspended by k other governance keys | the custodian's report, or k other governance keys | NORMAL while at least k usable governance keys remain (the key stops counting); GOVERNANCE_DEGRADED when fewer remain |
 | TM-13 | GOVERNANCE_DEGRADED | any authority transition | none suffices | GOVERNANCE_DEGRADED (refused) |
 | TM-14 | GOVERNANCE_DEGRADED | loss, suspension or compromise of the Owner key | any one authorised holder | SUSPENDED_NO_RECOVERY |
-| TM-15 | SUSPENDED_NO_RECOVERY | controlled reconstruction | the new ceremony's keys and the designated principal; 7-day notice; a hold by any old credential stops it | RECONSTRUCTION_PENDING, then a new trust root |
+| TM-15 | SUSPENDED_NO_RECOVERY | controlled reconstruction | the new ceremony's keys and the designated principal, with the identity checks of a new ceremony; 7-day notice; a hold by an old credential not reported lost, compromised, suspended or revoked, once per credential, stops it until the principal resolves it with fresh identity verifications | RECONSTRUCTION_PENDING, then a new trust root |
 | TM-16 | any | reinstatement of a REVOKED key | none suffices | unchanged (refused) |
 | TM-17 | any | record with a stale epoch, a reused nonce, an expired time, another domain tag or another deployment | none suffices | unchanged (refused) |
 | TM-18 | PRE_DECISION | any authority transition | none suffices | PRE_DECISION (refused) |
+| TM-19 | OWNER_SUSPENDED (single-holder) | 72 hours pass since the suspension was recorded without a threshold decision | none | CONTAINED |
+| TM-20 | OWNER_SUSPENDED (single-holder) | confirmation | k governance keys | OWNER_SUSPENDED (threshold-confirmed, at most 30 days per confirmation) |
+| TM-21 | OWNER_SUSPENDED (threshold-confirmed) | 30 days pass without a renewal | none | CONTAINED |
+| TM-22 | OWNER_SUSPENDED (single-holder or threshold-confirmed), CONTAINED | lifting, or closing of the investigation | k governance keys; takes effect at once and cannot be held | NORMAL |
+| TM-23 | any | immediate suspension of a governance key, a suspension credential or the Owner key | k governance keys other than the key suspended; cannot be held | unchanged; the suspended credential counts for nothing and its pending suspensions, holds and unconfirmed reports are void |
+| TM-24 | any | second emergency suspension or report by the same single credential within 30 days, or any signature of a credential suspended under TM-23 | none suffices | unchanged (refused; security audit event) |
+| TM-25 | HELD | second hold by the same credential on the same transition identifier | none suffices | HELD (refused) |
+| TM-26 | TRANSITION_PENDING, HELD | a second transition on the same subject (the Owner identity or one governance key) | none suffices | unchanged (refused while the first is pending) |
+| TM-27 | any | hold of a narrowing action (stop, revocation, suspension, lifting under TM-22, threshold suspension under TM-23) | none suffices | unchanged (refused; narrowing actions are not holdable) |
+| TM-28 | any | transition, resolution or attestation whose identity evidence is only a proof of possession, a continuity signature of a SUSPENDED, reported or REVOKED key, a channel named in the payload or the deployment, or a matching short code | none suffices | unchanged (refused) |
+| TM-29 | NORMAL, CONTAINED | Owner-signed purpose-key enrolment affecting G0, the Causal Warrant Gate or an authorisation (§1.8) | Owner key | enrolment pending 24 hours, holdable once per credential; effective only without an unresolved hold |
+| TM-30 | any | compromise report by a credential other than the key's own holder | that single credential | Owner key: OWNER_SUSPENDED (single-holder, TM-02 bounds) and provisional quarantine of the affected records; governance key: unchanged (security audit event only) |
 
 The model test enumerates every state, every event and every subset of the fixture credentials
 (O1, G1, G2, G3, S1) and checks after every permitted transition:
@@ -168,26 +222,39 @@ The model test enumerates every state, every event and every subset of the fixtu
 | INV-4 | epochs increase by exactly one per committed transition, every committed epoch has its checkpoint in the external log, and no epoch is reused or reverted |
 | INV-5 | no REVOKED key or credential returns to ACTIVE |
 | INV-6 | every key in a committed record has one purpose, one holder and a valid proof of possession, and the committed configuration satisfies P1 to P5 |
-| INV-7 | narrowing events (stop, revocation, suspension, hold) are accepted from any single authorised holder and never widen any authority |
+| INV-7 | narrowing events (stop, revocation, suspension, hold) are accepted from any single authorised holder within the bounds of §1.7 and never widen any authority |
 | INV-8 | no historical record changes: original signatures, key identifiers, epochs, recorded times and provenance stay byte-identical; ratifications are new records |
 | INV-9 | a record recorded inside an affected period is never ELIGIBLE before its own independent ratification |
+| INV-10 | liveness: when at least k governance custodians are honest and available, every single-holder suspension ends within 72 hours, every hold is resolved by one threshold resolution, and every legitimate transition commits within its notice period times (1 + H) plus H resolution times, where H is the number of distinct hold-capable credentials of the epoch |
+| INV-11 | no single credential, and no signer set with fewer than k governance keys, can extend, renew or restart a suspension beyond its maximum, record a second suspension or report within 30 days, hold one transition twice, or delay or hold a threshold narrowing action, in particular the suspension of that credential itself |
+| INV-12 | key possession is never identity: no Owner, governance or suspension key becomes ACTIVE unless the committing record carries, from each of k custodians, a verification of the holder's identity and of the key's full fingerprint through a registered out-of-band channel; a proof of possession, a continuity signature of a SUSPENDED, reported or REVOKED key, or a matching short code never substitutes for it |
+| INV-13 | no suspension credential, single governance key or deployment role changes who the Owner is, and no succession commits without the incoming person's independent identity verification and, where named, the appointing authority's verified attestation |
+| INV-14 | while an Owner-key suspension or investigation is in force, no consequential operation takes effect on the Owner key alone |
+| INV-15 | at most one transition per subject is pending, and a transition commits only if k of its governance signatures still count at commit time |
+| INV-16 | no suspension, hold, quarantine, containment or stale checkpoint refuses an authorised reader access to the security audit record, the investigation register, the authority status or the checkpoint history |
 
 Passing this finite suite shows that the specified model and an implementation agree on these
 cases; it is not a proof that the design is secure against every attack.
 
-### 1.4 Rollback protection (S35-SEC-020, OD-44)
+### 1.4 Rollback protection (S35-SEC-020, S35-SEC-030, OD-44)
 
 The mutable application database alone is not sufficient against a malicious database
 administrator, who can restore or rewrite it, and a configuration administrator can replace the
 Owner trust file. The explicitly named external trust anchor is (a) the authority checkpoint log,
-outside the deployment's administrative domain, with create-only entries per epoch and event, held
-in a storage account with a retention lock that the deployment's administrators cannot overwrite or
-delete, or in a public append-only transparency log (OD-44); and (b) each governance custodian's
-offline copy of the latest signed checkpoint. The deployment reads the log at start-up, before every
-transition and at least every 15 minutes; when it is behind, it refuses Owner and governance actions
-until it re-applies the logged events; after 15 minutes without the log it serves only read-only and
-narrowing actions. After a database restore the authority state is reconciled from the log before
-any authority action (S35-NFR-005).
+outside the deployment's administrative domain, with create-only entries per epoch and event, each
+keyed by its epoch (or event sequence) and the SHA-256 of its signed payload, held in a storage
+account with a retention lock that the deployment's administrators cannot overwrite or delete, or
+in a public append-only transparency log (OD-44); and (b) each governance custodian's offline copy of
+the latest signed checkpoint. Every reader verifies the signatures of every log object; an object
+whose signatures do not verify, or that carries fewer than k governance signatures for a transition,
+is ignored as if absent and raises an S1 alert, and the committed record of an epoch is the first
+valid object for it in the log's own order. The deployment reads the log at start-up, before every
+transition and at least every 15 minutes; until its first successful read in the current process
+confirms that its local trust root equals the log, it serves only read-only and narrowing actions,
+whatever time has passed; when it is behind, it refuses Owner and governance actions until it
+re-applies the logged events; after 15 minutes without the log following a confirmed read it serves
+only read-only and narrowing actions. After a database restore the authority state is reconciled
+from the log before any authority action (S35-NFR-005).
 
 ### 1.5 Historical integrity and quarantine (S35-SEC-012, S35-SEC-022, S35-SEC-023)
 
@@ -199,11 +266,152 @@ never implies trustworthy authorisation. A compromise defines an affected period
 decisions, which are QUARANTINED for consequential scientific decisions until an enrolled
 independent reviewer who signed none of them, with a valid Owner key, ratifies or repudiates each
 one; a CONFIRMED claim or a publication passes the unchanged Causal Warrant Gate and the publication
-Owner gate again. Nothing is deleted, edited, re-signed or back-dated. Residual trust assumption:
-compromise of a full governance quorum (k governance keys) is not defended against; only the notice
-period, other holders' holds and the external log make such a takeover visible.
+Owner gate again. A compromise report by a credential other than the key's own holder quarantines
+provisionally: consequential use is refused at once, and the threshold confirms the report (the
+quarantine then stands as above) or rejects it (the provisional flags end; the report, its rejection
+and every record stay byte-identical in the history); a provisionally quarantined record may also be
+released one by one by the review above. Nothing is deleted, edited, re-signed or back-dated.
+Residual trust assumption: compromise of a full governance quorum (k governance keys) is not
+defended against; only the notice period, other holders' holds, the custodians' out-of-band identity
+checks and the external log make such a takeover visible.
 
-**G0 trust boundaries.** The pinned review authorities, the automated signature verifier (`003h`) and its verdicts, the enrolled measurement keys and the reviewer enrolments keep their own rotation and revocation rules. An enrolment or pin created by an Owner-signed record inside a SUSPECT window is SUSPECT too, and the verifier's audit reports the records it judged under it. The Causal Warrant Gate never counts an Owner signature as evidence (S35-CWG-002), so a SUSPECT Owner record blocks only actions that need Owner authorisation and never changes a claim's state by itself.
+**G0 trust boundaries.** The pinned review authorities, the automated signature verifier (`003h`) and its verdicts, the enrolled measurement keys and the reviewer enrolments keep their own rotation and revocation rules; this lifecycle does not change those rules. It adds two tightenings on top of them at L4 (listed in [compatibility](compatibility.md)): an enrolment or pin created by an Owner-signed record inside a SUSPECT window is SUSPECT too, and the verifier's audit reports the records it judged under it; and an Owner-signed enrolment of the purposes of §1.8 waits 24 hours and can be held. The Causal Warrant Gate never counts an Owner signature as evidence (S35-CWG-002), so a SUSPECT Owner record blocks only actions that need Owner authorisation and never changes a claim's state by itself.
+
+### 1.6 Key possession, identity, governance authorisation and succession (candidate.9; S35-SEC-025 to S35-SEC-027)
+
+A valid signature, or a proof of possession of a replacement key, shows only that someone controls a
+private key. It never shows that this someone is the legitimate Owner, custodian or credential
+holder. Candidate.9 therefore separates five facts; each has its own evidence, and none is inferred
+from another.
+
+| Fact | Question it answers | Evidence | Never established by |
+|---|---|---|---|
+| key possession | does the holder control this private key? | proof of possession: the new key's signature over its own enrolment payload (S35-SEC-018) | — (necessary, never sufficient) |
+| identity binding | is the holder of this key the natural person named in the identity record? | from each of k signing custodians, an identity verification: the custodian reaches the person through a channel registered in the committed identity record (or, for a new person, in person or through the appointing authority's registered channel), the person reads the key's full SHA-256 fingerprint from their own device, and the custodian compares all 64 characters with the decoded payload on the offline tool (S35-SEC-026) | a signature, a proof of possession, an account, a session, a database row, a contact address named in the payload or held by the deployment, or a matching short code |
+| identity continuity | is the new key held by the same person as the old one? | rotation (R1): the outgoing ACTIVE key's continuity signature over the new fingerprint, together with the identity binding above; recovery (R2, R3): the identity binding alone, made in person or by a call the custodian places to a registered channel | a continuity signature of a key that is SUSPENDED, reported lost or compromised, or REVOKED |
+| governance authorisation | has the trust root authorised this change? | k governance signatures of the current epoch over the payload, each carrying that custodian's identity-verification statement (S35-SEC-017, S35-SEC-018) | identity evidence alone, a single credential, the Owner key, or a deployment role |
+| Owner succession | is this person now entitled to be the Owner? | planned: the outgoing Owner key's consent; institutional: the attestation of the appointing authority named in the genesis record (OD-45), verified by each signing custodian through that authority's registered channel; in both cases governance authorisation | key possession, identity binding, an employment change, an ADMIN action, a letter not verified through the registered channel |
+
+**Identity records.** The genesis ceremony creates, for the Owner, each custodian, each
+suspension-credential holder, the witness and the appointing authority, an identity record: name,
+role, organisation, the method by which the witness checked the person in person (a photo identity
+document is inspected; its number is never recorded), and two out-of-band channels that do not
+depend on the deployment (for example an institutional telephone number and an office address;
+never the deployment's own e-mail, accounts or notification service). The trust-root record carries
+the SHA-256 of every identity record. Changing a person, a role or a channel is an authority
+transition (TM-04) announced to both the old and the new channels.
+
+**Custodian verification and the offline tool (S35-SEC-026).** Before signing any transition, a
+hold resolution after a contest, or an identity attestation, the custodian's offline tool decodes the
+payload and displays the full difference between the current and the proposed trust root: every
+added, removed or re-purposed key with its full fingerprint, purpose and holder, and every changed
+identity record field. The custodian then verifies each new key's holder through the registered
+channel as in the table above and records, inside their own signature, the subject, the full
+fingerprint, the method (in person, or a call placed by the custodian to a registered channel), the
+channel identifier and the time. Channels named in the payload, in the request, in an e-mail or by
+the deployment are never used. The 8-character short code of §V9.14 and §V4.22 is a transport check
+that the right payload was downloaded; it is never content verification. Notices of every pending
+transition are sent by the custodians' tools and by a watcher of the external checkpoint log that
+runs outside the deployment's administrative domain, to the registered channels of the Owner, every
+custodian and every suspension-credential holder; the deployment's own notifications are additional
+and never the only notice.
+
+**Owner-key change procedures (S35-SEC-027).**
+
+| Procedure | When | Possession | Identity and continuity | Governance | Notice and contest | Outgoing key |
+|---|---|---|---|---|---|---|
+| R1 normal rotation | the Owner holds the ACTIVE key and no suspension, report or investigation is open | new key's proof of possession | the outgoing key's continuity signature and k identity verifications (registered-channel call or in person) | k governance keys and the outgoing key | 72 hours; holdable | ROTATED |
+| R2 lost-key recovery | the key is lost and theft is not suspected | new key's proof of possession, generated on the Owner's device | no continuity signature exists; k identity verifications made in person or by a video call placed by the custodian to a registered channel | k governance keys | 72 hours when every verification was in person, otherwise 7 days; a hold by the subject key is a contest (TM-07) | REVOKED |
+| R3 compromised-key replacement | theft cannot be excluded | as R2, on a new device | as R2; the compromised key's signatures are never continuity evidence; the compromise statement fixes the exposure time first | k governance keys | as R2 | REVOKED; its affected period is SUSPECT and QUARANTINED (S35-SEC-023) |
+| R4 institutional succession | another person becomes the Owner | the incoming key's proof of possession and acceptance | k identity verifications of the incoming person and key, and the appointing authority's attestation verified through its registered channel (required for an unplanned succession; required for a planned one where the genesis record names an appointing authority) | k governance keys, plus the outgoing key when planned | planned 72 hours, unplanned 7 days; a hold by the outgoing key is a contest that needs a fresh attestation of the appointing authority after the hold | ROTATED (planned) or REVOKED (unplanned) |
+| R5 governance-key or suspension-credential change | custodian or device change, loss or compromise | new key's proof of possession | k identity verifications by custodians other than the subject; for a rotation also the outgoing key's continuity signature | k governance keys other than a lost or compromised subject | 72 hours | ROTATED or REVOKED |
+
+A deployment administrator, an ADMIN, an implementation agent, a single custodian or a suspension
+credential can therefore not install a key for any person: substituting a key in the payload is
+shown by every custodian's tool and fails the read-back (AS-17), and substituting a contact fails
+because only registered channels are used (AS-22).
+
+### 1.7 Bounded emergency authority and liveness (candidate.9; S35-SEC-028, S35-SEC-029)
+
+**Emergency suspension of the Owner key (S35-SEC-028).** Any single authorised holder may suspend the
+Owner key at once, and the suspension takes effect locally the moment it is recorded. A suspension
+signed by a holder other than the Owner key itself is bounded: it lasts at most 72 hours [PROPOSED
+VALUE] from its recording; no single credential can extend, renew or restart it; each credential may
+record at most one such suspension or compromise report per rolling 30 days [PROPOSED VALUE], and a
+later one is refused and audited; suspensions by different credentials do not extend one another.
+Before the maximum, k governance keys may confirm it (a threshold suspension of at most 30 days
+[PROPOSED VALUE] per confirmation, renewable only by k governance keys), lift it at once, start a
+replacement (R2 or R3), or revoke the key. When the maximum passes with no threshold decision the
+suspension ends, and the investigation it opened keeps the deployment CONTAINED: routine and narrowing
+work continues, and every consequential operation (an Owner gate for money, licences, physical
+experiments or publication; a new or widened envelope; an enrolment; a quarantine release or
+ratification; a CONFIRMED transition) needs, besides the Owner key, the independent second
+authorisation of an enrolled envelope authorizer or independent reviewer who is a different person
+from the Owner; the deployment escalates daily to every custodian's registered channels until k
+governance keys close the investigation. A suspension the Owner key places on itself is not bounded
+by this rule and is lifted by a threshold transition (TM-09), as in candidate.8. A suspension holds
+only the pending transitions that rely on the suspended key's continuity signature; it never holds a
+replacement, revocation or succession of that key, never holds or delays a governance transition or a
+threshold narrowing action, and never touches a governance key. Emergency containment, the
+investigation register and fail-closed consequential operations stay as specified; no suspension,
+hold, containment, quarantine or stale checkpoint ever refuses an authorised reader access to the
+security audit record, the investigation register, the authority status or the checkpoint history.
+
+**Threshold narrowing and bounded holds (S35-SEC-029).** k governance keys other than the subject may
+suspend any governance key, any suspension credential or the Owner key at once; such a narrowing
+action cannot be held, and from its recording the suspended credential counts for nothing and its
+pending suspensions, holds and unconfirmed reports are void (kept in the history). Holds are bound to
+the hash and stable identifier of one pending widening transition; each credential may hold a given
+transition once; a hold by a credential that is SUSPENDED, reported lost or compromised by its own
+holder, or REVOKED counts for nothing. A hold by the subject of the transition (the key being
+replaced, rotated or succeeded) is a contest: a resolution that continues the transition must carry k
+fresh identity verifications made after the hold, and for a succession a fresh attestation of the
+appointing authority. A compromise report against a governance key by anyone other than its custodian
+changes nothing but a security audit event (S35-SEC-021). At most one transition per subject (the
+Owner identity, or one governance key or suspension credential) is pending at a time; at commit, k is
+re-verified against the credential states recorded up to the commit, and a transition whose counting
+signatures fall below k lapses instead of committing.
+
+**Why this design.** Four alternatives were rejected. (a) An unbounded suspension that only the
+threshold lifts (candidate.8) lets one stolen credential freeze the Owner whenever the threshold is
+slow or unavailable (LIB-C8 H-1). (b) Requiring k signers for every suspension removes the single
+holder's emergency stop, which is the point of the recovery class. (c) A suspension that simply
+expires and restores full Owner authority reopens consequential actions to a thief when custodians
+are unavailable; dual control after the maximum keeps consequential operations fail-closed against a
+single key while ordinary research continues. (d) Accepting a continuity signature, a proof of
+possession or a short-code match as identity (candidate.8) lets anyone who controls the payload or a
+stolen key install a key (LIB-C8 H-2); out-of-band verification through channels fixed at the
+witnessed ceremony is the established remedy and costs custodian time only for the rare transitions
+that change authority. Ordinary research workflows need no additional human step.
+
+**Adversarial evaluation (accepted by the scenarios of §1.2).**
+
+| Threat | Bound | Scenarios |
+|---|---|---|
+| stolen suspension credential | one suspension of at most 72 hours per 30 days, then dual control; one hold per transition; no effect on governance keys; removed at once by the threshold and void thereafter | AS-03, AS-16, AS-18, AS-19, AS-20, PC-08 |
+| stolen single governance key | below k it authorises nothing; its suspension power is bounded as above; k others suspend it at once | AS-03, AS-04, TM-23 |
+| stolen Owner key | no transition; consequential actions SUSPECT once declared; its continuity signature is void after suspension or report; one contest hold, answered by fresh in-person verification | AS-02, AS-26, AS-28 |
+| deployment administrator or implementation agent | cannot add keys, swap a new key in a payload, redirect a contact, forge or pre-empt checkpoints, or start without a confirmed log read | AS-08, AS-09, AS-11b, AS-17, AS-21, AS-22 |
+| fraudulent replacement or succession | needs k custodians deceived through the person's own registered channels or the appointing authority's channel, and passes a 72-hour or 7-day notice sent outside the deployment | AS-17, AS-22, AS-25, AS-27 |
+| unavailable governance participants | P2 keeps one spare key; a suspension ends at 72 hours; dual control and per-record release keep work possible; with fewer than k keys, controlled reconstruction | AS-07, AS-23, PC-06 |
+| concurrent transitions | one pending transition per subject; k re-verified at commit; one commit per epoch | AS-15, AS-24 |
+| legitimate recovery | normal rotation, lost-key recovery, compromised-key replacement, governance-key replacement and institutional succession each complete | PC-01 to PC-03, PC-07, PC-08, PC-10 |
+
+### 1.8 Purpose-key enrolment and Owner narrowing actions (candidate.9; S35-SEC-031, S35-SEC-032)
+
+| Purpose key (Appendix E §1) | Enroller | Candidate.9 rule |
+|---|---|---|
+| independent scientific reviewer (Causal Warrant Gate scope) | the review-key enroller pinned by deployment configuration (G7 `review_cli.py` enrol), G0 rule unchanged | every enrolment is announced to the Owner's and every custodian's registered channels |
+| verification authorizer (`VERIFICATION_AUTHORIZATION`, G0 line `011w`) | the verification-authorization trust root of the G0 line (§8), G0 rule unchanged | announced as above |
+| measurement keys (`003f`) and the automated signature verifier (`003h`) | Owner decisions under the G0 line; when signed by the Owner signing key, as the next row | announced; Owner-signed enrolments as the next row |
+| envelope authorizer (`RESEARCH_ENVELOPE`) and any purpose that OD-31 or OD-14 later assigns to the Owner signing key | the Owner signing key | announced; takes effect only after 24 hours [PROPOSED VALUE] without an unresolved hold; a hold (once per credential) lets it proceed only when the Owner key re-signs after the hold together with one custodian's out-of-band verification of the enrolled person (S35-SEC-026) |
+
+The Owner signing key enrols no governance key, no suspension credential and no Owner key; those are
+authority transitions. An Owner stop (D1a of Appendix V §V5) and an envelope revocation (D2) are
+narrowing actions: each is accepted either signed by the Owner signing key or through the Owner-bound
+account session (the account named for the Owner in the committed identity record, with MFA, and for
+D2 re-authentication); neither needs a signing key, both stay available while the Owner key is
+suspended, and neither widens any authority (S35-SEC-032, PC-09).
 
 ## 2. Autonomy levels
 
@@ -309,7 +517,7 @@ the stop recorded (S35-SEC-006).
 | legacy rows written before `011x`/`011y` (T-3) | irreversible owner quarantine (`012t`, `lab-brain admin quarantine`), rows kept, on `claude/lib-implementation-agent-47evs0-g0-boundary4`; pending audit |
 | forged SUPPORTS through the belief projection (`claude/lib-implementation-agent-47evs0-g0`) | fixed on that pushed, unmerged branch (`SUPPORT_UNVERIFIED`), pending independent audit |
 | free-declaration trust root (G0 line SPEC-ISSUE-017) | a proxy that strips billing signs is indistinguishable from a free model server |
-| Owner authority lifecycle (S35-ISSUE-37, S35-ISSUE-40) | specified by S35-SEC-009 to S35-SEC-024 (candidate.8, L4, not built); today the Owner acts through the database schema-owner role on the G0 line; compromise of a full governance quorum (k keys) is not defended against and is made visible only by the notice period, other holders' holds and the external checkpoint log; rows a superuser writes directly are detected only by audit until the checkpoint log of OD-44 exists |
+| Owner authority lifecycle (S35-ISSUE-37, S35-ISSUE-40, S35-ISSUE-41) | specified by S35-SEC-009 to S35-SEC-032 (candidates 8 and 9, L4, not built); today the Owner acts through the database schema-owner role on the G0 line; compromise of a full governance quorum (k keys) is not defended against and is made visible only by the notice period, other holders' holds, the custodians' out-of-band identity checks and the external checkpoint log; k custodians who are all deceived through the person's own registered channels, or a corrupt appointing authority together with k custodians, can still install a key; a stolen suspension credential can still cause one 72-hour suspension and one hold per transition before the threshold removes it, and while k custodians are unavailable consequential work needs dual control; rows a superuser writes directly are detected only by audit until the checkpoint log of OD-44 exists |
 
 ## 9. Authorization ladder: exploration, spending, admission, support and confirmation
 

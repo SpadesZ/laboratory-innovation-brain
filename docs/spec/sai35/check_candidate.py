@@ -54,7 +54,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "docs/spec/sai35/normative-statements.yaml"
 BASE_REVISION = "a38ad63a4f4ad83c895cbd1e32b2e760d878f356"
-VERSION = "3.5.0-master-candidate.8"
+VERSION = "3.5.0-master-candidate.9"
 MASTER = "docs/spec/SAI_3.5.md"
 ACTIVE_SPEC = "docs/spec/ACTIVE_SPEC.yaml"
 WORKFLOW = ".github/workflows/ci.yml"
@@ -255,7 +255,13 @@ AUTHORITY_MODEL = {
             "credentials": "governance_keys",
             "authorizes_transitions": True,
             "counts_towards_threshold": True,
-            "signs": ["authority_transition", "hold_resolution", "compromise_report"],
+            "signs": [
+                "authority_transition",
+                "hold_resolution",
+                "compromise_report",
+                "immediate_narrowing",
+                "identity_verification",
+            ],
         },
         "recovery": {
             "credentials": "suspension_credentials",
@@ -277,7 +283,8 @@ AUTHORITY_MODEL = {
         "notice_period_change",
         "threshold_change",
         "trust_root_change",
-        "suspension_lifting",
+        "identity_record_change",
+        "self_placed_suspension_lifting",
     ],
     "revoked_key_reinstatement": "never",
     "self_authorized_trust_root": "refused",
@@ -292,8 +299,75 @@ AUTHORITY_MODEL = {
     "payload_domain_tag": "LIB-AUTHORITY-V1",
     "replay_protection": ["epoch", "record_hash", "nonce", "expiry"],
     "proof_of_possession": "required",
-    "notice_hours": {"transition": 72, "unplanned_succession": 168, "reconstruction": 168},
+    "notice_hours": {
+        "transition": 72,
+        "unplanned_succession": 168,
+        "reconstruction": 168,
+        "remote_verification_recovery": 168,
+    },
     "residual": "full_governance_quorum_compromise_not_defended",
+    "separated_facts": [
+        "key_possession",
+        "identity_binding",
+        "identity_continuity",
+        "governance_authorization",
+        "owner_succession",
+    ],
+    "proof_of_possession_establishes_identity": False,
+    "identity_verification": {
+        "per_signing_custodian": True,
+        "channel": "registered_out_of_band",
+        "payload_or_deployment_contacts_accepted": False,
+        "fingerprint_compared": "full_sha256",
+        "short_code_is_verification": False,
+        "independent_notice_paths": ["custodian_tools", "external_log_watcher"],
+    },
+    "procedures": [
+        "R1_normal_rotation",
+        "R2_lost_key_recovery",
+        "R3_compromised_key_replacement",
+        "R4_institutional_succession",
+        "R5_governance_key_change",
+    ],
+    "compromised_key_continuity_counts": False,
+    "unplanned_succession_requires": "appointing_authority_attestation",
+    "appointing_authority_decision": "OD-45",
+    "emergency_suspension": {
+        "single_holder_max_hours": 72,
+        "renewable_by_single_credential": False,
+        "per_credential_window_days": 30,
+        "per_credential_max_in_window": 1,
+        "stacking": False,
+        "threshold_confirmation_max_days": 30,
+        "threshold_lifting_notice_hours": 0,
+        "after_expiry": "dual_control_until_threshold_closes_investigation",
+        "holds_replacement_of_suspended_key": False,
+        "affects_governance_keys": False,
+        "audit_access_blocked": False,
+        "owner_self_suspension_bounded": False,
+        "value": "PROPOSED",
+        "decision": "OD-45",
+    },
+    "holds": {
+        "per_credential_per_transition": 1,
+        "bound_to": "pending_transition_sha256",
+        "counted_from_suspended_or_revoked_credential": False,
+        "narrowing_actions_holdable": False,
+        "subject_hold_is_contest": True,
+    },
+    "threshold_narrowing": {
+        "immediate": True,
+        "holdable": False,
+        "voids_pending_actions_of_suspended_credential": True,
+    },
+    "third_party_compromise_report": {
+        "owner_key": "provisional_quarantine_until_threshold",
+        "governance_key": "audit_only",
+    },
+    "pending_transitions_per_subject": 1,
+    "commit_reverifies_threshold": True,
+    "owner_enrolment_notice_hours": 24,
+    "owner_narrowing_via_account_session": True,
 }
 ROLLBACK_PROTECTION = {
     "anchor": "external_authority_checkpoint_log",
@@ -303,6 +377,11 @@ ROLLBACK_PROTECTION = {
     "decision": "OD-44",
     "freshness_minutes": 15,
     "restore_reconciliation": "required",
+    "startup_requires_confirmed_read": True,
+    "startup_grace_minutes": 0,
+    "log_object_key": ["epoch_or_sequence", "payload_sha256"],
+    "invalid_objects": "ignored_and_alerted",
+    "first_valid_object_wins": True,
 }
 AUTHORITY_SCENARIOS = {
     "scenarios": [
@@ -317,12 +396,39 @@ AUTHORITY_SCENARIOS = {
         "AS-09",
         "AS-10",
         "AS-11",
+        "AS-11b",
         "AS-12",
         "AS-13",
         "AS-14",
         "AS-15",
+        "AS-16",
+        "AS-17",
+        "AS-18",
+        "AS-19",
+        "AS-20",
+        "AS-21",
+        "AS-22",
+        "AS-23",
+        "AS-24",
+        "AS-25",
+        "AS-26",
+        "AS-27",
+        "AS-28",
+        "AS-29",
+        "AS-30",
     ],
-    "positive_controls": ["PC-01", "PC-02", "PC-03", "PC-04", "PC-05"],
+    "positive_controls": [
+        "PC-01",
+        "PC-02",
+        "PC-03",
+        "PC-04",
+        "PC-05",
+        "PC-06",
+        "PC-07",
+        "PC-08",
+        "PC-09",
+        "PC-10",
+    ],
     "matrix": [
         "TM-01",
         "TM-02",
@@ -342,8 +448,37 @@ AUTHORITY_SCENARIOS = {
         "TM-16",
         "TM-17",
         "TM-18",
+        "TM-19",
+        "TM-20",
+        "TM-21",
+        "TM-22",
+        "TM-23",
+        "TM-24",
+        "TM-25",
+        "TM-26",
+        "TM-27",
+        "TM-28",
+        "TM-29",
+        "TM-30",
     ],
-    "invariants": ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8", "INV-9"],
+    "invariants": [
+        "INV-1",
+        "INV-2",
+        "INV-3",
+        "INV-4",
+        "INV-5",
+        "INV-6",
+        "INV-7",
+        "INV-8",
+        "INV-9",
+        "INV-10",
+        "INV-11",
+        "INV-12",
+        "INV-13",
+        "INV-14",
+        "INV-15",
+        "INV-16",
+    ],
     "proves_universal_security": False,
 }
 REVIEW_FINDINGS = {
@@ -353,7 +488,45 @@ REVIEW_FINDINGS = {
     "LIB-R4": 13,
     "LIB-FINAL": 10,
     "CA-1214": 22,
+    "LIB-C8": 15,
+    "CA-1215": 15,
 }  # rows per source in change register section 11.3
+# Candidate.9 (LIB-C8 H-1, H-2, M-1 to M-7, L-1 to L-6; Chief Auditor final targeted closure of
+# 2026-12-15, LIB section). S35-SEC-025 to S35-SEC-032 and S35-UXP-043: possession is not
+# identity, bounded emergency authority, bounded holds, confirmed checkpoint read, enrolment
+# table and Owner narrowing through the account session. Revisions of candidate.8 statements
+# are listed in `candidate9_revisions`; `bounded_by_directive` is allowed only for the five
+# statements below, each naming what it relaxes, its compensating controls and the directive.
+REVISION_DIRECTIONS_C9 = ("strengthened", "clarified", "bounded_by_directive")
+BOUNDED_BY_DIRECTIVE = ("S35-SEC-011", "S35-SEC-014", "S35-SEC-016", "S35-SEC-018", "S35-SEC-023")
+DIRECTIVE_C9_SHA256 = "9d08db5cb202190d888c345c75ed2c60962b20b6c899c24628a70c0d5f5da8a3"
+CANDIDATE9_STATEMENTS = (
+    "S35-SEC-025",
+    "S35-SEC-026",
+    "S35-SEC-027",
+    "S35-SEC-028",
+    "S35-SEC-029",
+    "S35-SEC-030",
+    "S35-SEC-031",
+    "S35-SEC-032",
+    "S35-UXP-043",
+)
+SUPERSEDED_C8 = "3.5.0-master-candidate.8"
+SEPARATED_FACTS = [
+    "key_possession",
+    "identity_binding",
+    "identity_continuity",
+    "governance_authorization",
+    "owner_succession",
+]
+GLOSSARY = "docs/spec/sai35/ux-reports-glossary.md"
+C9_MARKERS = {
+    GOVERNANCE: ("### 1.6 ", "### 1.7 ", "### 1.8 "),
+    "docs/spec/sai35/product-experience-engineering.md": (
+        "### V4.32 ",
+        "`authority.dual_control`",
+    ),
+}
 REVISION_DIRECTIONS = ("strengthened", "clarified", "restored_to_base")
 SUPERSEDED_C7 = "3.5.0-master-candidate.7"
 APPENDIX_V = "docs/spec/sai35/product-experience-engineering.md"
@@ -604,9 +777,42 @@ REQUIRED_PHRASES = {
         "AS-01 to AS-15",
         "PC-01 to PC-05",
         "INV-1 to INV-9",
+        "AS-16 to AS-30",
+        "PC-06 to PC-10",
+        "INV-10 to INV-16",
         "it does not prove that the design is secure against every attack",
     ),
     "uxp.suspect_investigation": ("V4.31", "`authority.suspect_explained`"),
+    "sec.possession_identity_separation": (
+        "never establishes identity, continuity or succession",
+        "never infers one from another",
+    ),
+    "sec.identity_binding_out_of_band": (
+        "never through a contact named in the payload",
+        "compares all of it with the decoded payload",
+        "is never content verification",
+        "A deployment administrator alone can therefore never swap the Owner key",
+    ),
+    "sec.owner_key_change_procedures": (
+        "the compromised key's signatures are never continuity evidence",
+        "A hold by the subject key",
+    ),
+    "sec.bounded_emergency_suspension": (
+        "lasts at most 72 hours",
+        "No single credential can extend, renew or restart it",
+        "at most one such suspension or compromise report per rolling 30 days",
+        "never holds a replacement, revocation or succession of that key",
+        "ever refuses an authorised reader access to the security audit record",
+    ),
+    "sec.threshold_narrowing_bounded_holds": (
+        "such a narrowing action cannot be held",
+        "each credential may hold a given transition once",
+        "At most one transition per subject",
+    ),
+    "sec.checkpoint_log_startup_validity": ("whatever time has passed", "first valid object"),
+    "sec.purpose_key_enrolment": ("takes effect only after 24 hours",),
+    "sec.owner_narrowing_session": ("Neither needs a signing key",),
+    "uxp.custodian_suspension_roles": ("V4.32", "W9", "W10"),
     "gov.precedence": ("inherited text wins on any conflict", "spec issue"),
     "gov.not_active": ("CANDIDATE — NOT ACTIVE", "Independent Chief Auditor"),
 }
@@ -1016,7 +1222,10 @@ def check(state: dict) -> None:  # one linear list of document rules
         assert rev["owner_authorization"] is None, f"{req}: no Owner authorisation exists"
         assert str(rev["retained"]).strip() and str(rev["finding"]).strip(), f"{req}: rationale"
         assert rev["candidate7_sha256"] == c7_digests[req] != current, f"{req}: not a revision"
-        assert rev["candidate8_sha256"] == current, f"{req}: changed after its recorded revision"
+        revised_again = req in data.get("candidate9_revisions", {})
+        assert rev["candidate8_sha256"] == current or revised_again, (
+            f"{req}: changed after its recorded revision"
+        )
         if rev["direction"] == "restored_to_base":
             assert current == baseline["base"][req], f"{req}: not restored to base"
         assert table_rows(revised_table, req), f"{req}: revision not in the change register §11.1"
@@ -1028,7 +1237,7 @@ def check(state: dict) -> None:  # one linear list of document rules
     failed = [p for p in superseded if p["version"] == SUPERSEDED_C7]
     assert len(failed) == 1, "candidate.7 is kept as superseded"
     assert failed[0]["review_result"] == "FAILED" and failed[0]["score"] == "90.0", "candidate.7"
-    assert failed[0]["superseded_by"] == VERSION, "candidate.7 superseded by this version"
+    assert failed[0]["superseded_by"] == SUPERSEDED_C8, "candidate.7 superseded by candidate.8"
     c7_hashes = failed[0]["content_sha256"]
     assert baseline["candidate7"]["patch_sha256"] == c7_hashes["patch"], "candidate.7 patch"
     assert {"patch", "bundle_root", "manifest"} <= set(c7_hashes), "candidate.7 hashes"
@@ -1051,6 +1260,123 @@ def check(state: dict) -> None:  # one linear list of document rules
         assert marker in texts[APPENDIX_V], f"Appendix V lacks {marker}"
     issue_28 = table_rows(texts[ISSUES], "S35-ISSUE-28")
     assert issue_28 and issue_28[0].endswith("| RESOLVED (candidate.8) |"), "S35-ISSUE-28"
+
+    # 3g. Candidate.9. S35-SEC-028/029: emergency authority of a single credential is bounded in
+    #     time and count and can be removed at once by the threshold, never the reverse;
+    #     S35-SEC-025/026: possession is never identity, and every signing custodian verifies
+    #     identity out of band with the full fingerprint; S35-SEC-030: no start-up grace; every
+    #     candidate.8 statement is kept, and changes only as a recorded candidate.9 revision whose
+    #     direction is strengthened, clarified or (for the five listed statements only)
+    #     bounded_by_directive with what it relaxes, compensating controls and the directive hash;
+    #     candidate.8 is kept as failed and superseded.
+    model = data["authority_model"]
+    susp = model.get("emergency_suspension") or {}
+    assert 0 < int(susp.get("single_holder_max_hours", 0)) <= 72, "suspension has no hard maximum"
+    assert susp.get("renewable_by_single_credential") is False, "a single credential renews"
+    assert susp.get("stacking") is False, "suspensions by several credentials stack"
+    assert susp.get("per_credential_max_in_window") == 1, "suspension rate limit"
+    assert int(susp.get("per_credential_window_days", 0)) >= 30, "suspension rate window"
+    assert susp.get("threshold_lifting_notice_hours") == 0, "threshold lifting is delayed"
+    assert susp.get("holds_replacement_of_suspended_key") is False, "suspension blocks recovery"
+    assert susp.get("affects_governance_keys") is False, "suspension reaches governance keys"
+    assert susp.get("audit_access_blocked") is False, "audit access blocked"
+    assert susp.get("after_expiry") == "dual_control_until_threshold_closes_investigation", (
+        "expiry does not keep consequential operations fail-closed"
+    )
+    holds = model.get("holds") or {}
+    assert holds.get("per_credential_per_transition") == 1, "holds per credential unbounded"
+    assert holds.get("bound_to") == "pending_transition_sha256", "hold not bound to a transition"
+    assert holds.get("narrowing_actions_holdable") is False, "narrowing actions holdable"
+    assert holds.get("counted_from_suspended_or_revoked_credential") is False, "void hold counts"
+    assert holds.get("subject_hold_is_contest") is True, "subject hold is not a contest"
+    narrowing = model.get("threshold_narrowing") or {}
+    assert narrowing.get("immediate") is True and narrowing.get("holdable") is False, (
+        "threshold narrowing can be delayed"
+    )
+    assert narrowing.get("voids_pending_actions_of_suspended_credential") is True, "void actions"
+    assert model.get("separated_facts") == SEPARATED_FACTS, "possession and identity merged"
+    assert model.get("proof_of_possession_establishes_identity") is False, "possession is identity"
+    assert model.get("compromised_key_continuity_counts") is False, "compromised continuity"
+    ident = model.get("identity_verification") or {}
+    assert ident.get("per_signing_custodian") is True, "identity verification not per custodian"
+    assert ident.get("channel") == "registered_out_of_band", "identity verified in band"
+    assert ident.get("payload_or_deployment_contacts_accepted") is False, "payload contact used"
+    assert ident.get("short_code_is_verification") is False, "short code accepted as verification"
+    assert ident.get("fingerprint_compared") == "full_sha256", "partial fingerprint comparison"
+    assert model.get("unplanned_succession_requires") == "appointing_authority_attestation", (
+        "unplanned succession without an independent appointment"
+    )
+    assert model.get("pending_transitions_per_subject") == 1, "concurrent transitions per subject"
+    assert model.get("commit_reverifies_threshold") is True, "threshold not re-verified at commit"
+    report = model.get("third_party_compromise_report") or {}
+    assert report.get("governance_key") == "audit_only", "third-party report suspends governance"
+    assert report.get("owner_key") == "provisional_quarantine_until_threshold", "report bound"
+    roll = data["rollback_protection"]
+    assert roll.get("startup_requires_confirmed_read") is True, "start-up without a log read"
+    assert roll.get("startup_grace_minutes") == 0, "start-up grace restored"
+    assert roll.get("invalid_objects") == "ignored_and_alerted", "invalid log objects accepted"
+    assert roll.get("first_valid_object_wins") is True, "log pre-emption possible"
+    revisions9 = data.get("candidate9_revisions") or {}
+    c8_baseline = baseline.get("candidate8") or {}
+    c8_digests = c8_baseline.get("statements") or {}
+    assert len(c8_digests) == 225, "candidate.8 baseline incomplete"
+    table_12 = texts[CHANGES].split("### 12.1 ", 1)[-1].split("### 12.2 ", 1)[0]
+    bounded = sorted(
+        r for r, v in revisions9.items() if v.get("direction") == "bounded_by_directive"
+    )
+    assert bounded == sorted(BOUNDED_BY_DIRECTIVE), "bounded_by_directive set changed"
+    for req, rev in revisions9.items():
+        assert req in by_id and req in c8_digests, f"{req}: not a candidate.8 statement"
+        current = fingerprint(by_id[req])
+        assert rev.get("direction") in REVISION_DIRECTIONS_C9, f"{req}: direction"
+        assert rev.get("owner_authorization") is None, f"{req}: no Owner authorisation exists"
+        assert str(rev.get("retained", "")).strip(), f"{req}: retained"
+        assert str(rev.get("finding", "")).strip(), f"{req}: finding"
+        assert rev.get("candidate8_sha256") == c8_digests[req] != current, f"{req}: not a revision"
+        assert rev.get("candidate9_sha256") == current, f"{req}: changed after its revision"
+        if rev["direction"] == "bounded_by_directive":
+            assert rev.get("directive_sha256") == DIRECTIVE_C9_SHA256, f"{req}: directive hash"
+            assert str(rev.get("relaxes", "")).strip(), f"{req}: relaxation not named"
+            assert str(rev.get("compensating", "")).strip(), f"{req}: no compensating controls"
+            assert rev.get("owner_acknowledgement_required") is True, f"{req}: acknowledgement"
+        row = table_rows(table_12, req)
+        assert row and rev["direction"] in row[0], f"{req}: not in the change register §12.1"
+    for req, expected in c8_digests.items():
+        assert req in by_id, f"candidate.8 statement removed: {req}"
+        assert fingerprint(by_id[req]) == expected or req in revisions9, f"silent change: {req}"
+    failed8 = [p for p in superseded if p["version"] == SUPERSEDED_C8]
+    assert len(failed8) == 1, "candidate.8 is kept as superseded"
+    assert failed8[0]["review_result"] == "FAILED" and failed8[0]["score"] == "90.5", "candidate.8"
+    assert failed8[0]["superseded_by"] == VERSION, "candidate.8 superseded by this version"
+    c8_hashes = failed8[0]["content_sha256"]
+    assert c8_baseline.get("patch_sha256") == c8_hashes["patch"], "candidate.8 patch"
+    assert {"patch", "bundle_root", "manifest", "registry"} <= set(c8_hashes), "candidate.8 hashes"
+    assert data["counts"].get("candidate9_statements") == len(CANDIDATE9_STATEMENTS), "c9 count"
+    for req in CANDIDATE9_STATEMENTS:
+        s = by_id.get(req) or {}
+        assert s.get("status") == "proposed" and s.get("tests") == [], f"{req}: proposed only"
+        assert s.get("amendment_class") == "deferred-requirement", f"{req}: class"
+        assert s.get("l_stage") == "L4", f"{req}: L stage"
+    for path, markers in C9_MARKERS.items():
+        for marker in markers:
+            assert marker in texts[path], f"{path} lacks {marker}"
+    for job, width in (("W9", 6), ("W10", 6), ("governance custodian", 5)):
+        found = table_rows(texts[APPENDIX_V], job)
+        cells = [c.strip() for c in found[0].strip().strip("|").split("|")] if found else []
+        assert len(cells) == width and all(cells), f"Appendix V: {job}"
+    od21 = table_rows(texts[DECISIONS], "OD-21")
+    od21_cells = [c.strip() for c in od21[0].strip().strip("|").split("|")] if od21 else []
+    assert len(od21_cells) == 5 and od21_cells[2].startswith(
+        "every L stage ends at an Owner gate"
+    ), "OD-21 default contradicts S35-COM-002"
+    od29 = table_rows(texts[DECISIONS], "OD-29")
+    assert od29 and "uses only the one-sentence positioning of Appendix V §V1.1" in od29[0], "OD-29"
+    assert table_rows(texts[ISSUES], "S35-ISSUE-41"), "S35-ISSUE-41"
+    glossary = texts[GLOSSARY]
+    assert "| governance key | 根治理金鑰 | only one of the k of n offline keys" in glossary, (
+        "glossary"
+    )
+    assert "M-of-N recovery custodians" not in glossary, "glossary keeps the candidate.7 model"
 
     # 4. Traceability, status and inherited-links rows.
     for s in statements:
@@ -1751,10 +2077,14 @@ MUTATIONS: dict[str, Callable[[dict], None]] = {
     "base_baseline_dropped": lambda s: s["registry"]["regression_baseline"]["base"].pop(
         "S35-GOV-002"
     ),
-    "candidate7_not_superseded": lambda s: s["registry"]["superseded_candidates"].pop(),
-    "candidate7_review_passed": lambda s: s["registry"]["superseded_candidates"][-1].update(
-        {"review_result": "PASSED"}
+    "candidate7_not_superseded": lambda s: s["registry"].update(
+        superseded_candidates=[
+            p for p in s["registry"]["superseded_candidates"] if p["version"] != SUPERSEDED_C7
+        ]
     ),
+    "candidate7_review_passed": lambda s: next(
+        p for p in s["registry"]["superseded_candidates"] if p["version"] == SUPERSEDED_C7
+    ).update({"review_result": "PASSED"}),
     "finding_row_removed": _first_line(CHANGES, "| LIB-FINAL | F-1 |", "| LIB-FINAL | removed |"),
     "finding_test_dropped": _edit_line(CHANGES, "| LIB-FINAL | F-4 |", "T-S35-UXP-042", "V4.31"),
     "finding_count_changed": lambda s: s["registry"]["review_findings"].update({"LIB-FINAL": 9}),
@@ -1775,6 +2105,230 @@ MUTATIONS: dict[str, Callable[[dict], None]] = {
     "threshold_decision_removed": _first_line(DECISIONS, "| OD-43 |", "| OD-43 | removed |"),
     "anchor_decision_removed": _first_line(DECISIONS, "| OD-44 |", "| OD-44 | removed |"),
     "takeover_issue_removed": _first_line(ISSUES, "| S35-ISSUE-40 |", "| removed |"),
+    # candidate.9
+    "suspension_unbounded": _set(
+        "authority_model", "emergency_suspension", "single_holder_max_hours", value=8760
+    ),
+    "suspension_renewable": _set(
+        "authority_model", "emergency_suspension", "renewable_by_single_credential", value=True
+    ),
+    "suspension_rate_unlimited": _set(
+        "authority_model", "emergency_suspension", "per_credential_max_in_window", value=99
+    ),
+    "suspension_window_shortened": _set(
+        "authority_model", "emergency_suspension", "per_credential_window_days", value=1
+    ),
+    "suspensions_stack": _set("authority_model", "emergency_suspension", "stacking", value=True),
+    "threshold_lifting_delayed": _set(
+        "authority_model", "emergency_suspension", "threshold_lifting_notice_hours", value=72
+    ),
+    "suspension_holds_recovery": _set(
+        "authority_model", "emergency_suspension", "holds_replacement_of_suspended_key", value=True
+    ),
+    "suspension_reaches_governance": _set(
+        "authority_model", "emergency_suspension", "affects_governance_keys", value=True
+    ),
+    "suspension_blocks_audit": _set(
+        "authority_model", "emergency_suspension", "audit_access_blocked", value=True
+    ),
+    "expiry_restores_full_authority": _set(
+        "authority_model", "emergency_suspension", "after_expiry", value="full_owner_authority"
+    ),
+    "holds_unlimited": _set("authority_model", "holds", "per_credential_per_transition", value=0),
+    "hold_unbound": _set("authority_model", "holds", "bound_to", value="epoch"),
+    "narrowing_holdable": _set(
+        "authority_model", "holds", "narrowing_actions_holdable", value=True
+    ),
+    "void_hold_counts": _set(
+        "authority_model", "holds", "counted_from_suspended_or_revoked_credential", value=True
+    ),
+    "contest_dropped": _set("authority_model", "holds", "subject_hold_is_contest", value=False),
+    "threshold_narrowing_delayed": _set(
+        "authority_model", "threshold_narrowing", "immediate", value=False
+    ),
+    "threshold_narrowing_holdable": _set(
+        "authority_model", "threshold_narrowing", "holdable", value=True
+    ),
+    "suspended_credential_actions_survive": _set(
+        "authority_model",
+        "threshold_narrowing",
+        "voids_pending_actions_of_suspended_credential",
+        value=False,
+    ),
+    "possession_is_identity": _set(
+        "authority_model", "proof_of_possession_establishes_identity", value=True
+    ),
+    "compromised_continuity_counts": _set(
+        "authority_model", "compromised_key_continuity_counts", value=True
+    ),
+    "separated_facts_merged": lambda s: s["registry"]["authority_model"]["separated_facts"].pop(),
+    "identity_in_band": _set(
+        "authority_model", "identity_verification", "channel", value="payload_contact"
+    ),
+    "identity_by_one_custodian": _set(
+        "authority_model", "identity_verification", "per_signing_custodian", value=False
+    ),
+    "payload_contact_accepted": _set(
+        "authority_model",
+        "identity_verification",
+        "payload_or_deployment_contacts_accepted",
+        value=True,
+    ),
+    "short_code_verifies": _set(
+        "authority_model", "identity_verification", "short_code_is_verification", value=True
+    ),
+    "fingerprint_prefix_only": _set(
+        "authority_model", "identity_verification", "fingerprint_compared", value="short_code"
+    ),
+    "unplanned_succession_without_appointment": _set(
+        "authority_model", "unplanned_succession_requires", value="governance_threshold_only"
+    ),
+    "concurrent_transitions_allowed": _set(
+        "authority_model", "pending_transitions_per_subject", value=2
+    ),
+    "commit_not_reverified": _set("authority_model", "commit_reverifies_threshold", value=False),
+    "third_party_report_suspends_governance": _set(
+        "authority_model", "third_party_compromise_report", "governance_key", value="suspends"
+    ),
+    "third_party_report_unbounded": _set(
+        "authority_model", "third_party_compromise_report", "owner_key", value="quarantine"
+    ),
+    "startup_grace_restored": _set("rollback_protection", "startup_grace_minutes", value=15),
+    "startup_without_log_read": _set(
+        "rollback_protection", "startup_requires_confirmed_read", value=False
+    ),
+    "invalid_log_objects_accepted": _set(
+        "rollback_protection", "invalid_objects", value="accepted"
+    ),
+    "log_preemption_possible": _set("rollback_protection", "first_valid_object_wins", value=False),
+    "c9_revision_weakened": lambda s: s["registry"]["candidate9_revisions"]["S35-SEC-011"].update(
+        {"direction": "weakened"}
+    ),
+    "c9_bounded_relabelled": lambda s: s["registry"]["candidate9_revisions"]["S35-SEC-016"].update(
+        {"direction": "strengthened"}
+    ),
+    "c9_owner_authorization_forged": lambda s: s["registry"]["candidate9_revisions"][
+        "S35-SEC-011"
+    ].update({"owner_authorization": "OD-41"}),
+    "c9_relaxation_unnamed": lambda s: s["registry"]["candidate9_revisions"]["S35-SEC-018"].update(
+        {"relaxes": ""}
+    ),
+    "c9_compensation_dropped": lambda s: s["registry"]["candidate9_revisions"][
+        "S35-SEC-014"
+    ].update({"compensating": ""}),
+    "c9_directive_hash_forged": lambda s: s["registry"]["candidate9_revisions"][
+        "S35-SEC-023"
+    ].update({"directive_sha256": "0" * 64}),
+    "c9_acknowledgement_dropped": lambda s: s["registry"]["candidate9_revisions"][
+        "S35-SEC-011"
+    ].update({"owner_acknowledgement_required": False}),
+    "c9_retained_blank": lambda s: s["registry"]["candidate9_revisions"]["S35-SEC-020"].update(
+        {"retained": ""}
+    ),
+    "c9_revision_unregistered": _first_line(CHANGES, "| S35-SEC-020 | strengthened |", "| x |"),
+    "candidate8_baseline_dropped": lambda s: s["registry"]["regression_baseline"]["candidate8"][
+        "statements"
+    ].pop("S35-SEC-017"),
+    "candidate8_statement_changed_silently": _both(
+        "A suspension credential cannot suspend or revoke a governance key",
+        "A suspension credential can suspend a governance key",
+    ),
+    "candidate8_not_superseded": lambda s: s["registry"].update(
+        superseded_candidates=[
+            p for p in s["registry"]["superseded_candidates"] if p["version"] != SUPERSEDED_C8
+        ]
+    ),
+    "candidate8_review_passed": lambda s: next(
+        p for p in s["registry"]["superseded_candidates"] if p["version"] == SUPERSEDED_C8
+    ).update({"review_result": "PASSED"}),
+    "c9_statement_claimed_complete": lambda s: next(
+        r for r in s["registry"]["normative_statements"] if r["requirement_id"] == "S35-SEC-028"
+    ).update({"status": "complete"}),
+    "c9_count_changed": _set("counts", "candidate9_statements", value=8),
+    "suspension_bound_text_removed": _both("lasts at most 72 hours", "lasts until lifted"),
+    "self_renewal_text_removed": _both(
+        "No single credential can extend, renew or restart it",
+        "A single credential may extend it",
+    ),
+    "suspension_blocks_recovery_text": _both(
+        "never holds a replacement, revocation or succession of that key",
+        "holds every transition",
+    ),
+    "audit_access_text_removed": _both(
+        "ever refuses an authorised reader access to the security audit record",
+        "may refuse audit access",
+    ),
+    "possession_identity_text_removed": _both(
+        "never establishes identity, continuity or succession",
+        "establishes identity",
+    ),
+    "payload_contact_text_removed": _both(
+        "never through a contact named in the payload", "through any contact"
+    ),
+    "short_code_text_removed": _both("is never content verification", "is content verification"),
+    "admin_swap_text_removed": _both(
+        "A deployment administrator alone can therefore never swap the Owner key",
+        "A deployment administrator may swap the Owner key",
+    ),
+    "compromised_continuity_text": _both(
+        "the compromised key's signatures are never continuity evidence",
+        "the compromised key's signatures are continuity evidence",
+    ),
+    "narrowing_holdable_text": _both(
+        "such a narrowing action cannot be held", "such a narrowing action can be held"
+    ),
+    "hold_once_text_removed": _both(
+        "each credential may hold a given transition once",
+        "each credential may hold a given transition repeatedly",
+    ),
+    "startup_grace_text": _both("whatever time has passed", "after 15 minutes"),
+    "enrolment_delay_text": _both("takes effect only after 24 hours", "takes effect at once"),
+    "owner_session_text": _both("Neither needs a signing key", "Both need a signing key"),
+    "suite_c9_scenarios_text": _both("AS-16 to AS-30", "AS-16"),
+    "suite_c9_invariants_text": _both("INV-10 to INV-16", "INV-10"),
+    "scenario_c9_removed": _first_line(GOVERNANCE, "| AS-16 |", "| AS-16 | removed |"),
+    "key_swap_scenario_removed": _first_line(GOVERNANCE, "| AS-17 |", "| AS-17 | removed |"),
+    "key_swap_expectation_blank": _blank_cell(GOVERNANCE, "| AS-17 |", 4),
+    "restore_scenario_removed": _first_line(GOVERNANCE, "| AS-11b |", "| AS-11b | removed |"),
+    "control_c9_removed": _first_line(GOVERNANCE, "| PC-06 |", "| PC-06 | removed |"),
+    "matrix_c9_removed": _first_line(GOVERNANCE, "| TM-24 |", "| TM-24 | removed |"),
+    "invariant_c9_removed": _first_line(GOVERNANCE, "| INV-11 |", "| INV-11 | |"),
+    "identity_section_removed": _replace(GOVERNANCE, "### 1.6 ", "### 1.x "),
+    "bounded_section_removed": _replace(GOVERNANCE, "### 1.7 ", "### 1.y "),
+    "offline_card_removed": _replace(APPENDIX_V, "### V4.32 ", "### V4.3y "),
+    "dual_control_banner_removed": _replace(
+        APPENDIX_V, "`authority.dual_control`", "`authority.notice`"
+    ),
+    "custodian_job_removed": _first_line(APPENDIX_V, "| W9 |", "| W9 | removed |"),
+    "suspension_job_removed": _first_line(APPENDIX_V, "| W10 |", "| W10 | removed |"),
+    "custodian_role_removed": _first_line(
+        APPENDIX_V, "| governance custodian |", "| governance custodian | removed |"
+    ),
+    "od21_default_reverted": _edit_line(
+        DECISIONS,
+        "| OD-21 |",
+        "every L stage ends at an Owner gate; until decided",
+        "L stages are not gates; until decided",
+    ),
+    "od29_positioning_dropped": _edit_line(
+        DECISIONS,
+        "| OD-29 |",
+        "uses only the one-sentence positioning of Appendix V §V1.1",
+        "may use either sentence",
+    ),
+    "appointing_decision_removed": _first_line(DECISIONS, "| OD-45 |", "| OD-45 | removed |"),
+    "issue_41_removed": _first_line(ISSUES, "| S35-ISSUE-41 |", "| removed |"),
+    "glossary_stale": _replace(
+        GLOSSARY,
+        "| governance key | 根治理金鑰 | only one of the k of n offline keys",
+        "| governance key | 治理金鑰 | an enrolled key",
+    ),
+    "glossary_c7_model": _replace(
+        GLOSSARY, "they sign only bounded emergency suspensions", "M-of-N recovery custodians"
+    ),
+    "c8_finding_row_removed": _first_line(CHANGES, "| LIB-C8 | H-1 |", "| LIB-C8 | removed |"),
+    "c8_finding_test_dropped": _edit_line(CHANGES, "| LIB-C8 | H-2 |", "T-S35-SEC-026", "AS-17"),
+    "c8_finding_count_changed": lambda s: s["registry"]["review_findings"].update({"LIB-C8": 14}),
 }
 
 

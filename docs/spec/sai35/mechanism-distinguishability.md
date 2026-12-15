@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix S: Mechanism identity, distinguishability and diversity
 
-Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Refines S35-MECH-001 of [SAI 3.5](../SAI_3.5.md) and the uses of
 distinguishability in S35-HYP-002, S35-MECH-002, S35-SEL-001, S35-SEL-002, S35-CMP-005 and
 S35-NOV-002. It replaces the class-partition definition of `3.5.0-master-candidate.1`, which

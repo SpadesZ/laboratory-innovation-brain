@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix F: Researcher experience, reports and bilingual glossary
 
-Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative for report content (§2), workspace content (§1) and terms (§3). Refines
 S35-RPT-001–004 of [SAI 3.5](../SAI_3.5.md). Inherited: SAI 3.4 ASM-016 (bilingual scientific
 content, canonical records never overwritten), SAI 3.3 UX-001–007 (MessageCatalog, error classes,
@@ -145,13 +145,20 @@ component names in code font stay in English in both languages.
 | authority epoch | 權限世代 | the version number of the trust-root record; it increases by one per committed authority transition (S35-SEC-018) |
 | external checkpoint log | 外部檢查點日誌 | the append-only store outside the deployment's administrative domain that anchors the authority state against rollback (OD-44; S35-SEC-020) |
 | quarantined | 已隔離 | not eligible for consequential scientific decisions until an independent review ratifies the record (S35-SEC-023) |
+| purpose key | 用途金鑰 | an enrolled key with one purpose of Appendix E §1 (envelope authorizer, verification authorizer, independent reviewer, measurement, automated verifier), enrolled by the enroller of Appendix E §1.8 (S35-SEC-031) |
+| identity record | 身分紀錄 | a person's or office's name, role, organisation, in-person check and two out-of-band channels, recorded at the ceremony and hashed into the trust root (S35-SEC-025) |
+| registered channel | 登記管道 | an out-of-band channel in a committed identity record, through which custodians verify identity and receive notices; never a channel named in a payload or held by the deployment (S35-SEC-026) |
+| fingerprint read-back | 指紋回讀 | the key holder reading the full 64-character key fingerprint through a registered channel while the custodian compares it with the decoded payload; the 8-character short code is never a substitute (S35-SEC-026) |
+| bounded suspension | 有限暫停 | an emergency suspension of the Owner key by another holder that ends after at most 72 hours unless the threshold confirms it (S35-SEC-028) |
+| contest | 爭議 | a hold by the key that a transition replaces, rotates or succeeds; only a resolution with fresh identity verifications answers it (S35-SEC-027, S35-SEC-029) |
+| institutional appointing authority | 機構任命單位 | the office named under OD-45 whose verified attestation an institutional Owner succession needs (S35-SEC-027) |
 | screen card | 畫面卡 | the acceptance baseline of one screen ([Appendix V](product-experience-engineering.md) §V4) |
 | dangerous operation | 危險操作 | an operation of Appendix V §V5 that needs a consequence preview and a prescribed confirmation |
 | click budget | 點擊預算 | the click limit of a user task (Appendix V §V2.2) |
 | Owner stop | Owner 停止 | the Owner stopping a campaign (§7 of Appendix E; D1a) |
 | creator cancellation request | 建立者取消請求 | a campaign creator's request to stop, decided by the Owner (D1b, OD-33) |
 | quarantine proposal | 隔離提議 | a request by a project member that the Owner quarantine a dataset (D13a) |
-| governance key | 治理金鑰 | an enrolled Ed25519 key of the Owner, an authoriser or a reviewer |
+| governance key | 根治理金鑰 | only one of the k of n offline keys of the governance threshold (S35-SEC-017); the enrolled keys of the Owner, an authoriser or a reviewer are purpose keys (candidate.9 corrects the candidate.7 definition, LIB-C8 M-3) |
 | detached signature | 分離式簽章 | a signature made on the holder's own computer and pasted back (OD-31) |
 | evidence graph | 證據圖 | claims, evidence and sources joined by support and refutation edges |
 | progress page | 進度頁 | the page that shows the state of long-running work |
@@ -166,8 +173,8 @@ component names in code font stay in English in both languages.
 | signing helper | 簽署小幫手 | the proposed offline command `lab-brain sign` that signs one ReviewItem for option B of OD-31 |
 | CSP-T0, CSP-T1 | CSP-T0、CSP-T1 | the two named CSP targets of S35-FEN-002: T0 without script, required now; T1 with same-origin script, only after OD-24 and a relaxation review |
 | time to first value | 首次價值時間 | the time from a new researcher's first sign-in to the first claim page with its evidence, or the first report (S35-PRD-003) |
-| Owner trust anchor | Owner 信任錨 | the Owner trust file pinned outside the database and its genesis fingerprint, from which every Owner and recovery key is derived (S35-SEC-009) |
-| recovery authority | 復原權限 | the offline recovery credential or the M-of-N recovery custodians of OD-41; it signs only key lifecycle statements |
+| Owner trust anchor | Owner 信任錨 | the Owner trust file pinned outside the database and its genesis fingerprint, which lists, never derives, every Owner, governance and suspension key and the hash of every identity record (S35-SEC-009) |
+| recovery authority | 復原權限 | the suspension credentials of OD-41; they sign only bounded emergency suspensions, holds and compromise reports and never replace, revoke or install a key (S35-SEC-016, S35-SEC-028) |
 | suspect record | 存疑紀錄 | an Owner-signed record recorded at or after a declared key exposure; it authorises nothing until ratified or repudiated (S35-SEC-012) |
 | controlled reconstruction | 受控重建 | rebuilding a deployment under a new Owner trust anchor when recovery fails, with old records imported read-only (S35-SEC-014) |
 | approval binding | 核准綁定 | the exact version, commit or bundle hash and reference hashes that an Owner approval names (S35-GOV-015) |
