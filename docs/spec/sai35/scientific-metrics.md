@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix U: LIB scientific convergence metrics
 
-Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`. G0 is NOT PASSED.
+Version: `3.5.0-master-candidate.10`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`. G0 is NOT PASSED.
 Authority: normative (once activated). Refines S35-MET-001 to S35-MET-004 of SAI 3.5 §3.24; those four statements are written in SAI 3.5 §3 and the registry.
 
 - Location: `docs/spec/sai35/scientific-metrics.md`, listed as Appendix U (normative) in the navigation table of SAI 3.5 §1, so that the checker verifies its version string, authority and links.

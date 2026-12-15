@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix M: Compatibility with SAI 3.3 and SAI 3.4
 
-Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.10`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Refines S35-GOV-001 of [SAI 3.5](../SAI_3.5.md). The requirement table of §4
 is checked against the [registry](normative-statements.yaml).
 
@@ -177,6 +177,10 @@ runs unmodified (OD-10 proposal A', [decisions](decisions-and-review.md)).
 | S35-SEC-030 | — | — | new |
 | S35-SEC-031 | — | — | new |
 | S35-SEC-032 | — | — | new |
+| S35-SEC-033 | — | — | new |
+| S35-SEC-034 | — | — | new |
+| S35-SEC-035 | — | — | new |
+| S35-SEC-036 | — | — | new |
 | S35-COM-001 | — | — | new |
 | S35-COM-002 | — | — | new |
 | S35-COM-003 | — | — | new |
@@ -258,6 +262,7 @@ runs unmodified (OD-10 proposal A', [decisions](decisions-and-review.md)).
 | S35-FEN-011 | — | OPS-001 | new |
 | S35-FEN-012 | — | SEC-001, OPS-003 | new |
 | S35-FEN-013 | — | — | new |
+| S35-FEN-014 | — | — | new |
 | S35-BEN-001 | — | UX-005 | new |
 | S35-BEN-002 | — | — | new |
 | S35-BEN-003 | — | UX-002, UX-003, UX-006 | new |

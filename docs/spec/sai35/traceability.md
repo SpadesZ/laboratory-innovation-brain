@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix K: Traceability matrix (requirement → component → test → gate → phase)
 
-Version: `3.5.0-master-candidate.9`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.10`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Every row is generated from, and checked against, the
 [registry](normative-statements.yaml) by the [candidate checker](check_candidate.py). Supersedes the
 `3.5.0-discovery-candidate.1` version of this file (kept in git history).
@@ -142,6 +142,10 @@ Authority: normative. Every row is generated from, and checked against, the
 | S35-SEC-030 | `sec.checkpoint_log_startup_validity` | GovernancePlane | T-S35-SEC-030 | L4-GATE | P35-4 | proposed |
 | S35-SEC-031 | `sec.purpose_key_enrolment` | GovernancePlane | T-S35-SEC-031 | L4-GATE | P35-4 | proposed |
 | S35-SEC-032 | `sec.owner_narrowing_session` | GovernancePlane | T-S35-SEC-032 | L4-GATE | P35-4 | proposed |
+| S35-SEC-033 | `sec.planned_succession_consent` | GovernancePlane | T-S35-SEC-033 | L4-GATE | P35-4 | proposed |
+| S35-SEC-034 | `sec.containment_second_authorisation` | GovernancePlane | T-S35-SEC-034 | L4-GATE | P35-4 | proposed |
+| S35-SEC-035 | `sec.hold_counting_rule` | GovernancePlane | T-S35-SEC-035 | L4-GATE | P35-4 | proposed |
+| S35-SEC-036 | `sec.suspension_bounds_every_state` | GovernancePlane | T-S35-SEC-036 | L4-GATE | P35-4 | proposed |
 | S35-COM-001 | `com.positioning` | SpecMaintenance | T-S35-COM-001 | L0-GATE | P35-0 | proposed |
 | S35-COM-002 | `com.phase_sequence` | SpecMaintenance | T-S35-COM-002 | L0-GATE | P35-0 | proposed |
 | S35-COM-003 | `com.phase_exit_evidence` | SpecMaintenance | T-S35-COM-003 | L0-GATE | P35-0 | proposed |
@@ -223,6 +227,7 @@ Authority: normative. Every row is generated from, and checked against, the
 | S35-FEN-011 | `fen.long_running_progress` | ResearcherWorkspace | T-S35-FEN-011 | L4-GATE | P35-4 | proposed |
 | S35-FEN-012 | `fen.rum_error_reporting` | ResearcherWorkspace | T-S35-FEN-012 | L4-GATE | P35-4 | proposed |
 | S35-FEN-013 | `fen.static_assets` | ResearcherWorkspace | T-S35-FEN-013 | L4-GATE | P35-4 | proposed |
+| S35-FEN-014 | `fen.cross_origin_opener_policy` | ResearcherWorkspace | T-S35-FEN-014 | L4-GATE | P35-4 | proposed |
 | S35-BEN-001 | `ben.versioned_api` | ResearcherWorkspace | T-S35-BEN-001 | L4-GATE | P35-4 | proposed |
 | S35-BEN-002 | `ben.openapi_pagination` | ResearcherWorkspace | T-S35-BEN-002 | L4-GATE | P35-4 | proposed |
 | S35-BEN-003 | `ben.problem_details` | ResearcherWorkspace | T-S35-BEN-003 | L4-GATE | P35-4 | proposed |

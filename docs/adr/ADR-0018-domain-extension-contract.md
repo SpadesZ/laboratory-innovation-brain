@@ -1,6 +1,6 @@
 # ADR-0018: Domain extension contract
 
-Version: proposed with SAI `3.5.0-master-candidate.9`. Status: **Proposed**; the naming decision (option A) and the architectural direction were approved by the Owner on 2026-12-12; the rest awaits the independent L1 A/B review. NOT ACTIVE.
+Version: proposed with SAI `3.5.0-master-candidate.10`. Status: **Proposed**; the naming decision (option A) and the architectural direction were approved by the Owner on 2026-12-12; the rest awaits the independent L1 A/B review. NOT ACTIVE.
 Authority: normative once SAI 3.5 is activated (it refines S35-DOM-001 to S35-DOM-010); until then a proposal.
 
 - Number: the draft was first called ADR-0016, but the specification line at `a603576` already has `docs/adr/ADR-0016-sai35-discovery-candidate.md` and `ADR-0017-sai35-master-specification-scope.md`, so it is **ADR-0018**; repository path `docs/adr/ADR-0018-domain-extension-contract.md`.

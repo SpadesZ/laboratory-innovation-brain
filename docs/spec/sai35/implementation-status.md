@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix L: Implementation status
 
-Version: `3.5.0-master-candidate.9` · Inspected: 2026-11-04, candidate.3 (candidate.1: 2026-11-02).
+Version: `3.5.0-master-candidate.10` · Inspected: 2026-11-04, candidate.3 (candidate.1: 2026-11-02).
 Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`. G0 is NOT PASSED.
 Authority: informative. The status column is checked against the
 [registry](normative-statements.yaml); evidence paths are checked to exist at their commits when
@@ -58,10 +58,10 @@ Evidence written `<commit>:<path>` exists at that commit; a path without a prefi
 |---|---|
 | complete | 3 |
 | partial | 45 |
-| proposed | 179 |
+| proposed | 184 |
 | blocked | 5 |
 | untested | 2 |
-| **total** | **234** |
+| **total** | **239** |
 
 | Area | complete | partial | proposed | blocked | untested |
 |---|---|---|---|---|---|
@@ -82,7 +82,7 @@ Evidence written `<commit>:<path>` exists at that commit; a path without a prefi
 | EVI | 0 | 4 | 0 | 0 | 0 |
 | RPT | 0 | 3 | 1 | 0 | 0 |
 | AUTO | 0 | 0 | 1 | 0 | 2 |
-| SEC | 0 | 3 | 29 | 0 | 0 |
+| SEC | 0 | 3 | 33 | 0 | 0 |
 | COST | 0 | 2 | 0 | 0 | 0 |
 | GD | 0 | 0 | 1 | 2 | 0 |
 | CMP | 0 | 7 | 2 | 0 | 0 |
@@ -91,7 +91,7 @@ Evidence written `<commit>:<path>` exists at that commit; a path without a prefi
 | MET | 0 | 0 | 4 | 0 | 0 |
 | PRD | 0 | 0 | 8 | 0 | 0 |
 | UXP | 0 | 0 | 43 | 0 | 0 |
-| FEN | 0 | 0 | 13 | 0 | 0 |
+| FEN | 0 | 0 | 14 | 0 | 0 |
 | BEN | 0 | 0 | 20 | 0 | 0 |
 | NFR | 0 | 0 | 11 | 0 | 0 |
 | QAB | 0 | 0 | 5 | 0 | 0 |
@@ -217,6 +217,10 @@ Evidence written `<commit>:<path>` exists at that commit; a path without a prefi
 | S35-SEC-030 | proposed | — | all; this candidate is documents only |
 | S35-SEC-031 | proposed | — | all; this candidate is documents only |
 | S35-SEC-032 | proposed | — | all; this candidate is documents only |
+| S35-SEC-033 | proposed | — | all; this candidate is documents only |
+| S35-SEC-034 | proposed | — | all; this candidate is documents only |
+| S35-SEC-035 | proposed | — | all; this candidate is documents only |
+| S35-SEC-036 | proposed | — | all; this candidate is documents only |
 | S35-COM-001 | proposed | — | all; this candidate is documents only |
 | S35-COM-002 | proposed | — | all; this candidate is documents only |
 | S35-COM-003 | proposed | — | all; this candidate is documents only |
@@ -298,6 +302,7 @@ Evidence written `<commit>:<path>` exists at that commit; a path without a prefi
 | S35-FEN-011 | proposed | — | all; this candidate is documents only |
 | S35-FEN-012 | proposed | — | all; this candidate is documents only |
 | S35-FEN-013 | proposed | — | all; this candidate is documents only |
+| S35-FEN-014 | proposed | — | all; this candidate is documents only |
 | S35-BEN-001 | proposed | — | all; this candidate is documents only |
 | S35-BEN-002 | proposed | — | all; this candidate is documents only |
 | S35-BEN-003 | proposed | — | all; this candidate is documents only |
