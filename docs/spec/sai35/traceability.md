@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix K: Traceability matrix (requirement → component → test → gate → phase)
 
-Version: `3.5.0-master-candidate.5`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Every row is generated from, and checked against, the
 [registry](normative-statements.yaml) by the [candidate checker](check_candidate.py). Supersedes the
 `3.5.0-discovery-candidate.1` version of this file (kept in git history).
@@ -99,6 +99,154 @@ Authority: normative. Every row is generated from, and checked against, the
 | S35-CMP-007 | `cmp.contamination` | EvaluationPlane | T-S35-CMP-007 | G-D0, G-D1, G-D2 | P35-3 | partial |
 | S35-CMP-008 | `cmp.stopping` | EvaluationPlane | T-S35-CMP-008 | G-D1, G-D2, G-D3, G-D4 | P35-3 | partial |
 | S35-CMP-009 | `cmp.zero_cost_first` | EvaluationPlane | T-S35-CMP-009 | G-D1, G-D2 | P35-3 | partial |
+| S35-GOV-006 | `gov.amendment_classes` | SpecMaintenance | T-S35-GOV-006 | L0-GATE | P35-0 | proposed |
+| S35-GOV-007 | `gov.no_auto_activation` | SpecMaintenance | T-S35-GOV-007 | L0-GATE | P35-0 | proposed |
+| S35-GOV-008 | `gov.history_preserved` | SpecMaintenance | T-S35-GOV-008 | L0-GATE | P35-0 | proposed |
+| S35-GOV-009 | `gov.no_retroactive_relaxation` | SpecMaintenance | T-S35-GOV-009 | L0-GATE, G0 | P35-0 | proposed |
+| S35-GOV-010 | `gov.amendment_record` | SpecMaintenance | T-S35-GOV-010 | L0-GATE | P35-0 | proposed |
+| S35-GOV-011 | `gov.state_entry` | SpecMaintenance | T-S35-GOV-011 | L0-GATE | P35-0 | proposed |
+| S35-GOV-012 | `gov.improvement_protocol` | SpecMaintenance | T-S35-GOV-012 | L0-GATE | P35-0 | proposed |
+| S35-GOV-013 | `gov.onboarding` | SpecMaintenance | T-S35-GOV-013 | L0-GATE | P35-0 | proposed |
+| S35-GOV-014 | `gov.unavailable_evidence` | SpecMaintenance | T-S35-GOV-014 | L0-GATE, G0 | P35-0 | proposed |
+| S35-GOV-015 | `gov.activation_binding` | SpecMaintenance | T-S35-GOV-015 | L0-GATE | P35-0 | proposed |
+| S35-GOV-016 | `gov.pending_decisions_not_binding` | SpecMaintenance | T-S35-GOV-016 | L0-GATE | P35-0 | proposed |
+| S35-GOV-017 | `gov.lines_and_entry_point` | SpecMaintenance | T-S35-GOV-017 | L0-GATE | P35-0 | proposed |
+| S35-GOV-018 | `gov.activation_scope` | SpecMaintenance | T-S35-GOV-018 | L0-GATE | P35-0 | proposed |
+| S35-LOOP-004 | `loop.discovery_v16_experimental` | DiscoveryLoop | T-S35-LOOP-004 | LR-GATE | P35-3 | proposed |
+| S35-SEC-007 | `sec.privilege_change_review` | GovernancePlane | T-S35-SEC-007 | G0 | P35-0 | proposed |
+| S35-SEC-008 | `sec.write_precondition` | GovernancePlane | T-S35-SEC-008 | L0-GATE | P35-0 | proposed |
+| S35-SEC-009 | `sec.owner_trust_anchor` | GovernancePlane | T-S35-SEC-009 | L4-GATE | P35-4 | proposed |
+| S35-SEC-010 | `sec.owner_key_rotation` | GovernancePlane | T-S35-SEC-010 | L4-GATE | P35-4 | proposed |
+| S35-SEC-011 | `sec.owner_key_suspension_loss_compromise` | GovernancePlane | T-S35-SEC-011 | L4-GATE | P35-4 | proposed |
+| S35-SEC-012 | `sec.owner_signature_history` | GovernancePlane | T-S35-SEC-012 | L4-GATE | P35-4 | proposed |
+| S35-SEC-013 | `sec.owner_succession` | GovernancePlane | T-S35-SEC-013 | L4-GATE | P35-4 | proposed |
+| S35-SEC-014 | `sec.owner_recovery_failure` | GovernancePlane | T-S35-SEC-014 | L4-GATE | P35-4 | proposed |
+| S35-SEC-015 | `sec.owner_no_silent_appointment` | GovernancePlane | T-S35-SEC-015 | L4-GATE | P35-4 | proposed |
+| S35-SEC-016 | `sec.authority_classes` | GovernancePlane | T-S35-SEC-016 | L4-GATE | P35-4 | proposed |
+| S35-SEC-017 | `sec.governance_threshold` | GovernancePlane | T-S35-SEC-017 | L4-GATE | P35-4 | proposed |
+| S35-SEC-018 | `sec.authority_transition_records` | GovernancePlane | T-S35-SEC-018 | L4-GATE | P35-4 | proposed |
+| S35-SEC-019 | `sec.atomic_authority_transition` | GovernancePlane | T-S35-SEC-019 | L4-GATE | P35-4 | proposed |
+| S35-SEC-020 | `sec.rollback_external_anchor` | GovernancePlane | T-S35-SEC-020 | L4-GATE | P35-4 | proposed |
+| S35-SEC-021 | `sec.key_ceremony_governance_key_lifecycle` | GovernancePlane | T-S35-SEC-021 | L4-GATE | P35-4 | proposed |
+| S35-SEC-022 | `sec.signature_status_dimensions` | GovernancePlane | T-S35-SEC-022 | L4-GATE | P35-4 | proposed |
+| S35-SEC-023 | `sec.compromise_quarantine` | GovernancePlane | T-S35-SEC-023 | L4-GATE | P35-4 | proposed |
+| S35-SEC-024 | `sec.authority_adversarial_acceptance` | GovernancePlane | T-S35-SEC-024 | L4-GATE | P35-4 | proposed |
+| S35-COM-001 | `com.positioning` | SpecMaintenance | T-S35-COM-001 | L0-GATE | P35-0 | proposed |
+| S35-COM-002 | `com.phase_sequence` | SpecMaintenance | T-S35-COM-002 | L0-GATE | P35-0 | proposed |
+| S35-COM-003 | `com.phase_exit_evidence` | SpecMaintenance | T-S35-COM-003 | L0-GATE | P35-0 | proposed |
+| S35-DOM-001 | `dom.engine_agnostic` | DomainExtension | T-S35-DOM-001 | L1-GATE | P35-1 | proposed |
+| S35-DOM-002 | `dom.device_structure_compat` | DomainExtension | T-S35-DOM-002 | L1-GATE | P35-1 | proposed |
+| S35-DOM-003 | `dom.semantic_mapping` | DomainExtension | T-S35-DOM-003 | L1-GATE | P35-1 | proposed |
+| S35-DOM-004 | `dom.step1_seams` | DomainExtension | T-S35-DOM-004 | L1-GATE | P35-1 | proposed |
+| S35-DOM-005 | `dom.install_check` | DomainExtension | T-S35-DOM-005 | L1-GATE | P35-1 | proposed |
+| S35-DOM-006 | `dom.freeze_before_second` | DomainExtension | T-S35-DOM-006 | L1-GATE | P35-1 | proposed |
+| S35-DOM-007 | `dom.reference_domain` | DomainExtension | T-S35-DOM-007 | L1-GATE | P35-1 | proposed |
+| S35-DOM-008 | `dom.coexistence` | DomainExtension | T-S35-DOM-008 | L1-GATE | P35-1 | proposed |
+| S35-DOM-009 | `dom.photonics_regression` | DomainExtension | T-S35-DOM-009 | L1-GATE | P35-1 | proposed |
+| S35-DOM-010 | `dom.no_synthetic_science_claims` | DomainExtension | T-S35-DOM-010 | L1-GATE | P35-1 | proposed |
+| S35-MET-001 | `met.definitions` | EvaluationPlane | T-S35-MET-001 | L2-GATE, G-D0 | P35-1 | proposed |
+| S35-MET-002 | `met.separate_metrics` | EvaluationPlane | T-S35-MET-002 | L2-GATE, G-D0 | P35-1 | proposed |
+| S35-MET-003 | `met.proposed_targets` | EvaluationPlane | T-S35-MET-003 | L2-GATE, G-D0 | P35-1 | proposed |
+| S35-MET-004 | `met.relation_to_protocols` | EvaluationPlane | T-S35-MET-004 | L2-GATE, G-D0 | P35-1 | proposed |
+| S35-PRD-001 | `prd.positioning_card` | SpecMaintenance | T-S35-PRD-001 | L0-GATE | P35-0 | proposed |
+| S35-PRD-002 | `prd.deployment_tenancy` | SpecMaintenance | T-S35-PRD-002 | L4-GATE | P35-4 | proposed |
+| S35-PRD-003 | `prd.time_to_first_project` | ResearcherWorkspace | T-S35-PRD-003 | L4-GATE | P35-4 | proposed |
+| S35-PRD-004 | `prd.discovery_records` | SpecMaintenance | T-S35-PRD-004 | L4-GATE | P35-4 | proposed |
+| S35-PRD-005 | `prd.lab_pilot` | SpecMaintenance | T-S35-PRD-005 | L5-GATE | P35-8 | proposed |
+| S35-PRD-006 | `prd.pricing_decision` | ResearcherWorkspace | T-S35-PRD-006 | L4-GATE | P35-4 | proposed |
+| S35-PRD-007 | `prd.claims_by_stage` | SpecMaintenance | T-S35-PRD-007 | L0-GATE, L1-GATE, L2-GATE, L3-GATE, L4-GATE, L5-GATE | P35-0 | proposed |
+| S35-PRD-008 | `prd.sellability_conditions` | SpecMaintenance | T-S35-PRD-008 | L4-GATE | P35-4 | proposed |
+| S35-UXP-001 | `uxp.navigation` | ResearcherWorkspace | T-S35-UXP-001 | L4-GATE | P35-4 | proposed |
+| S35-UXP-002 | `uxp.click_budget` | ResearcherWorkspace | T-S35-UXP-002 | L4-GATE | P35-4 | proposed |
+| S35-UXP-003 | `uxp.global_search` | ResearcherWorkspace | T-S35-UXP-003 | L4-GATE | P35-4 | proposed |
+| S35-UXP-004 | `uxp.url_state` | ResearcherWorkspace | T-S35-UXP-004 | L4-GATE | P35-4 | proposed |
+| S35-UXP-005 | `uxp.screen_cards` | ResearcherWorkspace | T-S35-UXP-005 | L4-GATE | P35-4 | proposed |
+| S35-UXP-006 | `uxp.home` | ResearcherWorkspace | T-S35-UXP-006 | L4-GATE | P35-4 | proposed |
+| S35-UXP-007 | `uxp.onboarding` | ResearcherWorkspace | T-S35-UXP-007 | L4-GATE | P35-4 | proposed |
+| S35-UXP-008 | `uxp.projects` | ResearcherWorkspace | T-S35-UXP-008 | L4-GATE | P35-4 | proposed |
+| S35-UXP-009 | `uxp.import` | ResearcherWorkspace | T-S35-UXP-009 | L4-GATE | P35-4 | proposed |
+| S35-UXP-010 | `uxp.campaign_wizard` | ResearcherWorkspace | T-S35-UXP-010 | L4-GATE | P35-4 | proposed |
+| S35-UXP-011 | `uxp.campaign_list` | ResearcherWorkspace | T-S35-UXP-011 | L4-GATE | P35-4 | proposed |
+| S35-UXP-012 | `uxp.campaign_detail` | ResearcherWorkspace | T-S35-UXP-012 | L4-GATE | P35-4 | proposed |
+| S35-UXP-013 | `uxp.claims_evidence` | ResearcherWorkspace | T-S35-UXP-013 | L4-GATE | P35-4 | proposed |
+| S35-UXP-014 | `uxp.anomaly_registry` | ResearcherWorkspace | T-S35-UXP-014 | L4-GATE | P35-4 | proposed |
+| S35-UXP-015 | `uxp.authorization_inbox` | ResearcherWorkspace | T-S35-UXP-015 | L4-GATE | P35-4 | proposed |
+| S35-UXP-016 | `uxp.per_item_signature` | ResearcherWorkspace | T-S35-UXP-016 | L4-GATE | P35-4 | proposed |
+| S35-UXP-017 | `uxp.envelope_page` | ResearcherWorkspace | T-S35-UXP-017 | L4-GATE | P35-4 | proposed |
+| S35-UXP-018 | `uxp.report_view` | ReportGenerator | T-S35-UXP-018 | L4-GATE | P35-4 | proposed |
+| S35-UXP-019 | `uxp.notifications` | ResearcherWorkspace | T-S35-UXP-019 | L4-GATE | P35-4 | proposed |
+| S35-UXP-020 | `uxp.tools_workers` | ResearcherWorkspace | T-S35-UXP-020 | L3-GATE | P35-7 | proposed |
+| S35-UXP-021 | `uxp.system_status` | ResearcherWorkspace | T-S35-UXP-021 | L4-GATE | P35-4 | proposed |
+| S35-UXP-022 | `uxp.domain_admin` | ResearcherWorkspace | T-S35-UXP-022 | L4-GATE | P35-4 | proposed |
+| S35-UXP-023 | `uxp.accounts_admin` | ResearcherWorkspace | T-S35-UXP-023 | L4-GATE | P35-4 | proposed |
+| S35-UXP-024 | `uxp.dangerous_actions` | ResearcherWorkspace | T-S35-UXP-024 | L4-GATE | P35-4 | proposed |
+| S35-UXP-025 | `uxp.quantity_display` | ResearcherWorkspace | T-S35-UXP-025 | L4-GATE | P35-4 | proposed |
+| S35-UXP-026 | `uxp.date_number_format` | ResearcherWorkspace | T-S35-UXP-026 | L4-GATE | P35-4 | proposed |
+| S35-UXP-027 | `uxp.message_catalog` | ResearcherWorkspace | T-S35-UXP-027 | L1-GATE | P35-1 | proposed |
+| S35-UXP-028 | `uxp.error_messages` | ResearcherWorkspace | T-S35-UXP-028 | L1-GATE | P35-1 | proposed |
+| S35-UXP-029 | `uxp.accessibility` | ResearcherWorkspace | T-S35-UXP-029 | L4-GATE | P35-4 | proposed |
+| S35-UXP-030 | `uxp.responsive` | ResearcherWorkspace | T-S35-UXP-030 | L4-GATE | P35-4 | proposed |
+| S35-UXP-031 | `uxp.design_system` | ResearcherWorkspace | T-S35-UXP-031 | L4-GATE | P35-4 | proposed |
+| S35-UXP-032 | `uxp.sign_in_identity` | GovernancePlane | T-S35-UXP-032 | L4-GATE | P35-4 | proposed |
+| S35-UXP-033 | `uxp.key_enrollment` | GovernancePlane | T-S35-UXP-033 | L4-GATE | P35-4 | proposed |
+| S35-UXP-034 | `uxp.datasets` | ResearcherWorkspace | T-S35-UXP-034 | L4-GATE | P35-4 | proposed |
+| S35-UXP-035 | `uxp.hypothesis_detail` | ResearcherWorkspace | T-S35-UXP-035 | L4-GATE | P35-4 | proposed |
+| S35-UXP-036 | `uxp.next_experiment_flow` | ResearcherWorkspace | T-S35-UXP-036 | L4-GATE | P35-4 | proposed |
+| S35-UXP-037 | `uxp.search_results` | ResearcherWorkspace | T-S35-UXP-037 | L4-GATE | P35-4 | proposed |
+| S35-UXP-038 | `uxp.personal_settings` | ResearcherWorkspace | T-S35-UXP-038 | L4-GATE | P35-4 | proposed |
+| S35-UXP-039 | `uxp.progress_page` | ResearcherWorkspace | T-S35-UXP-039 | L4-GATE | P35-4 | proposed |
+| S35-UXP-040 | `uxp.evidence_graph` | ResearcherWorkspace | T-S35-UXP-040 | L4-GATE | P35-4 | proposed |
+| S35-UXP-041 | `uxp.help_and_problem_reports` | ResearcherWorkspace | T-S35-UXP-041 | L4-GATE | P35-4 | proposed |
+| S35-UXP-042 | `uxp.suspect_investigation` | ResearcherWorkspace | T-S35-UXP-042 | L4-GATE | P35-4 | proposed |
+| S35-FEN-001 | `fen.progressive_enhancement` | ResearcherWorkspace | T-S35-FEN-001 | L4-GATE | P35-4 | proposed |
+| S35-FEN-002 | `fen.csp` | ResearcherWorkspace | T-S35-FEN-002 | L4-GATE | P35-4 | proposed |
+| S35-FEN-003 | `fen.cookies` | ResearcherWorkspace | T-S35-FEN-003 | L4-GATE | P35-4 | proposed |
+| S35-FEN-004 | `fen.output_escaping` | ResearcherWorkspace | T-S35-FEN-004 | L4-GATE | P35-4 | proposed |
+| S35-FEN-005 | `fen.csrf_post` | ResearcherWorkspace | T-S35-FEN-005 | L4-GATE | P35-4 | proposed |
+| S35-FEN-006 | `fen.typed_api_client` | ResearcherWorkspace | T-S35-FEN-006 | L4-GATE | P35-4 | proposed |
+| S35-FEN-007 | `fen.browser_matrix` | ResearcherWorkspace | T-S35-FEN-007 | L4-GATE | P35-4 | proposed |
+| S35-FEN-008 | `fen.test_pyramid` | ResearcherWorkspace | T-S35-FEN-008 | L4-GATE | P35-4 | proposed |
+| S35-FEN-009 | `fen.web_vitals` | ResearcherWorkspace | T-S35-FEN-009 | L4-GATE | P35-4 | proposed |
+| S35-FEN-010 | `fen.server_latency` | ResearcherWorkspace | T-S35-FEN-010 | L4-GATE | P35-4 | proposed |
+| S35-FEN-011 | `fen.long_running_progress` | ResearcherWorkspace | T-S35-FEN-011 | L4-GATE | P35-4 | proposed |
+| S35-FEN-012 | `fen.rum_error_reporting` | ResearcherWorkspace | T-S35-FEN-012 | L4-GATE | P35-4 | proposed |
+| S35-FEN-013 | `fen.static_assets` | ResearcherWorkspace | T-S35-FEN-013 | L4-GATE | P35-4 | proposed |
+| S35-BEN-001 | `ben.versioned_api` | ResearcherWorkspace | T-S35-BEN-001 | L4-GATE | P35-4 | proposed |
+| S35-BEN-002 | `ben.openapi_pagination` | ResearcherWorkspace | T-S35-BEN-002 | L4-GATE | P35-4 | proposed |
+| S35-BEN-003 | `ben.problem_details` | ResearcherWorkspace | T-S35-BEN-003 | L4-GATE | P35-4 | proposed |
+| S35-BEN-004 | `ben.idempotency` | ResearcherWorkspace | T-S35-BEN-004 | L4-GATE | P35-4 | proposed |
+| S35-BEN-005 | `ben.api_tokens` | GovernancePlane | T-S35-BEN-005 | L4-GATE | P35-4 | proposed |
+| S35-BEN-006 | `ben.api_csrf` | GovernancePlane | T-S35-BEN-006 | L4-GATE | P35-4 | proposed |
+| S35-BEN-007 | `ben.rate_limits` | GovernancePlane | T-S35-BEN-007 | L4-GATE | P35-4 | proposed |
+| S35-BEN-008 | `ben.session_lifecycle` | GovernancePlane | T-S35-BEN-008 | L4-GATE | P35-4 | proposed |
+| S35-BEN-009 | `ben.identity_mfa` | GovernancePlane | T-S35-BEN-009 | L4-GATE | P35-4 | proposed |
+| S35-BEN-010 | `ben.tenant_isolation` | GovernancePlane | T-S35-BEN-010 | L4-GATE | P35-4 | proposed |
+| S35-BEN-011 | `ben.durable_jobs` | CampaignOrchestrator | T-S35-BEN-011 | L4-GATE | P35-4 | proposed |
+| S35-BEN-012 | `ben.evidence_export` | ReportGenerator | T-S35-BEN-012 | L4-GATE | P35-4 | proposed |
+| S35-BEN-013 | `ben.structured_logs` | DeploymentOperations | T-S35-BEN-013 | L4-GATE | P35-4 | proposed |
+| S35-BEN-014 | `ben.security_audit` | GovernancePlane | T-S35-BEN-014 | L4-GATE | P35-4 | proposed |
+| S35-BEN-015 | `ben.migrations` | DeploymentOperations | T-S35-BEN-015 | L4-GATE | P35-4 | proposed |
+| S35-BEN-016 | `ben.encryption_secrets` | GovernancePlane | T-S35-BEN-016 | L4-GATE | P35-4 | proposed |
+| S35-BEN-017 | `ben.worker_isolation` | SimulatorWorkers | T-S35-BEN-017 | L3-GATE | P35-7 | proposed |
+| S35-BEN-018 | `ben.integrations` | ReportGenerator | T-S35-BEN-018 | L4-GATE | P35-4 | proposed |
+| S35-BEN-019 | `ben.signing_key_custody` | GovernancePlane | T-S35-BEN-019 | L4-GATE | P35-4 | proposed |
+| S35-BEN-020 | `ben.upload_safety` | ResearcherWorkspace | T-S35-BEN-020 | L4-GATE | P35-4 | proposed |
+| S35-NFR-001 | `nfr.availability_slo` | DeploymentOperations | T-S35-NFR-001 | L4-GATE | P35-4 | proposed |
+| S35-NFR-002 | `nfr.data_volume` | DeploymentOperations | T-S35-NFR-002 | L4-GATE | P35-4 | proposed |
+| S35-NFR-003 | `nfr.observability` | DeploymentOperations | T-S35-NFR-003 | L4-GATE | P35-4 | proposed |
+| S35-NFR-004 | `nfr.alerting_incidents` | DeploymentOperations | T-S35-NFR-004 | L4-GATE | P35-4 | proposed |
+| S35-NFR-005 | `nfr.backup_restore` | DeploymentOperations | T-S35-NFR-005 | L4-GATE | P35-4 | proposed |
+| S35-NFR-006 | `nfr.offline_deployment` | DeploymentOperations | T-S35-NFR-006 | L4-GATE | P35-4 | proposed |
+| S35-NFR-007 | `nfr.upgrade` | DeploymentOperations | T-S35-NFR-007 | L4-GATE | P35-4 | proposed |
+| S35-NFR-008 | `nfr.retention` | DeploymentOperations | T-S35-NFR-008 | L4-GATE | P35-4 | proposed |
+| S35-NFR-009 | `nfr.org_exit` | DeploymentOperations | T-S35-NFR-009 | L4-GATE | P35-4 | proposed |
+| S35-NFR-010 | `nfr.self_hosting` | DeploymentOperations | T-S35-NFR-010 | L4-GATE | P35-4 | proposed |
+| S35-NFR-011 | `nfr.background_work_performance` | DeploymentOperations | T-S35-NFR-011 | L4-GATE | P35-4 | proposed |
+| S35-QAB-001 | `qab.traceability` | SpecMaintenance | T-S35-QAB-001 | L0-GATE, L1-GATE, L2-GATE, L3-GATE, L4-GATE, L5-GATE | P35-0 | proposed |
+| S35-QAB-002 | `qab.ci_gates` | DeploymentOperations | T-S35-QAB-002 | L4-GATE | P35-4 | proposed |
+| S35-QAB-003 | `qab.heuristic_review` | ResearcherWorkspace | T-S35-QAB-003 | L4-GATE | P35-4 | proposed |
+| S35-QAB-004 | `qab.user_research` | ResearcherWorkspace | T-S35-QAB-004 | L5-GATE | P35-8 | proposed |
+| S35-QAB-005 | `qab.asvs` | GovernancePlane | T-S35-QAB-005 | L4-GATE | P35-4 | proposed |
 
 ## 3. Coverage by capability
 

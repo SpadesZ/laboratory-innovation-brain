@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix B: Architecture, components and responsibility boundaries
 
-Version: `3.5.0-master-candidate.5`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative for component responsibilities, prohibitions and trust boundaries; refines
 [SAI 3.5](../SAI_3.5.md) §3 and builds on the unchanged SAI 3.4
 [architecture contract](../../architecture/sai34-autonomous-modeling.md). This is a target design;
@@ -50,6 +50,7 @@ SAI 3.4 integration line (`a38ad63`) unless another commit is given.
 | EvaluationPlane | independent G-D evaluation: sealed vault, hidden-world generator, evaluator, blinded scorer, arm-label custodian; contamination defenses | frozen protocols, sealed benchmarks, verdicts | send anything to the control plane; be operated by the implementer | `f41758c:src/lab_brain/evaluation/` (G0 tooling) | S35-GD-001–003, S35-CMP-001–009, S35-EVI-004 |
 | DeploymentOperations | release images, egress allowlists, the no-coding-agent audits | release inventory and audit reports | ship a coding-agent binary, credential or route; give research services write access to code | `deployment/` | S35-AUTO-001, S35-AUTO-002 |
 | SpecMaintenance | this specification, its registry and checkers, spec issues | checker results, spec issues | resolve a conflict by preference; activate SAI 3.5 | `docs/spec/sai35/check_candidate.py` | S35-GOV-001, S35-GOV-002, S35-GOV-004, S35-GOV-005 |
+| DomainExtension | Domain extension contract: the domain fields of ProductVertical, the install check, the frozen generic contract, the reference domain first_order_kinetics (candidate.7, ADR-0018) | vertical declaration, install check result, frozen-path list | building an alternative plug-in framework; borrowing or rewriting a photonics key; changing ActionType or adding a migration | DomainPack, DomainPackRegistry, ProductVertical, entry point `lab_brain.domain_verticals` | S35-DOM-001 to S35-DOM-010 |
 
 ## 3. Data flow
 

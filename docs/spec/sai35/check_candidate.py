@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import json
 import re
 import subprocess
 import sys
@@ -53,7 +54,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "docs/spec/sai35/normative-statements.yaml"
 BASE_REVISION = "a38ad63a4f4ad83c895cbd1e32b2e760d878f356"
-VERSION = "3.5.0-master-candidate.5"
+VERSION = "3.5.0-master-candidate.8"
 MASTER = "docs/spec/SAI_3.5.md"
 ACTIVE_SPEC = "docs/spec/ACTIVE_SPEC.yaml"
 WORKFLOW = ".github/workflows/ci.yml"
@@ -165,7 +166,208 @@ PROTECTED = {
 AREAS = (
     "GOV", "LIFE", "PROB", "HYP", "MECH", "REF", "SEL", "MOD", "SIM", "VAL", "LOOP",
     "CWG", "REG", "NOV", "EVI", "RPT", "AUTO", "SEC", "COST", "GD", "CMP",
+    "COM", "DOM", "MET", "PRD", "UXP", "FEN", "BEN", "NFR", "QAB",
 )  # fmt: skip
+AMENDMENT_CLASSES = [
+    "proposed-specification",
+    "approved-architecture-specification",
+    "enabled-executable-requirement",
+    "deferred-requirement",
+    "experimental-science-candidate",
+]
+BASE_STATEMENTS = 77  # statements of candidate.5, which carry no amendment class
+L_STAGE = re.compile(r"^(L[0-5](-L[0-5])?|L-R)$")
+L_ROWS = ("L0", "L1", "L2", "L3", "L4", "L5", "L-R")
+MAPPED_PHASES = [f"P35-{n}" for n in range(9)]  # P35-9 (activation) is outside the L route
+# Section 0.5: the normative text is English. Candidate.7 listed Appendices U and V and ADR-0018
+# here as zh-TW drafts; candidate.8 publishes them in English and the list is empty
+# (S35-ISSUE-28 resolved). A new entry would need an Owner decision under OD-13.
+LANGUAGE_EXCEPTIONS: tuple[str, ...] = ()
+CHECKER = "docs/spec/sai35/check_candidate.py"
+CANDIDATE_STAGES = ("CANDIDATE", "FINAL_ACTIVATION_CANDIDATE")
+BINDING_FIELDS = [
+    "version",
+    "commit_sha",
+    "bundle_root_sha256",
+    "base_commit_sha",
+    "patch_sha256",
+    "reference_sha256",
+]
+NOT_AUTHORIZED = (
+    "implementation_acceptance",
+    "scientific_readiness",
+    "commercial_readiness",
+    "gate_pass",
+    "g0_protocol_change",
+    "discovery_protocol_change",
+    "experimental_mechanism_activation",
+    "production_deployment",
+    "main_integration",
+)
+SHA40 = re.compile(r"[0-9a-f]{40}")
+SHA256 = re.compile(r"[0-9a-f]{64}")
+# S35-GOV-018: the G0 and Discovery acceptance protocols are frozen; digests taken with the version
+# string masked, so only the version line may change.
+FROZEN_PROTOCOLS = {
+    "docs/spec/sai35/acceptance-gd.md": (
+        "10b4060353d3878850296840d562a86a4b1788fa562f7c7c004eafe32fdb2403"
+    ),
+    "docs/spec/sai35/matched-budget-protocol.md": (
+        "b9dc3084a1ef87be44e05b282a191190e15311b80f709d03a4e790deb73fd8d7"
+    ),
+}
+BASE_STATUS = {
+    "blocked": 5,
+    "complete": 3,
+    "partial": 45,
+    "proposed": 22,
+    "untested": 2,
+}  # statuses of the 77 candidate.5 statements
+# Candidate.8 (LIB-FINAL F-1 to F-10; Chief Auditor targeted repair of 2026-12-14, sections 5-8).
+# S35-SEC-016 to S35-SEC-024: threshold authority model, external rollback anchor and the
+# deterministic scenario suite of Appendix E sections 1.2 and 1.3, pinned.
+AUTHORITY_MODEL = {
+    "reference_configuration": {
+        "governance_keys": 3,
+        "threshold": 2,
+        "offline": True,
+        "value": "PROPOSED",
+        "decision": "OD-43",
+    },
+    "classes": {
+        "routine_owner": {
+            "credentials": "owner_signing_key",
+            "authorizes_transitions": False,
+            "counts_towards_threshold": False,
+            "signs": [
+                "owner_gate",
+                "envelope",
+                "quarantine_decision",
+                "enrolment",
+                "stop",
+                "revocation",
+                "hold",
+                "emergency_suspension",
+                "own_loss_or_compromise_statement",
+            ],
+        },
+        "governance": {
+            "credentials": "governance_keys",
+            "authorizes_transitions": True,
+            "counts_towards_threshold": True,
+            "signs": ["authority_transition", "hold_resolution", "compromise_report"],
+        },
+        "recovery": {
+            "credentials": "suspension_credentials",
+            "authorizes_transitions": False,
+            "counts_towards_threshold": False,
+            "signs": ["emergency_suspension", "hold", "compromise_report"],
+            "decision": "OD-41",
+        },
+    },
+    "transitions": [
+        "owner_rotation",
+        "owner_replacement",
+        "owner_succession",
+        "governance_key_enrolment",
+        "governance_key_replacement",
+        "governance_key_removal",
+        "suspension_credential_change",
+        "recovery_policy_change",
+        "notice_period_change",
+        "threshold_change",
+        "trust_root_change",
+        "suspension_lifting",
+    ],
+    "revoked_key_reinstatement": "never",
+    "self_authorized_trust_root": "refused",
+    "required_properties": [
+        "P1_k_at_least_2",
+        "P2_n_at_least_k_plus_1",
+        "P3_distinct_holders",
+        "P4_owner_and_suspension_not_governance",
+        "P5_k_non_owner_custodians",
+        "P6_threshold_change_by_current_threshold",
+    ],
+    "payload_domain_tag": "LIB-AUTHORITY-V1",
+    "replay_protection": ["epoch", "record_hash", "nonce", "expiry"],
+    "proof_of_possession": "required",
+    "notice_hours": {"transition": 72, "unplanned_succession": 168, "reconstruction": 168},
+    "residual": "full_governance_quorum_compromise_not_defended",
+}
+ROLLBACK_PROTECTION = {
+    "anchor": "external_authority_checkpoint_log",
+    "custodian_checkpoint_copies": True,
+    "application_database_sufficient": False,
+    "trust_file_sufficient": False,
+    "decision": "OD-44",
+    "freshness_minutes": 15,
+    "restore_reconciliation": "required",
+}
+AUTHORITY_SCENARIOS = {
+    "scenarios": [
+        "AS-01",
+        "AS-02",
+        "AS-03",
+        "AS-04",
+        "AS-05",
+        "AS-06",
+        "AS-07",
+        "AS-08",
+        "AS-09",
+        "AS-10",
+        "AS-11",
+        "AS-12",
+        "AS-13",
+        "AS-14",
+        "AS-15",
+    ],
+    "positive_controls": ["PC-01", "PC-02", "PC-03", "PC-04", "PC-05"],
+    "matrix": [
+        "TM-01",
+        "TM-02",
+        "TM-03",
+        "TM-04",
+        "TM-05",
+        "TM-06",
+        "TM-07",
+        "TM-08",
+        "TM-09",
+        "TM-10",
+        "TM-11",
+        "TM-12",
+        "TM-13",
+        "TM-14",
+        "TM-15",
+        "TM-16",
+        "TM-17",
+        "TM-18",
+    ],
+    "invariants": ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-6", "INV-7", "INV-8", "INV-9"],
+    "proves_universal_security": False,
+}
+REVIEW_FINDINGS = {
+    "LIB-R1": 28,
+    "LIB-R2": 16,
+    "LIB-R3": 16,
+    "LIB-R4": 13,
+    "LIB-FINAL": 10,
+    "CA-1214": 22,
+}  # rows per source in change register section 11.3
+REVISION_DIRECTIONS = ("strengthened", "clarified", "restored_to_base")
+SUPERSEDED_C7 = "3.5.0-master-candidate.7"
+APPENDIX_V = "docs/spec/sai35/product-experience-engineering.md"
+APPENDIX_U = "docs/spec/sai35/scientific-metrics.md"
+ADR_0018 = "docs/adr/ADR-0018-domain-extension-contract.md"
+SUSPECT_MARKERS = (
+    "### V4.31 ",
+    "`envelope.suspect`",
+    "`inbox.item_suspect`",
+    "`report.claim_quarantined`",
+    "`authority.suspect_explained`",
+)
+BILINGUAL_DOCUMENTS = ("docs/spec/sai35/ux-reports-glossary.md", "docs/spec/sai35/REPORT.zh-TW.md")
+CJK = re.compile(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]")
 STATUS_VALUES = ["complete", "partial", "proposed", "blocked", "untested"]
 ACTIONS = ("kept", "refined", "split", "merged", "replaced", "removed")
 RETIRED = [f"D-{n:03}" for n in range(1, 47)]
@@ -364,6 +566,47 @@ REQUIRED_PHRASES = {
         "never replaces an individual signed authorization that an inherited rule requires",
         "OD-14",
     ),
+    "sec.owner_key_suspension_loss_compromise": ("no single credential can revoke the Owner key",),
+    "sec.authority_classes": (
+        "no single credential of any class authorises one",
+        "routine Owner signing key alone never authorises an authority transition",
+        "cannot take over governance",
+        "is never reinstated by anyone",
+    ),
+    "sec.governance_threshold": (
+        "2-of-3",
+        "OD-43",
+        "(P1) k is at least 2",
+        "no new cryptographic primitive",
+    ),
+    "sec.authority_transition_records": (
+        "`LIB-AUTHORITY-V1`",
+        "proof of possession",
+        "256-bit nonce",
+        "a root that authorises itself is never accepted",
+    ),
+    "sec.atomic_authority_transition": ("committed atomically", "refused as stale"),
+    "sec.rollback_external_anchor": (
+        "the mutable application database alone is not sufficient against a malicious database "
+        "administrator",
+        "OD-44",
+    ),
+    "sec.signature_status_dimensions": (
+        "a valid signature from a compromised key never implies trustworthy authorisation",
+    ),
+    "sec.compromise_quarantine": (
+        "QUARANTINED",
+        "Historical records are never deleted, edited, re-signed",
+        "Compromise of a full governance quorum",
+        "does not defend against",
+    ),
+    "sec.authority_adversarial_acceptance": (
+        "AS-01 to AS-15",
+        "PC-01 to PC-05",
+        "INV-1 to INV-9",
+        "it does not prove that the design is secure against every attack",
+    ),
+    "uxp.suspect_investigation": ("V4.31", "`authority.suspect_explained`"),
     "gov.precedence": ("inherited text wins on any conflict", "spec issue"),
     "gov.not_active": ("CANDIDATE — NOT ACTIVE", "Independent Chief Auditor"),
 }
@@ -582,6 +825,232 @@ def check(state: dict) -> None:  # one linear list of document rules
         assert set(s["inherited"]["sai34"]) <= asm_ids, f"{req}: unknown SAI 3.4 obligation"
         assert set(s["inherited"]["sai33"]) <= sai33_ids, f"{req}: unknown SAI 3.3 requirement"
         assert set(s["replaces"]) <= set(RETIRED), f"{req}: unknown retired identifier"
+
+    # 3b. Candidate.7: every statement added since candidate.5 carries an amendment class, a
+    #     decision source and an L stage; none is an activated executable requirement while
+    #     the candidate is NOT_ACTIVE; §2.2.1 maps every capability to an L stage.
+    assert data["amendment_classes"] == AMENDMENT_CLASSES, "amendment class vocabulary"
+    classed = [s for s in statements if "amendment_class" in s]
+    assert len(statements) - len(classed) == BASE_STATEMENTS, "a new statement lacks a class"
+    assert len(classed) == data["counts"]["classed_statements"], "classed statement count"
+    for s in classed:
+        req = s["requirement_id"]
+        assert s["amendment_class"] in AMENDMENT_CLASSES, f"{req}: unknown amendment class"
+        if data["activation_status"] == "NOT_ACTIVE":
+            assert s["amendment_class"] != "enabled-executable-requirement", (
+                f"{req}: activated while NOT_ACTIVE"
+            )
+        assert str(s.get("decision_source", "")).strip(), f"{req}: decision source"
+        assert L_STAGE.match(str(s.get("l_stage", ""))), f"{req}: l_stage"
+    has_l = "### 2.2.1 " in spec
+    cap_l = spec.split("### 2.2.1 ", 1)[1].split("### 2.3 ", 1)[0] if has_l else ""
+    for c in data["capabilities"]:
+        row = next((x for x in cap_l.splitlines() if x.startswith(f"| {c['id']} | L")), "")
+        assert row and f"| {', '.join(c['gates'])} |" in row, f"§2.2.1 L-stage row: {c['id']}"
+
+    # 3c. Language (§0.5): normative statement text is English; every candidate.7 statement
+    #     carries a zh-TW parallel without normative force; the English documents contain no
+    #     CJK text; each zh-TW draft still in the candidate names its exception (S35-ISSUE-28).
+    for s in statements:
+        for field in ("text", "acceptance"):
+            assert not CJK.search(s[field]), f"{s['requirement_id']}: {field} is not English"
+    for s in classed:
+        for field in ("text_zh_tw", "acceptance_zh_tw"):
+            assert CJK.search(str(s.get(field, ""))), f"{s['requirement_id']}: {field} missing"
+    for path in data["documents"]:
+        if path in LANGUAGE_EXCEPTIONS:
+            assert "S35-ISSUE-28" in texts[path], f"{path}: language exception not stated"
+        elif path not in BILINGUAL_DOCUMENTS:
+            assert not CJK.search(texts[path]), f"{path}: normative document is not English"
+
+    # 3d. Roadmap §5 (S35-COM-003): every P35 phase 0-8 is mapped to an L row; a phase mapped to
+    #     several rows names its part each time; every §2 prerequisite of a phase in an L0-L5
+    #     row is in the same row or an earlier L0-L5 row (naming it is not enough; LIB-R2 #3);
+    #     in L-R it may also be a phase of an L0-L5 row that the prerequisite column names; a
+    #     statement with a single L stage belongs to a phase mapped to that row.
+    road = texts[ROADMAP]
+    sec2 = road.split("## 2. Phases", 1)[1].split("\n## ", 1)[0]
+    prereq = {}
+    for line in sec2.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 3 and re.fullmatch(r"P35-\d", cells[0]):
+            prereq[cells[0]] = set(re.findall(r"P35-\d", cells[2].split("; may ")[0])) - {cells[0]}
+    sec5 = road.split("## 5. L stages", 1)[1] if "## 5. L stages" in road else ""
+    l_rows = []
+    for line in sec5.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells and cells[0] in L_ROWS and len(cells) == 6:
+            parts = re.findall(r"(P35-\d)(?: \(([^)]*part)\))?", cells[2])
+            l_rows.append((cells[0], parts, set(re.findall(r"P35-\d", cells[3]))))
+    assert [row[0] for row in l_rows] == list(L_ROWS), "roadmap §5 L rows"
+    occurrences = Counter(p for _, parts, _ in l_rows for p, _ in parts)
+    assert sorted(occurrences) == MAPPED_PHASES, f"roadmap §5 maps {sorted(occurrences)}"
+    for phase, n in occurrences.items():
+        notes = [note for _, parts, _ in l_rows for p, note in parts if p == phase]
+        assert n == 1 or (all(notes) and len(set(notes)) == n), f"{phase} split without parts"
+    for i, (name, parts, cited) in enumerate(l_rows):
+        here = {p for p, _ in parts}
+        staged = {p for _, ps, _ in l_rows[:i] for p, _ in ps}
+        allowed = here | (staged & cited if name == "L-R" else staged)
+        for phase in here:
+            for need in prereq.get(phase, set()):
+                assert need in allowed, f"{name}: {phase} needs {need}"
+    phases_of = {name: {p for p, _ in parts} for name, parts, _ in l_rows}
+    for s in classed:
+        if s["l_stage"] in phases_of:
+            assert s["phase"] in phases_of[s["l_stage"]], (
+                f"{s['requirement_id']}: phase {s['phase']} is not in {s['l_stage']}"
+            )
+
+    # 3e. Candidate.7 governance. S35-GOV-015: an approval binds to exact content, never a label;
+    #     S35-GOV-008: superseded candidates are kept with hashes and reports; S35-GOV-017: one
+    #     entry point and one specification base, every line by full SHA and listed in §0.6.5;
+    #     S35-GOV-016: every Owner decision row keeps a default; S35-GOV-018: the directive's
+    #     exclusions, the frozen G0 and Discovery protocols and the candidate.5 statuses.
+    assert data.get("candidate_stage") in CANDIDATE_STAGES, "candidate stage"
+    binding = data["activation_binding"]
+    assert binding["approval"] == data["owner_approval"] == "PENDING", "binding approval"
+    assert binding["labels_suffice"] is False, "a label never identifies an approval"
+    assert binding["required_fields"] == BINDING_FIELDS, "binding fields"
+    if data["activation_status"] == "NOT_ACTIVE":
+        for key in ("approved_version", "approved_commit", "approved_bundle_root"):
+            assert binding[key] is None, f"binding {key} set while NOT_ACTIVE"
+    for key in ("base_commit", "approved_commit"):
+        if binding[key] is not None:
+            assert SHA40.fullmatch(str(binding[key])), f"binding {key} is not a full SHA"
+    bound_refs = [*data["documents"], REGISTRY, CHECKER, SEMANTIC_REFERENCE]
+    bound = binding["normative_references"]
+    assert sorted(bound) == sorted(bound_refs) and len(set(bound)) == len(bound), (
+        "normative references"
+    )
+    superseded = data["superseded_candidates"]
+    assert superseded, "superseded candidates are kept (S35-GOV-008)"
+    for prior in superseded:
+        assert prior["status"] in ("SUPERSEDED", "REJECTED"), f"{prior['version']}: status"
+        digests = prior["content_sha256"]
+        assert digests and all(SHA256.fullmatch(str(v)) for v in digests.values()), prior["version"]
+        assert prior["reports"], f"{prior['version']}: review reports"
+        for report in prior["reports"]:
+            assert SHA256.fullmatch(str(report["sha256"])), f"{prior['version']}: report hash"
+    line_roles = data["lines"]
+    entry = line_roles["entry_point"]
+    assert entry["path"] == ACTIVE_SPEC and entry["commit"] == BASE_REVISION, "entry point"
+    assert len(line_roles["specification"]) == 1, "exactly one specification base"
+    has_map = "### 0.6.5 " in spec
+    line_map = spec.split("### 0.6.5 ", 1)[1].split("\n### ", 1)[0] if has_map else ""
+    named = [
+        entry,
+        *line_roles["specification"],
+        *line_roles["implementation"],
+        *line_roles["stale"],
+    ]
+    for line in named:
+        assert SHA40.fullmatch(str(line["commit"])), f"{line['branch']}: not a full SHA"
+        row = f"| `{line['branch']}` | `{line['commit']}` |"
+        assert row in line_map, f"§0.6.5 lacks {line['branch']}"
+    for line in line_roles["stale"]:
+        assert str(line.get("reason", "")).strip(), f"{line['branch']}: stale without reason"
+    directive = data["owner_directions"]["OWNER-DIRECTIVE-20261213"]
+    assert set(NOT_AUTHORIZED) <= set(directive["does_not_authorize"]), "directive exclusions"
+    for decision in data["owner_decisions"]:
+        row = next(
+            (x for x in texts[DECISIONS].splitlines() if x.startswith(f"| {decision} |")), ""
+        )
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        assert len(cells) == 5 and cells[2] not in ("", "—", "-"), f"{decision}: no default"
+    for path, digest in FROZEN_PROTOCOLS.items():
+        masked = texts[path].replace(VERSION, "@VERSION@").encode("utf-8")
+        assert hashlib.sha256(masked).hexdigest() == digest, f"frozen protocol changed: {path}"
+    base_rows = [s for s in statements if "amendment_class" not in s]
+    base_status = dict(sorted(Counter(s["status"] for s in base_rows).items()))
+    assert base_status == BASE_STATUS, "candidate.5 statuses changed"
+
+    # 3f. Candidate.8. S35-SEC-016/017: no signer set below the governance threshold authorises
+    #     an authority transition (checked over every subset of one Owner key, n governance keys
+    #     and one suspension credential); S35-SEC-020: the rollback anchor is external;
+    #     S35-SEC-024: every scenario, control, matrix row and invariant is tabled in Appendix E;
+    #     no candidate.5 or candidate.7 statement changes except as a recorded revision that is
+    #     not a weakening; candidate.7 is kept as failed and superseded; every review finding is
+    #     mapped in the change register §11.3 (LIB-FINAL F-7); Appendix V shows SUSPECT (F-4).
+    model = data["authority_model"]
+    assert model == AUTHORITY_MODEL, "authority model changed"
+    config = model["reference_configuration"]
+    k, n = config["threshold"], config["governance_keys"]
+    assert k >= 2 and n >= k + 1, "governance threshold properties P1 and P2"
+    classes = model["classes"]
+    credentials = ["routine_owner", *["governance"] * n, "recovery"]
+    for mask in range(1, 2 ** len(credentials)):
+        signers = [c for i, c in enumerate(credentials) if mask >> i & 1]
+        counted = sum(bool(classes[c]["counts_towards_threshold"]) for c in signers)
+        assert (counted >= k) == (signers.count("governance") >= k), f"signer set {signers}"
+    for name, rules in classes.items():
+        if name != "governance":
+            assert not rules["authorizes_transitions"], f"{name} authorises transitions"
+    assert "authority_transition" not in classes["recovery"]["signs"], (
+        "recovery credential recovers"
+    )
+    assert model["revoked_key_reinstatement"] == "never", "revoked key reinstated"
+    assert data["rollback_protection"] == ROLLBACK_PROTECTION, "rollback protection changed"
+    assert data["authority_scenarios"] == AUTHORITY_SCENARIOS, "authority scenario list changed"
+    widths = {"scenarios": 6, "positive_controls": 6, "matrix": 5, "invariants": 2}
+    for group, width in widths.items():
+        for ident in AUTHORITY_SCENARIOS[group]:
+            found = table_rows(texts[GOVERNANCE], ident)
+            cells = [c.strip() for c in found[0].strip().strip("|").split("|")] if found else []
+            assert len(found) == 1 and len(cells) == width and all(cells), f"Appendix E: {ident}"
+            if width == 6:
+                assert REQ.search(cells[-1]), f"Appendix E: {ident} names no statement"
+
+    def fingerprint(s: dict) -> str:
+        record = json.dumps([s["level"], s["text"], s["acceptance"]], ensure_ascii=False)
+        return hashlib.sha256(record.encode("utf-8")).hexdigest()
+
+    baseline, revisions = data["regression_baseline"], data["candidate8_revisions"]
+    base_ids = {s["requirement_id"] for s in statements if "amendment_class" not in s}
+    assert set(baseline["base"]) == base_ids, "candidate.5 baseline incomplete"
+    c7_digests = baseline["candidate7"]["statements"]
+    revised_table = texts[CHANGES].split("### 11.1 ", 1)[-1].split("### 11.2 ", 1)[0]
+    for req, rev in revisions.items():
+        current = fingerprint(by_id[req])
+        assert rev["direction"] in REVISION_DIRECTIONS, f"{req}: direction {rev['direction']!r}"
+        assert rev["owner_authorization"] is None, f"{req}: no Owner authorisation exists"
+        assert str(rev["retained"]).strip() and str(rev["finding"]).strip(), f"{req}: rationale"
+        assert rev["candidate7_sha256"] == c7_digests[req] != current, f"{req}: not a revision"
+        assert rev["candidate8_sha256"] == current, f"{req}: changed after its recorded revision"
+        if rev["direction"] == "restored_to_base":
+            assert current == baseline["base"][req], f"{req}: not restored to base"
+        assert table_rows(revised_table, req), f"{req}: revision not in the change register §11.1"
+    for req, expected in baseline["base"].items():
+        assert fingerprint(by_id[req]) == expected, f"candidate.5 statement changed: {req}"
+    for req, expected in c7_digests.items():
+        assert req in by_id, f"candidate.7 statement removed: {req}"
+        assert fingerprint(by_id[req]) == expected or req in revisions, f"silent change: {req}"
+    failed = [p for p in superseded if p["version"] == SUPERSEDED_C7]
+    assert len(failed) == 1, "candidate.7 is kept as superseded"
+    assert failed[0]["review_result"] == "FAILED" and failed[0]["score"] == "90.0", "candidate.7"
+    assert failed[0]["superseded_by"] == VERSION, "candidate.7 superseded by this version"
+    c7_hashes = failed[0]["content_sha256"]
+    assert baseline["candidate7"]["patch_sha256"] == c7_hashes["patch"], "candidate.7 patch"
+    assert {"patch", "bundle_root", "manifest"} <= set(c7_hashes), "candidate.7 hashes"
+    table = texts[CHANGES].split("### 11.3 ", 1)[1] if "### 11.3 " in texts[CHANGES] else ""
+    per_source, seen = Counter(), set()
+    for line in table.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 8 or cells[0] not in REVIEW_FINDINGS:
+            continue
+        per_source[cells[0]] += 1
+        seen.add((cells[0], cells[1]))
+        listed = [] if cells[4] == "—" else [x.strip() for x in cells[4].split(",")]
+        assert set(listed) <= set(by_id), f"finding {cells[1]}: unregistered statement"
+        for req in listed:
+            assert f"T-{req}" in cells[6], f"finding {cells[1]}: no planned test for {req}"
+        assert (listed or cells[6] != "—") and cells[7], f"finding {cells[1]}: no acceptance"
+    assert dict(per_source) == REVIEW_FINDINGS == data["review_findings"], "finding table counts"
+    assert len(seen) == sum(REVIEW_FINDINGS.values()), "duplicate finding rows"
+    for marker in SUSPECT_MARKERS:
+        assert marker in texts[APPENDIX_V], f"Appendix V lacks {marker}"
+    issue_28 = table_rows(texts[ISSUES], "S35-ISSUE-28")
+    assert issue_28 and issue_28[0].endswith("| RESOLVED (candidate.8) |"), "S35-ISSUE-28"
 
     # 4. Traceability, status and inherited-links rows.
     for s in statements:
@@ -828,6 +1297,10 @@ def _row(index: int, **changes: object) -> Callable[[dict], None]:
     return lambda state: state["registry"]["normative_statements"][index].update(changes)
 
 
+def _first_partial(state: dict) -> dict:
+    return next(r for r in state["registry"]["normative_statements"] if r["status"] == "partial")
+
+
 def _protected(path: str) -> Callable[[dict], None]:
     def mutate(state: dict) -> None:
         state["protected"][path] = state["protected"][path] + b"\n"
@@ -862,6 +1335,33 @@ def _both(old: str, new: str) -> Callable[[dict], None]:
     return mutate
 
 
+def _blank_cell(path: str, prefix: str, index: int) -> Callable[[dict], None]:
+    """Empty one cell of the first table row starting with `prefix`."""
+
+    def mutate(state: dict) -> None:
+        lines = state["texts"][path].splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith(prefix))
+        cells = lines[row].split("|")
+        cells[index + 1] = " "
+        lines[row] = "|".join(cells)
+        state["texts"][path] = "\n".join(lines)
+
+    return mutate
+
+
+def _edit_line(path: str, prefix: str, old: str, new: str) -> Callable[[dict], None]:
+    """Replace `old` inside the first line starting with `prefix` only."""
+
+    def mutate(state: dict) -> None:
+        lines = state["texts"][path].splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith(prefix))
+        assert old in lines[row], f"self-test anchor missing: {old!r}"
+        lines[row] = lines[row].replace(old, new)
+        state["texts"][path] = "\n".join(lines)
+
+    return mutate
+
+
 MUTATIONS: dict[str, Callable[[dict], None]] = {
     # registry state
     "registry_active": _set("activation_status", value="ACTIVE"),
@@ -887,7 +1387,7 @@ MUTATIONS: dict[str, Callable[[dict], None]] = {
     "missing_yaml_statement": lambda s: s["registry"]["normative_statements"].pop(),
     "runtime_test_claim": _row(0, tests=["T-S35-GOV-001"]),
     "bad_status": _row(3, status="done"),
-    "partial_without_evidence": _row(5, evidence=[]),
+    "partial_without_evidence": lambda s: _first_partial(s).update({"evidence": []}),
     "unknown_component": _row(4, owner_component="Oracle"),
     "unknown_phase": _row(4, phase="P35-11"),
     "unknown_gate": _row(4, gates=["G10"]),
@@ -899,9 +1399,7 @@ MUTATIONS: dict[str, Callable[[dict], None]] = {
     "section_mismatch": _row(6, section="3.9"),
     "trace_drift": _row(7, phase="P35-9"),
     "status_drift": _row(7, status="blocked"),
-    "evidence_missing": lambda s: s["evidence"].update(
-        {s["registry"]["normative_statements"][5]["evidence"][0]: False}
-    ),
+    "evidence_missing": lambda s: s["evidence"].update({_first_partial(s)["evidence"][0]: False}),
     "s35_in_code": lambda s: s["code_mentions"].append("src/lab_brain/discovery/x.py"),
     # master text
     "extra_md_statement": _replace(
@@ -1091,7 +1589,203 @@ MUTATIONS: dict[str, Callable[[dict], None]] = {
     "outcomes_text_merged": _both(
         "no outcome category is folded into another", "categories may be summed"
     ),
+    # candidate.7
+    "class_missing": lambda s: s["registry"]["normative_statements"][-1].pop("amendment_class"),
+    "class_unknown": lambda s: s["registry"]["normative_statements"][-1].update(
+        {"amendment_class": "other"}
+    ),
+    "class_activated": lambda s: s["registry"]["normative_statements"][-1].update(
+        {"amendment_class": "enabled-executable-requirement"}
+    ),
+    "decision_source_empty": lambda s: s["registry"]["normative_statements"][-1].update(
+        {"decision_source": ""}
+    ),
+    "l_stage_missing": lambda s: s["registry"]["normative_statements"][-1].pop("l_stage"),
+    "cap_l_row_removed": _first_line(MASTER, "| CAP-07 | L3 |", "| CAP-07 | gone |"),
+    "cap_l_gate_dropped": _replace(
+        MASTER, "| CAP-07 | L3 | G2, G7-SITE, G8 |", "| CAP-07 | L3 | G2 |"
+    ),
+    "statement_not_english": lambda s: _cjk_statement(s),
+    "zh_parallel_missing": lambda s: s["registry"]["normative_statements"][-1].pop("text_zh_tw"),
+    "document_not_english": _replace(ROADMAP, "Laboratory pilot", "Laboratory pilot 試點"),
+    "l_prerequisite_uncited": _replace(ROADMAP, "P35-2 (L3) for P35-3; ", ""),
+    "l_prerequisite_in_research_line": lambda s: (
+        _replace(ROADMAP, "| P35-2, P35-6, P35-7 (licensed", "| P35-6, P35-7 (licensed")(s),
+        _replace(
+            ROADMAP, "| P35-3, P35-5, P35-7 (G-D3 part)", "| P35-2, P35-3, P35-5, P35-7 (G-D3 part)"
+        )(s),
+    ),
+    "l_phase_split_unannotated": _replace(ROADMAP, "P35-7 (G-D3 part)", "P35-7"),
+    "l_phase_unmapped": _replace(
+        ROADMAP,
+        "| P35-2, P35-6, P35-7 (licensed simulation part) |",
+        "| P35-6, P35-7 (licensed simulation part) |",
+    ),
+    "l_stage_phase_mismatch": lambda s: next(
+        r for r in s["registry"]["normative_statements"] if r.get("l_stage") == "L3"
+    ).update({"phase": "P35-4"}),
+    # candidate.7
+    "stage_unknown": _set("candidate_stage", value="ACTIVE_CANDIDATE"),
+    "binding_commit_while_inactive": lambda s: s["registry"]["activation_binding"].update(
+        {"approved_commit": "a" * 40}
+    ),
+    "binding_reference_dropped": lambda s: s["registry"]["activation_binding"][
+        "normative_references"
+    ].pop(),
+    "binding_short_sha": lambda s: s["registry"]["activation_binding"].update(
+        {"base_commit": "a603576"}
+    ),
+    "binding_branch_name": lambda s: s["registry"]["activation_binding"].update(
+        {"base_commit": "claude/lib-implementation-agent-47evs0"}
+    ),
+    "binding_label_suffices": lambda s: s["registry"]["activation_binding"].update(
+        {"labels_suffice": True}
+    ),
+    "superseded_removed": _set("superseded_candidates", value=[]),
+    "superseded_hash_blank": lambda s: s["registry"]["superseded_candidates"][0][
+        "content_sha256"
+    ].update({"patch": ""}),
+    "second_specification_base": lambda s: s["registry"]["lines"]["specification"].append(
+        dict(s["registry"]["lines"]["specification"][0])
+    ),
+    "line_sha_shortened": lambda s: s["registry"]["lines"]["stale"][0].update(
+        {"commit": s["registry"]["lines"]["stale"][0]["commit"][:7]}
+    ),
+    "stale_line_unlisted": _first_line(
+        MASTER, "| stale | `sai-3.5-master-specification` |", "| stale | (removed) |"
+    ),
+    "entry_point_moved": lambda s: s["registry"]["lines"]["entry_point"].update(
+        {"path": "docs/spec/SAI_3.5.md"}
+    ),
+    "directive_exclusion_dropped": lambda s: s["registry"]["owner_directions"][
+        "OWNER-DIRECTIVE-20261213"
+    ]["does_not_authorize"].remove("main_integration"),
+    "decision_default_blank": _first_line(
+        DECISIONS, "| OD-41 |", "| OD-41 | Owner recovery authority |  | C | OPEN |"
+    ),
+    "frozen_protocol_changed": lambda s: s["texts"].update(
+        {ACCEPTANCE: s["texts"][ACCEPTANCE] + "\nchanged\n"}
+    ),
+    # candidate.8
+    "threshold_reduced": lambda s: s["registry"]["authority_model"][
+        "reference_configuration"
+    ].update({"threshold": 1}),
+    "routine_key_governs": lambda s: s["registry"]["authority_model"]["classes"][
+        "routine_owner"
+    ].update({"authorizes_transitions": True, "counts_towards_threshold": True}),
+    "recovery_credential_recovers": lambda s: s["registry"]["authority_model"]["classes"][
+        "recovery"
+    ]["signs"].append("authority_transition"),
+    "revoked_key_reinstatable": _set(
+        "authority_model", "revoked_key_reinstatement", value="by_threshold"
+    ),
+    "anchor_database_sufficient": _set(
+        "rollback_protection", "application_database_sufficient", value=True
+    ),
+    "suite_claims_universal_security": _set(
+        "authority_scenarios", "proves_universal_security", value=True
+    ),
+    "scenario_unlisted": lambda s: s["registry"]["authority_scenarios"]["scenarios"].pop(),
+    "single_credential_text_removed": _both(
+        "no single credential of any class authorises one", "a single credential may authorise one"
+    ),
+    "routine_key_alone_text_removed": _both(
+        "routine Owner signing key alone never authorises an authority transition",
+        "routine Owner signing key may authorise an authority transition",
+    ),
+    "owner_plus_one_text_removed": _both("cannot take over governance", "can take over governance"),
+    "suspension_credential_revokes": _both(
+        "no single credential can revoke the Owner key",
+        "a single credential can revoke the Owner key",
+    ),
+    "threshold_text_reduced": _both("2-of-3", "1-of-3"),
+    "rollback_anchor_text_removed": _both(
+        "the mutable application database alone is not sufficient against a malicious database "
+        "administrator",
+        "the application database is sufficient",
+    ),
+    "self_authorised_root_text_removed": _both(
+        "a root that authorises itself is never accepted", "a root may authorise itself"
+    ),
+    "domain_tag_removed": _both("`LIB-AUTHORITY-V1`", "a tag"),
+    "quarantine_text_removed": _both(
+        "Historical records are never deleted, edited, re-signed",
+        "Historical records may be edited, re-signed",
+    ),
+    "compromised_signature_trusted": _both(
+        "a valid signature from a compromised key never implies trustworthy authorisation",
+        "a valid signature implies authorisation",
+    ),
+    "residual_quorum_text_removed": _both(
+        "Compromise of a full governance quorum", "Compromise of one governance key"
+    ),
+    "finite_suite_disclaimer_removed": _both(
+        "it does not prove that the design is secure against every attack",
+        "it proves that the design is secure",
+    ),
+    "scenario_row_removed": _first_line(GOVERNANCE, "| AS-07 |", "| AS-07 | removed |"),
+    "scenario_expectation_blank": _blank_cell(GOVERNANCE, "| AS-04 |", 4),
+    "positive_control_removed": _first_line(GOVERNANCE, "| PC-02 |", "| PC-02 | removed |"),
+    "matrix_row_removed": _first_line(GOVERNANCE, "| TM-09 |", "| TM-09 | removed |"),
+    "invariant_removed": _first_line(GOVERNANCE, "| INV-3 |", "| INV-3 | |"),
+    "candidate7_statement_changed_silently": _both(
+        "sends no research content, form content or diagnostics", "sends research content"
+    ),
+    "base_statement_changed": _both(
+        "no capability may be described as present beyond the evidence",
+        "a capability may be described as present beyond the evidence",
+    ),
+    "revised_statement_edited": _both(
+        "a suspension recorded 10 minutes before the incident time is still in effect",
+        "a suspension recorded 10 minutes before the incident time may be lost",
+    ),
+    "revision_weakened": lambda s: s["registry"]["candidate8_revisions"]["S35-SEC-011"].update(
+        {"direction": "weakened"}
+    ),
+    "revision_owner_authorization_forged": lambda s: s["registry"]["candidate8_revisions"][
+        "S35-SEC-011"
+    ].update({"owner_authorization": "OD-41"}),
+    "revision_retained_blank": lambda s: s["registry"]["candidate8_revisions"][
+        "S35-SEC-011"
+    ].update({"retained": ""}),
+    "base_baseline_dropped": lambda s: s["registry"]["regression_baseline"]["base"].pop(
+        "S35-GOV-002"
+    ),
+    "candidate7_not_superseded": lambda s: s["registry"]["superseded_candidates"].pop(),
+    "candidate7_review_passed": lambda s: s["registry"]["superseded_candidates"][-1].update(
+        {"review_result": "PASSED"}
+    ),
+    "finding_row_removed": _first_line(CHANGES, "| LIB-FINAL | F-1 |", "| LIB-FINAL | removed |"),
+    "finding_test_dropped": _edit_line(CHANGES, "| LIB-FINAL | F-4 |", "T-S35-UXP-042", "V4.31"),
+    "finding_count_changed": lambda s: s["registry"]["review_findings"].update({"LIB-FINAL": 9}),
+    "appendix_v_not_english": _replace(
+        APPENDIX_V, "Authority: normative", "Authority: normative 規範"
+    ),
+    "appendix_u_not_english": _replace(
+        APPENDIX_U, "Authority: normative", "Authority: normative 規範"
+    ),
+    "adr_0018_not_english": _replace(ADR_0018, "Authority: normative", "Authority: normative 規範"),
+    "suspect_card_removed": _replace(APPENDIX_V, "### V4.31 ", "### V4.3x "),
+    "suspect_message_key_removed": _replace(
+        APPENDIX_V, "`authority.suspect_explained`", "`authority.explained`"
+    ),
+    "language_exception_reopened": _first_line(
+        ISSUES, "| S35-ISSUE-28 |", "| S35-ISSUE-28 | language | A | A | U, V | OPEN |"
+    ),
+    "threshold_decision_removed": _first_line(DECISIONS, "| OD-43 |", "| OD-43 | removed |"),
+    "anchor_decision_removed": _first_line(DECISIONS, "| OD-44 |", "| OD-44 | removed |"),
+    "takeover_issue_removed": _first_line(ISSUES, "| S35-ISSUE-40 |", "| removed |"),
 }
+
+
+def _cjk_statement(state: dict) -> None:
+    """Make the last statement non-English in the registry AND the master, so only the
+    language rule can catch it."""
+    row = state["registry"]["normative_statements"][-1]
+    old = row["text"]
+    row["text"] = old + " 測試"
+    assert old in state["texts"][MASTER], "self-test anchor missing"
+    state["texts"][MASTER] = state["texts"][MASTER].replace(old, row["text"], 1)
 
 
 def self_test(state: dict) -> None:

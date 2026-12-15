@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix F: Researcher experience, reports and bilingual glossary
 
-Version: `3.5.0-master-candidate.5`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative for report content (§2), workspace content (§1) and terms (§3). Refines
 S35-RPT-001–004 of [SAI 3.5](../SAI_3.5.md). Inherited: SAI 3.4 ASM-016 (bilingual scientific
 content, canonical records never overwritten), SAI 3.3 UX-001–007 (MessageCatalog, error classes,
@@ -57,7 +57,7 @@ component names in code font stay in English in both languages.
 
 | English term | zh-TW term | Meaning in this specification |
 |---|---|---|
-| autonomous AI scientist | 自主 AI 科學家 | the product target of §2 of SAI 3.5 |
+| autonomous AI scientist | 自主 AI 科學家 | the product target of §2 of SAI 3.5; under review, pending OD-19 and OD-29 (S35-ISSUE-25), and not used for external positioning until then |
 | research campaign | 研究活動 | the unit of autonomous research on one problem ([Appendix A](lifecycle.md)) |
 | research problem | 研究問題 | a ResearchProblem record with origin and provenance |
 | anomaly | 異常 | an admitted observation no live hypothesis predicts |
@@ -140,3 +140,34 @@ component names in code font stay in English in both languages.
 | engineering validity | 工程有效性 | evidence that a rule is enforced in software |
 | scientific validity | 科學有效性 | independent evidence that findings are true and hold up |
 | external coding agent | 外部程式代理 | Codex, Claude Code or any similar development agent; never part of production |
+| governance threshold | 根治理門檻 | k of n independent offline governance keys that together authorise an authority transition (reference 2-of-3, OD-43; S35-SEC-017) |
+| suspension credential | 暫停憑證 | a credential that signs only emergency suspensions, holds and compromise reports (OD-41; S35-SEC-016) |
+| authority epoch | 權限世代 | the version number of the trust-root record; it increases by one per committed authority transition (S35-SEC-018) |
+| external checkpoint log | 外部檢查點日誌 | the append-only store outside the deployment's administrative domain that anchors the authority state against rollback (OD-44; S35-SEC-020) |
+| quarantined | 已隔離 | not eligible for consequential scientific decisions until an independent review ratifies the record (S35-SEC-023) |
+| screen card | 畫面卡 | the acceptance baseline of one screen ([Appendix V](product-experience-engineering.md) §V4) |
+| dangerous operation | 危險操作 | an operation of Appendix V §V5 that needs a consequence preview and a prescribed confirmation |
+| click budget | 點擊預算 | the click limit of a user task (Appendix V §V2.2) |
+| Owner stop | Owner 停止 | the Owner stopping a campaign (§7 of Appendix E; D1a) |
+| creator cancellation request | 建立者取消請求 | a campaign creator's request to stop, decided by the Owner (D1b, OD-33) |
+| quarantine proposal | 隔離提議 | a request by a project member that the Owner quarantine a dataset (D13a) |
+| governance key | 治理金鑰 | an enrolled Ed25519 key of the Owner, an authoriser or a reviewer |
+| detached signature | 分離式簽章 | a signature made on the holder's own computer and pasted back (OD-31) |
+| evidence graph | 證據圖 | claims, evidence and sources joined by support and refutation edges |
+| progress page | 進度頁 | the page that shows the state of long-running work |
+| no-JavaScript edition | 無 JavaScript 版 | the server-rendered edition for which every acceptance is defined first (OD-24) |
+| design partner | 設計夥伴 | an organisation that works with the team on the product before it is sold (S35-PRD-004) |
+| self-hosted deployment | 自架部署 | a deployment operated by the customer |
+| hosted deployment | 代管部署 | a deployment operated by us |
+| administrator | 管理者 | an account with the ADMIN role (§1 of [Appendix E](governance-security.md)); only an active administrator opens or archives a project and grants, changes or removes a project membership |
+| administrator contact | 管理者聯絡人 | an active ADMIN that an ADMIN names for a project, shown in the no-permission state; display only, it grants no authority and is not a membership |
+| project OWNER membership | 專案 OWNER 成員資格 | a project membership role that holds only the project's LLM_EGRESS scope and no authority over membership; not the Owner of Appendix E (OD-40) |
+| review authority | 審查金鑰登記者 | the holder of a key the deployment pins in `LAB_BRAIN_REVIEW_AUTHORITIES`, who enrols and revokes reviewer keys |
+| signing helper | 簽署小幫手 | the proposed offline command `lab-brain sign` that signs one ReviewItem for option B of OD-31 |
+| CSP-T0, CSP-T1 | CSP-T0、CSP-T1 | the two named CSP targets of S35-FEN-002: T0 without script, required now; T1 with same-origin script, only after OD-24 and a relaxation review |
+| time to first value | 首次價值時間 | the time from a new researcher's first sign-in to the first claim page with its evidence, or the first report (S35-PRD-003) |
+| Owner trust anchor | Owner 信任錨 | the Owner trust file pinned outside the database and its genesis fingerprint, from which every Owner and recovery key is derived (S35-SEC-009) |
+| recovery authority | 復原權限 | the offline recovery credential or the M-of-N recovery custodians of OD-41; it signs only key lifecycle statements |
+| suspect record | 存疑紀錄 | an Owner-signed record recorded at or after a declared key exposure; it authorises nothing until ratified or repudiated (S35-SEC-012) |
+| controlled reconstruction | 受控重建 | rebuilding a deployment under a new Owner trust anchor when recovery fails, with old records imported read-only (S35-SEC-014) |
+| approval binding | 核准綁定 | the exact version, commit or bundle hash and reference hashes that an Owner approval names (S35-GOV-015) |

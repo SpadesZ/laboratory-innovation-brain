@@ -1,6 +1,6 @@
 # SAI 3.5 — Change register (D-NNN → S35 identifiers)
 
-Version: `3.5.0-master-candidate.5`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: informative record, enforced by the [candidate checker](check_candidate.py): every
 retired `D-NNN` appears here, every new identifier it names is registered, and the counts below are
 recomputed from this table and the [registry](normative-statements.yaml).
@@ -35,6 +35,15 @@ or with the retired candidate IDs `D-001`…`D-046`. Planned tests are `T-S35-<A
 | COST | §3.19 | Cost governance |
 | GD | §3.20 | G-D acceptance |
 | CMP | §3.21 | Matched-budget comparison |
+| COM | §3.22 | Commercial route and long-term positioning (candidate.7) |
+| DOM | §3.23 | Domain-agnostic engine and extension contract (candidate.7) |
+| MET | §3.24 | Scientific evaluation metrics (proposed) (candidate.7) |
+| PRD | §3.25 | Product positioning and commercial validation (candidate.7) |
+| UXP | §3.26 | User experience and screens (candidate.7) |
+| FEN | §3.27 | Front-end engineering (candidate.7) |
+| BEN | §3.28 | Back-end engineering and API (candidate.7) |
+| NFR | §3.29 | Non-functional requirements and operations (candidate.7) |
+| QAB | §3.30 | Quality assurance (candidate.7) |
 
 The retired `D-001`…`D-046` keep their historical meaning in the superseded
 [discovery candidate](../SAI_3.5_Discovery_Candidate.md). No runtime code, test or report may use
@@ -51,9 +60,9 @@ them. Roadmap phases are `P35-0`…`P35-9` (the earlier `D0`…`D6` phase names 
 | replaced | 1 | superseded by a requirement with a different scope |
 | removed | 0 | dropped with a reason; no successor |
 
-Totals: **46 old requirements → 77 SAI 3.5 requirements.** 50 identifiers carry
+Totals: **46 old requirements → 225 SAI 3.5 requirements.** 50 identifiers carry
 old content (one per kept or refined requirement, one or more per split, one per merge or
-replacement); **27 requirements are new**. The count was not preserved: requirements were
+replacement); **175 requirements are new**. The count was not preserved: requirements were
 split, merged or added wherever an external implementation agent needed a separate, testable
 obligation.
 
@@ -139,6 +148,154 @@ obligation.
 | S35-SEC-006 | `sec.owner_stop` | Owner authority lacked an immediate stop and revocation rule. |
 | S35-COST-001 | `cost.realized_consumption` | Realized consumption (not only caps) must be recorded for cost governance and for the A/B/C comparison. |
 | S35-COST-002 | `cost.ceilings` | Campaign and envelope ceilings were missing. |
+| S35-GOV-006 | `gov.amendment_classes` | added in candidate.7 (approved-architecture-specification, L0): Amendment class on every new statement |
+| S35-GOV-007 | `gov.no_auto_activation` | added in candidate.7 (approved-architecture-specification, L0): Publishing or merging a candidate activates nothing |
+| S35-GOV-008 | `gov.history_preserved` | added in candidate.7 (approved-architecture-specification, L0): History preserved |
+| S35-GOV-009 | `gov.no_retroactive_relaxation` | added in candidate.7 (approved-architecture-specification, L0): No retroactive relaxation |
+| S35-GOV-010 | `gov.amendment_record` | added in candidate.7 (approved-architecture-specification, L0): Amendment record fields |
+| S35-GOV-011 | `gov.state_entry` | added in candidate.7 (approved-architecture-specification, L0): Single state entry |
+| S35-GOV-012 | `gov.improvement_protocol` | added in candidate.7 (approved-architecture-specification, L0): Improvement protocol |
+| S35-GOV-013 | `gov.onboarding` | added in candidate.7 (approved-architecture-specification, L0): Onboarding of a new agent |
+| S35-GOV-014 | `gov.unavailable_evidence` | added in candidate.7 (approved-architecture-specification, L0): Unavailable evidence is not verified |
+| S35-GOV-015 | `gov.activation_binding` | added in candidate.7 (approved-architecture-specification, L0): Owner approval bound to exact content |
+| S35-GOV-016 | `gov.pending_decisions_not_binding` | added in candidate.7 (approved-architecture-specification, L0): Pending decisions and conflicts at activation |
+| S35-GOV-017 | `gov.lines_and_entry_point` | added in candidate.7 (approved-architecture-specification, L0): Specification line, implementation lines and the entry point |
+| S35-GOV-018 | `gov.activation_scope` | added in candidate.7 (approved-architecture-specification, L0): What SAI approval does not authorise |
+| S35-LOOP-004 | `loop.discovery_v16_experimental` | added in candidate.7 (experimental-science-candidate, L-R): Discovery v1.6 stays experimental |
+| S35-SEC-007 | `sec.privilege_change_review` | added in candidate.7 (approved-architecture-specification, L0): Privilege-change review |
+| S35-SEC-008 | `sec.write_precondition` | added in candidate.7 (approved-architecture-specification, L0): Write precondition |
+| S35-SEC-009 | `sec.owner_trust_anchor` | added in candidate.7 (deferred-requirement, L4): Owner trust anchor and separated signing and recovery authority |
+| S35-SEC-010 | `sec.owner_key_rotation` | added in candidate.7 (deferred-requirement, L4): Normal rotation of the Owner signing key |
+| S35-SEC-011 | `sec.owner_key_suspension_loss_compromise` | added in candidate.7 (deferred-requirement, L4): Emergency suspension, loss and compromise of the Owner signing key |
+| S35-SEC-012 | `sec.owner_signature_history` | added in candidate.7 (deferred-requirement, L4): Historical signatures, suspect records and investigation |
+| S35-SEC-013 | `sec.owner_succession` | added in candidate.7 (deferred-requirement, L4): Owner succession |
+| S35-SEC-014 | `sec.owner_recovery_failure` | added in candidate.7 (deferred-requirement, L4): Recovery failure and controlled reconstruction |
+| S35-SEC-015 | `sec.owner_no_silent_appointment` | added in candidate.7 (deferred-requirement, L4): No silent Owner appointment; interaction with G0 trust |
+| S35-SEC-016 | `sec.authority_classes` | added in candidate.8 (deferred-requirement, L4): Three disjoint authority classes; no single-credential authority transition |
+| S35-SEC-017 | `sec.governance_threshold` | added in candidate.8 (deferred-requirement, L4): Reference 2-of-3 offline governance threshold and its declared security properties |
+| S35-SEC-018 | `sec.authority_transition_records` | added in candidate.8 (deferred-requirement, L4): Versioned trust-root records, domain-separated payloads, epochs, replay protection, notice and holds |
+| S35-SEC-019 | `sec.atomic_authority_transition` | added in candidate.8 (deferred-requirement, L4): Atomic authority transitions under crash and concurrency |
+| S35-SEC-020 | `sec.rollback_external_anchor` | added in candidate.8 (deferred-requirement, L4): Rollback protection by an external checkpoint anchor; restore reconciliation |
+| S35-SEC-021 | `sec.key_ceremony_governance_key_lifecycle` | added in candidate.8 (deferred-requirement, L4): Key ceremony, custody, governance-key rotation, loss, compromise and replacement |
+| S35-SEC-022 | `sec.signature_status_dimensions` | added in candidate.8 (deferred-requirement, L4): Five separate verification results for every signed governance record |
+| S35-SEC-023 | `sec.compromise_quarantine` | added in candidate.8 (deferred-requirement, L4): Affected period, dependent decisions, quarantine and independent release after compromise |
+| S35-SEC-024 | `sec.authority_adversarial_acceptance` | added in candidate.8 (deferred-requirement, L4): Deterministic adversarial scenarios, positive controls, transition matrix and invariants |
+| S35-COM-001 | `com.positioning` | added in candidate.7 (approved-architecture-specification, L0): Long-term positioning |
+| S35-COM-002 | `com.phase_sequence` | added in candidate.7 (approved-architecture-specification, L0): L-stage sequence |
+| S35-COM-003 | `com.phase_exit_evidence` | added in candidate.7 (deferred-requirement, L1-L5): L-stage exit evidence consistent with the roadmap |
+| S35-DOM-001 | `dom.engine_agnostic` | added in candidate.7 (approved-architecture-specification, L1): Engine is domain-agnostic |
+| S35-DOM-002 | `dom.device_structure_compat` | added in candidate.7 (approved-architecture-specification, L1): device_structure kept as a compatible contract name |
+| S35-DOM-003 | `dom.semantic_mapping` | added in candidate.7 (approved-architecture-specification, L1): Per-domain semantic mapping |
+| S35-DOM-004 | `dom.step1_seams` | added in candidate.7 (proposed-specification, L1): Step 1 minimal generic extension points |
+| S35-DOM-005 | `dom.install_check` | added in candidate.7 (proposed-specification, L1): Install check |
+| S35-DOM-006 | `dom.freeze_before_second` | added in candidate.7 (approved-architecture-specification, L1): Freeze before the second domain |
+| S35-DOM-007 | `dom.reference_domain` | added in candidate.7 (approved-architecture-specification, L1): Reference domain first_order_kinetics |
+| S35-DOM-008 | `dom.coexistence` | added in candidate.7 (proposed-specification, L1): Coexistence of domains |
+| S35-DOM-009 | `dom.photonics_regression` | added in candidate.7 (proposed-specification, L1): Photonics regression |
+| S35-DOM-010 | `dom.no_synthetic_science_claims` | added in candidate.7 (approved-architecture-specification, L1): No scientific claims from synthetic data |
+| S35-MET-001 | `met.definitions` | added in candidate.7 (proposed-specification, L2): Metric definitions |
+| S35-MET-002 | `met.separate_metrics` | added in candidate.7 (approved-architecture-specification, L2): Separate metrics, no composite |
+| S35-MET-003 | `met.proposed_targets` | added in candidate.7 (proposed-specification, L2): Proposed targets, not gates until preregistered |
+| S35-MET-004 | `met.relation_to_protocols` | added in candidate.7 (approved-architecture-specification, L2): Relation to existing acceptance protocols |
+| S35-PRD-001 | `prd.positioning_card` | added in candidate.7 (proposed-specification, L0): Product positioning card, every item an assumption |
+| S35-PRD-002 | `prd.deployment_tenancy` | added in candidate.7 (deferred-requirement, L4): Deployment and tenancy form per OD-28 |
+| S35-PRD-003 | `prd.time_to_first_project` | added in candidate.7 (deferred-requirement, L4): Time to first import and time to first value |
+| S35-PRD-004 | `prd.discovery_records` | added in candidate.7 (proposed-specification, L1-L3): Design-partner and user interview records (L4 start prerequisite) |
+| S35-PRD-005 | `prd.lab_pilot` | added in candidate.7 (deferred-requirement, L5): Laboratory pilot of at least 8 weeks |
+| S35-PRD-006 | `prd.pricing_decision` | added in candidate.7 (deferred-requirement, L4): No prices in the interface before the pricing decision |
+| S35-PRD-007 | `prd.claims_by_stage` | added in candidate.7 (proposed-specification, L0-L5): External claims by L stage, mapped to the §2.3 claim ladder |
+| S35-PRD-008 | `prd.sellability_conditions` | added in candidate.7 (deferred-requirement, L4): Sellability conditions decided by the Owner |
+| S35-UXP-001 | `uxp.navigation` | added in candidate.7 (deferred-requirement, L4): Task-based navigation and no-permission handling |
+| S35-UXP-002 | `uxp.click_budget` | added in candidate.7 (deferred-requirement, L4): Click budget for W1 to W7 (signing excluded) |
+| S35-UXP-003 | `uxp.global_search` | added in candidate.7 (deferred-requirement, L4): Global search |
+| S35-UXP-004 | `uxp.url_state` | added in candidate.7 (deferred-requirement, L4): List filter state in the URL |
+| S35-UXP-005 | `uxp.screen_cards` | added in candidate.7 (deferred-requirement, L4): Screen cards and five states |
+| S35-UXP-006 | `uxp.home` | added in candidate.7 (deferred-requirement, L4): Home page |
+| S35-UXP-007 | `uxp.onboarding` | added in candidate.7 (deferred-requirement, L4): First-run guide |
+| S35-UXP-008 | `uxp.projects` | added in candidate.7 (deferred-requirement, L4): Project list and project detail |
+| S35-UXP-009 | `uxp.import` | added in candidate.7 (deferred-requirement, L4): Data import |
+| S35-UXP-010 | `uxp.campaign_wizard` | added in candidate.7 (deferred-requirement, L4): New research campaign wizard |
+| S35-UXP-011 | `uxp.campaign_list` | added in candidate.7 (deferred-requirement, L4): Research campaign list |
+| S35-UXP-012 | `uxp.campaign_detail` | added in candidate.7 (deferred-requirement, L4): Research campaign detail |
+| S35-UXP-013 | `uxp.claims_evidence` | added in candidate.7 (deferred-requirement, L4): Claims and evidence |
+| S35-UXP-014 | `uxp.anomaly_registry` | added in candidate.7 (deferred-requirement, L4): Anomaly register |
+| S35-UXP-015 | `uxp.authorization_inbox` | added in candidate.7 (deferred-requirement, L4): Authorisation inbox |
+| S35-UXP-016 | `uxp.per_item_signature` | added in candidate.7 (deferred-requirement, L4): Batch operations browse and group only; signing one item at a time |
+| S35-UXP-017 | `uxp.envelope_page` | added in candidate.7 (deferred-requirement, L4): Research envelope page |
+| S35-UXP-018 | `uxp.report_view` | added in candidate.7 (deferred-requirement, L4): Reports |
+| S35-UXP-019 | `uxp.notifications` | added in candidate.7 (deferred-requirement, L4): Notifications |
+| S35-UXP-020 | `uxp.tools_workers` | added in candidate.7 (deferred-requirement, L3): Tools and simulator workers |
+| S35-UXP-021 | `uxp.system_status` | added in candidate.7 (deferred-requirement, L4): System status |
+| S35-UXP-022 | `uxp.domain_admin` | added in candidate.7 (deferred-requirement, L4): Domain management |
+| S35-UXP-023 | `uxp.accounts_admin` | added in candidate.7 (deferred-requirement, L4): Accounts and administration |
+| S35-UXP-024 | `uxp.dangerous_actions` | added in candidate.7 (deferred-requirement, L4): Dangerous operations |
+| S35-UXP-025 | `uxp.quantity_display` | added in candidate.7 (deferred-requirement, L4): Values, units, uncertainty and provenance labels |
+| S35-UXP-026 | `uxp.date_number_format` | added in candidate.7 (deferred-requirement, L4): Date, time and number formats |
+| S35-UXP-027 | `uxp.message_catalog` | added in candidate.7 (proposed-specification, L1): Text from MessageCatalog, both languages complete (restated) |
+| S35-UXP-028 | `uxp.error_messages` | added in candidate.7 (proposed-specification, L1): Error classes and two-level disclosure (restated) |
+| S35-UXP-029 | `uxp.accessibility` | added in candidate.7 (deferred-requirement, L4): Accessibility WCAG 2.2 AA |
+| S35-UXP-030 | `uxp.responsive` | added in candidate.7 (deferred-requirement, L4): Responsive layout |
+| S35-UXP-031 | `uxp.design_system` | added in candidate.7 (deferred-requirement, L4): Design system |
+| S35-UXP-032 | `uxp.sign_in_identity` | added in candidate.7 (deferred-requirement, L4): Sign-in, MFA and password reset |
+| S35-UXP-033 | `uxp.key_enrollment` | added in candidate.7 (deferred-requirement, L4): Governance key enrolment and revocation |
+| S35-UXP-034 | `uxp.datasets` | added in candidate.7 (deferred-requirement, L4): Dataset list and detail |
+| S35-UXP-035 | `uxp.hypothesis_detail` | added in candidate.7 (deferred-requirement, L4): Hypothesis detail |
+| S35-UXP-036 | `uxp.next_experiment_flow` | added in candidate.7 (deferred-requirement, L4): Choose and register the next experiment (W6) |
+| S35-UXP-037 | `uxp.search_results` | added in candidate.7 (deferred-requirement, L4): Search results page |
+| S35-UXP-038 | `uxp.personal_settings` | added in candidate.7 (deferred-requirement, L4): Personal settings |
+| S35-UXP-039 | `uxp.progress_page` | added in candidate.7 (deferred-requirement, L4): Progress page for long-running work |
+| S35-UXP-040 | `uxp.evidence_graph` | added in candidate.7 (deferred-requirement, L4): Evidence graph |
+| S35-UXP-041 | `uxp.help_and_problem_reports` | added in candidate.7 (deferred-requirement, L4): Help and problem reports |
+| S35-UXP-042 | `uxp.suspect_investigation` | added in candidate.8 (deferred-requirement, L4): SUSPECT-record investigation screen and SUSPECT labels |
+| S35-FEN-001 | `fen.progressive_enhancement` | added in candidate.7 (deferred-requirement, L4): Server-rendered HTML with progressive enhancement (per OD-24) |
+| S35-FEN-002 | `fen.csp` | added in candidate.7 (deferred-requirement, L4): CSP targets CSP-T0 and CSP-T1 |
+| S35-FEN-003 | `fen.cookies` | added in candidate.7 (deferred-requirement, L4): Attributes of every cookie |
+| S35-FEN-004 | `fen.output_escaping` | added in candidate.7 (deferred-requirement, L4): All output escaped |
+| S35-FEN-005 | `fen.csrf_post` | added in candidate.7 (deferred-requirement, L4): CSRF, state changes by POST only, safe resubmission |
+| S35-FEN-006 | `fen.typed_api_client` | added in candidate.7 (deferred-requirement, L4): JavaScript uses types generated from OpenAPI |
+| S35-FEN-007 | `fen.browser_matrix` | added in candidate.7 (deferred-requirement, L4): Browser support matrix |
+| S35-FEN-008 | `fen.test_pyramid` | added in candidate.7 (deferred-requirement, L4): Front-end test pyramid |
+| S35-FEN-009 | `fen.web_vitals` | added in candidate.7 (deferred-requirement, L4): Core Web Vitals budget |
+| S35-FEN-010 | `fen.server_latency` | added in candidate.7 (deferred-requirement, L4): Server response and large-data presentation |
+| S35-FEN-011 | `fen.long_running_progress` | added in candidate.7 (deferred-requirement, L4): Progress page for long-running work |
+| S35-FEN-012 | `fen.rum_error_reporting` | added in candidate.7 (deferred-requirement, L4): Real-user monitoring and front-end error reporting in production |
+| S35-FEN-013 | `fen.static_assets` | added in candidate.7 (deferred-requirement, L4): Static asset fingerprinting, caching and integrity |
+| S35-BEN-001 | `ben.versioned_api` | added in candidate.7 (deferred-requirement, L4): Versioned JSON API and shared service layer |
+| S35-BEN-002 | `ben.openapi_pagination` | added in candidate.7 (deferred-requirement, L4): OpenAPI contract and cursor paging |
+| S35-BEN-003 | `ben.problem_details` | added in candidate.7 (deferred-requirement, L4): RFC 9457 error format and two-level disclosure |
+| S35-BEN-004 | `ben.idempotency` | added in candidate.7 (deferred-requirement, L4): Idempotency-Key |
+| S35-BEN-005 | `ben.api_tokens` | added in candidate.7 (deferred-requirement, L4): API tokens with scope, expiry, hash-only storage and revocation |
+| S35-BEN-006 | `ben.api_csrf` | added in candidate.7 (deferred-requirement, L4): CSRF rules for the API |
+| S35-BEN-007 | `ben.rate_limits` | added in candidate.7 (deferred-requirement, L4): Rate limiting |
+| S35-BEN-008 | `ben.session_lifecycle` | added in candidate.7 (deferred-requirement, L4): Session timeout and revocation |
+| S35-BEN-009 | `ben.identity_mfa` | added in candidate.7 (deferred-requirement, L4): SSO and MFA; account roles remain ADMIN and MEMBER only |
+| S35-BEN-010 | `ben.tenant_isolation` | added in candidate.7 (deferred-requirement, L4): Organisation isolation in the data layer (per OD-28) |
+| S35-BEN-011 | `ben.durable_jobs` | added in candidate.7 (deferred-requirement, L4): Durable queue |
+| S35-BEN-012 | `ben.evidence_export` | added in candidate.7 (deferred-requirement, L4): Append-only evidence and evidence-bundle export |
+| S35-BEN-013 | `ben.structured_logs` | added in candidate.7 (deferred-requirement, L4): Structured logs |
+| S35-BEN-014 | `ben.security_audit` | added in candidate.7 (deferred-requirement, L4): Security audit events |
+| S35-BEN-015 | `ben.migrations` | added in candidate.7 (deferred-requirement, L4): Migration rules |
+| S35-BEN-016 | `ben.encryption_secrets` | added in candidate.7 (deferred-requirement, L4): Encryption in transit and at rest; secret management |
+| S35-BEN-017 | `ben.worker_isolation` | added in candidate.7 (deferred-requirement, L3): Licensed simulator worker isolation (restated) |
+| S35-BEN-018 | `ben.integrations` | added in candidate.7 (deferred-requirement, L4): External integrations and webhooks |
+| S35-BEN-019 | `ben.signing_key_custody` | added in candidate.7 (deferred-requirement, L4): Signing method and key custody (OD-31) |
+| S35-BEN-020 | `ben.upload_safety` | added in candidate.7 (deferred-requirement, L4): Upload safety |
+| S35-NFR-001 | `nfr.availability_slo` | added in candidate.7 (deferred-requirement, L4): Availability SLO and SLI |
+| S35-NFR-002 | `nfr.data_volume` | added in candidate.7 (deferred-requirement, L4): Data volume |
+| S35-NFR-003 | `nfr.observability` | added in candidate.7 (deferred-requirement, L4): Observability |
+| S35-NFR-004 | `nfr.alerting_incidents` | added in candidate.7 (deferred-requirement, L4): Alerting, incident handling and post-incident review |
+| S35-NFR-005 | `nfr.backup_restore` | added in candidate.7 (deferred-requirement, L4): Backup RPO and RTO, including site loss |
+| S35-NFR-006 | `nfr.offline_deployment` | added in candidate.7 (deferred-requirement, L4): Air-gapped deployment (self-hosted) |
+| S35-NFR-007 | `nfr.upgrade` | added in candidate.7 (deferred-requirement, L4): Upgrades without interruption |
+| S35-NFR-008 | `nfr.retention` | added in candidate.7 (deferred-requirement, L4): Data retention |
+| S35-NFR-009 | `nfr.org_exit` | added in candidate.7 (deferred-requirement, L4): Organisation exit (destruction pending OD-42) |
+| S35-NFR-010 | `nfr.self_hosting` | added in candidate.7 (deferred-requirement, L4): Self-hosted deployment |
+| S35-NFR-011 | `nfr.background_work_performance` | added in candidate.7 (deferred-requirement, L4): Background work performance |
+| S35-QAB-001 | `qab.traceability` | added in candidate.7 (proposed-specification, L0-L5): Traceability at every L stage |
+| S35-QAB-002 | `qab.ci_gates` | added in candidate.7 (deferred-requirement, L4): Required CI checks from L4 |
+| S35-QAB-003 | `qab.heuristic_review` | added in candidate.7 (deferred-requirement, L4): Internal usability evaluation of every screen at least 90 |
+| S35-QAB-004 | `qab.user_research` | added in candidate.7 (deferred-requirement, L5): Real-user research |
+| S35-QAB-005 | `qab.asvs` | added in candidate.7 (deferred-requirement, L4): Security - OWASP ASVS Level 2 mapping and independent review |
 
 ## 5. Other identifiers
 
@@ -209,3 +366,179 @@ No identifier was added, removed or renumbered.
 |---|---|---|---|
 | unsupported scientific promotions hidden by proposal-only scoring | S35-CMP-005 (metrics 1 and 4), Appendix S §6 and §9 | the stance of the final answer is re-derived from the trace: only an answer the arm labelled a proposal and nothing acted on is `PROPOSAL_ONLY`; an asserted, endorsed or acted-on answer below SUPPORTED is `UNSUPPORTED_CLAIM`, an error whether or not it matches the truth; a missing stance counts as asserted; the unsupported-claim rate is reported beside the supported false-discovery rate; every report gives asserted, supported, unsupported and proposed answers per arm (`outcome_report()`); S5-CE | no: it only adds errors; no credit changes |
 | support accepted on self-declared uncertainty and alternatives (Discovery v1.2 ledger) | S35-CMP-005 metric 1, Appendix S §6 | SUPPORTED needs every quantity deciding the pass or riskiness (noise model, predictive uncertainty, alternatives, thresholds) computed by the evaluator from the data admitted before the registration; a test using arm-supplied inputs supports nothing; S5-CE; semantic reference rejects 16 wrong variants | no: SUPPORTED can only narrow |
+
+## 10. Candidate.7 revision (`3.5.0-master-candidate.5` → `3.5.0-master-candidate.7`, draft)
+
+A scope change (ADR-0018), not an in-place semantic correction. No existing identifier is removed, renumbered or re-keyed. 138 statements are added (end of the §4 table) and 1 is rewritten (S35-GOV-002).
+
+| Item | Content |
+|---|---|
+| Previous version | `3.5.0-master-candidate.5` (NOT ACTIVE); active remains SAI 3.4 `3.4.0-phased.1` with SAI 3.3 |
+| Proposed change | adds GOV 13, LOOP 1, SEC 9, COM 3, DOM 10, MET 4, PRD 8, UXP 41, FEN 13, BEN 20, NFR 11, QAB 5, in total 138 statements; rewrites S35-GOV-002; adds §2.2.1, Appendix U, Appendix V, roadmap §5 and ADR-0018; adds OD-19 to OD-42 and S35-ISSUE-24 to S35-ISSUE-39; adds a pending note to §2.1 and to the Appendix F entry "autonomous AI scientist" (S35-ISSUE-25); adds to the registry `amendment_classes`, `candidate_stage`, `activation_binding`, `superseded_candidates` and `lines`, and to every new statement `amendment_class`, `decision_source`, `l_stage`, `text_zh_tw` and `acceptance_zh_tw`; adds the component DomainExtension and the gates `L0-GATE` to `L5-GATE` and `LR-GATE`; adds bilingual glossary rows to Appendix F §3 |
+| Rationale and evidence | Owner decision of 2026-12-12 07:45 UTC (§1 item 6, §2, §6) and governance amendment of 07:50 UTC; Owner request of 2026-12-13 that the SAI cover back end, front end and user screens; first to fourth independent reviews of the draft (LIB-R1 60, LIB-R2 77, LIB-R3 87.5, LIB-R4 92.5); Owner directive and Chief Auditor consolidated review of 2026-12-13 |
+| Affected requirements and interfaces | the text of S35-GOV-002; new areas §3.22 to §3.30; program interfaces change only when L1 and L4 are implemented, and this candidate changes no code |
+| Compatibility and migration impact | SAI 3.3 and 3.4 and ACTIVE_SPEC.yaml are byte-identical; no database migration; the checker gains the version string, the new areas, the field and language checks, the L-table check against roadmap §2, the approval-binding, line-map, decision-default and frozen-protocol checks and their mutations |
+| Affected tests and acceptance | only planned tests T-S35-… are added, all with `tests: []`; T-SPEC-001 and T-SPEC-002, the execution coverage gate, G0–G9 and G-D are unchanged |
+| Owner approval and activation status | direction approved; statement text, version form and target values not approved; NOT ACTIVE; activation only through activation-proposal.md |
+
+| Statement | Action | Relaxation? |
+|---|---|---|
+| S35-GOV-002 | refined: the product target becomes a domain-agnostic engine; CAP-01 to CAP-12 are kept as long-term research targets and §2.2.1 gives their L stages | pending OD-29; treated as pending review and without effect until decided |
+| 138 new statements | added | no: all are additions; every possible relaxation is routed to an Owner decision or issue (OD-24, OD-28, OD-30 to OD-33, OD-39 to OD-42; S35-ISSUE-30 to S35-ISSUE-39); destruction at organisation exit (S35-NFR-009) is not offered before OD-42 |
+
+New areas: COM §3.22, DOM §3.23, MET §3.24, PRD §3.25, UXP §3.26, FEN §3.27, BEN §3.28, NFR §3.29, QAB §3.30.
+
+Superseded: the candidate.6 draft (never pushed) is superseded by candidate.7 and kept, with its content hashes and the locations of its review reports, in the registry block `superseded_candidates` (S35-GOV-008).
+
+## 11. Candidate.8 revision (`3.5.0-master-candidate.7` → `3.5.0-master-candidate.8`)
+
+A targeted repair of candidate.7 after its independent review (LIB-FINAL, 90.0/100, one High finding) and the Chief Auditor targeted repair instruction of 2026-12-14. No identifier is removed, renumbered or re-keyed; no statement is weakened. 10 statements are added (S35-SEC-016 to S35-SEC-024, S35-UXP-042; end of the §4 SEC and UXP rows) and 11 are revised (§11.1).
+
+| Item | Content |
+|---|---|
+| Previous version | `3.5.0-master-candidate.7` (NOT ACTIVE; review FAILED, LIB-FINAL 90.0); superseded and kept in the registry block `superseded_candidates` with its patch, manifest and bundle root hashes; active remains SAI 3.4 `3.4.0-phased.1` with SAI 3.3 |
+| Proposed change | threshold governance of the Owner authority (S35-SEC-016 to S35-SEC-021), five verification results and quarantine after compromise (S35-SEC-022, S35-SEC-023), the deterministic scenario suite, matrix and invariants (S35-SEC-024, Appendix E §1.2 and §1.3), the SUSPECT-record investigation screen (S35-UXP-042, Appendix V V4.31); revisions of §11.1; OD-43 and OD-44 added, OD-19, OD-29 and OD-41 restated (§11.2); S35-ISSUE-40 added, S35-ISSUE-28 resolved, S35-ISSUE-25 and S35-ISSUE-37 updated; Appendices U and V and ADR-0018 in English; registry blocks `authority_model`, `rollback_protection`, `authority_scenarios`, `review_findings`, `candidate8_revisions` and `regression_baseline`; checker rule 3f and its mutations |
+| Rationale and evidence | LIB-FINAL findings F-1 to F-10; Chief Auditor targeted repair of 2026-12-14, sections 5 to 8 |
+| Affected requirements and interfaces | S35-GOV-002 (restored), S35-SEC-009 to S35-SEC-015, S35-FEN-009, S35-NFR-001, S35-NFR-005; program interfaces change only when L4 is implemented, and this candidate changes no code |
+| Compatibility and migration impact | SAI 3.3 and 3.4 and ACTIVE_SPEC.yaml are byte-identical; no database migration; the G0 and Discovery acceptance protocols are byte-identical apart from the version line |
+| Affected tests and acceptance | only planned tests T-S35-… are added, all with `tests: []`; G0–G9, G-D, T-SPEC-001 and T-SPEC-002 are unchanged |
+| Owner approval and activation status | not approved; NOT ACTIVE; activation only through activation-proposal.md |
+
+### 11.1 Revised statements
+
+Each revision either strengthens a statement (every candidate.7 obligation and acceptance item is kept and more is required), clarifies it (no obligation is dropped), or restores the candidate.5 text. The checker compares every candidate.5 and candidate.7 statement with the digests in the registry block `regression_baseline` and accepts a difference only when it is listed here and in `candidate8_revisions`, with an allowed direction and its candidate.8 digest; a weakening would need a recorded Owner authorisation, and none exists.
+
+| Statement | Direction | Finding | What is retained |
+|---|---|---|---|
+| S35-GOV-002 | restored to base | LIB-FINAL F-5 | the candidate.5 text and acceptance, in force; the candidate.7 rewrite is held as proposed text in §2.2.1 and OD-29 |
+| S35-SEC-009 | strengthened | LIB-FINAL F-1, F-2; CA 2026-12-14 §5 | every candidate.7 check is kept: keys, purposes and threshold verify; genesis fingerprint equals the audit record; a non-Owner key signing an Owner gate, envelope, review answer or quarantine decision is refused; one key with two purposes and a threshold below 2-of-3 are refused at start-up; database rows cannot change a key; with the deciding OD open no recovery or governance statement counts |
+| S35-SEC-010 | strengthened | LIB-FINAL F-1 (stolen Owner key pre-empts a rotation); CA 2026-12-14 §5 | every candidate.7 check is kept (new key verifies, old key refused after the rotation, earlier decisions VALID in replay, a missing signature refused, digests unchanged, 24-month warning); the rotation additionally needs k governance signatures and a notice period without a hold |
+| S35-SEC-011 | strengthened | LIB-FINAL F-1 (a recovery credential revokes the Owner key and replaces it); CA §5 | kept: suspension by the Owner at any time; a suspended key signs only stops and revocations; the Owner's own loss or compromise statement revokes at once; a replacement is not effective before 72 hours; the old key can still act during the waiting period; a threshold one short is refused; with the deciding OD open the deployment stays suspended. Narrowed: a single credential other than the Owner key can only suspend, never revoke or replace |
+| S35-SEC-012 | strengthened | LIB-FINAL F-1 (c); CA 2026-12-14 §6 | the candidate.7 text and acceptance are kept word for word; two sentences are added |
+| S35-SEC-013 | strengthened | LIB-FINAL F-1, F-10 (option A custodian contradiction); CA 2026-12-14 §5 | kept: succession only by a signed statement with the incoming acceptance; planned and unplanned forms; outgoing key ROTATED or REVOKED; earlier decisions unchanged; MFA first; employment, ADMIN, configuration or database rows never appoint; an unplanned succession is not effective before its waiting period. The recovery credential no longer signs a succession; the governance threshold does |
+| S35-SEC-014 | strengthened | LIB-FINAL F-2 (controlled reconstruction unverifiable); CA 2026-12-14 §5 | kept: with the deciding OD open a lost key leaves the deployment suspended; a contested recovery fails; reconstruction makes a new genesis, imports old records read-only with equal digest lists, marks records after the last verifiable point SUSPECT, refuses writes to imported records, verifies new decisions only under the new anchor and never names the new Owner as an old signer. Added: reconstruction record, notice and hold, start-up genesis comparison and banner |
+| S35-SEC-015 | strengthened | LIB-FINAL F-1, F-2; CA 2026-12-14 §5 (self-authorised replacement root) | the candidate.7 list of identities, its G0 trust-boundary sentences and its acceptance checks are kept word for word; the list gains single custodians and suspension-credential holders, and self-authorised replacement roots are refused |
+| S35-FEN-009 | strengthened | LIB-FINAL F-9 (INP measured in the lab without a defined method) | every candidate.7 limit and score is kept; the lab INP method is defined and Total Blocking Time at most 200 ms is added |
+| S35-NFR-001 | clarified | LIB-FINAL F-8 (99.5% stated as fixed while OD-25 defaults to no external SLO) | the 99.5% objective, the SLI, the maintenance exclusion, the error-budget policy and all five review conditions are kept; the text states that the objective is internal until OD-25 and adds a sixth condition |
+| S35-NFR-005 | strengthened | LIB-FINAL F-3 (a restore can lose a suspension or compromise record) | the candidate.7 text and acceptance are kept word for word; one sentence and one check are added |
+
+### 11.2 Restated Owner decisions and issues
+
+| Item | Candidate.7 | Candidate.8 | Why it is not a silent rewrite |
+|---|---|---|---|
+| OD-19 | option A named `3.5.0-master-candidate.7` | option A names the `3.5.0-master-candidate.N` line (candidate.7 and its repair candidate.8) | the substance of both options and the default are unchanged; the version label follows this revision |
+| OD-29 | default: pending review, the new text has no effect | default: S35-GOV-002 keeps its candidate.5 text, in force; the proposed text in SAI 3.5 §2.2.1 has no effect | candidate.7 had already replaced the statement text in §3.1 (LIB-FINAL F-5); candidate.8 restores it, so the decision is again open with the original text in force |
+| OD-41 | recovery authority: offline credential (A), M-of-N custodians (B), either (C); a recovery authority could revoke and replace the Owner key | suspension-credential holders A1, A2 or B; a suspension credential only suspends, holds and reports; replacement and succession need the governance threshold of OD-43 | narrows the authority of the option holders (LIB-FINAL F-1, F-10); no default grants more than before: the default still leaves no recovery path but reconstruction |
+| S35-ISSUE-28 | OPEN, handling A pending | RESOLVED by handling A | U, V and ADR-0018 are English (LIB-FINAL F-6) |
+
+### 11.3 Review findings mapped to statements, planned tests and status
+
+Every finding of the independent reviews LIB-R1 to LIB-R4 and LIB-FINAL and every point of the Chief Auditor targeted repair of 2026-12-14, sections 5 to 8 (CA-1214), with the statements that answer it, their planned tests or other acceptance, and its status. Counts per source: LIB-R1 28, LIB-R2 16, LIB-R3 16, LIB-R4 13, LIB-FINAL 10, CA-1214 22; the registry block `review_findings` holds the same counts and the checker verifies that every row's statements are registered and that each listed statement's planned test is named (rule 3f).
+
+| Source | Finding | Severity | Topic | Statements | Decisions and issues | Acceptance | Status |
+|---|---|---|---|---|---|---|---|
+| LIB-R1 | 1-1 | High | deployment and tenancy form undecided | S35-PRD-002, S35-BEN-010 | OD-28 | T-S35-PRD-002, T-S35-BEN-010 | fixed in candidate.6; kept; tenancy form is OD-28 (OPEN, default A) |
+| LIB-R1 | 1-2 | Medium | L4 exit and market validation not concrete | S35-PRD-004, S35-QAB-003 | — | T-S35-PRD-004, T-S35-QAB-003 | fixed in candidate.6; kept |
+| LIB-R1 | 1-3 | Medium | no CAP-to-L-stage map; product-target rewrite may relax | S35-GOV-002, S35-GOV-009 | OD-29, S35-ISSUE-25 | T-S35-GOV-002, T-S35-GOV-009; checker `check_candidate.py --self-test` rule 3b (CAP rows and gates) | fixed in candidate.6; kept; candidate.8 restores the candidate.5 text of S35-GOV-002 (LIB-FINAL F-5) |
+| LIB-R1 | 2-1 | High | missing screen cards | S35-UXP-005, S35-UXP-006, S35-UXP-007, S35-UXP-008, S35-UXP-009, S35-UXP-010, S35-UXP-011, S35-UXP-012, S35-UXP-013, S35-UXP-014, S35-UXP-015, S35-UXP-016, S35-UXP-017, S35-UXP-018, S35-UXP-019, S35-UXP-020, S35-UXP-021, S35-UXP-022, S35-UXP-023 | — | T-S35-UXP-005, T-S35-UXP-006, T-S35-UXP-007, T-S35-UXP-008, T-S35-UXP-009, T-S35-UXP-010, T-S35-UXP-011, T-S35-UXP-012, T-S35-UXP-013, T-S35-UXP-014, T-S35-UXP-015, T-S35-UXP-016, T-S35-UXP-017, T-S35-UXP-018, T-S35-UXP-019, T-S35-UXP-020, T-S35-UXP-021, T-S35-UXP-022, T-S35-UXP-023 | fixed in candidate.6; kept |
+| LIB-R1 | 2-2 | Medium | navigation items without screens | S35-UXP-001 | — | T-S35-UXP-001 | fixed in candidate.6; kept |
+| LIB-R1 | 2-3 | High | dangerous operations undefined | S35-UXP-024 | — | T-S35-UXP-024 | fixed in candidate.6; kept; tightened by LIB-R4 4 |
+| LIB-R1 | 2-4 | Medium | number, unit and locale formats | S35-UXP-025, S35-UXP-026 | — | T-S35-UXP-025, T-S35-UXP-026 | fixed in candidate.6; kept |
+| LIB-R1 | 3-1 | Medium | CSP and cookies, present state and target | S35-FEN-001, S35-FEN-002, S35-FEN-003 | OD-24, S35-ISSUE-31 | T-S35-FEN-001, T-S35-FEN-002, T-S35-FEN-003 | fixed in candidate.6; kept; split into CSP-T0 and CSP-T1 by LIB-R3 3 |
+| LIB-R1 | 3-2 | Medium | performance metrics moved to Core Web Vitals | S35-FEN-009, S35-FEN-010 | — | T-S35-FEN-009, T-S35-FEN-010 | fixed in candidate.6; kept; candidate.8 defines the lab INP method (LIB-FINAL F-9) |
+| LIB-R1 | 3-3 | Medium | L stage of S35-FEN-001 | S35-FEN-001 | — | T-S35-FEN-001 | fixed in candidate.6; kept |
+| LIB-R1 | 3-4 | Low | browser support matrix | S35-FEN-006, S35-FEN-007, S35-UXP-026 | — | T-S35-FEN-006, T-S35-FEN-007, T-S35-UXP-026 | fixed in candidate.6; kept; mobile added by LIB-R4 5 |
+| LIB-R1 | 4-1 | Medium | API tokens | S35-BEN-005, S35-BEN-006, S35-BEN-007 | — | T-S35-BEN-005, T-S35-BEN-006, T-S35-BEN-007 | fixed in candidate.6; kept; expiry and notices added by LIB-R4 7 |
+| LIB-R1 | 4-2 | Medium | sessions | S35-BEN-008 | — | T-S35-BEN-008 | fixed in candidate.6; kept |
+| LIB-R1 | 4-3 | Medium | security audit events | S35-BEN-014 | — | T-S35-BEN-014 | fixed in candidate.6; kept |
+| LIB-R1 | 4-4 | Low | pagination | S35-BEN-002 | — | T-S35-BEN-002 | fixed in candidate.6; kept |
+| LIB-R1 | 4-5 | Medium | encryption in transit and at rest, secrets | S35-BEN-016 | — | T-S35-BEN-016 | fixed in candidate.6; kept; key scope added by LIB-R4 9 |
+| LIB-R1 | 4-6 | Low | error format | S35-BEN-003 | — | T-S35-BEN-003 | fixed in candidate.6; kept |
+| LIB-R1 | 5-1 | Medium | retention and organisation exit | S35-NFR-008, S35-NFR-009 | S35-ISSUE-32, OD-42, S35-ISSUE-38 | T-S35-NFR-008, T-S35-NFR-009 | fixed in candidate.6; kept; destruction routed to OD-42 (default export and deactivation only) |
+| LIB-R1 | 5-2 | Low | SLI and availability objective | S35-NFR-001, S35-NFR-004 | OD-25 | T-S35-NFR-001, T-S35-NFR-004 | fixed in candidate.6; kept; candidate.8 makes 99.5% an internal objective until OD-25 (LIB-FINAL F-8) |
+| LIB-R1 | 6-1 | High | Appendix V not connected to SAI 3.5 | — | — | checker `check_candidate.py --self-test`: statements in their §3 subsection, paragraphs equal to the registry, traceability, status, compatibility and consistency rows | fixed in candidate.6; kept |
+| LIB-R1 | 6-2 | Medium | area numbering not consecutive | — | — | checker `check_candidate.py --self-test`: each area numbered from 001 without gaps | fixed in candidate.6; kept |
+| LIB-R1 | 6-3 | Medium | no planned tests | — | — | checker `check_candidate.py --self-test`: every statement has `planned_tests` and one of the four acceptance kinds of §0.4 | fixed in candidate.6; kept |
+| LIB-R1 | 6-4 | Medium | counts inconsistent | — | — | checker `check_candidate.py --self-test`: registry `counts` (requirements, new requirements, classed statements, status) | fixed in candidate.6; kept; candidate.8 recounts 225, 175 and 148 |
+| LIB-R1 | 7-1 | High | new account role (read-only auditor) | S35-BEN-009, S35-SEC-004 | OD-30, S35-ISSUE-30 | T-S35-BEN-009, T-S35-SEC-004 | fixed in candidate.6; kept; read-only grant is OD-30 (default not offered) |
+| LIB-R1 | 7-2 | High | batch signing | S35-UXP-002, S35-UXP-016 | — | T-S35-UXP-002, T-S35-UXP-016 | fixed in candidate.6; kept |
+| LIB-R1 | 7-3 | High | L1 scope widened | S35-UXP-027, S35-UXP-028 | — | T-S35-UXP-027, T-S35-UXP-028; checker `check_candidate.py --self-test` rule 3b (l_stage) | fixed in candidate.6; kept |
+| LIB-R1 | 7-4 | Medium | no amendment classification | — | — | checker `check_candidate.py --self-test` rule 3b (five classes, decision_source, l_stage) | fixed in candidate.6; kept |
+| LIB-R1 | 7-5 | Medium | conflict rule "the stricter wins" | — | — | Appendix V §V0.1: a conflict is recorded in open-spec-issues.md and stops the slice (SAI 3.5 §0.3 item 2, SAI 3.3 AGT-015) | fixed in candidate.6; kept |
+| LIB-R2 | 1 | High (−3) | signing and key custody | S35-BEN-019, S35-UXP-015, S35-UXP-033 | OD-31, OD-24, S35-ISSUE-35 | T-S35-BEN-019, T-S35-UXP-015, T-S35-UXP-033 | fixed in candidate.6; kept; signing method is OD-31 (default command line) |
+| LIB-R2 | 2 | −3 | quarantine decided and lifted by non-Owners | S35-UXP-024, S35-UXP-034 | — | T-S35-UXP-024, T-S35-UXP-034 | fixed in candidate.6; kept |
+| LIB-R2 | 3 | −2 | L table contradicts roadmap prerequisites | — | OD-32, S35-ISSUE-33 | checker `check_candidate.py --self-test` rule 3d, mutation `l_prerequisite_in_research_line` | fixed in candidate.6; kept |
+| LIB-R2 | 4 | −2 | acceptance needs JavaScript | S35-UXP-005, S35-FEN-009, S35-FEN-010, S35-FEN-011 | OD-24 | T-S35-UXP-005, T-S35-FEN-009, T-S35-FEN-010, T-S35-FEN-011 | fixed in candidate.6; kept |
+| LIB-R2 | 5 | −2 | eleven screen cards missing | S35-UXP-032, S35-UXP-033, S35-UXP-034, S35-UXP-035, S35-UXP-036, S35-UXP-037, S35-UXP-038, S35-UXP-039, S35-UXP-040 | — | T-S35-UXP-032, T-S35-UXP-033, T-S35-UXP-034, T-S35-UXP-035, T-S35-UXP-036, T-S35-UXP-037, T-S35-UXP-038, T-S35-UXP-039, T-S35-UXP-040 | fixed in candidate.6; kept |
+| LIB-R2 | 6 | −1 | stop and cancel | S35-UXP-020, S35-UXP-024, S35-BEN-011 | OD-33, S35-ISSUE-34 | T-S35-UXP-020, T-S35-UXP-024, T-S35-BEN-011 | fixed in candidate.6; kept |
+| LIB-R2 | 7 | −1 | claimable sentence per L stage | S35-PRD-001, S35-PRD-007 | — | T-S35-PRD-001, T-S35-PRD-007 | fixed in candidate.6; kept |
+| LIB-R2 | 8 | −1 | sellability conditions | S35-PRD-008 | OD-34, OD-35, OD-36, OD-37, OD-38 | T-S35-PRD-008 | fixed in candidate.6; kept; all marked as assumptions for the Owner |
+| LIB-R2 | 9 | −1 | upload safety | S35-BEN-020 | — | T-S35-BEN-020 | fixed in candidate.6; kept |
+| LIB-R2 | 10 | −1 | SAML and SCIM, ETag | S35-BEN-001, S35-BEN-009 | OD-39 | T-S35-BEN-001, T-S35-BEN-009 | fixed in candidate.6; kept |
+| LIB-R2 | 11 | −1 | RUM and static assets | S35-FEN-012, S35-FEN-013 | — | T-S35-FEN-012, T-S35-FEN-013 | fixed in candidate.6; kept |
+| LIB-R2 | 12 | −1 | self-hosted deployment | S35-NFR-010 | OD-38 | T-S35-NFR-010 | fixed in candidate.6; kept |
+| LIB-R2 | 13 | −1 | notification times inconsistent; site disaster recovery | S35-NFR-004, S35-NFR-005 | — | T-S35-NFR-004, T-S35-NFR-005 | fixed in candidate.6; kept; candidate.8 adds authority reconciliation after restore (LIB-FINAL F-3) |
+| LIB-R2 | 14 | −1 | P35-3 split twice | S35-MET-001, S35-MET-002, S35-MET-003, S35-MET-004 | — | T-S35-MET-001, T-S35-MET-002, T-S35-MET-003, T-S35-MET-004; checker `check_candidate.py --self-test` rule 3d (a phase in several rows names its part) | fixed in candidate.6; kept |
+| LIB-R2 | 15 | −1 | citation corrections | S35-DOM-004, S35-DOM-009 | — | T-S35-DOM-004, T-S35-DOM-009 | fixed in candidate.6; kept |
+| LIB-R2 | 16 | −1 | translated terms and normative language | — | S35-ISSUE-28 | checker `check_candidate.py --self-test` rule 3c (language) | fixed in candidate.6; kept; candidate.8 translates U, V and ADR-0018 and resolves S35-ISSUE-28 (LIB-FINAL F-6) |
+| LIB-R3 | 1 | −2 | undefined "project manager" | S35-UXP-008, S35-UXP-024 | OD-40, S35-ISSUE-36 | T-S35-UXP-008, T-S35-UXP-024 | fixed in candidate.6; kept; project OWNER membership management is OD-40 (default not offered) |
+| LIB-R3 | 2 | −1 | no-permission state names who can grant | S35-UXP-001, S35-UXP-023 | — | T-S35-UXP-001, T-S35-UXP-023 | fixed in candidate.6; kept |
+| LIB-R3 | 3 | −1.5 | CSP acceptance contradictory | S35-FEN-002 | OD-24, S35-ISSUE-31 | T-S35-FEN-002 | fixed in candidate.6; kept |
+| LIB-R3 | 4 | −1 | signing friction | S35-BEN-019, S35-UXP-002, S35-QAB-004 | OD-31 | T-S35-BEN-019, T-S35-UXP-002, T-S35-QAB-004 | fixed in candidate.6; kept; installation and first signature added by LIB-R4 2 |
+| LIB-R3 | 5 | −1 | screen readers, help and problem reports | S35-UXP-029, S35-UXP-041 | — | T-S35-UXP-029, T-S35-UXP-041 | fixed in candidate.6; kept |
+| LIB-R3 | 6 | −0.5 | onboarding copy "about 20 minutes" | S35-UXP-007 | — | T-S35-UXP-007 | fixed in candidate.6; kept |
+| LIB-R3 | 7 | −1 | only the first import measured | S35-PRD-003, S35-UXP-007, S35-QAB-004 | — | T-S35-PRD-003, T-S35-UXP-007, T-S35-QAB-004 | fixed in candidate.6; kept |
+| LIB-R3 | 8 | −0.5 | second inline `<style>` | S35-FEN-013 | — | T-S35-FEN-013 | fixed in candidate.6; kept |
+| LIB-R3 | 9 | −0.5 | cookies: only the session cookie specified | S35-FEN-003 | — | T-S35-FEN-003 | fixed in candidate.6; kept |
+| LIB-R3 | 10 | −0.5 | MFA evidence from OIDC | S35-BEN-009 | — | T-S35-BEN-009 | fixed in candidate.6; kept |
+| LIB-R3 | 11 | −0.5 | webhook details | S35-BEN-018 | — | T-S35-BEN-018 | fixed in candidate.6; kept |
+| LIB-R3 | 12 | −0.5 | error-budget policy | S35-NFR-001 | — | T-S35-NFR-001 | fixed in candidate.6; kept |
+| LIB-R3 | 13 | −0.5 | background job performance | S35-NFR-011 | — | T-S35-NFR-011 | fixed in candidate.6; kept |
+| LIB-R3 | 14 | −0.5 | timestamps in the state file | S35-GOV-017 | — | T-S35-GOV-017; PROJECT_STATE draft: verification time per section; the state file is descriptive only | fixed in candidate.6; kept |
+| LIB-R3 | 15 | −0.5 | old product target in §2.1 and Appendix F | S35-GOV-002 | OD-19, OD-29, S35-ISSUE-25 | T-S35-GOV-002 | fixed in candidate.6; kept; candidate.8 adds the working-title note to the master and Appendix V titles (LIB-FINAL F-8) |
+| LIB-R3 | 16 | −0.5 | D11 and S35-CWG-002 | S35-UXP-018, S35-CWG-002 | — | T-S35-UXP-018, T-S35-CWG-002 | fixed in candidate.6; kept |
+| LIB-R4 | 1 | High | Owner key loss, compromise and succession undefined | S35-SEC-009, S35-SEC-010, S35-SEC-011, S35-SEC-012, S35-SEC-013, S35-SEC-014, S35-SEC-015 | OD-41, S35-ISSUE-37 | T-S35-SEC-009, T-S35-SEC-010, T-S35-SEC-011, T-S35-SEC-012, T-S35-SEC-013, T-S35-SEC-014, T-S35-SEC-015; Appendix E §1.1 | fixed in candidate.7; kept; replaced by the candidate.8 threshold model (LIB-FINAL F-1) |
+| LIB-R4 | 2 | Medium | signing method B too hard for non-engineers | S35-BEN-019 | OD-31 | T-S35-BEN-019; Appendix V §V9.14 | fixed in candidate.7; kept |
+| LIB-R4 | 3 | Low | `inbox.error` mixes load and signing failures | S35-UXP-015 | — | T-S35-UXP-015; Appendix V §V4.11 | fixed in candidate.7; kept |
+| LIB-R4 | 4 | Low | D12 member removal without re-authentication | S35-UXP-024 | — | T-S35-UXP-024; Appendix V §V5 | fixed in candidate.7; kept |
+| LIB-R4 | 5 | Medium | no mobile browsers or test widths | S35-FEN-007 | — | T-S35-FEN-007; Appendix V §V8.6 | fixed in candidate.7; kept |
+| LIB-R4 | 6 | Low | no Lighthouse performance score or JavaScript budget | S35-FEN-009 | — | T-S35-FEN-009; Appendix V §V8.8 | fixed in candidate.7; kept |
+| LIB-R4 | 7 | Low | release cycle undefined; token expiry inconsistent | S35-BEN-001, S35-BEN-002, S35-BEN-005, S35-BEN-015 | — | T-S35-BEN-001, T-S35-BEN-002, T-S35-BEN-005, T-S35-BEN-015; Appendix V §V9.1, §V9.4, §V9.11 | fixed in candidate.7; kept |
+| LIB-R4 | 8 | Low | no write-path or sustained-load test | S35-NFR-002 | — | T-S35-NFR-002; Appendix V §V10.2 | fixed in candidate.7; kept |
+| LIB-R4 | 9 | Low | scope of key destruction under option A | S35-BEN-016, S35-NFR-009 | OD-42 | T-S35-BEN-016, T-S35-NFR-009; Appendix V §V9.12 | fixed in candidate.7; kept |
+| LIB-R4 | 10 | Low | S35-UXP-002 click limit differs from Appendix V | S35-UXP-002 | — | T-S35-UXP-002 | fixed in candidate.7; kept |
+| LIB-R4 | 11 | Low | S35-UXP-031 pass condition subjective | S35-UXP-031 | — | T-S35-UXP-031; Appendix V §V7.5 scripted checks | fixed in candidate.7; kept |
+| LIB-R4 | 12 | Low | destruction at exit self-judged as no relaxation | S35-NFR-009 | OD-42, S35-ISSUE-38 | T-S35-NFR-009; Appendix V §V10.9 | fixed in candidate.7; kept; Owner decision OD-42, default export and deactivation only |
+| LIB-R4 | 13 | Low | pricing assumptions not listed | S35-PRD-006 | OD-27 | T-S35-PRD-006; Appendix V §V1.5 pricing assumptions | fixed in candidate.7; kept |
+| LIB-FINAL | F-1 | High | no precedence between the Owner key and the recovery authority; a stolen key or credential silently replaces the Owner | S35-SEC-009, S35-SEC-010, S35-SEC-011, S35-SEC-012, S35-SEC-013, S35-SEC-015, S35-SEC-016, S35-SEC-017, S35-SEC-018 | OD-41, OD-43, S35-ISSUE-37, S35-ISSUE-40 | T-S35-SEC-009, T-S35-SEC-010, T-S35-SEC-011, T-S35-SEC-012, T-S35-SEC-013, T-S35-SEC-015, T-S35-SEC-016, T-S35-SEC-017, T-S35-SEC-018; scenarios AS-02, AS-03, AS-04 of Appendix E §1.2 | fixed in candidate.8 |
+| LIB-FINAL | F-2 | Medium | controlled reconstruction and trust-file replacement lack verifiable authorisation and detection | S35-SEC-014, S35-SEC-015, S35-SEC-018, S35-SEC-020 | OD-44 | T-S35-SEC-014, T-S35-SEC-015, T-S35-SEC-018, T-S35-SEC-020; scenarios AS-07, AS-08, AS-09 | fixed in candidate.8 |
+| LIB-FINAL | F-3 | Medium | backup restore and authority statements not reconciled | S35-SEC-019, S35-SEC-020, S35-NFR-005 | OD-44 | T-S35-SEC-019, T-S35-SEC-020, T-S35-NFR-005; scenario AS-11; restore drill of S35-NFR-005 | fixed in candidate.8 |
+| LIB-FINAL | F-4 | Medium | no screen for the SUSPECT-record investigation; screens do not show SUSPECT | S35-UXP-042 | — | T-S35-UXP-042; Appendix V screen card V4.31; scenario AS-14 | fixed in candidate.8 |
+| LIB-FINAL | F-5 | Medium | S35-GOV-002 rewritten in place while the relaxation is undecided | S35-GOV-002 | OD-29, S35-ISSUE-25 | T-S35-GOV-002; S35-GOV-002 restored to its candidate.5 text and acceptance; the proposed text is held, without effect, in §2.2.1 and OD-29 | fixed in candidate.8 |
+| LIB-FINAL | F-6 | Medium | the final activation candidate itself requires byte changes before activation | — | S35-ISSUE-28 | Appendices U and V and ADR-0018 in English; `LANGUAGE_EXCEPTIONS` empty; checker `check_candidate.py --self-test` rule 3c | fixed in candidate.8 |
+| LIB-FINAL | F-7 | Low | review-finding mapping not in the bound content | — | — | this table; checker `check_candidate.py --self-test` rule 3f; Appendix V no longer cites a task-folder path | fixed in candidate.8 |
+| LIB-FINAL | F-8 | Low | availability table disagrees with the OD-25 default | S35-NFR-001 | OD-25, OD-19, OD-29 | T-S35-NFR-001; Appendix V §V1.5; working-title note in the master and Appendix V titles | fixed in candidate.8 |
+| LIB-FINAL | F-9 | Low | lab INP measurement method not standard | S35-FEN-009 | — | T-S35-FEN-009; Appendix V §V8.8 | fixed in candidate.8 |
+| LIB-FINAL | F-10 | Low | unplanned succession under OD-41 A contradicts its custody | S35-SEC-013 | OD-41 | T-S35-SEC-013; OD-41 restated with options A1, A2 and B; succession signed by the governance threshold | fixed in candidate.8 |
+| CA-1214 | §5.1 | binding | three authority classes: routine Owner, governance (root), recovery with emergency suspension | S35-SEC-016 | — | T-S35-SEC-016; scenarios AS-01 to AS-04 | fixed in candidate.8 |
+| CA-1214 | §5.2 | binding | reference configuration 2-of-3 offline governance keys, subject to Owner approval; alternatives keep the declared properties | S35-SEC-017 | OD-43 | T-S35-SEC-017; properties P1 to P6; 3-of-5 fixture | fixed in candidate.8 |
+| CA-1214 | §5.3 | binding | the routine Owner key alone authorises no authority transition | S35-SEC-010, S35-SEC-016 | — | T-S35-SEC-010, T-S35-SEC-016; scenario AS-02; matrix TM-03, TM-04 | fixed in candidate.8 |
+| CA-1214 | §5.4 | binding | a single recovery credential only triggers emergency suspension | S35-SEC-011, S35-SEC-016 | OD-41 | T-S35-SEC-011, T-S35-SEC-016; scenario AS-03; matrix TM-02 | fixed in candidate.8 |
+| CA-1214 | §5.5 | binding | the Owner key plus one governance key cannot take over governance | S35-SEC-016, S35-SEC-017 | — | T-S35-SEC-016, T-S35-SEC-017; scenario AS-04; invariant INV-3 | fixed in candidate.8 |
+| CA-1214 | §5.6 | binding | k-of-n independent signatures over a domain-separated payload; no new primitive | S35-SEC-017, S35-SEC-018 | — | T-S35-SEC-017, T-S35-SEC-018 | fixed in candidate.8 |
+| CA-1214 | §5.7 | binding | key ceremony, custody, offline storage, rotation, revocation, recovery, succession, total loss | S35-SEC-009, S35-SEC-010, S35-SEC-011, S35-SEC-013, S35-SEC-014, S35-SEC-021 | — | T-S35-SEC-009, T-S35-SEC-010, T-S35-SEC-011, T-S35-SEC-013, T-S35-SEC-014, T-S35-SEC-021; scenarios AS-05, AS-06, AS-07, AS-12 | fixed in candidate.8 |
+| CA-1214 | §5.8 | binding | versioned records, distinct signers, proof of possession, epochs, nonce and epoch replay protection, atomic transitions | S35-SEC-018, S35-SEC-019 | — | T-S35-SEC-018, T-S35-SEC-019; scenarios AS-10, AS-15; invariants INV-1, INV-4 | fixed in candidate.8 |
+| CA-1214 | §5.9 | binding | trust-root replacement needs the current threshold; no self-authorised root | S35-SEC-015, S35-SEC-018 | — | T-S35-SEC-015, T-S35-SEC-018; scenario AS-08 | fixed in candidate.8 |
+| CA-1214 | §5.10 | binding | rollback protection by an external anchor; the database alone is not sufficient | S35-SEC-020, S35-NFR-005 | OD-44 | T-S35-SEC-020, T-S35-NFR-005; scenario AS-11 | fixed in candidate.8 |
+| CA-1214 | §5.11 | binding | reconciled with S35-SEC-009 to S35-SEC-015, OD-41 and OD-42 | S35-SEC-009, S35-SEC-010, S35-SEC-011, S35-SEC-012, S35-SEC-013, S35-SEC-014, S35-SEC-015 | OD-41, OD-42 | T-S35-SEC-009, T-S35-SEC-010, T-S35-SEC-011, T-S35-SEC-012, T-S35-SEC-013, T-S35-SEC-014, T-S35-SEC-015; change register §11.1; OD-42 (destruction at exit) is unaffected | fixed in candidate.8 |
+| CA-1214 | §6.1 | binding | original signatures kept; five results kept separate | S35-SEC-022 | — | T-S35-SEC-022; scenario AS-13 | fixed in candidate.8 |
+| CA-1214 | §6.2 | binding | affected period, dependent decisions, quarantine pending independent review | S35-SEC-023 | — | T-S35-SEC-023; scenario AS-14, control PC-05 | fixed in candidate.8 |
+| CA-1214 | §6.3 | binding | no deletion, retroactive re-signing or rewriting of signed evidence | S35-SEC-012, S35-SEC-023 | — | T-S35-SEC-012, T-S35-SEC-023; invariant INV-8 | fixed in candidate.8 |
+| CA-1214 | §6.4 | binding | additional independent authorisation for high-impact actions | S35-SEC-023, S35-CWG-002 | — | T-S35-SEC-023, T-S35-CWG-002; release needs an independent reviewer, the Causal Warrant Gate and the publication Owner gate | fixed in candidate.8 |
+| CA-1214 | §6.5 | binding | residual: compromise of a full governance quorum is not defended against | S35-SEC-023 | — | T-S35-SEC-023; Appendix E §1.5 | fixed in candidate.8 |
+| CA-1214 | §6.6 | binding | SUSPECT-record investigation screen | S35-UXP-042 | — | T-S35-UXP-042; Appendix V V4.31 | fixed in candidate.8 |
+| CA-1214 | §7.1 | binding | fifteen deterministic scenarios and positive controls | S35-SEC-024 | — | T-S35-SEC-024; Appendix E §1.2 AS-01 to AS-15, PC-01 to PC-05 | fixed in candidate.8 |
+| CA-1214 | §7.2 | binding | authority state-transition matrix and safety invariants | S35-SEC-024 | — | T-S35-SEC-024; Appendix E §1.3 TM-01 to TM-18, INV-1 to INV-9 | fixed in candidate.8 |
+| CA-1214 | §7.3 | binding | a finite suite does not prove universal security | S35-SEC-024 | — | T-S35-SEC-024 | fixed in candidate.8 |
+| CA-1214 | §7.4 | binding | checker mutations reject removal or weakening of the new statements | — | — | checker `check_candidate.py --self-test` rule 3f and its mutations | fixed in candidate.8 |
+| CA-1214 | §8 | binding | candidate integrity: candidate.8, candidate.7 failed and superseded, regression comparison | — | — | registry `superseded_candidates`, `regression_baseline`, `candidate8_revisions`; checker `check_candidate.py --self-test` rule 3f | fixed in candidate.8 |

@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix N: Activation proposal
 
-Version: `3.5.0-master-candidate.5`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: informative. This is a proposal; none of its steps has been taken. It refines the
 activation boundary of [SAI 3.5](../SAI_3.5.md) §5 and S35-GOV-005.
 
@@ -10,7 +10,8 @@ SAI 3.5 may become the primary active master specification **only** after both:
 
 1. an Independent Chief Auditor has reviewed this candidate (requirements, appendices, registry,
    checkers, compatibility analysis) and recorded a verdict; and
-2. the Owner has explicitly approved activation (OD-16), naming the version and commit approved.
+2. the Owner has explicitly approved activation (OD-16), naming the version and commit approved
+   and binding the approval to exact content as §6 states (S35-GOV-015).
 
 Until then it is CANDIDATE — NOT ACTIVE. Neither condition can be met by CI, a developer, a coding
 agent or this document. Activation does not by itself make any requirement complete, pass any gate
@@ -35,7 +36,8 @@ choosing one is part of OD-16:
    normative edition, if required before activation), OD-16 (activation and its form).
 3. **ADR.** ADR-0017 moves from Proposed to Accepted (or a successor ADR records the decision);
    ADR-0016 is marked superseded.
-4. **Freeze.** Tag the approved commit; record the SHA-256 of every SAI 3.5 document in a new
+4. **Freeze.** Record the approved commit by its full 40-hex-digit SHA (a tag may be added for
+   convenience but never identifies the approval, S35-GOV-015); record the SHA-256 of every SAI 3.5 document in a new
    activation registry (proposed path `docs/spec/sai35/activation.yaml`) with the S35 requirement
    list, deferrals, review dates and owners, in the pattern of the SAI 3.4 activation registry.
 5. **Entrypoint and checker changes.**
@@ -68,3 +70,34 @@ withdrawn, keep every record; never delete history or force-push.
 It does not integrate the G0 line or the discovery line (OD-09), pass G0, evaluate any G-D level,
 authorize money, licenses, physical experiments or publication, settle A3, A9 or A12, or close any
 SAI 3.4 decision D-01–D-08.
+
+## 6. Approval binding and freeze list (candidate.7, S35-GOV-015 to S35-GOV-018)
+
+An Owner approval of this candidate is valid only for the exact content it names. The approval record contains:
+
+| Item | Content |
+|---|---|
+| version | `3.5.0-master-candidate.8` (stage FINAL_ACTIVATION_CANDIDATE) |
+| content identity | the full 40-hex-digit commit SHA of the specification line; while the candidate cannot be pushed (S35-SEC-008), the SHA-256 root hash of the specification bundle manifest, the full base commit SHA (`a6035768921311b6f256e540eafd138b4027a694`) and the SHA-256 of the patch |
+| normative references | the SHA-256 of every file in the registry's `activation_binding.normative_references` |
+| acceptance criteria | §7, as confirmed by the Owner |
+| decision register | every Owner decision and specification issue that is OPEN at approval, each with the default that keeps applying (S35-GOV-016) |
+| deferred conflicts | every open conflict with Appendix E, Appendix F, SAI 3.3, SAI 3.4 or the code baseline that is not resolved, by identifier, with its default and a review date; an unlisted open conflict blocks activation |
+| reviews | the review reports and scores the approval relied on, and the superseded candidates (registry `superseded_candidates`) |
+
+A branch name, tag, version label or short SHA never identifies the approved content, and any byte change to a bound file voids the approval. Approval accepts the quality of the specification only: it is not implementation acceptance, scientific or commercial readiness, passes no gate, does not change the G0 or Discovery acceptance protocols, and authorises no mechanism activation, production deployment or integration into main (S35-GOV-018).
+
+## 7. Proposed activation criteria
+
+Proposed by the Owner in the directive of 2026-12-13; to be confirmed by the Owner before activation. Until confirmed they bind nothing.
+
+| Criterion | Proposed threshold |
+|---|---|
+| independent review score | at least 95 of 100 on the review rubric, by a reviewer who did not write the candidate |
+| every rubric category | at least 90 % of that category's weight |
+| findings | no open High or Critical finding |
+| mandatory checks | on the bound content: this checker's `--self-test`, the SAI 3.4 checker's `--self-test` and the lint pass; every protected file byte-identical to the base |
+| relaxation | no relaxation of an existing requirement without a recorded Owner decision; every possible relaxation is listed as an Owner decision or issue and none is applied |
+| traceability | every finding of every review round maps to a statement, a planned test and a status, in the bound table of the change register §11.3, which the checker verifies (rule 3f) |
+| language | every normative document is English (§0.5); the checker's language exception list is empty (S35-ISSUE-28 resolved in candidate.8; added in candidate.8 for LIB-FINAL F-6) |
+| reproducibility | the patch applies cleanly to the base commit and the bundle root hash recomputes from its manifest |

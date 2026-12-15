@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix M: Compatibility with SAI 3.3 and SAI 3.4
 
-Version: `3.5.0-master-candidate.5`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Refines S35-GOV-001 of [SAI 3.5](../SAI_3.5.md). The requirement table of §4
 is checked against the [registry](normative-statements.yaml).
 
@@ -137,6 +137,154 @@ runs unmodified (OD-10 proposal A', [decisions](decisions-and-review.md)).
 | S35-CMP-007 | ASM-010 | EVI-004 | D-044 |
 | S35-CMP-008 | ASM-007 | COST-001 | D-045 |
 | S35-CMP-009 | ASM-007, ASM-018 | COST-001 | D-046 |
+| S35-GOV-006 | — | — | new |
+| S35-GOV-007 | ASM-018 | TST-002 | new |
+| S35-GOV-008 | — | — | new |
+| S35-GOV-009 | ASM-018 | TST-003 | new |
+| S35-GOV-010 | — | — | new |
+| S35-GOV-011 | — | — | new |
+| S35-GOV-012 | — | — | new |
+| S35-GOV-013 | — | — | new |
+| S35-GOV-014 | — | — | new |
+| S35-GOV-015 | — | — | new |
+| S35-GOV-016 | — | — | new |
+| S35-GOV-017 | — | — | new |
+| S35-GOV-018 | — | — | new |
+| S35-LOOP-004 | — | — | new |
+| S35-SEC-007 | — | — | new |
+| S35-SEC-008 | — | — | new |
+| S35-SEC-009 | — | — | new |
+| S35-SEC-010 | — | — | new |
+| S35-SEC-011 | — | — | new |
+| S35-SEC-012 | — | — | new |
+| S35-SEC-013 | — | — | new |
+| S35-SEC-014 | — | — | new |
+| S35-SEC-015 | — | — | new |
+| S35-SEC-016 | — | — | new |
+| S35-SEC-017 | — | — | new |
+| S35-SEC-018 | — | — | new |
+| S35-SEC-019 | — | — | new |
+| S35-SEC-020 | — | — | new |
+| S35-SEC-021 | — | — | new |
+| S35-SEC-022 | — | — | new |
+| S35-SEC-023 | — | — | new |
+| S35-SEC-024 | — | — | new |
+| S35-COM-001 | — | — | new |
+| S35-COM-002 | — | — | new |
+| S35-COM-003 | — | — | new |
+| S35-DOM-001 | — | EXT-001 | new |
+| S35-DOM-002 | — | DOM-SP-001 | new |
+| S35-DOM-003 | — | — | new |
+| S35-DOM-004 | — | — | new |
+| S35-DOM-005 | — | — | new |
+| S35-DOM-006 | — | EXT-001 | new |
+| S35-DOM-007 | — | EXT-001 | new |
+| S35-DOM-008 | — | — | new |
+| S35-DOM-009 | — | — | new |
+| S35-DOM-010 | — | — | new |
+| S35-MET-001 | — | — | new |
+| S35-MET-002 | — | — | new |
+| S35-MET-003 | — | — | new |
+| S35-MET-004 | — | — | new |
+| S35-PRD-001 | — | — | new |
+| S35-PRD-002 | — | — | new |
+| S35-PRD-003 | — | — | new |
+| S35-PRD-004 | — | — | new |
+| S35-PRD-005 | — | — | new |
+| S35-PRD-006 | — | — | new |
+| S35-PRD-007 | — | — | new |
+| S35-PRD-008 | — | — | new |
+| S35-UXP-001 | — | SEC-002, UX-003 | new |
+| S35-UXP-002 | — | UX-005 | new |
+| S35-UXP-003 | — | SEC-002 | new |
+| S35-UXP-004 | — | — | new |
+| S35-UXP-005 | — | UX-006 | new |
+| S35-UXP-006 | — | UX-007 | new |
+| S35-UXP-007 | — | — | new |
+| S35-UXP-008 | — | SEC-002 | new |
+| S35-UXP-009 | — | UX-004, SEC-003, EVI-001 | new |
+| S35-UXP-010 | — | COST-001 | new |
+| S35-UXP-011 | — | — | new |
+| S35-UXP-012 | — | — | new |
+| S35-UXP-013 | — | SYS-001 | new |
+| S35-UXP-014 | — | — | new |
+| S35-UXP-015 | — | UX-005, OPS-002 | new |
+| S35-UXP-016 | — | UX-005 | new |
+| S35-UXP-017 | — | — | new |
+| S35-UXP-018 | ASM-016 | — | new |
+| S35-UXP-019 | — | SEC-001 | new |
+| S35-UXP-020 | ASM-005 | OPS-001 | new |
+| S35-UXP-021 | — | UX-007 | new |
+| S35-UXP-022 | — | EXT-001 | new |
+| S35-UXP-023 | — | SEC-002 | new |
+| S35-UXP-024 | — | — | new |
+| S35-UXP-025 | ASM-016 | EVI-001 | new |
+| S35-UXP-026 | — | — | new |
+| S35-UXP-027 | ASM-016 | UX-006 | new |
+| S35-UXP-028 | — | UX-002, UX-003 | new |
+| S35-UXP-029 | — | — | new |
+| S35-UXP-030 | — | — | new |
+| S35-UXP-031 | — | — | new |
+| S35-UXP-032 | — | SEC-002 | new |
+| S35-UXP-033 | — | — | new |
+| S35-UXP-034 | — | UX-004, EVI-001 | new |
+| S35-UXP-035 | — | — | new |
+| S35-UXP-036 | — | UX-005 | new |
+| S35-UXP-037 | — | SEC-002 | new |
+| S35-UXP-038 | — | — | new |
+| S35-UXP-039 | — | OPS-001 | new |
+| S35-UXP-040 | — | SYS-001 | new |
+| S35-UXP-041 | — | UX-003 | new |
+| S35-UXP-042 | — | — | new |
+| S35-FEN-001 | — | — | new |
+| S35-FEN-002 | — | — | new |
+| S35-FEN-003 | — | — | new |
+| S35-FEN-004 | — | — | new |
+| S35-FEN-005 | — | — | new |
+| S35-FEN-006 | — | — | new |
+| S35-FEN-007 | — | — | new |
+| S35-FEN-008 | — | TST-002 | new |
+| S35-FEN-009 | — | — | new |
+| S35-FEN-010 | — | — | new |
+| S35-FEN-011 | — | OPS-001 | new |
+| S35-FEN-012 | — | SEC-001, OPS-003 | new |
+| S35-FEN-013 | — | — | new |
+| S35-BEN-001 | — | UX-005 | new |
+| S35-BEN-002 | — | — | new |
+| S35-BEN-003 | — | UX-002, UX-003, UX-006 | new |
+| S35-BEN-004 | — | OPS-001 | new |
+| S35-BEN-005 | — | SEC-002 | new |
+| S35-BEN-006 | — | — | new |
+| S35-BEN-007 | — | UX-002 | new |
+| S35-BEN-008 | — | SEC-002 | new |
+| S35-BEN-009 | — | SEC-002 | new |
+| S35-BEN-010 | — | SEC-002 | new |
+| S35-BEN-011 | ASM-007 | OPS-001, UX-002 | new |
+| S35-BEN-012 | ASM-016 | SYS-001 | new |
+| S35-BEN-013 | — | OPS-003, SEC-001 | new |
+| S35-BEN-014 | ASM-014 | — | new |
+| S35-BEN-015 | — | — | new |
+| S35-BEN-016 | — | SEC-001, SEC-003 | new |
+| S35-BEN-017 | ASM-005 | SIM-001 | new |
+| S35-BEN-018 | — | SEC-001 | new |
+| S35-BEN-019 | — | — | new |
+| S35-BEN-020 | — | UX-004, SEC-001 | new |
+| S35-NFR-001 | — | — | new |
+| S35-NFR-002 | — | — | new |
+| S35-NFR-003 | — | OPS-003, UX-007 | new |
+| S35-NFR-004 | — | — | new |
+| S35-NFR-005 | — | OPS-004 | new |
+| S35-NFR-006 | — | SEC-001 | new |
+| S35-NFR-007 | — | — | new |
+| S35-NFR-008 | — | — | new |
+| S35-NFR-009 | — | — | new |
+| S35-NFR-010 | — | SEC-001 | new |
+| S35-NFR-011 | — | — | new |
+| S35-QAB-001 | ASM-018 | TST-003 | new |
+| S35-QAB-002 | — | TST-002 | new |
+| S35-QAB-003 | — | — | new |
+| S35-QAB-004 | — | — | new |
+| S35-QAB-005 | ASM-014 | — | new |
 
 ## 5. Tensions examined (none is a weakening)
 

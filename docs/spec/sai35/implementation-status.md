@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix L: Implementation status
 
-Version: `3.5.0-master-candidate.5` · Inspected: 2026-11-04, candidate.3 (candidate.1: 2026-11-02).
+Version: `3.5.0-master-candidate.8` · Inspected: 2026-11-04, candidate.3 (candidate.1: 2026-11-02).
 Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`. G0 is NOT PASSED.
 Authority: informative. The status column is checked against the
 [registry](normative-statements.yaml); evidence paths are checked to exist at their commits when
@@ -58,14 +58,14 @@ Evidence written `<commit>:<path>` exists at that commit; a path without a prefi
 |---|---|
 | complete | 3 |
 | partial | 45 |
-| proposed | 22 |
+| proposed | 170 |
 | blocked | 5 |
 | untested | 2 |
-| **total** | **77** |
+| **total** | **225** |
 
 | Area | complete | partial | proposed | blocked | untested |
 |---|---|---|---|---|---|
-| GOV | 3 | 1 | 1 | 0 | 0 |
+| GOV | 3 | 1 | 14 | 0 | 0 |
 | LIFE | 0 | 2 | 1 | 0 | 0 |
 | PROB | 0 | 2 | 2 | 0 | 0 |
 | HYP | 0 | 3 | 1 | 0 | 0 |
@@ -75,17 +75,26 @@ Evidence written `<commit>:<path>` exists at that commit; a path without a prefi
 | MOD | 0 | 0 | 3 | 0 | 0 |
 | SIM | 0 | 0 | 1 | 2 | 0 |
 | VAL | 0 | 2 | 2 | 1 | 0 |
-| LOOP | 0 | 3 | 0 | 0 | 0 |
+| LOOP | 0 | 3 | 1 | 0 | 0 |
 | CWG | 0 | 2 | 0 | 0 | 0 |
 | REG | 0 | 2 | 2 | 0 | 0 |
 | NOV | 0 | 2 | 1 | 0 | 0 |
 | EVI | 0 | 4 | 0 | 0 | 0 |
 | RPT | 0 | 3 | 1 | 0 | 0 |
 | AUTO | 0 | 0 | 1 | 0 | 2 |
-| SEC | 0 | 3 | 3 | 0 | 0 |
+| SEC | 0 | 3 | 21 | 0 | 0 |
 | COST | 0 | 2 | 0 | 0 | 0 |
 | GD | 0 | 0 | 1 | 2 | 0 |
 | CMP | 0 | 7 | 2 | 0 | 0 |
+| COM | 0 | 0 | 3 | 0 | 0 |
+| DOM | 0 | 0 | 10 | 0 | 0 |
+| MET | 0 | 0 | 4 | 0 | 0 |
+| PRD | 0 | 0 | 8 | 0 | 0 |
+| UXP | 0 | 0 | 42 | 0 | 0 |
+| FEN | 0 | 0 | 13 | 0 | 0 |
+| BEN | 0 | 0 | 20 | 0 | 0 |
+| NFR | 0 | 0 | 11 | 0 | 0 |
+| QAB | 0 | 0 | 5 | 0 | 0 |
 
 ## 4. Per-requirement status
 
@@ -168,6 +177,154 @@ Evidence written `<commit>:<path>` exists at that commit; a path without a prefi
 | S35-CMP-007 | partial | `f41758c:src/lab_brain/evaluation/contamination.py` | G0 contamination tooling on the unintegrated G0 line; no G-D contamination report |
 | S35-CMP-008 | partial | `118a4ac:src/lab_brain/discovery/benchmark.py` | offline per-case budget stops; no study-level or incident rules |
 | S35-CMP-009 | partial | `118a4ac:docs/audit/discovery-loop-offline-2026-11-01/REPORT.zh-TW.md` | the offline run was zero-cost engineering evidence, not a G-D stage reported to the Owner |
+| S35-GOV-006 | proposed | — | all; this candidate is documents only |
+| S35-GOV-007 | proposed | — | all; this candidate is documents only |
+| S35-GOV-008 | proposed | — | all; this candidate is documents only |
+| S35-GOV-009 | proposed | — | all; this candidate is documents only |
+| S35-GOV-010 | proposed | — | all; this candidate is documents only |
+| S35-GOV-011 | proposed | — | all; this candidate is documents only |
+| S35-GOV-012 | proposed | — | all; this candidate is documents only |
+| S35-GOV-013 | proposed | — | all; this candidate is documents only |
+| S35-GOV-014 | proposed | — | all; this candidate is documents only |
+| S35-GOV-015 | proposed | — | all; this candidate is documents only |
+| S35-GOV-016 | proposed | — | all; this candidate is documents only |
+| S35-GOV-017 | proposed | — | all; this candidate is documents only |
+| S35-GOV-018 | proposed | — | all; this candidate is documents only |
+| S35-LOOP-004 | proposed | — | all; this candidate is documents only |
+| S35-SEC-007 | proposed | — | all; this candidate is documents only |
+| S35-SEC-008 | proposed | — | all; this candidate is documents only |
+| S35-SEC-009 | proposed | — | all; this candidate is documents only |
+| S35-SEC-010 | proposed | — | all; this candidate is documents only |
+| S35-SEC-011 | proposed | — | all; this candidate is documents only |
+| S35-SEC-012 | proposed | — | all; this candidate is documents only |
+| S35-SEC-013 | proposed | — | all; this candidate is documents only |
+| S35-SEC-014 | proposed | — | all; this candidate is documents only |
+| S35-SEC-015 | proposed | — | all; this candidate is documents only |
+| S35-SEC-016 | proposed | — | all; this candidate is documents only |
+| S35-SEC-017 | proposed | — | all; this candidate is documents only |
+| S35-SEC-018 | proposed | — | all; this candidate is documents only |
+| S35-SEC-019 | proposed | — | all; this candidate is documents only |
+| S35-SEC-020 | proposed | — | all; this candidate is documents only |
+| S35-SEC-021 | proposed | — | all; this candidate is documents only |
+| S35-SEC-022 | proposed | — | all; this candidate is documents only |
+| S35-SEC-023 | proposed | — | all; this candidate is documents only |
+| S35-SEC-024 | proposed | — | all; this candidate is documents only |
+| S35-COM-001 | proposed | — | all; this candidate is documents only |
+| S35-COM-002 | proposed | — | all; this candidate is documents only |
+| S35-COM-003 | proposed | — | all; this candidate is documents only |
+| S35-DOM-001 | proposed | — | all; this candidate is documents only |
+| S35-DOM-002 | proposed | — | all; this candidate is documents only |
+| S35-DOM-003 | proposed | — | all; this candidate is documents only |
+| S35-DOM-004 | proposed | — | all; this candidate is documents only |
+| S35-DOM-005 | proposed | — | all; this candidate is documents only |
+| S35-DOM-006 | proposed | — | all; this candidate is documents only |
+| S35-DOM-007 | proposed | — | all; this candidate is documents only |
+| S35-DOM-008 | proposed | — | all; this candidate is documents only |
+| S35-DOM-009 | proposed | — | all; this candidate is documents only |
+| S35-DOM-010 | proposed | — | all; this candidate is documents only |
+| S35-MET-001 | proposed | — | all; this candidate is documents only |
+| S35-MET-002 | proposed | — | all; this candidate is documents only |
+| S35-MET-003 | proposed | — | all; this candidate is documents only |
+| S35-MET-004 | proposed | — | all; this candidate is documents only |
+| S35-PRD-001 | proposed | — | all; this candidate is documents only |
+| S35-PRD-002 | proposed | — | all; this candidate is documents only |
+| S35-PRD-003 | proposed | — | all; this candidate is documents only |
+| S35-PRD-004 | proposed | — | all; this candidate is documents only |
+| S35-PRD-005 | proposed | — | all; this candidate is documents only |
+| S35-PRD-006 | proposed | — | all; this candidate is documents only |
+| S35-PRD-007 | proposed | — | all; this candidate is documents only |
+| S35-PRD-008 | proposed | — | all; this candidate is documents only |
+| S35-UXP-001 | proposed | — | all; this candidate is documents only |
+| S35-UXP-002 | proposed | — | all; this candidate is documents only |
+| S35-UXP-003 | proposed | — | all; this candidate is documents only |
+| S35-UXP-004 | proposed | — | all; this candidate is documents only |
+| S35-UXP-005 | proposed | — | all; this candidate is documents only |
+| S35-UXP-006 | proposed | — | all; this candidate is documents only |
+| S35-UXP-007 | proposed | — | all; this candidate is documents only |
+| S35-UXP-008 | proposed | — | all; this candidate is documents only |
+| S35-UXP-009 | proposed | — | all; this candidate is documents only |
+| S35-UXP-010 | proposed | — | all; this candidate is documents only |
+| S35-UXP-011 | proposed | — | all; this candidate is documents only |
+| S35-UXP-012 | proposed | — | all; this candidate is documents only |
+| S35-UXP-013 | proposed | — | all; this candidate is documents only |
+| S35-UXP-014 | proposed | — | all; this candidate is documents only |
+| S35-UXP-015 | proposed | — | all; this candidate is documents only |
+| S35-UXP-016 | proposed | — | all; this candidate is documents only |
+| S35-UXP-017 | proposed | — | all; this candidate is documents only |
+| S35-UXP-018 | proposed | — | all; this candidate is documents only |
+| S35-UXP-019 | proposed | — | all; this candidate is documents only |
+| S35-UXP-020 | proposed | — | all; this candidate is documents only |
+| S35-UXP-021 | proposed | — | all; this candidate is documents only |
+| S35-UXP-022 | proposed | — | all; this candidate is documents only |
+| S35-UXP-023 | proposed | — | all; this candidate is documents only |
+| S35-UXP-024 | proposed | — | all; this candidate is documents only |
+| S35-UXP-025 | proposed | — | all; this candidate is documents only |
+| S35-UXP-026 | proposed | — | all; this candidate is documents only |
+| S35-UXP-027 | proposed | — | all; this candidate is documents only |
+| S35-UXP-028 | proposed | — | all; this candidate is documents only |
+| S35-UXP-029 | proposed | — | all; this candidate is documents only |
+| S35-UXP-030 | proposed | — | all; this candidate is documents only |
+| S35-UXP-031 | proposed | — | all; this candidate is documents only |
+| S35-UXP-032 | proposed | — | all; this candidate is documents only |
+| S35-UXP-033 | proposed | — | all; this candidate is documents only |
+| S35-UXP-034 | proposed | — | all; this candidate is documents only |
+| S35-UXP-035 | proposed | — | all; this candidate is documents only |
+| S35-UXP-036 | proposed | — | all; this candidate is documents only |
+| S35-UXP-037 | proposed | — | all; this candidate is documents only |
+| S35-UXP-038 | proposed | — | all; this candidate is documents only |
+| S35-UXP-039 | proposed | — | all; this candidate is documents only |
+| S35-UXP-040 | proposed | — | all; this candidate is documents only |
+| S35-UXP-041 | proposed | — | all; this candidate is documents only |
+| S35-UXP-042 | proposed | — | all; this candidate is documents only |
+| S35-FEN-001 | proposed | — | all; this candidate is documents only |
+| S35-FEN-002 | proposed | — | all; this candidate is documents only |
+| S35-FEN-003 | proposed | — | all; this candidate is documents only |
+| S35-FEN-004 | proposed | — | all; this candidate is documents only |
+| S35-FEN-005 | proposed | — | all; this candidate is documents only |
+| S35-FEN-006 | proposed | — | all; this candidate is documents only |
+| S35-FEN-007 | proposed | — | all; this candidate is documents only |
+| S35-FEN-008 | proposed | — | all; this candidate is documents only |
+| S35-FEN-009 | proposed | — | all; this candidate is documents only |
+| S35-FEN-010 | proposed | — | all; this candidate is documents only |
+| S35-FEN-011 | proposed | — | all; this candidate is documents only |
+| S35-FEN-012 | proposed | — | all; this candidate is documents only |
+| S35-FEN-013 | proposed | — | all; this candidate is documents only |
+| S35-BEN-001 | proposed | — | all; this candidate is documents only |
+| S35-BEN-002 | proposed | — | all; this candidate is documents only |
+| S35-BEN-003 | proposed | — | all; this candidate is documents only |
+| S35-BEN-004 | proposed | — | all; this candidate is documents only |
+| S35-BEN-005 | proposed | — | all; this candidate is documents only |
+| S35-BEN-006 | proposed | — | all; this candidate is documents only |
+| S35-BEN-007 | proposed | — | all; this candidate is documents only |
+| S35-BEN-008 | proposed | — | all; this candidate is documents only |
+| S35-BEN-009 | proposed | — | all; this candidate is documents only |
+| S35-BEN-010 | proposed | — | all; this candidate is documents only |
+| S35-BEN-011 | proposed | — | all; this candidate is documents only |
+| S35-BEN-012 | proposed | — | all; this candidate is documents only |
+| S35-BEN-013 | proposed | — | all; this candidate is documents only |
+| S35-BEN-014 | proposed | — | all; this candidate is documents only |
+| S35-BEN-015 | proposed | — | all; this candidate is documents only |
+| S35-BEN-016 | proposed | — | all; this candidate is documents only |
+| S35-BEN-017 | proposed | — | all; this candidate is documents only |
+| S35-BEN-018 | proposed | — | all; this candidate is documents only |
+| S35-BEN-019 | proposed | — | all; this candidate is documents only |
+| S35-BEN-020 | proposed | — | all; this candidate is documents only |
+| S35-NFR-001 | proposed | — | all; this candidate is documents only |
+| S35-NFR-002 | proposed | — | all; this candidate is documents only |
+| S35-NFR-003 | proposed | — | all; this candidate is documents only |
+| S35-NFR-004 | proposed | — | all; this candidate is documents only |
+| S35-NFR-005 | proposed | — | all; this candidate is documents only |
+| S35-NFR-006 | proposed | — | all; this candidate is documents only |
+| S35-NFR-007 | proposed | — | all; this candidate is documents only |
+| S35-NFR-008 | proposed | — | all; this candidate is documents only |
+| S35-NFR-009 | proposed | — | all; this candidate is documents only |
+| S35-NFR-010 | proposed | — | all; this candidate is documents only |
+| S35-NFR-011 | proposed | — | all; this candidate is documents only |
+| S35-QAB-001 | proposed | — | all; this candidate is documents only |
+| S35-QAB-002 | proposed | — | all; this candidate is documents only |
+| S35-QAB-003 | proposed | — | all; this candidate is documents only |
+| S35-QAB-004 | proposed | — | all; this candidate is documents only |
+| S35-QAB-005 | proposed | — | all; this candidate is documents only |
 
 ## 5. Notes on the evidence
 

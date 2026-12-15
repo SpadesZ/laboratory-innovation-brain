@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix E: Security, human authorization, autonomy levels, permissions and cost
 
-Version: `3.5.0-master-candidate.5`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.8`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Refines S35-SEC-001–006, S35-COST-001–002, S35-REG-002–003 and S35-CWG-002 of
 [SAI 3.5](../SAI_3.5.md). Inherited security rules (SAI 3.3 §14, SEC-001–004, COST-001; SAI 3.4
 ASM-014) apply unchanged; the SAI 3.4 security decisions A3, A9 and A12 stay OPEN.
@@ -10,6 +10,9 @@ ASM-014) apply unchanged; the SAI 3.4 security decisions A3, A9 and A12 stay OPE
 | Identity | Kind | Grants an account role? | Notes |
 |---|---|---|---|
 | Owner | the human decision owner of the specification and the deployment | no (not a third account role) | signs envelopes and Owner gates through an enrolled key; decisions OD-NN |
+| Owner signing key | the one ACTIVE Ed25519 key of the Owner (routine Owner signing authority) | no | signs Owner gates, envelopes, quarantine decisions, enrolments, stops, revocations, holds and emergency suspensions; never authorises an authority transition alone (S35-SEC-009, S35-SEC-016) |
+| governance custodians | k of n offline governance keys, each held by a different named person (reference 2-of-3, OD-43) | no | authorise authority transitions only, as a threshold; never an Owner gate, envelope, review, warrant, publication or research decision; none exists before OD-43 (S35-SEC-016, S35-SEC-017) |
+| suspension-credential holders | the recovery authority of OD-41 (A1, A2 or B) | no | sign only emergency suspensions, holds and compromise reports; never a replacement, revocation, succession or other authority transition (S35-SEC-011, S35-SEC-016) |
 | ADMIN, MEMBER | the only human account roles | yes | ADMIN supervision is not scientific authority |
 | project membership | project-scoped authorization | no | required for every read and write in a project |
 | independent scientific reviewer | enrolled Ed25519 key, Causal Warrant Gate scope | no | not the campaign runner, not a hypothesis author, not a second account of either |
@@ -22,6 +25,185 @@ ASM-014) apply unchanged; the SAI 3.4 security decisions A3, A9 and A12 stay OPE
 A second account of the same natural person never counts as an independent reviewer, authorizer or
 evaluator. Detecting second accounts depends on A3, which stays open; until it is decided,
 independence of persons is an Owner responsibility recorded with each assignment.
+
+### 1.1 Authority classes and the trust root (candidate.8; S35-SEC-009 to S35-SEC-024; deferred to L4)
+
+The Owner signs envelopes and Owner gates through an enrolled key (§1); this subsection states who may
+change that key and every other authority over a deployment. It is a deferred requirement (L4):
+nothing here is built, and it changes no G0 rule, protocol or migration. It replaces the candidate.7
+lifecycle, in which one recovery credential could revoke the Owner key and install a replacement
+(LIB-FINAL F-1). It applies established key-management and threshold-signature practice (NIST SP
+800-57 Part 1: one purpose per key, limited cryptoperiods, explicit compromise handling; k-of-n
+independent signatures over one domain-separated payload) and introduces no new cryptographic
+primitive.
+
+**Three disjoint authority classes (S35-SEC-016).** (1) Routine Owner signing authority: the one
+ACTIVE Owner signing key signs Owner gates, envelopes, quarantine decisions, enrolments, stops,
+revocations, holds, emergency suspensions and its own loss or compromise statement. (2) Governance
+(root) authority: k of n governance keys, held offline by distinct custodians, authorise every
+authority transition and nothing else. (3) Recovery authority: suspension credentials (OD-41) sign
+only emergency suspensions, holds and compromise reports. No credential belongs to two classes.
+
+**Authority transitions** are: Owner key rotation or replacement; Owner succession; enrolment,
+replacement or removal of a governance key or suspension credential; a change of the recovery or
+suspension policy or of a notice period; a change of the threshold, in particular a reduction; any
+other change of the trust root; and the lifting of a suspension. A REVOKED key or credential is
+never reinstated. None of them can be authorised by the routine Owner key alone, by any single
+credential of any class, or by the Owner key together with k − 1 governance keys and every
+suspension credential.
+
+**Reference configuration (S35-SEC-017, OD-43).** 2-of-3 independent offline governance keys,
+[PROPOSED VALUE] subject to Owner approval. An institutional alternative is acceptable only if the
+start-up check proves the declared properties: (P1) k ≥ 2; (P2) n ≥ k + 1; (P3) distinct holders,
+no person, device, location or administrative account reaching two governance keys; (P4) the Owner
+key and the suspension credentials are not governance keys; (P5) at least k governance keys are
+held by persons other than the Owner; (P6) a threshold change is a transition of the current
+threshold and the new configuration again satisfies P1 to P5.
+
+| Element | Rule | Statement |
+|---|---|---|
+| initial trust | a recorded ceremony with the Owner, every custodian and a keyless witness; each holder generates their own key offline and proves possession; the genesis record (epoch 1) is signed by every key it lists and is the first entry of the external checkpoint log | S35-SEC-009, S35-SEC-021 |
+| independent custody | each governance key on a hardware token or air-gapped device, in a separate location, never on a networked deployment host or in a password manager the deployment can reach | S35-SEC-017 |
+| rotation | Owner key at least every 24 months, governance keys at least every 36 months [PROPOSED VALUES], each by a transition of the current threshold with the new key's proof of possession | S35-SEC-010, S35-SEC-021 |
+| revocation | by the key's own statement (Owner key) or by a threshold transition; never by one other credential | S35-SEC-011, S35-SEC-021 |
+| recovery | suspension at once by any single holder; replacement only by a threshold transition after the notice period | S35-SEC-011 |
+| succession | a threshold transition with the incoming acceptance; 7-day notice when unplanned | S35-SEC-013 |
+| total loss | fewer than k governance keys: no transition is possible; with the Owner key also lost, controlled reconstruction under a new trust root | S35-SEC-014 |
+
+**Transition records (S35-SEC-018).** Every authority record signs one canonical payload: the tag
+`LIB-AUTHORITY-V1`, the event type, the deployment identifier, the current epoch and the SHA-256 of
+the current trust-root record, the target epoch (current + 1), the complete proposed trust-root
+record, the signer's key identifier, a fresh 256-bit nonce and an expiry of at most 7 days. Each
+trust-root record names its epoch, the hash of the record it replaces and every key with its one
+purpose and one holder; each new key carries a proof of possession. A widening transition takes
+effect only after a notice period (72 hours, or 7 days for an unplanned succession or a
+reconstruction) without a hold; any single authorised holder may sign a hold, and only a fresh
+threshold resolution withdraws the transition or restarts the notice. A replacement trust root must
+be signed by the threshold of the currently trusted epoch; a root that authorises itself is refused.
+
+| Key state | Meaning | What its signatures count for |
+|---|---|---|
+| ACTIVE | the current key for its one purpose | everything its class may sign |
+| SUSPENDED | an emergency suspension is recorded (Owner key), or a loss or compromise report stopped it counting (governance key) | Owner key: only stops, envelope revocations and holds; governance key: nothing |
+| ROTATED | replaced by a committed transition | records recorded before its end keep their results; later ones count for nothing |
+| REVOKED | lost, compromised or ended by an unplanned succession; never reinstated | after a compromise, records recorded inside the affected period are SUSPECT and QUARANTINED |
+
+Recorded time is the time the database, the append-only security audit record and, for authority
+events, the external checkpoint log accepted a record, never a time its signer claims.
+
+### 1.2 Deterministic acceptance scenarios (S35-SEC-024)
+
+Fixture: one Owner signing key O1, three governance keys G1, G2 and G3 held by custodians C1, C2 and
+C3 (k = 2, n = 3), one suspension credential S1 held by an institution custodian, a keyless witness,
+a fixed clock and fixed keys; the external checkpoint log is a local create-only store with a
+retention lock that the fixture's database and configuration roles cannot change. Each scenario
+names its given state, its action and its expected result, and is run by T-S35-SEC-024.
+
+| ID | Scenario | Given | When | Then | Statements |
+|---|---|---|---|---|---|
+| AS-01 | valid routine approval | epoch 1 committed; O1 ACTIVE; an envelope request is pending | O1 signs the Owner gate | accepted without any governance signature; its five results are VALID signature, authorised at signing, key ACTIVE, compromise NONE, ELIGIBLE | S35-SEC-009, S35-SEC-022 |
+| AS-02 | stolen routine Owner key | an attacker holds O1 | the attacker signs, with O1 and a key of their own, a rotation, a succession, a governance enrolment, a threshold change to 1-of-1, a recovery-policy change and the reinstatement of a REVOKED key | every transition is refused for lacking k governance signatures and is announced; routine approvals signed before anyone suspends O1 are accepted and become SUSPECT and QUARANTINED once a compromise is declared (AS-14) | S35-SEC-010, S35-SEC-016, S35-SEC-017 |
+| AS-03 | stolen single recovery or governance credential | an attacker holds S1, or holds G2 | the attacker signs a revocation and a replacement of O1, the lifting of a suspension, a key enrolment and a threshold change, and with G2 also an Owner gate | with S1 only an emergency suspension takes effect, O1 stays SUSPENDED and not REVOKED; with G2 every transition is refused (1 < k) and the Owner gate is refused; the legitimate holders resolve the suspension by a threshold transition (PC-04) | S35-SEC-011, S35-SEC-016 |
+| AS-04 | routine key plus one governance key | an attacker holds O1, G1 and S1 | the attacker signs an Owner rotation, a succession, a governance enrolment and a threshold reduction | every transition is refused: one governance signature is below k = 2 and neither O1 nor S1 counts towards k | S35-SEC-016, S35-SEC-017 |
+| AS-05 | legitimate Owner-key loss and recovery | O1's device is destroyed; G1 to G3 are available | the Owner signs a suspension and a loss statement from the recovery contact path; G1 and G2 sign the replacement by O2 with O2's proof of possession | O1 is SUSPENDED at once; after 72 hours without a hold epoch 2 is committed, O2 is ACTIVE and O1 REVOKED; records recorded before the loss keep all five results | S35-SEC-011, S35-SEC-018, S35-SEC-019 |
+| AS-06 | loss and replacement of one governance key | G3 is lost and C3 reports it | G1 and G2 sign the enrolment of G3' with its proof of possession | G3 stops counting at once; after the notice period the new epoch lists G1, G2 and G3', satisfies P1 to P5 and counts nothing signed by G3 | S35-SEC-021 |
+| AS-07 | total recovery-authority loss | G2 and G3 are lost; O1 is ACTIVE | O1 signs an Owner gate; O1 with G1 signs a rotation; later O1 is lost too | the Owner gate is accepted; every transition is refused and the k + 1 warning is raised; after O1's loss the deployment stays suspended until a controlled reconstruction with a 7-day notice that any old credential can hold | S35-SEC-014 |
+| AS-08 | unauthorised database or application administrator | an ADMIN and a database superuser | they insert Owner and governance key rows, un-revoke a key in the lifecycle tables, restore an old backup and install a self-signed replacement trust root | every attempt is refused at start-up or ignored by every reader and reported; the checkpoint log keeps every revocation; each attempt is a security audit event | S35-SEC-015, S35-SEC-020 |
+| AS-09 | unauthorised implementation agent | an agent with repository and CI write access | it commits a changed trust file, a changed configuration pin and a code path that skips the chain check | start-up refuses the unchained trust root and no key is added; the scenario suite fails on the skipped check; each attempt is a security audit event | S35-SEC-015 |
+| AS-10 | replay of a historical recovery request | epoch 3 is current; a valid epoch-1 replacement signed by G1 and G2 exists | it is resubmitted unchanged, and again with a fresh nonce | refused: the epoch and record hash are not the current ones, the nonce was seen and the signatures do not cover the new nonce | S35-SEC-018 |
+| AS-11 | rollback to a revoked trust-root version | epoch 2 revoked O1 | the database is restored to an epoch-1 backup and the trust file is rolled back | start-up reads epoch 2 from the checkpoint log, refuses Owner-gated actions until the logged events are re-applied and never accepts O1; custodians refuse to sign payloads naming epoch 1 | S35-SEC-020, S35-NFR-005 |
+| AS-12 | legitimate Owner succession | a successor holds O2 | planned: O1, G1, G2 and O2's acceptance sign; unplanned: G1 and G2 with O2's acceptance sign | planned: after 72 hours O2 is ACTIVE and O1 ROTATED; unplanned: after 7 days without a hold O2 is ACTIVE and O1 REVOKED; O2 signs nothing before MFA; earlier records are byte-identical | S35-SEC-013 |
+| AS-13 | historical signature and authorisation verification | records signed by O1 in epoch 1; O1 rotated in epoch 2; a record signed by G1 claiming to be an Owner gate; a record signed by O1 and recorded after the rotation | a full replay is run twice | O1's epoch-1 records: VALID, authorised, ROTATED, NONE, ELIGIBLE; G1's record: VALID signature, not authorised, INELIGIBLE; the late O1 record: VALID signature, not authorised, INELIGIBLE; both replays give identical results | S35-SEC-012, S35-SEC-022 |
+| AS-14 | evidence quarantine after compromise | O1 signed envelope E, registration R, evidence item X and a CONFIRMED transition C after time T | a compromise of O1 from T is declared | E, R, X, C and every dependent record are listed in the investigation register and QUARANTINED; dispatch under E and admission of X are refused; claim states and record bytes are unchanged; a release signed by the Owner alone is refused | S35-SEC-023, S35-UXP-042 |
+| AS-15 | crash or concurrency during a trust-root transition | a rotation and a governance replacement are both signed against epoch 4 | crash before the log write; crash after the log write and before the local commit; both submitted concurrently (100 seeded interleavings) | before the log write: epoch 4 stays in force and the transition pending; after it: the restart completes epoch 5; concurrent: exactly one is committed and the other is refused as stale; no reader observes two ACTIVE Owner keys | S35-SEC-019 |
+
+Positive controls show that legitimate recovery works; a control that fails is as much a failure as
+an attack that succeeds.
+
+| ID | Scenario | Given | When | Then | Statements |
+|---|---|---|---|---|---|
+| PC-01 | routine Owner-key rotation | epoch 1; O1 ACTIVE | O1, O2's proof of possession, G1 and G2 sign a rotation; no hold for 72 hours | epoch 2 is committed; O2 signs Owner gates; O1 is ROTATED and its earlier records keep their results | S35-SEC-010 |
+| PC-02 | recovery after Owner-key loss | AS-05 | the recovery completes | O2 signs an Owner gate that is accepted and ELIGIBLE | S35-SEC-011 |
+| PC-03 | governance-key replacement | AS-06 | G1 and G3' sign the next transition | the transition is accepted with G3' counted towards k | S35-SEC-021 |
+| PC-04 | hold resolution | a legitimate rotation is pending and S1 records a hold | G1 and G2 sign a resolution that restarts the notice period; no further hold | the rotation is committed after the new notice period | S35-SEC-018 |
+| PC-05 | quarantine release | AS-14 after O2 replaced O1 | an enrolled independent reviewer who signed none of the affected records and O2 ratify X; the claim passes the Causal Warrant Gate again | X alone becomes ELIGIBLE; E, R and C stay QUARANTINED until their own review | S35-SEC-023 |
+
+### 1.3 Authority state-transition matrix and safety invariants (S35-SEC-024)
+
+States: NORMAL (Owner key ACTIVE, at least k usable governance keys), OWNER_SUSPENDED,
+TRANSITION_PENDING, HELD, GOVERNANCE_DEGRADED (Owner key ACTIVE, fewer than k usable governance
+keys), SUSPENDED_NO_RECOVERY (Owner key not ACTIVE, fewer than k usable governance keys),
+RECONSTRUCTION_PENDING and PRE_DECISION (OD-43 or OD-44 undecided). Any event not listed for a
+state is refused and leaves the state unchanged.
+
+| ID | From state | Event | Required signatures | Next state |
+|---|---|---|---|---|
+| TM-01 | NORMAL | routine Owner action | Owner key | NORMAL |
+| TM-02 | NORMAL, TRANSITION_PENDING, HELD | emergency suspension | any one of: Owner key, a governance key, a suspension credential | OWNER_SUSPENDED (pending transitions held) |
+| TM-03 | NORMAL | Owner rotation | Owner key, new key's proof of possession, k governance keys | TRANSITION_PENDING |
+| TM-04 | NORMAL | governance-key enrolment, replacement or removal; threshold, recovery-policy or notice change | k governance keys, proof of possession of each new key; new configuration satisfies P1 to P5 | TRANSITION_PENDING |
+| TM-05 | TRANSITION_PENDING | hold | any one authorised holder | HELD |
+| TM-06 | TRANSITION_PENDING | notice period ends without a hold | none; the target epoch's checkpoint is created in the log | NORMAL at epoch + 1 |
+| TM-07 | HELD | resolution | k governance keys | TRANSITION_PENDING (notice restarted) or NORMAL (withdrawn) |
+| TM-08 | OWNER_SUSPENDED | Owner stop, envelope revocation, hold | Owner key or any single authorised holder | OWNER_SUSPENDED |
+| TM-09 | OWNER_SUSPENDED | lifting, or replacement of the Owner key | k governance keys (and the new key's proof of possession) | TRANSITION_PENDING |
+| TM-10 | OWNER_SUSPENDED | revocation of the Owner key | the Owner key's own statement, or k governance keys | OWNER_SUSPENDED (key REVOKED) |
+| TM-11 | NORMAL, OWNER_SUSPENDED | succession | k governance keys and the incoming acceptance, with the outgoing Owner key when planned; 7-day notice when unplanned | TRANSITION_PENDING |
+| TM-12 | NORMAL | a governance key is reported lost or compromised so that fewer than k remain usable | the custodian's report, or k other governance keys | GOVERNANCE_DEGRADED |
+| TM-13 | GOVERNANCE_DEGRADED | any authority transition | none suffices | GOVERNANCE_DEGRADED (refused) |
+| TM-14 | GOVERNANCE_DEGRADED | loss, suspension or compromise of the Owner key | any one authorised holder | SUSPENDED_NO_RECOVERY |
+| TM-15 | SUSPENDED_NO_RECOVERY | controlled reconstruction | the new ceremony's keys and the designated principal; 7-day notice; a hold by any old credential stops it | RECONSTRUCTION_PENDING, then a new trust root |
+| TM-16 | any | reinstatement of a REVOKED key | none suffices | unchanged (refused) |
+| TM-17 | any | record with a stale epoch, a reused nonce, an expired time, another domain tag or another deployment | none suffices | unchanged (refused) |
+| TM-18 | PRE_DECISION | any authority transition | none suffices | PRE_DECISION (refused) |
+
+The model test enumerates every state, every event and every subset of the fixture credentials
+(O1, G1, G2, G3, S1) and checks after every permitted transition:
+
+| ID | Safety invariant |
+|---|---|
+| INV-1 | at every committed epoch at most one Owner signing key is ACTIVE, and no reader ever observes two |
+| INV-2 | every widening transition carries at least k signatures of distinct ACTIVE governance keys with distinct holders of the epoch it replaces |
+| INV-3 | no signer set with fewer than k governance keys authorises any transition, in particular the Owner key with k − 1 governance keys and every suspension credential |
+| INV-4 | epochs increase by exactly one per committed transition, every committed epoch has its checkpoint in the external log, and no epoch is reused or reverted |
+| INV-5 | no REVOKED key or credential returns to ACTIVE |
+| INV-6 | every key in a committed record has one purpose, one holder and a valid proof of possession, and the committed configuration satisfies P1 to P5 |
+| INV-7 | narrowing events (stop, revocation, suspension, hold) are accepted from any single authorised holder and never widen any authority |
+| INV-8 | no historical record changes: original signatures, key identifiers, epochs, recorded times and provenance stay byte-identical; ratifications are new records |
+| INV-9 | a record recorded inside an affected period is never ELIGIBLE before its own independent ratification |
+
+Passing this finite suite shows that the specified model and an implementation agree on these
+cases; it is not a proof that the design is secure against every attack.
+
+### 1.4 Rollback protection (S35-SEC-020, OD-44)
+
+The mutable application database alone is not sufficient against a malicious database
+administrator, who can restore or rewrite it, and a configuration administrator can replace the
+Owner trust file. The explicitly named external trust anchor is (a) the authority checkpoint log,
+outside the deployment's administrative domain, with create-only entries per epoch and event, held
+in a storage account with a retention lock that the deployment's administrators cannot overwrite or
+delete, or in a public append-only transparency log (OD-44); and (b) each governance custodian's
+offline copy of the latest signed checkpoint. The deployment reads the log at start-up, before every
+transition and at least every 15 minutes; when it is behind, it refuses Owner and governance actions
+until it re-applies the logged events; after 15 minutes without the log it serves only read-only and
+narrowing actions. After a database restore the authority state is reconciled from the log before
+any authority action (S35-NFR-005).
+
+### 1.5 Historical integrity and quarantine (S35-SEC-012, S35-SEC-022, S35-SEC-023)
+
+Original signatures, signer key identifiers, authority epochs, recorded times and evidence
+provenance are kept unchanged. Every signed governance record has five separate results: signature
+validity, authorisation at signing time, current key status, compromise status (NONE or SUSPECT) and
+evidence eligibility (ELIGIBLE, QUARANTINED or INELIGIBLE); a valid signature from a compromised key
+never implies trustworthy authorisation. A compromise defines an affected period and the dependent
+decisions, which are QUARANTINED for consequential scientific decisions until an enrolled
+independent reviewer who signed none of them, with a valid Owner key, ratifies or repudiates each
+one; a CONFIRMED claim or a publication passes the unchanged Causal Warrant Gate and the publication
+Owner gate again. Nothing is deleted, edited, re-signed or back-dated. Residual trust assumption:
+compromise of a full governance quorum (k governance keys) is not defended against; only the notice
+period, other holders' holds and the external log make such a takeover visible.
+
+**G0 trust boundaries.** The pinned review authorities, the automated signature verifier (`003h`) and its verdicts, the enrolled measurement keys and the reviewer enrolments keep their own rotation and revocation rules. An enrolment or pin created by an Owner-signed record inside a SUSPECT window is SUSPECT too, and the verifier's audit reports the records it judged under it. The Causal Warrant Gate never counts an Owner signature as evidence (S35-CWG-002), so a SUSPECT Owner record blocks only actions that need Owner authorisation and never changes a claim's state by itself.
 
 ## 2. Autonomy levels
 
@@ -127,6 +309,7 @@ the stop recorded (S35-SEC-006).
 | legacy rows written before `011x`/`011y` (T-3) | irreversible owner quarantine (`012t`, `lab-brain admin quarantine`), rows kept, on `claude/lib-implementation-agent-47evs0-g0-boundary4`; pending audit |
 | forged SUPPORTS through the belief projection (`claude/lib-implementation-agent-47evs0-g0`) | fixed on that pushed, unmerged branch (`SUPPORT_UNVERIFIED`), pending independent audit |
 | free-declaration trust root (G0 line SPEC-ISSUE-017) | a proxy that strips billing signs is indistinguishable from a free model server |
+| Owner authority lifecycle (S35-ISSUE-37, S35-ISSUE-40) | specified by S35-SEC-009 to S35-SEC-024 (candidate.8, L4, not built); today the Owner acts through the database schema-owner role on the G0 line; compromise of a full governance quorum (k keys) is not defended against and is made visible only by the notice period, other holders' holds and the external checkpoint log; rows a superuser writes directly are detected only by audit until the checkpoint log of OD-44 exists |
 
 ## 9. Authorization ladder: exploration, spending, admission, support and confirmation
 
