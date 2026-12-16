@@ -5,6 +5,9 @@ Current Milestones: **M4 — First Vertical (VS-SP-001)** and **M5 — External 
 both `IN_PROGRESS`, neither signed off.
 (M0a **DONE** 2026-09-13, M0b **DONE** 2026-09-20, both on maintainer sign-off)
 
+**SAI 3.5 L0（受控整合與分支處置）**：證據已備齊，**L0-GATE 等待 Owner**。見下方「SAI 3.5 L0」一節與
+[`docs/implementation/L0/`](docs/implementation/L0/README.zh-TW.md)。
+
 **M3 — Hypothesis Brain** is **DONE / HARD-LOCKED** 2026-09-27 on independent review sign-off at
 `6416adb1f72ada341f82fb04731e1fababd140d9`. All **5** of its requirements (`EPI-001`, `LLM-002`,
 `SRC-002`, `SRC-003`, `VER-008`) carry implementation and readiness evidence, every clause of the
@@ -311,6 +314,20 @@ until its own independent review"* (true until the M2 sign-off above), and *"M3 
 under-reports is read as a to-do list by whoever picks the work up next.
 
 Last Updated: 2026-09-27
+
+## SAI 3.5 L0（受控整合與分支處置）
+
+狀態：**L0 證據已備齊，L0-GATE 等待 Owner**（2026-12-16）。本節只記錄實作與證據；規範文字以
+`sai-3.5-activation` 分支上 `docs/spec/sai35/activation.yaml` 綁定的檔案為準，本節不改寫它們。
+
+- 基準：G0 boundary round 7 `afd5bab64266bbe3961b31a5a7cedbabb24e2d92`；隔離分支 `lib/l0-controlled-integration`。
+- G0 在隔離分支的 GitHub CI：run 49822380583，4 個 job 全部 success；2 個 Chromium 測試在本機與 CI 皆為
+  **BLOCKED**（S35-GOV-014），未驗證。見 [`04-ci-g0.zh-TW.md`](docs/implementation/L0/04-ci-g0.zh-TW.md)。
+- 權限變更 `2a536e9`：**NOT APPROVED**，Owner 授權前不適用於整合清單。見
+  [`03-privilege-review-2a536e9.zh-TW.md`](docs/implementation/L0/03-privilege-review-2a536e9.zh-TW.md)。
+- 分支處置、OD-09 整合順序、定位卡、追溯、交接、candidate.11 閘門：見
+  [`docs/implementation/L0/README.zh-TW.md`](docs/implementation/L0/README.zh-TW.md)。
+- 本節沒有合併、部署、啟用 Discovery，也不作科學就緒、商業就緒、市場、客戶或營收聲明。
 
 ## Spec Baseline
 
