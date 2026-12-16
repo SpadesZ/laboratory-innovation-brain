@@ -1,0 +1,71 @@
+database role l0p_app_8fedb9: created (login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+database role l0p_reader_8fedb9: created (no login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+database role l0p_ver_8fedb9: created (login; the verifier)
+--- 0. before db-roles, app role given writes on the verifier tables
+  l0p_app_8fedb9 writes signature_verdicts: True
+  l0p_app_8fedb9 writes signature_verifiers: True
+  l0p_app_8fedb9 writes signature_verifier_retirements: True
+  l0p_ver_8fedb9: SELECT on 0/114 public tables; any write on []
+  l0p_ver_8fedb9 SELECT accounts: table=False any_column=False
+  l0p_ver_8fedb9 SELECT account_sessions: table=False any_column=False
+  l0p_ver_8fedb9 SELECT account_tokens: table=False any_column=False
+  l0p_reader_8fedb9 SELECT accounts: table=False any_column=False
+  l0p_reader_8fedb9 SELECT account_sessions: table=False any_column=False
+  l0p_reader_8fedb9 SELECT account_tokens: table=False any_column=False
+  pg_default_acl entries naming the probe roles: []
+  db-roles: database role l0p_app_8fedb9: reads and writes rows of 114 tables -- no TRUNCATE, no ownership, schema_migrations, transition_policies and diagnostic_declaration_sets read-only; the triggers bind it
+  db-roles: database role l0p_app_8fedb9: the belief decisions and events are read-only to it; it records them through the migrator's gate (belief_transition_record, belief_admission_record)
+  db-roles: database role l0p_reader_8fedb9: reads them
+  db-roles: database role l0p_app_8fedb9: the spend tables are read-only to it; it reserves, settles and retains through the migrator's functions, and only members of lab_brain_spend_admin change budgets, prices, ceilings and free endpoints
+--- 1. after db-roles WITHOUT --verifier-role (automatic REVOKE, no flag)
+  l0p_app_8fedb9 writes signature_verdicts: False
+  l0p_app_8fedb9 writes signature_verifiers: False
+  l0p_app_8fedb9 writes signature_verifier_retirements: False
+  l0p_ver_8fedb9: SELECT on 0/114 public tables; any write on []
+  l0p_ver_8fedb9 SELECT accounts: table=False any_column=False
+  l0p_ver_8fedb9 SELECT account_sessions: table=False any_column=False
+  l0p_ver_8fedb9 SELECT account_tokens: table=False any_column=False
+  l0p_reader_8fedb9 SELECT accounts: table=False any_column=True
+  l0p_reader_8fedb9 SELECT account_sessions: table=False any_column=False
+  l0p_reader_8fedb9 SELECT account_tokens: table=False any_column=False
+  pg_default_acl entries naming the probe roles: [('lab_brain', 'r', '{l0p_app_8fedb9=arwd/lab_brain,l0p_reader_8fedb9=r/lab_brain}'), ('lab_brain', 'S', '{l0p_app_8fedb9=rU/lab_brain}')]
+  db-roles: database role l0p_app_8fedb9: reads and writes rows of 114 tables -- no TRUNCATE, no ownership, schema_migrations, transition_policies and diagnostic_declaration_sets read-only; the triggers bind it
+  db-roles: database role l0p_app_8fedb9: the belief decisions and events are read-only to it; it records them through the migrator's gate (belief_transition_record, belief_admission_record)
+  db-roles: database role l0p_reader_8fedb9: reads them
+  db-roles: database role l0p_ver_8fedb9: reads them and records signature verdicts only (003h); the Owner enrols it once with `lab-brain admin enrol-verifier`
+  db-roles: database role l0p_app_8fedb9: the spend tables are read-only to it; it reserves, settles and retains through the migrator's functions, and only members of lab_brain_spend_admin change budgets, prices, ceilings and free endpoints
+--- 2. after db-roles --verifier-role
+  l0p_app_8fedb9 writes signature_verdicts: False
+  l0p_app_8fedb9 writes signature_verifiers: False
+  l0p_app_8fedb9 writes signature_verifier_retirements: False
+  l0p_ver_8fedb9: SELECT on 111/114 public tables; any write on ['signature_verdicts']
+  l0p_ver_8fedb9 SELECT accounts: table=False any_column=False
+  l0p_ver_8fedb9 SELECT account_sessions: table=False any_column=False
+  l0p_ver_8fedb9 SELECT account_tokens: table=False any_column=False
+  l0p_reader_8fedb9 SELECT accounts: table=False any_column=True
+  l0p_reader_8fedb9 SELECT account_sessions: table=False any_column=False
+  l0p_reader_8fedb9 SELECT account_tokens: table=False any_column=False
+  pg_default_acl entries naming the probe roles: [('lab_brain', 'S', '{l0p_app_8fedb9=rU/lab_brain}'), ('lab_brain', 'r', '{l0p_app_8fedb9=arwd/lab_brain,l0p_reader_8fedb9=r/lab_brain,l0p_ver_8fedb9=r/lab_brain}')]
+--- 3. owner creates a NEW table after db-roles (simulates a future migration)
+  l0p_ver_8fedb9 SELECT l0_probe_future_secret: True
+  l0p_reader_8fedb9 SELECT l0_probe_future_secret: True
+  l0p_app_8fedb9 SELECT l0_probe_future_secret: True
+--- 4. db-roles re-run WITHOUT --verifier-role (e.g. verifier no longer wanted)
+  l0p_app_8fedb9 writes signature_verdicts: False
+  l0p_app_8fedb9 writes signature_verifiers: False
+  l0p_app_8fedb9 writes signature_verifier_retirements: False
+  l0p_ver_8fedb9: SELECT on 112/115 public tables; any write on ['signature_verdicts']
+  l0p_ver_8fedb9 SELECT accounts: table=False any_column=False
+  l0p_ver_8fedb9 SELECT account_sessions: table=False any_column=False
+  l0p_ver_8fedb9 SELECT account_tokens: table=False any_column=False
+  l0p_reader_8fedb9 SELECT accounts: table=False any_column=True
+  l0p_reader_8fedb9 SELECT account_sessions: table=False any_column=False
+  l0p_reader_8fedb9 SELECT account_tokens: table=False any_column=False
+  pg_default_acl entries naming the probe roles: [('lab_brain', 'r', '{l0p_app_8fedb9=arwd/lab_brain,l0p_reader_8fedb9=r/lab_brain,l0p_ver_8fedb9=r/lab_brain}'), ('lab_brain', 'S', '{l0p_app_8fedb9=rU/lab_brain}')]
+  l0p_ver_8fedb9 SELECT l0_probe_future_secret: True
+  l0p_ver_8fedb9 INSERT signature_verdicts: True
+--- 5. log in as the verifier role and read accounts
+  SELECT accounts: refused (InsufficientPrivilege)
+  SELECT l0_probe_future_secret: allowed
+  SELECT signature_verdicts: allowed
+--- cleanup: probe roles and table dropped
