@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix F: Researcher experience, reports and bilingual glossary
 
-Version: `3.5.0-master-candidate.10`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.11`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative for report content (§2), workspace content (§1) and terms (§3). Refines
 S35-RPT-001–004 of [SAI 3.5](../SAI_3.5.md). Inherited: SAI 3.4 ASM-016 (bilingual scientific
 content, canonical records never overwritten), SAI 3.3 UX-001–007 (MessageCatalog, error classes,
@@ -152,7 +152,7 @@ component names in code font stay in English in both languages.
 | bounded suspension | 有限暫停 | an emergency suspension of the Owner key by another holder that ends after at most 72 hours unless the threshold confirms it (S35-SEC-028) |
 | contest | 爭議 | a hold that counts by the key that a transition replaces, rotates or succeeds, or the Owner's contest through the Owner-bound account session; at most one counts per transition, and only a resolution with fresh identity verifications answers it (S35-SEC-027, S35-SEC-029, S35-SEC-035) |
 | succession consent | 繼任同意 | the outgoing Owner's consent to a planned succession, verified by each signing custodian through the outgoing Owner's registered channel; the outgoing key's signature is necessary and never sufficient, and a suspension, report, investigation or contest of that key voids it (S35-SEC-033) |
-| qualifying second authoriser | 合格第二授權者 | during an investigation of the Owner key, a person other than the Owner whose key was not enrolled by the Owner signing key, or was so enrolled at least 30 days before the investigation and the named exposure time (S35-SEC-034) |
+| qualifying second authoriser | 合格第二授權者 | during an investigation of the Owner key, a person other than the Owner whose key's enrolment, by any enroller, took effect at least 30 days before the investigation and the named exposure time, as its entry in the external checkpoint log shows (S35-SEC-034) |
 | institutional appointing authority | 機構任命單位 | the office named under OD-45 whose verified attestation an institutional Owner succession needs (S35-SEC-027) |
 | screen card | 畫面卡 | the acceptance baseline of one screen ([Appendix V](product-experience-engineering.md) §V4) |
 | dangerous operation | 危險操作 | an operation of Appendix V §V5 that needs a consequence preview and a prescribed confirmation |

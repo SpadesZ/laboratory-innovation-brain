@@ -4,7 +4,7 @@
 # and ACTIVE_SPEC.yaml are unchanged. planned_tests are obligations, never executed-test evidence;
 # every statement has tests: []. Evidence is "<commit>:<path>" or a path on this branch.
 schema_version: 2
-spec_version: 3.5.0-master-candidate.10
+spec_version: 3.5.0-master-candidate.11
 status: CANDIDATE
 candidate_stage: FINAL_ACTIVATION_CANDIDATE
 activation_status: NOT_ACTIVE
@@ -222,6 +222,30 @@ superseded_candidates:
     checker: c799fcc05e855fa7250365462b8c3a226e50e1596bfd615768a07898ff3f467f
   reports:
   - {name: LIB-C9-REVIEW.md, score: '93.75', sha256: ee175404c59fe6fd63ee35ef761895d1550255b6f7f1179693b4353ff75f913d}
+amended_active_version:
+  version: 3.5.0-master-candidate.10
+  status: ACTIVE
+  form: ARCHITECTURAL_BASIS
+  approved_commit: 61708bc685c0eb070e7618264d687b6dabe31001
+  approved_at: '2026-12-16T12:27:31Z'
+  activation_branch: sai-3.5-activation
+  activation_commit: 80339c731a23c0478bf6af6a74c2ee45f8f78d6e
+  bound_content_edited: false
+  amended_by: 3.5.0-master-candidate.11
+  implementation_gate: 'the Owner ordered LIB-C10 M-1 fixed before L4 implementation; this candidate answers it and is NOT ACTIVE until an independent review and the Owner''s own approval'
+  score: '97.25'
+  review: 'LIB-C10 (independent specification review of candidate.10, 97.25/100; one Medium finding M-1 and four Low findings)'
+  location: 'final specification bundle lib-final-bundle-c10 (outside the repository; kept unchanged), branch sai-3.5-candidate-10 at commit 61708bc685c0eb070e7618264d687b6dabe31001 and the activation record docs/spec/sai35/activation.yaml at commit 80339c731a23c0478bf6af6a74c2ee45f8f78d6e'
+  content_sha256:
+    patch: b127bf7d6fe25f85951bfd020078b9545a6319ef5283ac68b753aef24394f293
+    bundle_root: e3279c271cb740767405ef6f4b19895c072e1e9445fedbaa851fa2859fd3dec2
+    manifest: e3279c271cb740767405ef6f4b19895c072e1e9445fedbaa851fa2859fd3dec2
+    registry: 3cba820fb40010cff6a0ef723088e1a123d9ea93c83a660dfa4991dcc7479abc
+    master: e0b18d3ba77cd4ab2cbdaa55aec54a8933489ecca1a6043289471f0ad131fc8a
+    checker: 0ab3437629b737f5469fa78c08948fd41518a44d83ef75a503ee6fefdbaa950e
+    activation_registry: 97e20f17f2663c513897610c36088998638357077e2dcd1d7691265d31cb585a
+  reports:
+  - {name: LIB-C10-REVIEW.md, score: '97.25', sha256: 49ae6ec8a0606b113f7fd7579cdea31a6f8540fe93b0d891d22a8feacabd2526}
 lines:
   verified: '2026-12-14T07:38:55Z (git ls-remote, read-only)'
   entry_point:
@@ -359,6 +383,15 @@ authority_model:
     owner_enrolled_after_investigation_qualifies: false
     age_measured_before: [investigation_opened, earliest_named_exposure]
     irreversible_non_narrowing_actions_consequential: true
+    min_age_days: 30
+    applies_to_every_enroller: true
+    enrollers_covered: [owner_signing_key, pinned_review_key_enroller, g0_verification_authorization_root, any_other]
+    enrolled_after_investigation_qualifies: false
+    enrolment_time_source: external_authority_checkpoint_log
+    enrolment_time_from_database_payload_or_configuration: false
+    unlogged_enrolment_qualifies: false
+    pinning_new_enroller_makes_key_qualify: false
+    g0_enrolment_rules_changed: false
     value: PROPOSED
     decision: OD-45
   owner_narrowing_via_account_session: true
@@ -376,7 +409,7 @@ rollback_protection:
   invalid_objects: ignored_and_alerted
   first_valid_object_wins: true
 authority_scenarios:
-  scenarios: [AS-01, AS-02, AS-03, AS-04, AS-05, AS-06, AS-07, AS-08, AS-09, AS-10, AS-11, AS-11b, AS-12, AS-13, AS-14, AS-15, AS-16, AS-17, AS-18, AS-19, AS-20, AS-21, AS-22, AS-23, AS-24, AS-25, AS-26, AS-27, AS-28, AS-29, AS-30, AS-31, AS-32, AS-33, AS-34, AS-35, AS-36]
+  scenarios: [AS-01, AS-02, AS-03, AS-04, AS-05, AS-06, AS-07, AS-08, AS-09, AS-10, AS-11, AS-11b, AS-12, AS-13, AS-14, AS-15, AS-16, AS-17, AS-18, AS-19, AS-20, AS-21, AS-22, AS-23, AS-24, AS-25, AS-26, AS-27, AS-28, AS-29, AS-30, AS-31, AS-32, AS-33, AS-34, AS-35, AS-36, AS-37]
   positive_controls: [PC-01, PC-02, PC-03, PC-04, PC-05, PC-06, PC-07, PC-08, PC-09, PC-10, PC-11, PC-12]
   matrix: [TM-01, TM-02, TM-03, TM-04, TM-05, TM-06, TM-07, TM-08, TM-09, TM-10, TM-11, TM-12, TM-13, TM-14, TM-15, TM-16, TM-17, TM-18, TM-19, TM-20, TM-21, TM-22, TM-23, TM-24, TM-25, TM-26, TM-27, TM-28, TM-29, TM-30, TM-31, TM-32, TM-33, TM-34, TM-35]
   invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6, INV-7, INV-8, INV-9, INV-10, INV-11, INV-12, INV-13, INV-14, INV-15, INV-16, INV-17, INV-18, INV-19, INV-20]
@@ -391,6 +424,7 @@ review_findings:
   LIB-C8: 15
   CA-1215: 15
   LIB-C9: 10
+  LIB-C10: 5
 candidate8_revisions:
   S35-GOV-002:
     direction: restored_to_base
@@ -660,6 +694,21 @@ candidate10_revisions:
     retained: "every candidate.9 sentence and check is kept; every enrolment is additionally announced to every suspension-credential holder, and the custodian response target for an Owner-signed enrolment notice is 12 hours"
     candidate9_sha256: a9373a90109295fa7b96ffdaad130bba8b63faa17b7abb7d6bea135156c162ee
     candidate10_sha256: bf412b6c47711d9c365e8e211d0cbe117bab76221355627e75dd7f7ea6ca3137
+    owner_authorization: null
+candidate11_revisions:
+  S35-SEC-024:
+    direction: strengthened
+    finding: "LIB-C10 M-1"
+    retained: "every candidate.10 sentence, scenario, control, matrix row and invariant is kept; AS-37 is added and the suite counts thirty-eight scenarios"
+    candidate10_sha256: eccace4e407c9f379be28d61da982eb0b4b308f1c41268b09697da4dd80ff8cf
+    candidate11_sha256: 49a505158dc06cc1740235c267458890bab4ce2606c908e2feb342ebb31331dc
+    owner_authorization: null
+  S35-SEC-034:
+    direction: strengthened
+    finding: "LIB-C10 M-1"
+    retained: "every candidate.10 sentence and check is kept, including that a key the Owner signing key enrolled later or during the investigation never qualifies and that R1 qualifies; added: the 30-day age and exposure condition holds for keys of every enroller, the enrolment time comes only from the external checkpoint log, a key without a log entry never qualifies, and pinning a new enroller makes no key qualify sooner"
+    candidate10_sha256: d39b79040af7df0cf1e48e68171edfe1b8d0eee8c0ec8bb507df0c828f3b6447
+    candidate11_sha256: ad5487bae86b78a65120b17b6e7c9996a56f305eb9525a34962cb20d66d725d6
     owner_authorization: null
 regression_baseline:
   base_commit: a6035768921311b6f256e540eafd138b4027a694
@@ -1389,6 +1438,249 @@ regression_baseline:
       S35-FEN-011: 54e1353c81f4ab62d7a134690602a1f8b39990d5a98d1b66791678c2825fceae
       S35-FEN-012: 5cb2665b420d2f948b2639a5e865a033c0f766b5ecfbd65af6fc2dd4311debce
       S35-FEN-013: a7250002debe097586006f902d9d1c857b1250f506174ad313393fa853460cbd
+      S35-BEN-001: 7b9e13eb1b89ba7cbf9c81ae04819e91716a82781cd94b7d1abcf1f5d0e28986
+      S35-BEN-002: 52c42b9c7d85d4565788cadb22fb9acffd06c2b70676a9ccbda3e96932979669
+      S35-BEN-003: 714bc5519e8b7911d2a548a90f269e4d85d63cf261b28db419d8096ed9aa7d7d
+      S35-BEN-004: 616b0e3d95561974ba094e1999b693992b837eb3d8493e76e274301f31ce365b
+      S35-BEN-005: e45bae56b02957e347184952963efff9f51fd4b2a355f33f06037cfc5471d377
+      S35-BEN-006: 70a36dd8cc80df7c20d0f7b8f7204f9cffdd9e7b90d0c87d1308c3b8ba9da446
+      S35-BEN-007: 9f67ceec3f1a94d85f6a61b4637c90894f22e7c1451627d6e29df6fdf169b442
+      S35-BEN-008: c112affab9d9f31580dc6b4ec0aaa3b4758adf1be3e1100b5781bebfd17ca1d6
+      S35-BEN-009: 47f9d211547830073782bd70e5b5912dcfc5e70924f70ec42978531459704699
+      S35-BEN-010: ee597b535ae24140d9e4887683c478e4cf00b910b1001342b7206327d60df4c4
+      S35-BEN-011: bf687cc93985197fdb098db13e7ebe1e279f267bd630c431d9183dbd675e8ef1
+      S35-BEN-012: 43f8361f8947b3b61a493a72e1dbf2eff8699b93ebb92f07027ce1a0684dc661
+      S35-BEN-013: ac2379bb03792d56567ba2c53c465ad7a59b5f20fac38abbd6eb581c933ee2aa
+      S35-BEN-014: 64c8ffada75af68b4eca47ee2be64aa05a4668309ac01ac53ec313b725e2cf8b
+      S35-BEN-015: 00aaf7bad218ab914a86ef613f8e59e6e2d65fa33a89803fdf59ef0ad0eb31cb
+      S35-BEN-016: d6a2c7572cd665fabf3aeed7183318342279ab2794ff472e67e3b3f2646a9667
+      S35-BEN-017: 33a645d111ca202b4578aaff06584d193c72220aacf321b2b3cd4c1f96aee5af
+      S35-BEN-018: afa478573310447e3a825cf716a99ead730a541a36d4d083f1cdc779b12147c3
+      S35-BEN-019: 0cb907ffd22f7b540a3d40be02af2bf07693b181a71a2b18042147448c0008f2
+      S35-BEN-020: cd17705c63e0da04d94e3ce2a814a5a2de741756e5572751a5bbaf0dd9d07d7d
+      S35-NFR-001: ac8bf4c2bd6804baee5ade99338510ecb168ced85dbdf18ba1f38954870a0823
+      S35-NFR-002: cdd7ac52fcf1be6dc8f7726c06b5111beb5360134a54ea05fcc836b3509402d3
+      S35-NFR-003: 729d401972d49c66af5f7f6db83c150572e4f1453ac784692a3055179a3dfaa2
+      S35-NFR-004: 216c1cd5fc92cc9acaae068fa3867c815e318bcf525e5ed0923c702f2db2fcfa
+      S35-NFR-005: c49b6af224659b5eaf01a0a091ec5810dcab2ccbb605f792bccbdb30de5bebe9
+      S35-NFR-006: f69fafcd962f7aaeac2bbf597d2c6e32870e05f9dc24abdadba648ea94349399
+      S35-NFR-007: 8d2364421834e91a3963bc9878449ed1e2c98bda8c6171eca5e7cb7ddc7f8852
+      S35-NFR-008: c4e464ee8d44e8b4b3dd13e6b7e6f5fb5de751b33557eb5e04b90671fdad2008
+      S35-NFR-009: 10dd698e16c3a608c03682375fbe691f2d108ef585ff2ff6df755ba843c0c178
+      S35-NFR-010: 6dcc3aa910a192359b85098d6b1e0c41cc155b21ae28a3646cfb59dcc5ae3794
+      S35-NFR-011: e271846ae12991b18b789f0ec0a21e5fed462762c38791620857ad09aed39da0
+      S35-QAB-001: 0b2cf9b7000adb59a7ce48df063ae51935c4c034be85c8c06cc9bd92c656ddec
+      S35-QAB-002: 37cf4b1bae5f34d6cd9e3a83255df810a3ddfd926dbd184b7e9c38cd7798df40
+      S35-QAB-003: 47f5437a831e738fb64c303b35bb86871f9c33ee41c1ee7623f639d3dc0da211
+      S35-QAB-004: a1a0c34fa997c832946e9f6c6b9f1dbdba1e794454b44e14b1b98f82957f4c53
+      S35-QAB-005: 75ba65239d5e439eb53bf8504791d9f1a13b2cfb957bab1aa21598c344ac441f
+  candidate10:
+    commit: 61708bc685c0eb070e7618264d687b6dabe31001
+    patch_sha256: b127bf7d6fe25f85951bfd020078b9545a6319ef5283ac68b753aef24394f293
+    statements:
+      S35-GOV-001: 7cf6ff9740dc5aaaa4f1012d69b15b5caef10c9ad4fabe42807a372302c41e93
+      S35-GOV-002: 6a3e0096c66d9b0407a7e8245a281453522abbd2611ae946e5b3ad1d57826b5f
+      S35-GOV-003: 89bcc617adc1a99423763c88c8b40350488158b0973e3863c03a285767480ce7
+      S35-GOV-004: 0d41eaf22782bf93855252111f4070d473d177bc9c441c253ef79c5cf251abbf
+      S35-GOV-005: 549b2d65c85a9855626a52f6cce2b8dbd08037c3f0f9872c35be6e9bd87de7f7
+      S35-GOV-006: 8206fbb9598678696170b584f8ebb3d4771661f0f8a145357e2dde12c41c24bb
+      S35-GOV-007: dddfc3b84468825b0560e3bd6ea934cf75fc59ca9a547f4b5b67407ee6c045f2
+      S35-GOV-008: 0d4d5f796e4de6ad351102ea3d5dd07024694d38d1aaebf712f31b613c7641f9
+      S35-GOV-009: 0bd26279a2d1cb7fd8cfa300f9ff3e7424d97f828ed7a644428d3f8e194c197a
+      S35-GOV-010: e52df00539e1417c31448a8dbe705e5396dec41348702cb1fe25339496c4c03d
+      S35-GOV-011: b14addc0cf329ba038166812bc4efe35d7996e6752b92a8a3e3fee367eaeca48
+      S35-GOV-012: d6a95b3fa7e299542aa4e1936cac6bb7e5c77a4944cf65c673d0dfb6ff506bab
+      S35-GOV-013: 5a35cd5c5a5431fe699112d9a90ae527bbd0aca0671394feaaf2fd3353bec18c
+      S35-GOV-014: acd1e53b1986369df2b4230fdd2ea569df54be5d19adf14f4c0c1b0dd6bcfb2a
+      S35-GOV-015: d6b34251ba3b69b6b0cc7414063d8bfa96ce620351095f0bcaeccc4414e7a900
+      S35-GOV-016: 02f2d03736a91982b0787a8bbf6712a8e87b1b0995c8450fb69e2b69b49f9e1d
+      S35-GOV-017: 3b86acd3ceb31d54a4aff58da1d26b1f6fee01a00e7b5ee3355d7432920478c2
+      S35-GOV-018: fd55893b7c84e8d418807529a1777b35f30d4a44a7c5a0d423f12c62a7255399
+      S35-LIFE-001: 55d0adec628c9c674f7b925894f01110265585575d427dab2b3e2f148b461be5
+      S35-LIFE-002: cff2a1196b29ad6a806225577526b3edf40cc5e6100879c1671a386b277a92b9
+      S35-LIFE-003: b8f506d9e99196fe3530d81e4f3e51adb959de41d098be0bb3c362e99011d75b
+      S35-PROB-001: a0defbc9eb917adcec25023336b1537d63675f2f5304fe008b8138d204b8ddcb
+      S35-PROB-002: eff1e0217916bbc4870804e0ab60323d09c47c8182a984a006f4ec3e4fc02bea
+      S35-PROB-003: 72655fda24902fc3000f5fd25a4bd9ad59862572259b9d8308c98de5e896f24d
+      S35-PROB-004: 6db7998d54026bb932b2d60115453ec3b8b4805ceca9e039448bc516691e0050
+      S35-HYP-001: 4ff14a7ce1a9b53a2c64c5d3a91b7db37c4a03561dcb31b47260ef3355abee15
+      S35-HYP-002: f9fd1917e1b51505966d1b308e9a75cf2213ca8c015d0114a3fb68890fb27352
+      S35-HYP-003: dc73897852d22f5e3d7679c615463bfea283dc969fd30661fa4b57378ce6d06d
+      S35-HYP-004: fe18079beaf11eecee75b068cef7710fb02f4a5b0aca9ee7e2d198b01dadc866
+      S35-MECH-001: a2ffe0ebb51b2b6a28c5f775ad9feae9d64ea5a6ce6eaf3c89630d78503bbcbd
+      S35-MECH-002: f6c5a49f37900224bc6920a1af2b9f2919bad0c0073448d1cee521d2ca1bbb01
+      S35-REF-001: 28fd9bcf89bb10b8955d1c3bbd8263947144cc7ca087c09658032b0299c1ce16
+      S35-REF-002: 238414dce544ae8e04b96ff7750c00c7828553d5b1e6c0eff87c811101677aec
+      S35-REF-003: 42d31b3910b50f7f20f24b083e2d65c7ec8405fdd18850edd25b6e5205ddbee5
+      S35-SEL-001: 11708e3be12f0b1beda9e3c1582e635b55b1bbfaf4ec99b0e2f1d2758bee5f0b
+      S35-SEL-002: 8c0894fa9913718f6c955a8e26343b2fe5a46961cbd6ec641dd259584e2f0790
+      S35-MOD-001: 62b5e20a7de9da2bf4e431fc6cc09eaaa3c49e92543399aff13ef48a5bf9bf15
+      S35-MOD-002: 9300436a6a634be2a242e22bbf4baa411f8869ae68359690d87623636f2d11a7
+      S35-MOD-003: f6483b1de7b83b9247c074cef1a737ca7394045c45d122f4e80dcc8b97e7aa5a
+      S35-SIM-001: a2d8312b5e5c5da1d385fb4f0315ba30a48f45160c1dac7acfd883f1db91e624
+      S35-SIM-002: 41ec08cdbabab4ff9202ca529e7fc05fcea31ff2c3a1f0dcb79adba83dd4770b
+      S35-SIM-003: f26465dd39aee4f05a385a52558167b08195cd6cf7fa46cb58dadd3a5b3be5b6
+      S35-VAL-001: d13bc4e8e8e83988cad4168927e973ea0fc76ec96ec624d502ccfb3a6f93b16d
+      S35-VAL-002: 3c73ae1df837cf13d68b476471fcdec4f659856a67c935191ac93dbc1891ae76
+      S35-VAL-003: 6966411f9f93e8c99d81085f77c62d0b10f3f34bbfd605c5d1b71dd630ffccfd
+      S35-VAL-004: d2fb852edf9822a88634974ee748c54754ae8cca07b6171b5923d435c5080436
+      S35-VAL-005: 6323f8f3e7e787185982d202b42ab251ae04b93b887656314556b271b23a6751
+      S35-LOOP-001: c87c08b9de70fab4dedc2238322fc7eabc79e65294f4c4be300ec3e2452499d2
+      S35-LOOP-002: 8b773c512313f159a07b83ed73f7d921d493071647db76a1a0c162aa6e0d56c5
+      S35-LOOP-003: ed249831a773f1b277cf5e179631dd7c01eb307f87afb17e4e5b7fb00014d151
+      S35-LOOP-004: 0988556b87fcb937f60537b8dc0c4b6ceb0f1a5b059f6832d86773da58085fff
+      S35-CWG-001: 03b215f9f9f74eb64a7bf510510d395ab5829f49f03b6009f1288de714ef6d96
+      S35-CWG-002: 44e205393f8d20a16b6f5cddbd3b23c3fb1653e167017cd34838abcc4ad87418
+      S35-REG-001: 3eaa53bd3ac7b3ae662b08ddbdec87161b5862161a45fc789a5262b76809c7a8
+      S35-REG-002: d81531ead052be5cd16e34ab127b370497d5e8ec545781663f91858fbaade727
+      S35-REG-003: 8f483592ffa0ec9b4a108af2891dc64c6173bfb440e67340508e51fac71e1b64
+      S35-REG-004: 2bd4c56908cfa9564d9b20da7b05341ce43d4cd6189f7bbbd62c183a5c46d601
+      S35-NOV-001: 249d63017f40f77f16a326e9a193428a2706b7687766678f8fdb4b353d81bea3
+      S35-NOV-002: 1875823c0bed022816f06b3623ec82acc88091c5afd9a27cb978374b293a16fd
+      S35-NOV-003: 3addbc0554a89ea76ba1d83262ec39643aefeaa3ca6ff82c9378689de5d88d2a
+      S35-EVI-001: 6eca20215ce58b29bec12baacf534382127c93d30f0ebd464f0e76c95d4a6193
+      S35-EVI-002: aae7bc88a4088866c29235d47b3fc0d75f7e89242a1d6ae4363ab52f89010f4d
+      S35-EVI-003: 20d5449049731196bbe5e702bab52c7c03e51aa18cc202ae468525bce098f4ff
+      S35-EVI-004: 2102a71187c818b40e45a501aa08fe46cca1de57735c864f16cd1b4e091c3b57
+      S35-RPT-001: 558b5231dd4a776c6b4f262bb80dbee6f274440d8be3d426cd784c630f6d14b5
+      S35-RPT-002: d3b7a814c175cbdcabc0b00530983b4a09d5edcc012e09f5116e62b82c38cc38
+      S35-RPT-003: 61b075191bcbf9a5f934f30e91551385b25ef6719382273ed68864c1943590cc
+      S35-RPT-004: 2c2c8714b19ffb920a0414ce90f037d1ac7d6597c890a26cbbce6cf72891c7ca
+      S35-AUTO-001: 630e295e77314665f27a66ace380e8858b2b000f8aa8ccb58dc3e46921f63b76
+      S35-AUTO-002: 57ab0730ec3a98f2bfe38bb34d5fa0bc0ff7adcfffceda251ad2dc97eca5e5fd
+      S35-AUTO-003: 36d5e0814191ddb2838438dc1fecb57fd1d53146df626a143c9f7adc44268787
+      S35-SEC-001: 8ff9ed6bf3ca06f02feb43dd22ffddc51ef365a6015505980f25812204ebde24
+      S35-SEC-002: 36c30e4c5cd9e06cf84c0a851158c718e15f9a8b5618a29d90743d6f0bc11311
+      S35-SEC-003: 7ca3f206a15a9cf96e7fb997cffddb40e6dc87dfc452bbafb76cabc790f37a9f
+      S35-SEC-004: 78897f240a1aaf54d83e6cdb78d3d53879015824d058e83f706db267c404c09a
+      S35-SEC-005: 60fea84d69ff37621f45a8e76eb9ad8397c9bbfdd97a6adde1afbe98bacf6b28
+      S35-SEC-006: 72e5e0686d59db127eb51e37316a11448a99c3ee97afdbe74fd560ce228e61fd
+      S35-SEC-007: dfcb48fab1199bfdbb54ac3432ef992f2fd394a54b0854b6d215ef73dfd24b26
+      S35-SEC-008: bc77b1b253ff8f07fdfde1c3ecea75e4da8d2b0f2da58bbb7edfef6239cbc985
+      S35-SEC-009: 27a313e7cb74ee32f23dc222dc6ae506b7a14648fb4dad70567b5dca4d5f6280
+      S35-SEC-010: 0e157bdbd4db6f93cc5449a3129e1ec4e3a910c77ee173e8186d1cd9e3b28403
+      S35-SEC-011: 2581db7dca2d291faad604b0fc47869396b70e3a29332a6d14b979e368f68035
+      S35-SEC-012: 244a659372e670ae28e54087c5e12285b5378cd5f48f288087f2b01f1faeaf2b
+      S35-SEC-013: 86fd502ed67516e0bb7c2dacd7a0b290698c8959c3bd30a725f1a04d95015115
+      S35-SEC-014: 52466504dccc52bad9fc529d08ce264933a146a5f5ac4ebf88824ee9f34cf4f1
+      S35-SEC-015: 9d2560e4436740b81484708178012092f1691d86d3d7fb1c5b022efb2070bdc7
+      S35-SEC-016: c95a299253524be9529a657afd56d7ccb62598867f15f5d62d1c2a0241ef2e49
+      S35-SEC-017: ee5fb879c5a6a5bbdd317e59a8fcfb53f13aab5dd71f27e8eb43a467778cfa93
+      S35-SEC-018: 7a2186a3d37421f4efa411fc4794957dc4ffb910561ae7336a0e7e004977a13d
+      S35-SEC-019: 830d864fe4ff7413b28d9ac29d15a8f5f3b4c4e8e6bb3360e7511bf7150b161a
+      S35-SEC-020: 3d1762f447158fe1527520270309dcbcb72d583b99cee568d42f97fc00b145f7
+      S35-SEC-021: 215b515e30d1d32f8abc7103a596f51f0f2836445c541ef79d58b8a24b07096e
+      S35-SEC-022: 3d6cc931432c6ab8b4e4703480f3abce8743e4bbca57df7ad0a8d46aae5b4e52
+      S35-SEC-023: 67e2634565f7278c0deecc6cea972acee50fc9ba72c0961a946c32eb18047635
+      S35-SEC-024: eccace4e407c9f379be28d61da982eb0b4b308f1c41268b09697da4dd80ff8cf
+      S35-SEC-025: 802d35785b70e944323495b43ade24500e207d04b11f82935de915aabbf340fc
+      S35-SEC-026: de22c5f4957690eca3c0106511cadbd7f4ac7c2f891dd8b736050bc279481b0e
+      S35-SEC-027: 91d6c54ee6720205adc87ddcc379c321562562064ea885ccfbf0c4c6c780dde6
+      S35-SEC-028: f5843f34c2fd4d3da6c1549ad1c2739563ff7c517a16dae421ec7fcd4a415166
+      S35-SEC-029: 8a100fa045f80b37621db160734d460d3693a39ab3a0a23b40dda72afc9a0175
+      S35-SEC-030: d1182d0c9e640c6c64e027292adae9e19f506ae2212dbcad1b617af8c3b871ac
+      S35-SEC-031: bf412b6c47711d9c365e8e211d0cbe117bab76221355627e75dd7f7ea6ca3137
+      S35-SEC-032: 2fa7ef6a4084266d90c685ed9ee40646bd6e6e94d6efbd6ec54af78b9a16359d
+      S35-SEC-033: 7437c975a570fb189eacbb2336ea9a1aac02e5d39dae6755777f7a338f000c2f
+      S35-SEC-034: d39b79040af7df0cf1e48e68171edfe1b8d0eee8c0ec8bb507df0c828f3b6447
+      S35-SEC-035: 43e93c1beaac5030c9a50f2dab6c4f386205ac8b703c0f39cf787414f2f7defe
+      S35-SEC-036: ccb7dc151f0243da20c48e31ebc44e508492340d7280d5ce19af1bc093738a35
+      S35-COST-001: 407082865777e3b73f300ec8122adda1a45ac8a4d7337ab7a96ff41d06ddf209
+      S35-COST-002: 0e6ba070bc5fc85f1f3739f5d8c252245d4988c61006620f65159f0955455212
+      S35-GD-001: f82e52432893204774b44c81d60dbc2b7893222b14c961932413dde622ef1f1a
+      S35-GD-002: ea857c532cda8adf9ff648925e43745b241fe2b065a4506c65cc7559429e7ff1
+      S35-GD-003: 9b61afc377b94a6a6e78b25b81a767a27f0d8b342b0e964086737574549a0b77
+      S35-CMP-001: 77b8c013b46859ab79d1bdbe439d6f3391af3a9d8cc2d15395e0816451c6166b
+      S35-CMP-002: d81d24da545ce76507a70e47f6f1efa11637b8e5f2f48b1eef89a2a6cdac636a
+      S35-CMP-003: a3938692421d8bebddb89cf058111ea1d06f5099c36255d3189bc3925ed6852e
+      S35-CMP-004: b02d3acf3e642cadc5f08e4c21d0251f3de8c9d71c41cbfd828a9e5a2ea1ee2d
+      S35-CMP-005: 266c3a7f1e55b6c0949800285d648d78ea18e8d6957ef0b839fe79cd6ce04ae6
+      S35-CMP-006: 8454d49cd6b3c28dccc88bf340d0194888dde47dd40aec91f0aaecd50ef7db8c
+      S35-CMP-007: 752fbdbc6341c7fff99a22da28ae0d3387b143ff7feb38a3cad2ca548cdc9815
+      S35-CMP-008: dbc46c8175be8581df129b2b0c9f6799a6f1bb0fd67e250c4c0e26cf4e5d3a19
+      S35-CMP-009: be07249e7aceae2cbee73f67e6e7ce119e868aa4094c305b63e2900184fe61eb
+      S35-COM-001: fceec608e949fa3408ebc4eeff38d830d794bde662c83d83a5570b3a4707e5d9
+      S35-COM-002: f35df2719845b37e9dd487ac0b0973a2a340978f33486feb9b386f035280fc07
+      S35-COM-003: 970eae4e6ce9feb36d35085293ec3fdda57a0736a304f0fa1910734099bac2e0
+      S35-DOM-001: 9591a46bef0a59aa0c97a4836123e89faca7ee320449dc55f8dbea7edc841cf8
+      S35-DOM-002: 9631657d75fc8b47486c9e0e2d829a6f7adae334bad987744d3058ead0b107c7
+      S35-DOM-003: 61f43a09054d64014f9fceef801a0b1407266d97ec6c29afbe3bb96466df5862
+      S35-DOM-004: 45b3347709c58cf62ba93269a0421c8b090d93a112b80339844c37ffff47f350
+      S35-DOM-005: dac227ca42de1709ab72ffd28baa0cf52526bfafff927bab27c87592f3587827
+      S35-DOM-006: 337cdc2da5808883547520c82e409fe0ba329f7a0d0d3958f7375559bcb31336
+      S35-DOM-007: 0ac789df6f46c9c7e569223e413eaead4a3058655556587d7d768ee7dd3cc077
+      S35-DOM-008: cd1c5ca2b468688d8f5dcc44f9c7e036ab0244a33cb9a4bc2b1562bf0fa4d132
+      S35-DOM-009: 9af4d4f0b6e61d6b5c5dbb58cf1f06f03bf1f32447c433b64873aef11d145f53
+      S35-DOM-010: 0be8516e5b30ce2983dfb8f05a0946b1226e2e2bc2e999ff3a7b061696759bd0
+      S35-MET-001: 0d8373e3f4928a384ebab8fcc465bd4288bc0f5f6e02c75d4b5b07ebfdba605e
+      S35-MET-002: f3b147f49a9af5e6de82cc278e21378c4669e79f5ad79a191aa862438f83bc47
+      S35-MET-003: 06e6a4926c71e4d00eb2387d304b57c4f5a6d5ab4878e7f7404f9d38dab92956
+      S35-MET-004: ac73d4e7630134ab89e2034dc4604445eac919b15a7545ad099a8d811b28c4e4
+      S35-PRD-001: 4fc812b09d9801f45e446a90dce7fc253987804be1c49363e97ac622543f74bd
+      S35-PRD-002: 2d28c50657e880b8853c503f3acc6e386bf22e587c3c6ab49946926e56306fa3
+      S35-PRD-003: 3615f97f290d6d0675dd697f451ab6cf96f800e136a6cd80132a6ce6d01ce22b
+      S35-PRD-004: 5bb9fc2b25b71af30d87ef3cd9e5fe584e2bc2fc35ac41b401059707c18cef96
+      S35-PRD-005: 5a61d83c27c0acc974a0b34651901fc2457c36a4f25835737384ef31ea899080
+      S35-PRD-006: bbe6f7c511892fe3a30b91d52ea658693ad9431b5e50888bad16bd05a0277521
+      S35-PRD-007: 79b5e1bdcd5e6826b991ffcb71bba739aa5a155172e46ed5b0e70c2239334d12
+      S35-PRD-008: 91837ae3452bc3195fe0d6a1920d84fe54947f14bbe1c0984acf12beb74a0a56
+      S35-UXP-001: cfd3cf0bd2d243859f0104db8c83a9c7bea38102ec5584935036e7789df036f7
+      S35-UXP-002: 8cfb9ffdd511cca7dd910ba0280f513059f35847bf6f16920866f4d11c810392
+      S35-UXP-003: a50e328ebb73c1ab0cc2cb6a475eb286e26aefdf8efdddcafc89de63e8d7bfb1
+      S35-UXP-004: e6a0f9376daae71f829d673b9493e12600e238373d77b4321a1ed44add4a5146
+      S35-UXP-005: 38a0de42c296c4c3e38cbe27e32cad6ce246ea6d84b38f1f551213e741882ff5
+      S35-UXP-006: 4f66b5c8f95eb9b76b1dc9a6f6db62fa29896af4a32f6c6855bfaafede5cc24f
+      S35-UXP-007: 2e7d4bc2df3e363422200c67d1293ade19267282545fad282ead634382606bfd
+      S35-UXP-008: 073d154bccaed864ffb1a8f368235fda68aec5d3aab4328ca836088482da96b9
+      S35-UXP-009: e7dd9e77b6d4f5650a614ca0b2d98bfcea963d3e8427cccab6a7450dce194520
+      S35-UXP-010: 9b3e709edbbea4bceb0f02009aaa4bbf4fbfbf424d074723838dcdbfebdf4e7a
+      S35-UXP-011: d07cb94d7f34876cf49005b42716a8c0afd191c77285999c4d97afbc88589286
+      S35-UXP-012: 89cc0550ba95555ca5bffabacf8ecbc310e663aecbc6e038f346e0ffd1c9d44b
+      S35-UXP-013: 78fd663dbc439e2cc6fe15e34dc03a01fff8cd48fc1b965a66f87add0bdae8a1
+      S35-UXP-014: 31726301d46ccfe7af7eec1fc6c947c47a576f5d37909c41f7dca4508226cd70
+      S35-UXP-015: a954ee9a9bd1e1ccb3bca63d4dbe00fb192b07f2e33f00cdece574ba47e8458c
+      S35-UXP-016: f56232996b7072f13b1c8ccbbc98983a35febda41a303cda7621a6bef9051576
+      S35-UXP-017: 5e377cc1f2ca31942c4d9b6b382db3581445c49ebeab6c8c9c2e36736eae8e0a
+      S35-UXP-018: 556563b458adfd0ce30c6a40ad480fdfcb7c42d3d96a3e80d572182464733e32
+      S35-UXP-019: 4f6e3c6825a1f82f02912d957c22a6daa1793acab7ccabdf888e3eb2935616da
+      S35-UXP-020: 9b692dee4ab582953d884584fc27a405703663a9e616cfc9cb40f006e55d6700
+      S35-UXP-021: c6ab55c40dc13dfcff80674d5224060be821758d793c89b278761b870026c393
+      S35-UXP-022: bec70139c663cc882ea0805a966090d7760ec964d7356e3fe388bca7a76fb28d
+      S35-UXP-023: 110c3ef803750b56b1209a415c64bf9638f24a03ac774150d21eee78dc10098c
+      S35-UXP-024: ecae3312fc3521f60179ad1198b7c42614de1e8279049ac6aa6ccf0ec859117e
+      S35-UXP-025: eeea3c1170950a05138e141fb268672d1edf96f120291c9f043c5c1a7213c8c2
+      S35-UXP-026: 80daa6f230c72297802feea9d8ec25208305be15e2088b543e372952ed4626df
+      S35-UXP-027: ef8da44262decb3bcad544e5701aa3c6195ef019dbca7e8731056b5bd2a1dc17
+      S35-UXP-028: fa7221dea7c806339045750e8aef60cb97b0b19b95cad34080908463ab9d20c8
+      S35-UXP-029: 6e1eaf4f51aa591a36bbe7b3223eb8e9ee3533cef5d808e718d028142694f452
+      S35-UXP-030: 82e424e0e6e8e68a7937e373c6e55d0b3612414993eead42b50eec379366c27d
+      S35-UXP-031: a81e938b7c12076057419e987f85af5f607513d2aacaea9d98bf6b673cf8b2bf
+      S35-UXP-032: 48832236a88d3e8c28e192465a39c2deffb2b81074705d331ba42383f3a5cb17
+      S35-UXP-033: b627a873a930b93205b40749179ae50662ceda39fcc78a32824e17bfe5631ec9
+      S35-UXP-034: 8ee39ced9c3eac8742ec310ce1ea7c5e21ee6a98276053e662d1c4d91a4e26c0
+      S35-UXP-035: a3a2ad6722bac1ea716d7de83f56a32e456b151bb550e9c125a2f5876139b24a
+      S35-UXP-036: 90f4beba071a58b2e19f691443c470b656ac3d6bedced087c8c7114c93ab5242
+      S35-UXP-037: a25bdf87c902e44a30a602e8bc02b8ea025515bb0a843a011bd182636a137b34
+      S35-UXP-038: ac4c167b5a547826c15aa4d883848dba124f0df4d02c7071f1036b22fcbd66d0
+      S35-UXP-039: c027d37dffa3d33d48bc14b3977c0c00409b9d2eac7d56a2a24c7e7fde3c789b
+      S35-UXP-040: 561dbc028f4461419add662420a68ea0f4e27afcca79891c53c2f62a6a8d399e
+      S35-UXP-041: 0112c23b7f9f38fe97cf04021608c7e45410b4f1e4686c94c82073810200465e
+      S35-UXP-042: f8c11aeff40abec4863b125516b24374474dafba273ef504cf9d01b1e46b1940
+      S35-UXP-043: 08e9aeeef2e731e110f0e43622098e426e891d02177ba6a898be2e801f94ef6a
+      S35-FEN-001: 1b3c300f1303977c1b80767f461cd7535c03aebb59a617dd37612caf2e8095c7
+      S35-FEN-002: 5f9eecd4e1d182a21b743691975527949b9b6026e3d3280e2911596b44780532
+      S35-FEN-003: b333975f18b29aa612a63d2e4b8217ea83d14bd5534b8861fd15102495e65969
+      S35-FEN-004: 86f30305f7e681df78dfb197d555d9d0b244da6678176d0904a9ef53e1198ba4
+      S35-FEN-005: a1673523dcdcd95f9b0dcb5089f6c573048f991dea9a1700f84798f7d212d137
+      S35-FEN-006: 98fdbf6c5c0dcf8d8bf5bced220b1be0e7bdf9d3ba7788d44295e1a1a68d6fe0
+      S35-FEN-007: 32f4e67627c3cb99026280aab70d1cc8d30a8f26d7d17fc4bebe6c6a874cfc71
+      S35-FEN-008: 6139fb43126bc9d32e8a5e0282a8af48fd7bece91ce3dbeddd52ba9b3695d4a5
+      S35-FEN-009: 581a07bfaa46f9977b63402f6aedf23721084422246808a968ed84f357f38887
+      S35-FEN-010: 48084fe7787434aecf3cc8681040d80ffbcdad6e7dfb2bc044a135aaaf5d1363
+      S35-FEN-011: 54e1353c81f4ab62d7a134690602a1f8b39990d5a98d1b66791678c2825fceae
+      S35-FEN-012: 5cb2665b420d2f948b2639a5e865a033c0f766b5ecfbd65af6fc2dd4311debce
+      S35-FEN-013: a7250002debe097586006f902d9d1c857b1250f506174ad313393fa853460cbd
+      S35-FEN-014: 09edcf06f54853b54a91dc142a238345c28f8f424fdb2b43a6b815b8db171e34
       S35-BEN-001: 7b9e13eb1b89ba7cbf9c81ae04819e91716a82781cd94b7d1abcf1f5d0e28986
       S35-BEN-002: 52c42b9c7d85d4565788cadb22fb9acffd06c2b70676a9ccbda3e96932979669
       S35-BEN-003: 714bc5519e8b7911d2a548a90f269e4d85d63cf261b28db419d8096ed9aa7d7d
@@ -5189,13 +5481,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7); revised in candidate.9 (LIB-C8 L-6; CA 2026-12-15 LIB item 4); revised in candidate.10 (LIB-C9 H-A, M-A, M-B, M-C, L-a, L-b)
+  decision_source: "proposed by this candidate (answering LIB-FINAL F-1 to F-10 and the Chief Auditor targeted repair of 2026-12-14, sections 5 to 7); revised in candidate.9 (LIB-C8 L-6; CA 2026-12-15 LIB item 4); revised in candidate.10 (LIB-C9 H-A, M-A, M-B, M-C, L-a, L-b); revised in candidate.11 (LIB-C10 M-1)"
   l_stage: L4
-  text: 'The authority lifecycle is accepted only by the deterministic scenario suite of Appendix E §1.2, run on a fixture deployment with a fixed clock and fixed keys: the fifteen adversarial and recovery scenarios AS-01 to AS-15 (valid routine approval; stolen routine Owner key; stolen single recovery or governance credential; Owner key with one governance key; legitimate Owner-key loss and recovery; loss and replacement of one governance key; total recovery-authority loss; unauthorised database or application administrator; unauthorised implementation agent; replay of a historical recovery request; rollback to a revoked trust-root version; legitimate Owner succession; historical signature and authorisation verification; evidence quarantine after compromise; crash or concurrency during a trust-root transition) and, added in candidate.9, AS-11b and AS-16 to AS-30 (restore with the log unreachable at start-up; repeated suspension; key substitution by a deployment administrator; repeated holds; false compromise reports; a suspension credential resisting its removal; log pre-emption; a forged contact; unavailable custodians; concurrent transitions on one subject; a contested recovery; continuity claimed with a compromised key; a forged institutional appointment; a stolen Owner key obstructing its replacement; puppet enrolments; audit access during containment), each with its given state, action and expected result, and the positive controls PC-01 to PC-05, which show that legitimate rotation, recovery, governance-key replacement, hold resolution and quarantine release succeed, and PC-06 to PC-10 (dual-controlled work after an unconfirmed suspension, recovery with remote verification, immediate threshold lifting, an Owner stop through the account session, planned institutional succession). A model test enumerates the authority state-transition matrix of Appendix E §1.3 (every state, event and subset of the fixture''s credentials) and checks the safety invariants INV-1 to INV-9 and, added in candidate.9, INV-10 to INV-16 (liveness, bounded single-credential power, possession is not identity, no single path to an Owner change, dual control during an investigation, one pending transition per subject re-verified at commit, audit access never blocked) after every permitted transition. Passing this finite suite shows that the specified model and the implementation agree on these cases; it does not prove that the design is secure against every attack. Candidate.10 adds AS-31 to AS-36 (a stolen Owner key starting a planned succession to an accomplice; a stolen suspension credential in a deployment with degraded governance; a puppet second authoriser enrolled by a stolen Owner key; suspensions chained by different credentials; an identity record supplied by the deployment with a changed channel; the single hold rule), PC-11 and PC-12 (a planned succession submitted again after a bogus suspension; consequential work with a qualifying second authoriser), TM-31 to TM-35 and INV-17 to INV-20 (no succession on a key signature alone, suspension bounds in every state, no puppet second authoriser, one hold rule).'
+  text: "The authority lifecycle is accepted only by the deterministic scenario suite of Appendix E §1.2, run on a fixture deployment with a fixed clock and fixed keys: the fifteen adversarial and recovery scenarios AS-01 to AS-15 (valid routine approval; stolen routine Owner key; stolen single recovery or governance credential; Owner key with one governance key; legitimate Owner-key loss and recovery; loss and replacement of one governance key; total recovery-authority loss; unauthorised database or application administrator; unauthorised implementation agent; replay of a historical recovery request; rollback to a revoked trust-root version; legitimate Owner succession; historical signature and authorisation verification; evidence quarantine after compromise; crash or concurrency during a trust-root transition) and, added in candidate.9, AS-11b and AS-16 to AS-30 (restore with the log unreachable at start-up; repeated suspension; key substitution by a deployment administrator; repeated holds; false compromise reports; a suspension credential resisting its removal; log pre-emption; a forged contact; unavailable custodians; concurrent transitions on one subject; a contested recovery; continuity claimed with a compromised key; a forged institutional appointment; a stolen Owner key obstructing its replacement; puppet enrolments; audit access during containment), each with its given state, action and expected result, and the positive controls PC-01 to PC-05, which show that legitimate rotation, recovery, governance-key replacement, hold resolution and quarantine release succeed, and PC-06 to PC-10 (dual-controlled work after an unconfirmed suspension, recovery with remote verification, immediate threshold lifting, an Owner stop through the account session, planned institutional succession). A model test enumerates the authority state-transition matrix of Appendix E §1.3 (every state, event and subset of the fixture's credentials) and checks the safety invariants INV-1 to INV-9 and, added in candidate.9, INV-10 to INV-16 (liveness, bounded single-credential power, possession is not identity, no single path to an Owner change, dual control during an investigation, one pending transition per subject re-verified at commit, audit access never blocked) after every permitted transition. Passing this finite suite shows that the specified model and the implementation agree on these cases; it does not prove that the design is secure against every attack. Candidate.10 adds AS-31 to AS-36 (a stolen Owner key starting a planned succession to an accomplice; a stolen suspension credential in a deployment with degraded governance; a puppet second authoriser enrolled by a stolen Owner key; suspensions chained by different credentials; an identity record supplied by the deployment with a changed channel; the single hold rule), PC-11 and PC-12 (a planned succession submitted again after a bogus suspension; consequential work with a qualifying second authoriser), TM-31 to TM-35 and INV-17 to INV-20 (no succession on a key signature alone, suspension bounds in every state, no puppet second authoriser, one hold rule). Candidate.11 adds AS-37 (a deployment administrator who also holds a stolen Owner key pins a new review-key enroller during an investigation) and extends INV-19 to keys of every enroller."
   acceptance_kind: deterministic
-  acceptance: 'CI job on the fixture deployment: all thirty-seven scenarios (AS-01 to AS-36 and AS-11b) and twelve positive controls give exactly their expected results; the model test covers every row of §1.3 and every subset of the five fixture credentials, finds no permitted transition that violates INV-1 to INV-20, and finds every transition that §1.3 refuses refused by the implementation; removing any scenario, control, matrix row or invariant from the suite fails the job (suite manifest compared with Appendix E §1.2 and §1.3); the job report states that it is not a proof of universal security.'
-  text_zh_tw: 權限生命週期只以附錄 E §1.2 的 deterministic 情境組驗收，在固定時鐘與固定金鑰的測試部署上執行：十五個對抗與復原情境 AS-01～AS-15（有效的例行核准；例行 Owner 金鑰被竊；單一復原或根治理憑證被竊；Owner 金鑰加一把根治理金鑰；合法的 Owner 金鑰遺失與復原；一把根治理金鑰的遺失與替換；復原權限全部遺失；未授權的資料庫或應用程式管理者；未授權的實作代理；重送歷史復原請求；回滾到已撤銷的信任根版本；合法的 Owner 繼任；歷史簽章與授權驗證；外洩後的科學證據隔離；信任根轉移時當機或並行），以及 candidate.9 新增的 AS-11b 與 AS-16～AS-30（啟動時日誌無法連上的還原；重複暫停；部署管理者替換金鑰；重複擱置；不實外洩通報；暫停憑證抗拒被移除；日誌搶先寫入；偽造聯絡方式；保管人無法聯繫；同一對象的並行轉移；有爭議的復原；以外洩金鑰主張延續；偽造的機構任命；被竊 Owner 金鑰阻撓替換；傀儡登錄；隔離期間的稽核存取），每個都寫明前提狀態、動作與預期結果；以及正向對照 PC-01～PC-05，證明合法的輪替、復原、根治理金鑰替換、擱置解決與隔離解除都能成功，以及 PC-06～PC-10（未確認暫停後的雙重控制工作、遠端驗證的復原、門檻立即解除、經帳號工作階段的 Owner 停止、計畫中的機構繼任）。模型測試列舉附錄 E §1.3 的權限狀態轉移矩陣（每個狀態、事件與測試憑證的每個子集合），並在每個允許的轉移後檢查安全不變式 INV-1～INV-9，以及 candidate.9 新增的 INV-10～INV-16（活性、單一憑證權力有界、持有不等於身分、沒有單一途徑變更 Owner、調查期間雙重控制、每個對象一個待生效轉移且提交時重新驗證、稽核存取絕不被擋）。通過這組有限測試只表示規格模型與實作在這些案例上一致，不證明設計能抵擋所有攻擊。candidate.10 新增 AS-31～AS-36（被竊 Owner 金鑰對同謀發起計畫繼任；根治理降級部署中被竊的暫停憑證；被竊 Owner 金鑰登錄的傀儡第二授權者；不同憑證首尾相接的暫停；部署提供、管道被改的身分紀錄；單一擱置規則）、PC-11 與 PC-12（不實暫停後重新提出的計畫繼任；有合格第二授權者的重大工作）、TM-31～TM-35 與 INV-17～INV-20（繼任不能只靠金鑰簽章、每個狀態的暫停界限、沒有傀儡第二授權者、一條擱置規則）。
-  acceptance_zh_tw: 測試部署上的 CI 工作：三十七個情境（AS-01～AS-36 與 AS-11b）與十二個正向對照全部得到預期結果；模型測試涵蓋 §1.3 每一列與五個測試憑證的每個子集合，找不到違反 INV-1～INV-20 的允許轉移，且 §1.3 拒絕的每個轉移實作也都拒絕；從測試組移除任何情境、對照、矩陣列或不變式都使工作失敗（測試組清單與附錄 E §1.2、§1.3 比對）；工作報告寫明這不是普遍安全性的證明。
+  acceptance: "CI job on the fixture deployment: all thirty-eight scenarios (AS-01 to AS-37 and AS-11b) and twelve positive controls give exactly their expected results; the model test covers every row of §1.3 and every subset of the five fixture credentials, finds no permitted transition that violates INV-1 to INV-20, and finds every transition that §1.3 refuses refused by the implementation; removing any scenario, control, matrix row or invariant from the suite fails the job (suite manifest compared with Appendix E §1.2 and §1.3); the job report states that it is not a proof of universal security."
+  text_zh_tw: "權限生命週期只以附錄 E §1.2 的 deterministic 情境組驗收，在固定時鐘與固定金鑰的測試部署上執行：十五個對抗與復原情境 AS-01～AS-15（有效的例行核准；例行 Owner 金鑰被竊；單一復原或根治理憑證被竊；Owner 金鑰加一把根治理金鑰；合法的 Owner 金鑰遺失與復原；一把根治理金鑰的遺失與替換；復原權限全部遺失；未授權的資料庫或應用程式管理者；未授權的實作代理；重送歷史復原請求；回滾到已撤銷的信任根版本；合法的 Owner 繼任；歷史簽章與授權驗證；外洩後的科學證據隔離；信任根轉移時當機或並行），以及 candidate.9 新增的 AS-11b 與 AS-16～AS-30（啟動時日誌無法連上的還原；重複暫停；部署管理者替換金鑰；重複擱置；不實外洩通報；暫停憑證抗拒被移除；日誌搶先寫入；偽造聯絡方式；保管人無法聯繫；同一對象的並行轉移；有爭議的復原；以外洩金鑰主張延續；偽造的機構任命；被竊 Owner 金鑰阻撓替換；傀儡登錄；隔離期間的稽核存取），每個都寫明前提狀態、動作與預期結果；以及正向對照 PC-01～PC-05，證明合法的輪替、復原、根治理金鑰替換、擱置解決與隔離解除都能成功，以及 PC-06～PC-10（未確認暫停後的雙重控制工作、遠端驗證的復原、門檻立即解除、經帳號工作階段的 Owner 停止、計畫中的機構繼任）。模型測試列舉附錄 E §1.3 的權限狀態轉移矩陣（每個狀態、事件與測試憑證的每個子集合），並在每個允許的轉移後檢查安全不變式 INV-1～INV-9，以及 candidate.9 新增的 INV-10～INV-16（活性、單一憑證權力有界、持有不等於身分、沒有單一途徑變更 Owner、調查期間雙重控制、每個對象一個待生效轉移且提交時重新驗證、稽核存取絕不被擋）。通過這組有限測試只表示規格模型與實作在這些案例上一致，不證明設計能抵擋所有攻擊。candidate.10 新增 AS-31～AS-36（被竊 Owner 金鑰對同謀發起計畫繼任；根治理降級部署中被竊的暫停憑證；被竊 Owner 金鑰登錄的傀儡第二授權者；不同憑證首尾相接的暫停；部署提供、管道被改的身分紀錄；單一擱置規則）、PC-11 與 PC-12（不實暫停後重新提出的計畫繼任；有合格第二授權者的重大工作）、TM-31～TM-35 與 INV-17～INV-20（繼任不能只靠金鑰簽章、每個狀態的暫停界限、沒有傀儡第二授權者、一條擱置規則）。candidate.11 新增 AS-37（同時持有被竊 Owner 金鑰的部署管理者在調查期間釘選新的審查金鑰登錄者），並把 INV-19 擴及每個登錄者登錄的金鑰。"
+  acceptance_zh_tw: "測試部署上的 CI 工作：三十八個情境（AS-01～AS-37 與 AS-11b）與十二個正向對照全部得到預期結果；模型測試涵蓋 §1.3 每一列與五個測試憑證的每個子集合，找不到違反 INV-1～INV-20 的允許轉移，且 §1.3 拒絕的每個轉移實作也都拒絕；從測試組移除任何情境、對照、矩陣列或不變式都使工作失敗（測試組清單與附錄 E §1.2、§1.3 比對）；工作報告寫明這不是普遍安全性的證明。"
   planned_tests:
   - T-S35-SEC-024
   tests: []
@@ -5459,13 +5751,13 @@ normative_statements:
   area: SEC
   section: '3.18'
   amendment_class: deferred-requirement
-  decision_source: proposed by this candidate (answering LIB-C9 H-A, M-A, M-B, M-C and L-a to L-f under the Chief Auditor final targeted closure of 2026-12-15, LIB section)
+  decision_source: "proposed by this candidate (answering LIB-C9 H-A, M-A, M-B, M-C and L-a to L-f under the Chief Auditor final targeted closure of 2026-12-15, LIB section); revised in candidate.11 (LIB-C10 M-1)"
   l_stage: L4
-  text: 'While an investigation of the Owner key is open (CONTAINED, or a deployment with fewer than k usable governance keys under S35-SEC-036), the independent second authorisation that S35-SEC-028 requires for a consequential operation is valid only from a person other than the Owner whose key qualifies: a key enrolled by an enroller other than the Owner signing key (an independent reviewer key by the pinned review-key enroller, or a verification-authorizer key under the G0 line, Appendix E §1.8), or a key enrolled by the Owner signing key whose enrolment took effect without a hold at least 30 days [PROPOSED VALUE] before the investigation opened and before the earliest exposure time named in any compromise statement or report of the investigation (the Owner key''s activation when none is named). A key enrolled by the Owner signing key later, or during the investigation, never qualifies. Consequential operations include, besides those listed in S35-SEC-028, every irreversible action other than a narrowing action (stop, revocation, suspension, hold): in particular a dataset quarantine decision (D13b of Appendix V §V5, which has no lifting), any deletion and any external release. Every Owner-signed enrolment is announced, besides the Owner and the custodians, to every suspension-credential holder''s registered channels, and each of them may hold it once (S35-SEC-031). Without a qualifying second authoriser, consequential operations wait for k governance keys to close the investigation; routine and narrowing work continues.'
+  text: "While an investigation of the Owner key is open (CONTAINED, or a deployment with fewer than k usable governance keys under S35-SEC-036), the independent second authorisation that S35-SEC-028 requires for a consequential operation is valid only from a person other than the Owner whose key qualifies: whatever its enroller (the Owner signing key, the review-key enroller pinned by deployment configuration, the verification-authorization trust root of the G0 line, Appendix E §1.8, or any other), a key qualifies only if its enrolment took effect without a hold at least 30 days [PROPOSED VALUE] before the investigation opened and before the earliest exposure time named in any compromise statement or report of the investigation (the Owner key's activation when none is named). For this rule the time of an enrolment is the time of its entry in the external authority checkpoint log (S35-SEC-020), to which the deployment writes every purpose-key enrolment, by any enroller, as a create-only object naming the key, its purpose and its enroller when the enrolment takes effect; it is never taken from the application database, the enrolment payload, the deployment configuration or a review-authorities file, and a key whose enrolment has no such entry never qualifies. A key enrolled, by any enroller, during the investigation or less than 30 days before it or before the named exposure time never qualifies; in particular a key enrolled by the Owner signing key later, or during the investigation, never qualifies, and pinning a new review-key enroller (`LAB_BRAIN_REVIEW_AUTHORITIES`) or changing the G0 verification-authorization trust root makes no key qualify sooner. This rule decides only who may give the second authorisation during an investigation; it does not change who may enrol a key for its own purpose (the G0 enrolment rules are unchanged). Consequential operations include, besides those listed in S35-SEC-028, every irreversible action other than a narrowing action (stop, revocation, suspension, hold): in particular a dataset quarantine decision (D13b of Appendix V §V5, which has no lifting), any deletion and any external release. Every Owner-signed enrolment is announced, besides the Owner and the custodians, to every suspension-credential holder's registered channels, and each of them may hold it once (S35-SEC-031). Without a qualifying second authoriser, consequential operations wait for k governance keys to close the investigation; routine and narrowing work continues."
   acceptance_kind: deterministic
-  acceptance: 'Fixture tests with O1 truly stolen and every custodian unreachable for 10 days: the attacker enrols an envelope-authorizer key E_x with O1 before S1 suspends O1; the notice reaches S1''s holder, who holds it; and with the hold removed from the fixture, after the suspension ends a money Owner gate and a dataset quarantine decision (D13b) signed by O1 with E_x''s second authorisation are refused because E_x was enrolled less than 30 days before the investigation, while the same gate with R1''s second authorisation (enrolled by the pinned review-key enroller) is accepted (scenario AS-33, PC-12); an Owner stop and an envelope revocation need no second authorisation; the model test finds no run in which a consequential or irreversible operation takes effect during an investigation with a second authorisation from a non-qualifying key (INV-19).'
-  text_zh_tw: Owner 金鑰的調查開啟期間（CONTAINED，或依 S35-SEC-036 可用根治理金鑰少於 k 把的部署），S35-SEC-028 對重大操作要求的獨立第二授權，只有在出自 Owner 以外、金鑰合格的人時才有效：由 Owner 簽署金鑰以外的登錄者登錄的金鑰（由釘選審查金鑰登錄者登錄的獨立審查者金鑰，或依 G0 線登錄的驗證授權者金鑰，附錄 E §1.8），或由 Owner 簽署金鑰登錄、在調查開始前至少 30 天【提議值】且早於該調查任何外洩聲明或通報所寫最早暴露時間（未寫明時為 Owner 金鑰啟用時間）就無擱置生效的金鑰。之後或調查期間由 Owner 簽署金鑰登錄的金鑰一律不合格。除 S35-SEC-028 所列者外，縮小權限動作（停止、撤銷、暫停、擱置）以外的每個不可逆動作都屬重大操作：特別是資料集隔離決定（附錄 V §V5 的 D13b，不能解除）、任何刪除與任何對外發布。每個 Owner 簽署的登錄除公告給 Owner 與保管人外，也公告到每位暫停憑證持有者的登記管道，他們各可擱置一次（S35-SEC-031）。沒有合格第二授權者時，重大操作等待 k 把根治理金鑰結束調查；例行與縮小權限的工作照常。
-  acceptance_zh_tw: 以 O1 確實被竊、所有保管人 10 天無法聯繫的測試部署：攻擊者在 S1 暫停 O1 之前以 O1 登錄研究授權範圍授權者金鑰 E_x；公告送到 S1 持有者，由其擱置；在測試中移除該擱置後，暫停結束時以 O1 簽署並附 E_x 第二授權的金錢 Owner 關卡與資料集隔離決定（D13b）因 E_x 登錄於調查前不到 30 天而被拒，同一關卡附 R1（由釘選審查金鑰登錄者登錄）的第二授權則被接受（情境 AS-33、PC-12）；Owner 停止與研究授權範圍撤銷不需要第二授權；模型測試找不到調查期間以不合格金鑰的第二授權讓重大或不可逆操作生效的執行（INV-19）。
+  acceptance: "Fixture tests with O1 truly stolen and every custodian unreachable for 10 days: the attacker enrols an envelope-authorizer key E_x with O1 before S1 suspends O1; the notice reaches S1's holder, who holds it; and with the hold removed from the fixture, after the suspension ends a money Owner gate and a dataset quarantine decision (D13b) signed by O1 with E_x's second authorisation are refused because E_x was enrolled less than 30 days before the investigation, while the same gate with R1's second authorisation (enrolled by the pinned review-key enroller, its checkpoint-log entry 90 days before the investigation) is accepted (scenario AS-33, PC-12); a deployment administrator who also holds O1 pins a new review-key enroller in `LAB_BRAIN_REVIEW_AUTHORITIES` during the investigation and enrols R_x with it, and after hour 72 a money Owner gate and a D13b decision signed by O1 with R_x's second authorisation are refused, as are the same operations with a reviewer key whose enrolment the database and the payload date 40 days back but whose checkpoint-log entry is from the investigation, and with a key whose enrolment has no log entry (scenario AS-37, TM-35); an Owner stop and an envelope revocation need no second authorisation; the model test finds no run in which a consequential or irreversible operation takes effect during an investigation with a second authorisation from a non-qualifying key, whatever its enroller (INV-19)."
+  text_zh_tw: "Owner 金鑰的調查開啟期間（CONTAINED，或依 S35-SEC-036 可用根治理金鑰少於 k 把的部署），S35-SEC-028 對重大操作要求的獨立第二授權，只有在出自 Owner 以外、金鑰合格的人時才有效：不論登錄者為何（Owner 簽署金鑰、部署設定釘選的審查金鑰登錄者、G0 線的驗證授權信任根，附錄 E §1.8，或其他登錄者），金鑰只有在其登錄於調查開始前至少 30 天【提議值】且早於該調查任何外洩聲明或通報所寫最早暴露時間（未寫明時為 Owner 金鑰啟用時間）就無擱置生效時才合格。本規則中登錄的時間是它在外部權限檢查點日誌（S35-SEC-020）中那一筆的時間；部署在每個用途金鑰登錄生效時，不論登錄者，都以只能新增的物件寫入該日誌，載明金鑰、用途與登錄者；登錄時間絕不取自應用程式資料庫、登錄 payload、部署設定或審查授權檔，日誌中沒有該筆的金鑰一律不合格。不論登錄者，在調查期間或調查前不到 30 天、或晚於所寫暴露時間登錄的金鑰一律不合格；特別是之後或調查期間由 Owner 簽署金鑰登錄的金鑰一律不合格，而釘選新的審查金鑰登錄者（`LAB_BRAIN_REVIEW_AUTHORITIES`）或變更 G0 驗證授權信任根，都不會使任何金鑰提早合格。本規則只決定調查期間誰能給第二授權，不改變誰能為金鑰本身的用途登錄金鑰（G0 登錄規則不變）。除 S35-SEC-028 所列者外，縮小權限動作（停止、撤銷、暫停、擱置）以外的每個不可逆動作都屬重大操作：特別是資料集隔離決定（附錄 V §V5 的 D13b，不能解除）、任何刪除與任何對外發布。每個 Owner 簽署的登錄除公告給 Owner 與保管人外，也公告到每位暫停憑證持有者的登記管道，他們各可擱置一次（S35-SEC-031）。沒有合格第二授權者時，重大操作等待 k 把根治理金鑰結束調查；例行與縮小權限的工作照常。"
+  acceptance_zh_tw: "以 O1 確實被竊、所有保管人 10 天無法聯繫的測試部署：攻擊者在 S1 暫停 O1 之前以 O1 登錄研究授權範圍授權者金鑰 E_x；公告送到 S1 持有者，由其擱置；在測試中移除該擱置後，暫停結束時以 O1 簽署並附 E_x 第二授權的金錢 Owner 關卡與資料集隔離決定（D13b）因 E_x 登錄於調查前不到 30 天而被拒，同一關卡附 R1（由釘選審查金鑰登錄者登錄，其檢查點日誌紀錄在調查前 90 天）的第二授權則被接受（情境 AS-33、PC-12）；同時持有 O1 的部署管理者在調查期間於 `LAB_BRAIN_REVIEW_AUTHORITIES` 釘選新的審查金鑰登錄者並以它登錄 R_x，第 72 小時後以 O1 簽署並附 R_x 第二授權的金錢 Owner 關卡與 D13b 決定被拒；資料庫與 payload 把登錄時間寫成 40 天前、但檢查點日誌紀錄在調查期間的審查者金鑰，以及登錄沒有日誌紀錄的金鑰，附其第二授權的同樣操作也都被拒（情境 AS-37、TM-35）；Owner 停止與研究授權範圍撤銷不需要第二授權；模型測試找不到調查期間以不合格金鑰（不論登錄者）的第二授權讓重大或不可逆操作生效的執行（INV-19）。"
   planned_tests:
   - T-S35-SEC-034
   tests: []

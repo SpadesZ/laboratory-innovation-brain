@@ -1,6 +1,6 @@
 # SAI 3.5 — Change register (D-NNN → S35 identifiers)
 
-Version: `3.5.0-master-candidate.10`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.11`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: informative record, enforced by the [candidate checker](check_candidate.py): every
 retired `D-NNN` appears here, every new identifier it names is registered, and the counts below are
 recomputed from this table and the [registry](normative-statements.yaml).
@@ -447,7 +447,7 @@ Each revision either strengthens a statement (every candidate.7 obligation and a
 
 ### 11.3 Review findings mapped to statements, planned tests and status
 
-Every finding of the independent reviews LIB-R1 to LIB-R4, LIB-FINAL, LIB-C8 and LIB-C9 and every point of the Chief Auditor targeted repair of 2026-12-14, sections 5 to 8 (CA-1214), and of the LIB section of the Chief Auditor final targeted closure of 2026-12-15 (CA-1215), with the statements that answer it, their planned tests or other acceptance, and its status. Counts per source: LIB-R1 28, LIB-R2 16, LIB-R3 16, LIB-R4 13, LIB-FINAL 10, CA-1214 22, LIB-C8 15, CA-1215 15, LIB-C9 10; the registry block `review_findings` holds the same counts and the checker verifies that every row's statements are registered and that each listed statement's planned test is named (rule 3f).
+Every finding of the independent reviews LIB-R1 to LIB-R4, LIB-FINAL, LIB-C8, LIB-C9 and LIB-C10 and every point of the Chief Auditor targeted repair of 2026-12-14, sections 5 to 8 (CA-1214), and of the LIB section of the Chief Auditor final targeted closure of 2026-12-15 (CA-1215), with the statements that answer it, their planned tests or other acceptance, and its status. Counts per source: LIB-R1 28, LIB-R2 16, LIB-R3 16, LIB-R4 13, LIB-FINAL 10, CA-1214 22, LIB-C8 15, CA-1215 15, LIB-C9 10, LIB-C10 5; the registry block `review_findings` holds the same counts and the checker verifies that every row's statements are registered and that each listed statement's planned test is named (rule 3f).
 
 | Source | Finding | Severity | Topic | Statements | Decisions and issues | Acceptance | Status |
 |---|---|---|---|---|---|---|---|
@@ -596,6 +596,11 @@ Every finding of the independent reviews LIB-R1 to LIB-R4, LIB-FINAL, LIB-C8 and
 | LIB-C9 | L-d | Low | the resolution of a reconstruction hold did not say whom to verify and how | S35-SEC-014 | — | T-S35-SEC-014; matrix TM-15 restated | fixed in candidate.10 |
 | LIB-C9 | L-e | Low | screen V4.22 still titled with the candidate.7 term for governance keys | — | — | Appendix V V4.22 renamed Keys and authority status; checker `check_candidate.py --self-test` rule 3h | fixed in candidate.10 |
 | LIB-C9 | L-f | Low | custodian response target equal to the enrolment notice; Cross-Origin-Opener-Policy without a statement; byte-code file written into the bundle; CSP reporting, positioning and checkpoint-log outage handling open | S35-SEC-031, S35-FEN-014 | OD-24, OD-29, OD-44, S35-ISSUE-31 | T-S35-SEC-031, T-S35-FEN-014; Appendix V §V2.2 W9 and W10 (12-hour target for Owner-signed enrolment notices); Appendix V §V8.2; the bundle's REPRODUCE.sh runs Python with byte-code writing disabled | partly fixed in candidate.10; CSP reporting and Trusted Types stay with OD-24, the positioning with OD-29, and alerting for a long checkpoint-log outage with OD-44 |
+| LIB-C10 | M-1 | Medium | during an investigation a key enrolled through the review-key enroller that deployment configuration pins (`LAB_BRAIN_REVIEW_AUTHORITIES`) qualified as the second authoriser of dual control with no age or source limit, so a deployment administrator holding a stolen Owner key could pin an enroller, enrol a key and pass dual control | S35-SEC-024, S35-SEC-034 | OD-45, S35-ISSUE-41 | T-S35-SEC-024, T-S35-SEC-034; scenario AS-37, control PC-12 and the scenario fixture restated; invariant INV-19 restated; Appendix E §1.7 (adversary table) and §1.8, Appendix V, glossary; checker `check_candidate.py --self-test` rule 3i | fixed in candidate.11 (both statements strengthened; NOT ACTIVE until reviewed and approved) |
+| LIB-C10 | L-1 | Low | a contest through the Owner-bound account session voids a planned succession's consent and can be repeated | S35-SEC-033, S35-SEC-035 | OD-45 | T-S35-SEC-033, T-S35-SEC-035 | open; recorded for the work before L4; not changed by candidate.11 (M-1 only) |
+| LIB-C10 | L-2 | Low | a degraded deployment with an open investigation is named CONTAINED in TM-33 but GOVERNANCE_DEGRADED in TM-34 and TM-35, and the wait until k governance keys exist again is unreachable in the matrix | S35-SEC-014, S35-SEC-024, S35-SEC-036 | OD-43 | T-S35-SEC-014, T-S35-SEC-024, T-S35-SEC-036 | open; recorded for the work before L4; not changed by candidate.11 (M-1 only) |
+| LIB-C10 | L-3 | Low | no Appendix V decision row or screen for a contest through the account session; V4.32 lacks the planned-succession consent step | S35-SEC-035 | — | T-S35-SEC-035 | open; recorded for the work before L4; not changed by candidate.11 (M-1 only) |
+| LIB-C10 | L-4 | Low | the checker did not reject a weakened INV-19, and no scenario covered M-1 or L-1 | S35-SEC-024 | — | T-S35-SEC-024; checker `check_candidate.py --self-test` rule 3i (INV-19 phrases), scenario AS-37 | partly answered in candidate.11 (INV-19 and AS-37 for M-1); a full-text check of the other invariants and the L-1 scenario stay open |
 
 ## 12. Candidate.9 revision (`3.5.0-master-candidate.8` → `3.5.0-master-candidate.9`)
 
@@ -677,3 +682,33 @@ Each revision either strengthens a statement (every candidate.9 obligation and a
 |---|---|---|---|
 | OD-45 | appointing authority; bounds 72 hours, one per 30 days, 30-day confirmations, 24-hour enrolment notice, 7-day remote recovery notice | the same, plus the 30-day minimum age of an Owner-enrolled second-authoriser key (S35-SEC-034) and the 12-hour response target for Owner-signed enrolment notices (S35-SEC-031) | adds two proposed values; the options, the default and the recommendation are unchanged |
 | S35-ISSUE-41 | records LIB-C8 H-1 and H-2 | also records LIB-C9 H-A, M-A and M-C and their handling | adds to the record; the chosen handling A is unchanged |
+
+## 14. Candidate.11 amendment (`3.5.0-master-candidate.10` → `3.5.0-master-candidate.11`)
+
+A targeted amendment of candidate.10, which the Owner approved on 2026-12-16 at commit `61708bc685c0eb070e7618264d687b6dabe31001` and which is active as the architectural basis (registry block `amended_active_version`; its bound files are never edited, S35-GOV-015). It answers only the Medium finding M-1 of the independent review LIB-C10 (97.25/100), which the Owner made a gate before L4 implementation. No identifier is added, removed, renumbered or re-keyed; 2 statements are revised, both strengthened (§14.1). Version name: the `3.5.0-master-candidate.N` line of OD-19 option A, its recorded default (OD-19 stays OPEN under S35-GOV-016).
+
+| Item | Content |
+|---|---|
+| Previous version | `3.5.0-master-candidate.10` (ACTIVE as the architectural basis since 2026-12-16, branch `sai-3.5-activation`, commit `80339c731a23c0478bf6af6a74c2ee45f8f78d6e`); recorded with its content hashes in the registry block `amended_active_version`; it stays active until the Owner approves another version |
+| Proposed change | the second authoriser's 30-day age and exposure condition applies to keys of every enroller, and the time of an enrolment is taken only from its entry in the external authority checkpoint log (S35-SEC-034, Appendix E §1.7 and §1.8); INV-19 covers every enroller; scenario AS-37; S35-SEC-024 counts thirty-eight scenarios |
+| Rationale and evidence | LIB-C10 finding M-1; the Owner's order of 2026-12-16 that both Medium findings be fixed before implementation |
+| Affected requirements and interfaces | S35-SEC-024, S35-SEC-034; program interfaces change only when L4 is implemented (the deployment then writes every purpose-key enrolment to the external checkpoint log); this candidate changes no code |
+| Compatibility and migration impact | SAI 3.3 and 3.4 and ACTIVE_SPEC.yaml are byte-identical to the base; no database migration; the G0 enrolment rules are unchanged; the 30-day and 12-hour values the Owner confirmed for OD-45 are unchanged |
+| Affected tests and acceptance | planned tests T-S35-SEC-024 and T-S35-SEC-034 gain scenario AS-37; all keep `tests: []`; G0–G9, G-D, T-SPEC-001 and T-SPEC-002 are unchanged |
+| Owner approval and activation status | not approved; NOT ACTIVE; candidate.10 stays active; activation only after an independent review and the Owner's own approval of this version and its full commit |
+
+### 14.1 Revised statements
+
+Each revision strengthens a statement: every candidate.10 obligation and acceptance item is kept and more is required. Nothing is relaxed.
+
+| Statement | Direction | Finding | What is retained | What it relaxes | Compensating controls |
+|---|---|---|---|---|---|
+| S35-SEC-024 | strengthened | LIB-C10 M-1 | every candidate.10 sentence, scenario, control, matrix row and invariant is kept; AS-37 is added and the suite counts thirty-eight scenarios | — | — |
+| S35-SEC-034 | strengthened | LIB-C10 M-1 | every candidate.10 sentence and check is kept, including that a key the Owner signing key enrolled later or during the investigation never qualifies and that R1 qualifies; added: the 30-day age and exposure condition holds for keys of every enroller, the enrolment time comes only from the external checkpoint log, a key without a log entry never qualifies, and pinning a new enroller makes no key qualify sooner | — | — |
+
+### 14.2 Restated Owner decisions and issues
+
+| Item | Candidate.10 | Candidate.11 | Why it is not a silent rewrite |
+|---|---|---|---|
+| OD-45 | the 30-day minimum age of an Owner-enrolled second-authoriser key and the 12-hour response target, both confirmed by the Owner on 2026-12-16 | the same 30 days applied to the second-authoriser key of every enroller, timed by the external checkpoint log; the 12-hour target unchanged | the confirmed values are kept; only the scope of the age rule widens, which removes no protection |
+| S35-ISSUE-41 | records LIB-C8 H-1 and H-2 and LIB-C9 H-A, M-A and M-C | also records LIB-C10 M-1 and its handling | adds to the record; the chosen handling A is unchanged |

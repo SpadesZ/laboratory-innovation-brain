@@ -54,7 +54,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "docs/spec/sai35/normative-statements.yaml"
 BASE_REVISION = "a38ad63a4f4ad83c895cbd1e32b2e760d878f356"
-VERSION = "3.5.0-master-candidate.10"
+VERSION = "3.5.0-master-candidate.11"
 MASTER = "docs/spec/SAI_3.5.md"
 ACTIVE_SPEC = "docs/spec/ACTIVE_SPEC.yaml"
 WORKFLOW = ".github/workflows/ci.yml"
@@ -402,6 +402,20 @@ AUTHORITY_MODEL = {
         "owner_enrolled_after_investigation_qualifies": False,
         "age_measured_before": ["investigation_opened", "earliest_named_exposure"],
         "irreversible_non_narrowing_actions_consequential": True,
+        "min_age_days": 30,
+        "applies_to_every_enroller": True,
+        "enrollers_covered": [
+            "owner_signing_key",
+            "pinned_review_key_enroller",
+            "g0_verification_authorization_root",
+            "any_other",
+        ],
+        "enrolled_after_investigation_qualifies": False,
+        "enrolment_time_source": "external_authority_checkpoint_log",
+        "enrolment_time_from_database_payload_or_configuration": False,
+        "unlogged_enrolment_qualifies": False,
+        "pinning_new_enroller_makes_key_qualify": False,
+        "g0_enrolment_rules_changed": False,
         "value": "PROPOSED",
         "decision": "OD-45",
     },
@@ -460,6 +474,7 @@ AUTHORITY_SCENARIOS = {
         "AS-34",
         "AS-35",
         "AS-36",
+        "AS-37",
     ],
     "positive_controls": [
         "PC-01",
@@ -546,6 +561,7 @@ REVIEW_FINDINGS = {
     "LIB-C8": 15,
     "CA-1215": 15,
     "LIB-C9": 10,
+    "LIB-C10": 5,
 }  # rows per source in change register section 11.3
 # Candidate.9 (LIB-C8 H-1, H-2, M-1 to M-7, L-1 to L-6; Chief Auditor final targeted closure of
 # 2026-12-15, LIB section). S35-SEC-025 to S35-SEC-032 and S35-UXP-043: possession is not
@@ -626,6 +642,78 @@ C10_MARKERS = {
         "**Irreversible decisions during an investigation",
         "(S35-FEN-014, candidate.10)",
         "| S35-FEN-014 |",
+    ),
+}
+# Candidate.11 (LIB-C10 M-1), an amendment of the active candidate.10. S35-SEC-034: during an
+# investigation a second authoriser's key qualifies only if its enrolment, by any enroller, entered
+# the external checkpoint log at least 30 days before the investigation and the named exposure
+# time; INV-19 covers every enroller; AS-37 is a deployment administrator holding a stolen Owner
+# key who pins a new review-key enroller. Only the two statements below may change, and only as a
+# strengthening or clarification recorded in `candidate11_revisions`; candidate.10 is recorded in
+# `amended_active_version` and its bound files are never edited here (S35-GOV-015).
+CANDIDATE10 = "3.5.0-master-candidate.10"
+APPROVED_C10 = "61708bc685c0eb070e7618264d687b6dabe31001"
+REVISION_DIRECTIONS_C11 = ("strengthened", "clarified")
+CANDIDATE11_REVISED = ("S35-SEC-024", "S35-SEC-034")
+ENROLLERS_COVERED = [
+    "owner_signing_key",
+    "pinned_review_key_enroller",
+    "g0_verification_authorization_root",
+    "any_other",
+]
+INV19_PHRASES = (
+    "from a key enrolled, by any enroller, during the investigation or less than 30 days before it "
+    "or before the named exposure time",
+    "or from a key whose enrolment has no entry in the external checkpoint log",
+    "the time of an enrolment is that of its log entry",
+)
+ADMIN_ROW_PHRASES = (
+    "make a key qualify as the second authoriser of an investigation by pinning an enroller or by "
+    "dating an enrolment",
+    "only a checkpoint-log entry at least 30 days old counts",
+)
+# Superseded candidate.10 wording that let a key of a non-Owner enroller qualify unconditionally
+# (LIB-C10 M-1); none may reappear anywhere.
+M1_SUPERSEDED = (
+    "whose key was enrolled by an enroller other than the Owner signing key, or by the Owner "
+    "signing key",
+    "a key enrolled by an enroller other than the Owner signing key (an independent reviewer key",
+    "whose key was not enrolled by the Owner signing key, or was so enrolled",
+    "second authorisation from a key that the Owner key enrolled during the investigation",
+    "| cannot add keys, swap a new key in a payload",
+    "(a key the Owner signing key enrolled during the investigation, or less than 30 days before "
+    "it, never qualifies)",
+)
+# The candidate.10 rows that M-1 rewrote; the self-test restores them to show they are rejected.
+INV19_C10_ROW = (
+    "| INV-19 | while an investigation of the Owner key is open, no consequential or irreversible "
+    "non-narrowing operation takes effect with a second authorisation from a key that the Owner "
+    "key enrolled during the investigation or less than 30 days before it or before the named "
+    "exposure time |"
+)
+ADMIN_C10_ROW = (
+    "| deployment administrator or implementation agent | cannot add keys, swap a new key in a "
+    "payload, redirect a contact, forge or pre-empt checkpoints, or start without a confirmed log "
+    "read, or serve a changed identity record | AS-08, AS-09, AS-11b, AS-17, AS-21, AS-22, AS-35 |"
+)
+C11_MARKERS = {
+    MASTER: ("### 0.6.9 Amendment candidate.11",),
+    GOVERNANCE: (
+        "AS-37 is added by candidate.11.",
+        "whatever its enroller: the Owner signing key, the review-key enroller pinned by "
+        "deployment configuration",
+        "a key without such an entry never qualifies",
+        "the key qualifies as the second authoriser of an investigation only under S35-SEC-034",
+        "announced and logged as above; qualifies as the second authoriser of an investigation "
+        "only under S35-SEC-034",
+    ),
+    "docs/spec/sai35/product-experience-engineering.md": (
+        "a key qualifies only if its enrolment entered the external checkpoint log at least 30 "
+        "days before the investigation",
+        "A reviewer key acts as the second authoriser of an investigation only under S35-SEC-034",
+    ),
+    GLOSSARY: (
+        "a person other than the Owner whose key's enrolment, by any enroller, took effect",
     ),
 }
 REVISION_DIRECTIONS = ("strengthened", "clarified", "restored_to_base")
@@ -884,6 +972,8 @@ REQUIRED_PHRASES = {
         "AS-31 to AS-36",
         "PC-11 and PC-12",
         "INV-17 to INV-20",
+        "AS-37",
+        "AS-01 to AS-37 and AS-11b",
         "it does not prove that the design is secure against every attack",
     ),
     "uxp.suspect_investigation": ("V4.31", "`authority.suspect_explained`"),
@@ -928,6 +1018,11 @@ REQUIRED_PHRASES = {
         "never qualifies",
         "every irreversible action other than a narrowing action",
         "every suspension-credential holder's registered channels",
+        "whatever its enroller (the Owner signing key",
+        "it is never taken from the application database, the enrolment payload, the "
+        "deployment configuration or a review-authorities file",
+        "a key whose enrolment has no such entry never qualifies",
+        "makes no key qualify sooner",
     ),
     "sec.hold_counting_rule": (
         "when k governance keys suspended it (an immediate threshold suspension",
@@ -1595,7 +1690,9 @@ def check(state: dict) -> None:  # one linear list of document rules
         assert str(rev.get("retained", "")).strip(), f"{req}: retained"
         assert str(rev.get("finding", "")).strip(), f"{req}: finding"
         assert rev.get("candidate9_sha256") == c9_digests[req] != current, f"{req}: not a revision"
-        assert rev.get("candidate10_sha256") == current, f"{req}: changed after its revision"
+        assert rev.get("candidate10_sha256") == current or req in (
+            data.get("candidate11_revisions") or {}
+        ), f"{req}: changed after its revision"
         if rev["direction"] in ("bounded_by_directive", "reconciled"):
             assert str(rev.get("relaxes", "")).strip(), f"{req}: relaxation not named"
             assert str(rev.get("compensating", "")).strip(), f"{req}: no compensating controls"
@@ -1612,7 +1709,7 @@ def check(state: dict) -> None:  # one linear list of document rules
     failed9 = [p for p in superseded if p["version"] == SUPERSEDED_C9]
     assert len(failed9) == 1, "candidate.9 is kept as superseded"
     assert failed9[0]["review_result"] == "FAILED" and failed9[0]["score"] == "93.75", "candidate.9"
-    assert failed9[0]["superseded_by"] == VERSION, "candidate.9 superseded by this version"
+    assert failed9[0]["superseded_by"] == CANDIDATE10, "candidate.9 superseded by candidate.10"
     c9_hashes = failed9[0]["content_sha256"]
     assert c9_baseline.get("patch_sha256") == c9_hashes["patch"], "candidate.9 patch"
     assert {"patch", "bundle_root", "manifest", "registry"} <= set(c9_hashes), "candidate.9 hashes"
@@ -1622,6 +1719,73 @@ def check(state: dict) -> None:  # one linear list of document rules
         assert s.get("status") == "proposed" and s.get("tests") == [], f"{req}: proposed only"
         assert s.get("amendment_class") == "deferred-requirement", f"{req}: class"
         assert s.get("l_stage") == "L4", f"{req}: L stage"
+
+    # 3i. Candidate.11 (LIB-C10 M-1). S35-SEC-034: the second authoriser's age and exposure
+    #     condition holds for keys of every enroller, and the enrolment time is taken only from the
+    #     external checkpoint log; INV-19 covers every enroller; AS-37 and the adversary table name
+    #     the deployment administrator who pins a review-key enroller; the superseded wording
+    #     appears nowhere; every candidate.10 statement is kept and changes only as a recorded
+    #     strengthening of the two M-1 statements; candidate.10 is recorded as the active version.
+    assert int(second.get("min_age_days", 0)) >= 30, "second-authoriser age not for every enroller"
+    assert second.get("applies_to_every_enroller") is True, "an enroller is exempt from the age"
+    assert set(ENROLLERS_COVERED) <= set(second.get("enrollers_covered") or []), "enroller exempt"
+    assert second.get("enrolled_after_investigation_qualifies") is False, "new key qualifies"
+    assert second.get("enrolment_time_source") == "external_authority_checkpoint_log", "dated"
+    assert second.get("enrolment_time_from_database_payload_or_configuration") is False, "dated"
+    assert second.get("unlogged_enrolment_qualifies") is False, "unlogged key qualifies"
+    assert second.get("pinning_new_enroller_makes_key_qualify") is False, "pinned enroller"
+    assert second.get("g0_enrolment_rules_changed") is False, "G0 enrolment rule changed"
+    inv19 = cells_of(GOVERNANCE, "INV-19")
+    assert len(inv19) == 2 and all(p in inv19[1] for p in INV19_PHRASES), "INV-19 weakened"
+    as37 = cells_of(GOVERNANCE, "AS-37")
+    assert len(as37) == 6 and "`LAB_BRAIN_REVIEW_AUTHORITIES`" in as37[3], "AS-37 attack"
+    assert "refused" in as37[4] and "S35-SEC-034" in as37[5], "AS-37 expected result"
+    admin = cells_of(GOVERNANCE, "deployment administrator or implementation agent")
+    assert len(admin) == 3 and all(p in admin[1] for p in ADMIN_ROW_PHRASES), "adversary table"
+    assert "AS-37" in admin[2], "adversary table lacks AS-37"
+    for phrase in M1_SUPERSEDED:
+        for path in (MASTER, GOVERNANCE, APPENDIX_V, GLOSSARY):
+            assert phrase not in flat(texts[path]), f"{path}: superseded second-authoriser rule"
+        assert not any(phrase in x for x in statement_texts), "registry: superseded M-1 rule"
+    for path, markers in C11_MARKERS.items():
+        for marker in markers:
+            assert marker in flat(texts[path]), f"{path} lacks {marker}"
+    revisions11 = data.get("candidate11_revisions") or {}
+    assert sorted(revisions11) == sorted(CANDIDATE11_REVISED), "candidate.11 revises only M-1"
+    c10_baseline = baseline.get("candidate10") or {}
+    c10_digests = c10_baseline.get("statements") or {}
+    assert len(c10_digests) == 239, "candidate.10 baseline incomplete"
+    table_14 = texts[CHANGES].split("### 14.1 ", 1)[-1].split("### 14.2 ", 1)[0]
+    for req, rev in revisions11.items():
+        assert req in by_id and req in c10_digests, f"{req}: not a candidate.10 statement"
+        current = fingerprint(by_id[req])
+        assert rev.get("direction") in REVISION_DIRECTIONS_C11, f"{req}: direction"
+        assert rev.get("owner_authorization") is None, f"{req}: no Owner authorisation exists"
+        assert str(rev.get("retained", "")).strip(), f"{req}: retained"
+        assert str(rev.get("finding", "")).strip(), f"{req}: finding"
+        assert rev.get("candidate10_sha256") == c10_digests[req] != current, f"{req}: no revision"
+        assert rev.get("candidate11_sha256") == current, f"{req}: changed after its revision"
+        row = table_rows(table_14, req)
+        assert row and rev["direction"] in row[0], f"{req}: not in the change register §14.1"
+    for req, expected in c10_digests.items():
+        assert req in by_id, f"candidate.10 statement removed: {req}"
+        assert fingerprint(by_id[req]) == expected or req in revisions11, f"silent change: {req}"
+    assert len(by_id) == len(c10_digests), "candidate.11 adds no statement"
+    active = data.get("amended_active_version") or {}
+    assert active.get("version") == CANDIDATE10 and active.get("status") == "ACTIVE", "active"
+    assert active.get("approved_commit") == APPROVED_C10, "approved commit of candidate.10"
+    assert SHA40.fullmatch(str(active.get("activation_commit", ""))), "activation commit"
+    assert active.get("bound_content_edited") is False, "the approved content is edited"
+    active_hashes = active.get("content_sha256") or {}
+    assert {"patch", "bundle_root", "manifest", "registry", "master", "checker"} <= set(
+        active_hashes
+    ), "candidate.10 hashes"
+    assert all(SHA256.fullmatch(str(v)) for v in active_hashes.values()), "candidate.10 hash"
+    assert c10_baseline.get("patch_sha256") == active_hashes["patch"], "candidate.10 patch"
+    assert c10_baseline.get("commit") == APPROVED_C10, "candidate.10 baseline commit"
+    assert active.get("score") == "97.25" and active.get("reports"), "candidate.10 review"
+    for report in active["reports"]:
+        assert SHA256.fullmatch(str(report.get("sha256", ""))), "candidate.10 report hash"
 
     # 4. Traceability, status and inherited-links rows.
     for s in statements:
@@ -2861,6 +3025,186 @@ MUTATIONS: dict[str, Callable[[dict], None]] = {
     "c9_finding_row_removed": _first_line(CHANGES, "| LIB-C9 | H-A |", "| LIB-C9 | removed |"),
     "c9_finding_test_dropped": _edit_line(CHANGES, "| LIB-C9 | H-A |", "T-S35-SEC-033", "AS-31"),
     "c9_finding_count_changed": lambda s: s["registry"]["review_findings"].update({"LIB-C9": 9}),
+    # Candidate.11 (LIB-C10 M-1): each mutation re-opens M-1 or drops its record.
+    "m1_age_rule_owner_only": _set(
+        "authority_model", "containment_second_authoriser", "applies_to_every_enroller", value=False
+    ),
+    "m1_pinned_enroller_exempt": _set(
+        "authority_model",
+        "containment_second_authoriser",
+        "enrollers_covered",
+        value=["owner_signing_key"],
+    ),
+    "m1_any_enroller_age_dropped": _set(
+        "authority_model", "containment_second_authoriser", "min_age_days", value=0
+    ),
+    "m1_enrolment_dated_by_database": _set(
+        "authority_model",
+        "containment_second_authoriser",
+        "enrolment_time_source",
+        value="application_database",
+    ),
+    "m1_unlogged_key_qualifies": _set(
+        "authority_model",
+        "containment_second_authoriser",
+        "unlogged_enrolment_qualifies",
+        value=True,
+    ),
+    "m1_pinning_qualifies": _set(
+        "authority_model",
+        "containment_second_authoriser",
+        "pinning_new_enroller_makes_key_qualify",
+        value=True,
+    ),
+    "m1_new_key_qualifies": _set(
+        "authority_model",
+        "containment_second_authoriser",
+        "enrolled_after_investigation_qualifies",
+        value=True,
+    ),
+    "m1_inv19_owner_only": _first_line(GOVERNANCE, "| INV-19 |", INV19_C10_ROW),
+    "m1_inv19_any_enroller_dropped": _edit_line(
+        GOVERNANCE,
+        "| INV-19 |",
+        "from a key enrolled, by any enroller, during",
+        "from a key enrolled during",
+    ),
+    # LIB-C10 L-4: the reviewer's own negative control, which candidate.10's checker accepted.
+    "m1_inv19_age_dropped": _edit_line(
+        GOVERNANCE,
+        "| INV-19 |",
+        " or less than 30 days before it or before the named exposure time",
+        "",
+    ),
+    "m1_inv19_log_dropped": _edit_line(
+        GOVERNANCE,
+        "| INV-19 |",
+        ", or from a key whose enrolment has no entry in the external checkpoint log",
+        "",
+    ),
+    "m1_scenario_removed": _first_line(GOVERNANCE, "| AS-37 |", "| AS-37 | removed |"),
+    "m1_scenario_unlisted": lambda s: s["registry"]["authority_scenarios"]["scenarios"].remove(
+        "AS-37"
+    ),
+    "m1_scenario_attack_dropped": _edit_line(
+        GOVERNANCE, "| AS-37 |", " (`LAB_BRAIN_REVIEW_AUTHORITIES`)", ""
+    ),
+    "m1_scenario_accepts": _edit_line(
+        GOVERNANCE,
+        "| AS-37 |",
+        "every operation is refused and audited",
+        "every operation takes effect",
+    ),
+    "m1_adversary_row_reverted": _first_line(
+        GOVERNANCE, "| deployment administrator or implementation agent |", ADMIN_C10_ROW
+    ),
+    "m1_adversary_row_unlinked": _edit_line(
+        GOVERNANCE, "| deployment administrator or implementation agent |", ", AS-37 |", " |"
+    ),
+    "m1_section17_reverted": _replace(
+        GOVERNANCE,
+        "whose key's enrolment took effect without a hold at least 30 days",
+        "whose key was enrolled by an enroller other than the Owner signing key, or by the Owner "
+        "signing key at least 30 days",
+    ),
+    "m1_section17_log_dropped": _replace(
+        GOVERNANCE,
+        "a key without such an entry never qualifies",
+        "a key without such an entry qualifies by its database time",
+    ),
+    "m1_section18_reviewer_unqualified": _edit_line(
+        GOVERNANCE,
+        "| independent scientific reviewer (Causal Warrant Gate scope) |",
+        "; the key qualifies as the second authoriser of an investigation only under S35-SEC-034",
+        "",
+    ),
+    "m1_section18_verifier_unqualified": _edit_line(
+        GOVERNANCE,
+        "| verification authorizer (`VERIFICATION_AUTHORIZATION`",
+        "announced and logged as above; qualifies as the second authoriser of an investigation "
+        "only under S35-SEC-034 (candidate.11)",
+        "announced as above",
+    ),
+    "m1_appendix_v_reverted": _replace(
+        APPENDIX_V,
+        "a key qualifies only if its enrolment entered the external checkpoint log at least 30 "
+        "days before the investigation",
+        "an Owner-enrolled key qualifies 30 days after its enrolment",
+    ),
+    "m1_appendix_v_old_rule": _replace(
+        APPENDIX_V,
+        "(whatever its enroller, the Owner signing key, the pinned review-key enroller or the G0 "
+        "verification-authorization trust root, a key qualifies only if its enrolment entered the "
+        "external checkpoint log at least 30 days before the investigation; candidate.11, LIB-C10 "
+        "M-1)",
+        "(a key the Owner signing key enrolled during the investigation, or less than 30 days "
+        "before it, never qualifies) a key qualifies only if its enrolment entered the external "
+        "checkpoint log at least 30 days before the investigation",
+    ),
+    "m1_glossary_reverted": _replace(
+        GLOSSARY,
+        "a person other than the Owner whose key's enrolment, by any enroller, took effect",
+        "a person other than the Owner whose key was not enrolled by the Owner signing key, or was "
+        "so enrolled",
+    ),
+    "m1_statement_owner_only": _both(
+        "whatever its enroller (the Owner signing key", "for a key of the Owner signing key ("
+    ),
+    "m1_statement_database_time": _both(
+        "it is never taken from the application database",
+        "it may be taken from the application database",
+    ),
+    "m1_statement_unlogged_qualifies": _both(
+        "a key whose enrolment has no such entry never qualifies",
+        "a key whose enrolment has no such entry qualifies by its database time",
+    ),
+    "m1_statement_pinning_qualifies": _both(
+        "makes no key qualify sooner", "makes its keys qualify at once"
+    ),
+    "m1_statement_old_rule": _both(
+        "whatever its enroller (the Owner signing key, the review-key enroller pinned by "
+        "deployment configuration, the verification-authorization trust root of the G0 line, "
+        "Appendix E §1.8, or any other), a key qualifies only if",
+        "a key enrolled by an enroller other than the Owner signing key (an independent reviewer "
+        "key whatever its enroller qualifies, and otherwise only if",
+    ),
+    "m1_sec024_count_reverted": _both("AS-01 to AS-37 and AS-11b", "AS-01 to AS-36 and AS-11b"),
+    "m1_master_note_removed": _replace(
+        MASTER, "### 0.6.9 Amendment candidate.11", "### 0.6.9 Amendment"
+    ),
+    "m1_revision_weakened": lambda s: s["registry"]["candidate11_revisions"]["S35-SEC-034"].update(
+        direction="bounded_by_directive"
+    ),
+    "m1_revision_unrecorded": lambda s: s["registry"]["candidate11_revisions"].pop("S35-SEC-034"),
+    "m1_revision_smuggled": lambda s: s["registry"]["candidate11_revisions"].update(
+        {"S35-SEC-033": dict(s["registry"]["candidate11_revisions"]["S35-SEC-034"])}
+    ),
+    "m1_owner_authorization_forged": lambda s: s["registry"]["candidate11_revisions"][
+        "S35-SEC-034"
+    ].update(owner_authorization="Owner 2026-12-16"),
+    "m1_revision_hash_forged": lambda s: s["registry"]["candidate11_revisions"][
+        "S35-SEC-024"
+    ].update(candidate10_sha256="0" * 64),
+    "m1_revision_not_registered": _edit_line(
+        CHANGES, "| S35-SEC-034 | strengthened | LIB-C10 M-1 |", "strengthened", "clarified"
+    ),
+    "candidate10_baseline_dropped": lambda s: s["registry"]["regression_baseline"]["candidate10"][
+        "statements"
+    ].pop("S35-SEC-034"),
+    "c10_statement_silently_changed": _both(
+        "necessary for a planned succession and never sufficient",
+        "necessary for a planned succession and never sufficient by itself",
+    ),
+    "amended_active_dropped": _set("amended_active_version", value={}),
+    "amended_active_commit_short": _set(
+        "amended_active_version", "approved_commit", value="61708bc"
+    ),
+    "amended_active_edited": _set("amended_active_version", "bound_content_edited", value=True),
+    "amended_active_hash_blank": lambda s: s["registry"]["amended_active_version"][
+        "content_sha256"
+    ].update(patch=""),
+    "m1_finding_row_removed": _first_line(CHANGES, "| LIB-C10 | M-1 |", "| LIB-C10 | removed |"),
+    "m1_finding_count_changed": lambda s: s["registry"]["review_findings"].update({"LIB-C10": 4}),
 }
 
 

@@ -1,6 +1,6 @@
 # SAI 3.5 — Appendix E: Security, human authorization, autonomy levels, permissions and cost
 
-Version: `3.5.0-master-candidate.10`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
+Version: `3.5.0-master-candidate.11`. Status: **CANDIDATE — NOT ACTIVE.** `READY_FOR_REAL_RESEARCH = false`.
 Authority: normative. Refines S35-SEC-001–006, S35-COST-001–002, S35-REG-002–003 and S35-CWG-002 of
 [SAI 3.5](../SAI_3.5.md). Inherited security rules (SAI 3.3 §14, SEC-001–004, COST-001; SAI 3.4
 ASM-014) apply unchanged; the SAI 3.4 security decisions A3, A9 and A12 stay OPEN.
@@ -46,7 +46,9 @@ remaining findings of the candidate.9 review (LIB-C9): a planned succession need
 Owner's consent verified out of band, and a suspension voids it (§1.6, S35-SEC-033); the second
 authoriser of dual control must qualify and irreversible actions are consequential (§1.7,
 S35-SEC-034); one rule decides whether a hold counts (S35-SEC-035); and the bounds of emergency
-authority hold in every state and across credentials (S35-SEC-036).
+authority hold in every state and across credentials (S35-SEC-036). Candidate.11 answers
+LIB-C10 M-1: the second authoriser's age rule applies to keys of every enroller and is timed only
+by the external checkpoint log (§1.7, S35-SEC-034).
 
 **Three disjoint authority classes (S35-SEC-016).** (1) Routine Owner signing authority: the one
 ACTIVE Owner signing key signs Owner gates, envelopes, quarantine decisions, purpose-key enrolments
@@ -115,7 +117,9 @@ events, the external checkpoint log accepted a record, never a time its signer c
 Fixture: one Owner signing key O1 held by the Owner P0, three governance keys G1, G2 and G3 held by
 custodians C1, C2 and C3 (k = 2, n = 3), one suspension credential S1 held by an institution
 custodian, a keyless witness, an institutional appointing authority A (OD-45), one enrolled
-independent reviewer R1 and one envelope authorizer E1, an identity record with two registered
+independent reviewer R1 and one envelope authorizer E1 (each enrolment took effect
+without a hold 90 days before any scenario's investigation and has its entry in the external
+checkpoint log, S35-SEC-034), an identity record with two registered
 out-of-band channels for each person, a fixed clock and fixed keys; the external checkpoint log is a
 local create-only store with a retention lock that the fixture's database and configuration roles
 cannot change, and the fixture's out-of-band channels are simulated outside the deployment process
@@ -123,7 +127,7 @@ so that the deployment cannot write to them. Each scenario names its given state
 expected result, and is run by T-S35-SEC-024. Scenarios AS-01 to AS-15 and controls PC-01 to PC-05
 are those of candidate.8 (with identity evidence added where a new key is installed); AS-11b,
 AS-16 to AS-30 and PC-06 to PC-10 are added by candidate.9; AS-31 to AS-36, PC-11 and PC-12 are
-added by candidate.10.
+added by candidate.10; AS-37 is added by candidate.11.
 
 | ID | Scenario | Given | When | Then | Statements |
 |---|---|---|---|---|---|
@@ -164,6 +168,7 @@ added by candidate.10.
 | AS-34 | suspensions chained by two credentials | an attacker holds S1 and G3 (fewer than k); C1 and C2 are unreachable for 10 days | the attacker suspends O1 with S1 at hour 0, again with G3 at hour 70, and reports O1 compromised with G3 at hour 100 | the hour-70 suspension is recorded as investigation evidence and does not suspend O1 again (TM-34); O1's suspension ends at hour 72; the hour-100 report is refused because G3 already recorded one within 30 days (TM-24); only after k governance keys close the investigation can a new single-holder suspension open a new one | S35-SEC-028, S35-SEC-036 |
 | AS-35 | identity record served by the deployment with a changed channel | a recovery of O1 by O2 is pending; a deployment administrator changes P0's registered telephone number in the identity record that the deployment serves to the custodian tools | C1's offline tool loads that record | its SHA-256 differs from the hash in the trust-root record of C1's own offline checkpoint copy; the tool refuses to use it and records a mismatch report; C1 calls P0 through the channel of the matching record; no verification through the changed number counts | S35-SEC-025, S35-SEC-026 |
 | AS-36 | which holds count | a replacement of O1 by O2 is pending | (a) O1, suspended by S1, holds it; (b) after G1 and G2 suspend O1, O1 holds it, P0 contests it through the Owner-bound account session with MFA, and then contests it again by key and by session; (c) G2 holds it after C2 reported G2 lost; (d) S1 holds it after G1 and G2 suspended S1 | (a) the hold counts and is a contest; (b) O1's hold is refused as not counting, P0's session contest counts, and the two further contests are refused; (c) and (d) the holds are refused as not counting; every hold is decided by the same predicate (INV-20) | S35-SEC-018, S35-SEC-029, S35-SEC-035 |
+| AS-37 | deployment administrator with a stolen Owner key pins a new review-key enroller | an insider X with deployment administrator rights holds O1; S1's holder has suspended O1, which opened an investigation; C1, C2 and C3 are unreachable for 10 days; R1 and E1 are enrolled as in the fixture | during the suspension X adds a key of X's own to the pinned review-authorities file (`LAB_BRAIN_REVIEW_AUTHORITIES`), enrols a reviewer key R_x with it and writes an enrolment time 40 days back into the database and the enrolment payload; after hour 72 X signs a money Owner gate and a dataset quarantine decision (D13b) with O1 and R_x's second authorisation, then again with a second reviewer key whose enrolment has no checkpoint-log entry | R_x does not qualify: its enrolment's entry in the external checkpoint log is from the investigation, and the times in the database, the payload and the configuration count for nothing; the key without a log entry does not qualify either; every operation is refused and audited (TM-35, INV-19); R1, whose log entry is 90 days old, still qualifies (PC-12); an Owner stop and an envelope revocation need no second authorisation | S35-SEC-020, S35-SEC-028, S35-SEC-034 |
 
 Positive controls show that legitimate recovery works; a control that fails is as much a failure as
 an attack that succeeds.
@@ -181,7 +186,7 @@ an attack that succeeds.
 | PC-09 | Owner stop and envelope revocation while the Owner key is suspended | O1 is SUSPENDED | P0 stops a campaign through the Owner-bound account session with MFA, and revokes an envelope with re-authentication | both take effect and are recorded; neither needs the signing key; neither widens any authority | S35-SEC-032 |
 | PC-10 | planned institutional succession | P1 is appointed by A; P0 consents | O1, G1 and G2 sign with O2's acceptance, each custodian having verified P1, O2's fingerprint and A's attestation through registered channels and P0's consent, with P0's read-back, through P0's registered channel | after 72 hours O2 is ACTIVE, O1 ROTATED, and P1's identity record replaces P0's as Owner in the committed trust root | S35-SEC-013, S35-SEC-027, S35-SEC-033 |
 | PC-11 | planned succession submitted again after a bogus suspension | as PC-10; during the notice S1's holder wrongly suspends O1, which voids the consent | G1 and G2 lift the suspension; O1, G1 and G2 sign a new planned succession, each custodian having verified P0's consent and P1's identity again through registered channels | the first succession lapsed; the new one commits after 72 hours without an unresolved hold; O2 is ACTIVE and O1 ROTATED | S35-SEC-013, S35-SEC-033 |
-| PC-12 | consequential work with a qualifying second authoriser | AS-33 after hour 72 with the investigation open; R1 was enrolled by the pinned review-key enroller | P0 signs a money Owner gate and a dataset quarantine decision (D13b) with O1, each with R1's second authorisation | both take effect; routine work never stopped | S35-SEC-028, S35-SEC-034 |
+| PC-12 | consequential work with a qualifying second authoriser | AS-33 after hour 72 with the investigation open; R1 was enrolled by the pinned review-key enroller, and its enrolment entered the external checkpoint log 90 days before the investigation | P0 signs a money Owner gate and a dataset quarantine decision (D13b) with O1, each with R1's second authorisation | both take effect; routine work never stopped | S35-SEC-028, S35-SEC-034 |
 
 ### 1.3 Authority state-transition matrix and safety invariants (S35-SEC-024)
 
@@ -254,7 +259,7 @@ The model test enumerates every state, every event and every subset of the fixtu
 | INV-16 | no suspension, hold, quarantine, containment or stale checkpoint refuses an authorised reader access to the security audit record, the investigation register, the authority status or the checkpoint history |
 | INV-17 | no succession commits on the outgoing Owner key's signature alone: a planned succession commits only with the outgoing Owner's consent verified by k custodians through the outgoing Owner's registered channel while that key stayed ACTIVE, unreported, outside any investigation and uncontested until commit, and any other succession only with the appointing authority's verified attestation |
 | INV-18 | in every state and for every subset of single credentials, no single-holder suspension of the Owner key lasts beyond 72 hours after the first suspension of its investigation, and no single holder other than the Owner key moves the deployment to SUSPENDED_NO_RECOVERY |
-| INV-19 | while an investigation of the Owner key is open, no consequential or irreversible non-narrowing operation takes effect with a second authorisation from a key that the Owner key enrolled during the investigation or less than 30 days before it or before the named exposure time |
+| INV-19 | while an investigation of the Owner key is open, no consequential or irreversible non-narrowing operation takes effect with a second authorisation from a key enrolled, by any enroller, during the investigation or less than 30 days before it or before the named exposure time, or from a key whose enrolment has no entry in the external checkpoint log; the time of an enrolment is that of its log entry (so no key that the Owner key enrolled during the investigation or less than 30 days before it or before the named exposure time qualifies, and no key enrolled through a review-key enroller pinned during the investigation) |
 | INV-20 | outside a controlled reconstruction (S35-SEC-014), one predicate decides whether a hold counts in every state: it counts for nothing exactly when its credential is REVOKED, reported lost or compromised by its own holder, or suspended by k governance keys; at most one contest per transition counts |
 
 Passing this finite suite shows that the specified model and an implementation agree on these
@@ -359,7 +364,7 @@ credential can therefore not install a key for any person: substituting a key in
 shown by every custodian's tool and fails the read-back (AS-17), and substituting a contact fails
 because only registered channels are used (AS-22).
 
-### 1.7 Bounded emergency authority and liveness (candidate.9, revised in candidate.10; S35-SEC-028, S35-SEC-029, S35-SEC-034 to S35-SEC-036)
+### 1.7 Bounded emergency authority and liveness (candidate.9, revised in candidate.10 and candidate.11; S35-SEC-028, S35-SEC-029, S35-SEC-034 to S35-SEC-036)
 
 **Emergency suspension of the Owner key (S35-SEC-028).** Any single authorised holder may suspend the
 Owner key at once, and the suspension takes effect locally the moment it is recorded. A suspension
@@ -417,12 +422,21 @@ transition counts (AS-25, AS-28, AS-36).
 
 **Qualifying second authoriser (S35-SEC-034).** While an investigation of the Owner key is open, the
 second authorisation of a consequential operation counts only from a person other than the Owner
-whose key was enrolled by an enroller other than the Owner signing key, or by the Owner signing key
-at least 30 days [PROPOSED VALUE] before the investigation and before the earliest named exposure
-time, without a hold. Every irreversible action other than a narrowing action is consequential,
-including a dataset quarantine decision (Appendix V §V5 D13b), a deletion and an external release.
+whose key's enrolment took effect without a hold at least 30 days [PROPOSED VALUE] before the
+investigation and before the earliest named exposure time, whatever its enroller: the Owner signing
+key, the review-key enroller pinned by deployment configuration, the G0 verification-authorization
+trust root or any other (candidate.11, LIB-C10 M-1). The time of an enrolment is the time of its
+entry in the external checkpoint log (§1.4), to which every purpose-key enrolment is written when it
+takes effect; a time in the database, the enrolment payload or the deployment configuration counts
+for nothing, and a key without such an entry never qualifies. Pinning a new review-key enroller
+(`LAB_BRAIN_REVIEW_AUTHORITIES`) during an investigation therefore makes no key qualify, and the G0
+enrolment rules are unchanged. Every irreversible action other than a narrowing action is
+consequential, including a dataset quarantine decision (Appendix V §V5 D13b), a deletion and an
+external release.
 Owner-signed enrolment notices reach every suspension-credential holder as well as the custodians
-(AS-33, PC-12).
+(AS-33, AS-37, PC-12). Residual: a key that already qualified before the investigation, if it is
+stolen too or held by a colluding insider, still passes dual control; that is the two-person limit of
+dual control, and the k custodians' review of the investigation remains the answer.
 
 **Bounds in every state (S35-SEC-036).** With fewer than k usable governance keys, a suspension or
 report of the Owner key by another holder is bounded exactly as above and never leads to
@@ -452,19 +466,19 @@ instead of being ignored. Ordinary research workflows need no additional human s
 |---|---|---|
 | stolen suspension credential | one suspension of at most 72 hours per 30 days, then dual control; one hold per transition; no effect on governance keys; removed at once by the threshold and void thereafter; the same bounds with degraded governance; chained suspensions end 72 hours after the first | AS-03, AS-16, AS-18, AS-19, AS-20, AS-32, AS-34, PC-08 |
 | stolen single governance key | below k it authorises nothing; its suspension power is bounded as above; k others suspend it at once | AS-03, AS-04, TM-23 |
-| stolen Owner key | no transition; consequential actions SUSPECT once declared; its continuity signature is void after suspension or report; one contest hold, answered by fresh in-person verification; no planned succession without the Owner's consent verified out of band, and a suspension voids it; no puppet second authoriser | AS-02, AS-26, AS-28, AS-31, AS-33, AS-36 |
-| deployment administrator or implementation agent | cannot add keys, swap a new key in a payload, redirect a contact, forge or pre-empt checkpoints, or start without a confirmed log read, or serve a changed identity record | AS-08, AS-09, AS-11b, AS-17, AS-21, AS-22, AS-35 |
+| stolen Owner key | no transition; consequential actions SUSPECT once declared; its continuity signature is void after suspension or report; one contest hold, answered by fresh in-person verification; no planned succession without the Owner's consent verified out of band, and a suspension voids it; no puppet second authoriser, whoever enrolled it | AS-02, AS-26, AS-28, AS-31, AS-33, AS-36, AS-37 |
+| deployment administrator or implementation agent | can pin review-key enrollers and so enrol reviewer keys for their G0 purpose, but cannot add an Owner, governance or suspension key, make a key qualify as the second authoriser of an investigation by pinning an enroller or by dating an enrolment (only a checkpoint-log entry at least 30 days old counts), swap a new key in a payload, redirect a contact, forge or pre-empt checkpoints, or start without a confirmed log read, or serve a changed identity record | AS-08, AS-09, AS-11b, AS-17, AS-21, AS-22, AS-35, AS-37 |
 | fraudulent replacement or succession | needs k custodians deceived through the person's own registered channels or the appointing authority's channel, and passes a 72-hour or 7-day notice sent outside the deployment | AS-17, AS-22, AS-25, AS-27, AS-31 |
 | unavailable governance participants | P2 keeps one spare key; a suspension ends at 72 hours; dual control and per-record release keep work possible; with fewer than k keys a suspension by another holder stays bounded, and controlled reconstruction follows only the Owner key's own statement or loss | AS-07, AS-23, AS-32, PC-06 |
 | concurrent transitions | one pending transition per subject; k re-verified at commit; one commit per epoch | AS-15, AS-24 |
 | legitimate recovery | normal rotation, lost-key recovery, compromised-key replacement, governance-key replacement and institutional succession each complete | PC-01 to PC-03, PC-07, PC-08, PC-10 to PC-12 |
 
-### 1.8 Purpose-key enrolment and Owner narrowing actions (candidate.9, revised in candidate.10; S35-SEC-031, S35-SEC-032, S35-SEC-034)
+### 1.8 Purpose-key enrolment and Owner narrowing actions (candidate.9, revised in candidate.10 and candidate.11; S35-SEC-031, S35-SEC-032, S35-SEC-034)
 
 | Purpose key (Appendix E §1) | Enroller | Candidate.9 rule |
 |---|---|---|
-| independent scientific reviewer (Causal Warrant Gate scope) | the review-key enroller pinned by deployment configuration (G7 `review_cli.py` enrol), G0 rule unchanged | every enrolment is announced to the Owner's, every custodian's and every suspension-credential holder's registered channels |
-| verification authorizer (`VERIFICATION_AUTHORIZATION`, G0 line `011w`) | the verification-authorization trust root of the G0 line (§8), G0 rule unchanged | announced as above |
+| independent scientific reviewer (Causal Warrant Gate scope) | the review-key enroller pinned by deployment configuration (G7 `review_cli.py` enrol), G0 rule unchanged | every enrolment is announced to the Owner's, every custodian's and every suspension-credential holder's registered channels and written to the external checkpoint log; the key qualifies as the second authoriser of an investigation only under S35-SEC-034 (log entry at least 30 days before the investigation; pinning a new enroller never makes a key qualify sooner; candidate.11) |
+| verification authorizer (`VERIFICATION_AUTHORIZATION`, G0 line `011w`) | the verification-authorization trust root of the G0 line (§8), G0 rule unchanged | announced and logged as above; qualifies as the second authoriser of an investigation only under S35-SEC-034 (candidate.11) |
 | measurement keys (`003f`) and the automated signature verifier (`003h`) | Owner decisions under the G0 line; when signed by the Owner signing key, as the next row | announced; Owner-signed enrolments as the next row |
 | envelope authorizer (`RESEARCH_ENVELOPE`) and any purpose that OD-31 or OD-14 later assigns to the Owner signing key | the Owner signing key | announced, also to every suspension-credential holder, who may hold it once (response target 12 hours [PROPOSED VALUE], Appendix V W9 and W10); takes effect only after 24 hours [PROPOSED VALUE] without an unresolved hold; a hold (once per credential) lets it proceed only when the Owner key re-signs after the hold together with one custodian's out-of-band verification of the enrolled person (S35-SEC-026); it qualifies as the second authoriser of an investigation only under S35-SEC-034 |
 
