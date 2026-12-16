@@ -1,10 +1,16 @@
-# Architectural discovery entrypoint; not a replacement for the legacy runtime parser.
+# Architectural entrypoint; not a replacement for the legacy runtime parser.
+# SAI 3.5 activated as the architectural basis (Owner approval 2026-12-16); SAI 3.4 and the SAI 3.3
+# executable profile stay inherited unchanged. Rollback: restore the SAI 3.4 values in a new commit.
 schema_version: 1
-architecture_version: 3.4.0-phased.1
-architecture_spec: docs/spec/SAI_3.4.md
-activation_registry: docs/spec/sai34/activation.yaml
-activation_state: PHASED_ARCHITECTURAL_BASIS
-effectiveness: Same-SHA full CI success and documentation-only publication to integration-integrity-accounts.
+architecture_version: 3.5.0-master-candidate.10
+architecture_spec: docs/spec/SAI_3.5.md
+activation_registry: docs/spec/sai35/activation.yaml
+activation_state: ARCHITECTURAL_BASIS
+approved_commit: 61708bc685c0eb070e7618264d687b6dabe31001
+effectiveness: Owner approval of 2026-12-16 naming the version and the full commit SHA; the bound content is approved_commit (S35-GOV-015). Not integrated into main; no deployment.
+inherited_architecture_version: 3.4.0-phased.1
+inherited_architecture_spec: docs/spec/SAI_3.4.md
+inherited_activation_registry: docs/spec/sai34/activation.yaml
 executable_conformance_version: '3.3'
 executable_spec: docs/spec/SAI_3.3.md
 executable_registry: docs/normative_statements.yaml

@@ -1,0 +1,274 @@
+# SAI 3.5 activation registry (RECORD). The approved content is approved_commit; bound files must stay byte-identical to it.
+schema_version: 1
+kind: SAI35_ACTIVATION_REGISTRY
+spec_version: 3.5.0-master-candidate.10
+status: ACTIVE
+form: ARCHITECTURAL_BASIS
+form_note: OD-16 form not named in the Owner's words; the specification's recommended default (architectural
+  basis first, activation-proposal.md §2 and OD-16) applies. Executable profile stays SAI 3.3. Changing
+  the form needs its own Owner decision.
+ready_for_real_research: false
+approved_commit: 61708bc685c0eb070e7618264d687b6dabe31001
+approved_branch_at_approval: sai-3.5-candidate-10
+base_commit: a6035768921311b6f256e540eafd138b4027a694
+patch_sha256: b127bf7d6fe25f85951bfd020078b9545a6319ef5283ac68b753aef24394f293
+bundle_root_sha256: e3279c271cb740767405ef6f4b19895c072e1e9445fedbaa851fa2859fd3dec2
+labels_suffice: false
+binding_rule: 'S35-GOV-015: any byte change to a bound file voids this approval. Every bound file below
+  must stay byte-identical to approved_commit; the candidate-stage text inside bound files (for example
+  ''CANDIDATE — NOT ACTIVE'') is the state at proposal and is not edited; the activation state is recorded
+  only in this file and docs/spec/ACTIVE_SPEC.yaml.'
+bound_files:
+- path: docs/spec/SAI_3.5.md
+  sha256: e0b18d3ba77cd4ab2cbdaa55aec54a8933489ecca1a6043289471f0ad131fc8a
+- path: docs/spec/sai35/lifecycle.md
+  sha256: 3badd7a45683cfd76f2a6033a3a0a214b7d791e46cc786bded6b33a9ab51b5d7
+- path: docs/spec/sai35/architecture-end-to-end.md
+  sha256: 396c7251ddf4c02b83b6e1bd73c47a7d1a1705774a030c5de5cd8ea158516a66
+- path: docs/spec/sai35/records-and-states.md
+  sha256: 1e4dffe28cf7911e1b0e3fa288d69e683216d07132afc5729deec73bbac7dd52
+- path: docs/spec/sai35/provenance-novelty-independence.md
+  sha256: a1f19f19e1cd7aefa4bd84f2d07ede185f9b06d7612d7d7ff87ed1f99cb8b56c
+- path: docs/spec/sai35/governance-security.md
+  sha256: 4d0d0dbe510b422c1b80fea16169b9f7096f32c65d5b7e850368c0d80b43728c
+- path: docs/spec/sai35/ux-reports-glossary.md
+  sha256: 03e57f2ae4600c3f1e896b809e34fa01722dd0a3502b67c1adc7eed191665584
+- path: docs/spec/sai35/deployment-autonomy.md
+  sha256: 4858e6e2440286e28d91d60fb0f6293cf20596010b8f3fa8bd793966a2dc275a
+- path: docs/spec/sai35/roadmap.md
+  sha256: 9144ab7728cc30942695599671eefc4fbb8803c23983a80190c498c5d9118cf2
+- path: docs/spec/sai35/acceptance-gd.md
+  sha256: 57ef9200d60a419d1b9b4a84d5357cc77204be19ba6901e4f2e20434f91caa4c
+- path: docs/spec/sai35/matched-budget-protocol.md
+  sha256: 707bb12bf1a15b37d553d4fa262f4eedf3daf582f7dcead14317dd414dd7b950
+- path: docs/spec/sai35/traceability.md
+  sha256: 950b9ea106f9d46648f13444552338586408032b3faae96b0739d2e05eb1722c
+- path: docs/spec/sai35/implementation-status.md
+  sha256: d1748a0368619d5fd07d73fcfb5e7a60bdf3fcb4ad687115438116f10a289ab6
+- path: docs/spec/sai35/compatibility.md
+  sha256: c9e93faa889af922a49ef44ca4fd0c8e1842b35d69ebaa517f802ee2ac9346b9
+- path: docs/spec/sai35/activation-proposal.md
+  sha256: 19857734eb8d1b4206c8fa526f3b4d29956d1337838e6ae3f7c16f379f2fe97d
+- path: docs/spec/sai35/decisions-and-review.md
+  sha256: 82bbe88fb1fdc7a4b7d1ec983cd7b1e873c9a22d6e09db82e74b573637922af5
+- path: docs/spec/sai35/open-spec-issues.md
+  sha256: bd89d8e64f6f369035518862fa9834076497c68c8e4dbdc4047823752f57047a
+- path: docs/spec/sai35/requirement-audit.md
+  sha256: 18b4a286dec64a2ce68a72625a90a47d142b751bfd3496a85d7219817c377ec9
+- path: docs/spec/sai35/change-register.md
+  sha256: 205d125dd9adfff3b3eec13b3c78dd94db67456ecb2571e4f1585af6f36ba102
+- path: docs/spec/sai35/REPORT.zh-TW.md
+  sha256: c263c22ec176619ccea46a5b0814e6d15600bb5b3424c516df103fe9d1582ff6
+- path: docs/spec/sai35/mechanism-distinguishability.md
+  sha256: 9113296ef6b8586b38155d1a851dc4710bbc2df6222510ab52d903341fd050b9
+- path: docs/spec/sai35/semantic-consistency-report.md
+  sha256: d5a09ae085b45092ee797df5f44b911092f5fe28a4ae459b5ac1aeb50749e2d3
+- path: docs/adr/ADR-0017-sai35-master-specification-scope.md
+  sha256: 2339c97cd9a5a3515b8af184eb9b72abfe2cb4dd10977b59dcd8d9603317d1e9
+- path: docs/adr/ADR-0016-sai35-discovery-candidate.md
+  sha256: eb017b5843b4f8cc8c6010391b222c4e8d96298d4c8129d8bafc16b838666d30
+- path: docs/spec/SAI_3.5_Discovery_Candidate.md
+  sha256: cac8fb275223f1a95de0a0aa5df3c33767e12c737309ab55d9d3de3142b48117
+- path: docs/spec/sai35/scientific-metrics.md
+  sha256: 1eaf541a9ebe438ccd84ff86bf6eb9689cf32e7e5ec60d633258e975f0af464a
+- path: docs/spec/sai35/product-experience-engineering.md
+  sha256: eec671225f568d1ac6808f7086633513db3c181e65f13e9411add51b3e7be882
+- path: docs/adr/ADR-0018-domain-extension-contract.md
+  sha256: bd13fd48a4e8c8d365a2fb950062a406efe8d22e26c293b771c202c4f85ca01a
+- path: docs/spec/sai35/normative-statements.yaml
+  sha256: 3cba820fb40010cff6a0ef723088e1a123d9ea93c83a660dfa4991dcc7479abc
+- path: docs/spec/sai35/check_candidate.py
+  sha256: 0ab3437629b737f5469fa78c08948fd41518a44d83ef75a503ee6fefdbaa950e
+- path: docs/spec/sai35/semantic_reference.py
+  sha256: 3e5310c6259a9a7848ec653af7541b3c4b403f25ddac106247ca33abe64c0e65
+owner_approval:
+  approved_by: Owner (SpadesZ)
+  approved_at: '2026-12-16T12:27:31Z'
+  statement: 我核准啟用 management SAI rc.3（1c3e5b94a941291919fe5b96908f50423b86e34b）和 LIB SAI 3.5 candidate.10（61708bc685c0eb070e7618264d687b6dabe31001）。我確認
+    LIB S35-SEC-011、014、018、029 四條放寬，以及第二授權者最短 30 天、公告回應 12 小時。兩個中風險列為實作前必修。
+  evidence: Owner message cmsg_01JJtoMumTNjpimziKYtpt8v8BiJLQTskwjzbnY21GKRtA in the project conversation
+    timeline, 2026-12-16T12:27:31Z
+  decisions_taken:
+    OD-01: candidate accepted (implied by the approval of this exact candidate)
+    OD-16: activate SAI 3.5 as the primary master specification; form ARCHITECTURAL_BASIS (recommended
+      default, see form_note)
+  relaxations_acknowledged:
+    S35-SEC-011: bounded_by_directive
+    S35-SEC-014: bounded_by_directive
+    S35-SEC-018: reconciled
+    S35-SEC-029: reconciled
+  od45_values_confirmed:
+    containment_second_authoriser.owner_enrolled_min_age_days: 30
+    owner_enrolment_response_target_hours: 12
+  implementation_gate:
+    finding: 'LIB-C10-REVIEW M-1 (Medium): during an investigation only keys enrolled by the Owner key
+      must meet the second-authoriser age rule; a deployment administrator who also steals the Owner key
+      can enrol a reviewer key and bypass dual control'
+    rule: 'must be fixed before L4 (authority lifecycle) implementation starts; the Owner''s words: 兩個中風險列為實作前必修'
+    fix_route: a new specification version (bound content cannot change in place, S35-GOV-015)
+chief_auditor_review:
+  report: review folder sai-review/LIB-C10-REVIEW.md (outside the repository)
+  score: 97.25
+  categories_percent:
+  - 96.7
+  - 98.8
+  - 98.3
+  - 95.0
+  - 97.5
+  - 96.7
+  - 97.5
+  high_or_critical: 0
+  open_medium:
+  - M-1
+  open_low:
+  - L-1
+  - L-2
+  - L-3
+  - L-4
+  reviewed_commit: 61708bc685c0eb070e7618264d687b6dabe31001
+  earlier:
+  - LIB-C9-REVIEW 93.75 FAIL (candidate.9 71c574200a8324ca0d11ab42d694b2cd6abdb629)
+activation_criteria_check:
+  independent_review_score: '97.25 >= 95: PASS'
+  every_rubric_category: 'lowest 95.0% >= 90%: PASS'
+  findings: 'no open High or Critical: PASS'
+  mandatory_checks: 'check_candidate.py --self-test on approved_commit: 387 mutations rejected, structure
+    OK: PASS'
+  relaxation: '4 relaxations, each recorded and acknowledged by the Owner above: PASS'
+  traceability: 'change register §11.3 bound table verified by the checker: PASS'
+  language: 'normative documents English: PASS'
+  reproducibility: 'git diff base..approved_commit sha256 = patch_sha256; bundle manifest verifies to
+    bundle_root_sha256: PASS'
+requirements:
+  count: 239
+  status_counts:
+    complete: 3
+    proposed: 184
+    partial: 45
+    blocked: 5
+    untested: 2
+  first: S35-GOV-001
+  last: S35-QAB-005
+  note: 'S35 statements stay named obligations with tests: [] and their deferrals (architectural basis
+    form); full list in the bound registry normative-statements.yaml'
+open_owner_decisions_default_applies:
+- OD-01
+- OD-02
+- OD-03
+- OD-04
+- OD-05
+- OD-06
+- OD-07
+- OD-08
+- OD-09
+- OD-10
+- OD-11
+- OD-12
+- OD-13
+- OD-14
+- OD-15
+- OD-16
+- OD-17
+- OD-18
+- OD-19
+- OD-20
+- OD-21
+- OD-22
+- OD-23
+- OD-24
+- OD-25
+- OD-26
+- OD-27
+- OD-28
+- OD-29
+- OD-30
+- OD-31
+- OD-32
+- OD-33
+- OD-34
+- OD-35
+- OD-36
+- OD-37
+- OD-38
+- OD-39
+- OD-40
+- OD-41
+- OD-42
+- OD-43
+- OD-44
+- OD-45
+open_owner_decisions_note: 'S35-GOV-016: each OPEN decision keeps its recorded default (decisions-and-review.md).
+  OD-01 and OD-16 are taken by this approval but stay OPEN in the bound registry, which is not edited.'
+open_spec_issues:
+- S35-ISSUE-01
+- S35-ISSUE-02
+- S35-ISSUE-03
+- S35-ISSUE-04
+- S35-ISSUE-05
+- S35-ISSUE-06
+- S35-ISSUE-07
+- S35-ISSUE-08
+- S35-ISSUE-09
+- S35-ISSUE-10
+- S35-ISSUE-11
+- S35-ISSUE-12
+- S35-ISSUE-13
+- S35-ISSUE-14
+- S35-ISSUE-15
+- S35-ISSUE-16
+- S35-ISSUE-17
+- S35-ISSUE-18
+- S35-ISSUE-19
+- S35-ISSUE-24
+- S35-ISSUE-25
+- S35-ISSUE-26
+- S35-ISSUE-27
+- S35-ISSUE-28
+- S35-ISSUE-29
+- S35-ISSUE-30
+- S35-ISSUE-31
+- S35-ISSUE-32
+- S35-ISSUE-33
+- S35-ISSUE-34
+- S35-ISSUE-35
+- S35-ISSUE-36
+- S35-ISSUE-37
+- S35-ISSUE-38
+- S35-ISSUE-39
+- S35-ISSUE-40
+- S35-ISSUE-41
+deferred_conflicts:
+- id: S35-ISSUE-10
+  with: SAI 3.3 P12 / §2
+  default: autonomy acts only inside an Owner-signed envelope; humans keep scientific semantics
+- id: S35-ISSUE-04
+  with: SAI 3.3 §8.2
+  default: claim state is a projection onto §8.2, never a replacement
+- id: S35-ISSUE-05
+  with: SAI 3.3 §12.1
+  default: a campaign contains episodes and never sets their states
+- id: S35-ISSUE-01
+  with: G0 line rule (l)
+  default: an envelope does not satisfy rule (l); OD-14 decides
+- id: S35-ISSUE-09
+  with: SAI 3.3 §14.2
+  default: automatic search only with PUBLIC sanitized queries through authorized adapters
+deferred_conflicts_review_at: '2026-12-01'
+unresolved_security_decisions:
+- A3
+- A9
+- A12
+inherited:
+  sai34: 3.4.0-phased.1 frozen inherited profile; docs/spec/sai34/* unchanged
+  sai33: executable profile 3.3 unchanged
+does_not:
+- integrate the G0 line or the discovery line (OD-09)
+- pass G0 or any gate
+- evaluate any G-D level
+- merge into main or deploy
+- authorize money, licenses, physical experiments or publication
+- settle A3, A9, A12 or SAI 3.4 D-01..D-08
+- make any requirement complete
+rollback: restore docs/spec/ACTIVE_SPEC.yaml to its SAI 3.4 values in a new commit and set status WITHDRAWN
+  here; keep every record; no history rewrite or force-push (activation-proposal.md §4)
+checker: docs/spec/sai35/check_activation.py

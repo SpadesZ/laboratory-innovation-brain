@@ -1,5 +1,8 @@
 # Laboratory Innovation Brain - Implementation Status
 
+**2026-12-16 SAI 3.5 架構基準啟用**：[SAI 3.5 `3.5.0-master-candidate.10`](docs/spec/SAI_3.5.md)（`61708bc685c0eb070e7618264d687b6dabe31001`）經 Owner 以版本號＋完整 SHA 核准，以架構基準形式啟用（[ADR-0019](docs/adr/ADR-0019-sai35-activation.md)、[啟用登記](docs/spec/sai35/activation.yaml)）。
+3.3 executable conformance 與 3.4 繼承規格不變；S35 語句是具名義務，不是已完成的需求；以下產生區塊與里程碑不變。G0 仍 NOT PASSED，`READY_FOR_REAL_RESEARCH = false`。L4 權限生命週期開工前必須先修審查的 M-1。
+
 **2026-10-21 分期架構啟用**：[SAI 3.4.0-phased.1](docs/spec/SAI_3.4.md) 與 [activation mapping](docs/spec/sai34/activation.yaml)
 收錄本次 Owner 對文件整合、啟用準備及 G0 可靠度／授權前建模準備的範圍授權；同 SHA 完整 CI 通過並發布至整合線後生效。
 兩條工作線可各自前進。現有 60 條需求／測試與 3.3 executable conformance 保留；18 條 ASM 全部仍為 SPECIFIED，完整 runtime profile 遷移具名 DEFERRED。

@@ -83,18 +83,14 @@ jobs:
       - name: SAI 3.4 candidate documentation (not runtime acceptance)
         run: python docs/spec/sai34/check_candidate.py --self-test
 
-      # OD-10 proposal A' (pending Owner decision). The SAI 3.4 checker below is byte-identical to
-      # a38ad63. It runs inside a temporary worktree of HEAD from which exactly the paths listed in
-      # docs/spec/sai35/candidate-paths.txt are deleted; the wrapper refuses if any listed path is
-      # protected, runtime, migration, test or script, or if the list and the real diff differ.
-      # Its --self-test also proves the same SAI 3.4 checker still FAILS with the candidate present.
-      - name: SAI 3.4 boundary on the tree without the SAI 3.5 candidate (OD-10 proposal; SAI 3.4 checker unmodified)
-        run: >-
-          python docs/spec/sai35/check_sai34_boundary_without_candidate.py --self-test
-          -- python docs/spec/sai34/check_activation.py --self-test
-
-      - name: SAI 3.5 discovery candidate documentation (not active, not runtime acceptance)
-        run: python docs/spec/sai35/check_candidate.py --self-test
+      # SAI 3.5 is active (ADR-0019, Owner approval 2026-12-16) at 61708bc685c0eb070e7618264d687b6dabe31001.
+      # The approval binds the candidate checker and the OD-10 A' wrapper byte for byte (S35-GOV-015),
+      # so neither is edited. The activation checker runs both, unmodified, with --self-test inside a
+      # worktree of the approved commit (the two checks that used to run here on HEAD), and on HEAD it
+      # checks the activation registry, that every bound file is byte-identical to the approved commit,
+      # and that nothing outside the activation paths changed.
+      - name: SAI 3.5 activation (candidate and SAI 3.4 boundary checks on the approved commit; not runtime acceptance)
+        run: python docs/spec/sai35/check_activation.py --self-test
 
       # §23.5 (2) occurrence inventory. The tests above already recompute the audit's arithmetic
       # against the inventory on disk; this proves the inventory itself is still in sync with the

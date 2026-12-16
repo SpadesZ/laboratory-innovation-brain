@@ -5,6 +5,13 @@ Version Notes table of `docs/spec/SAI_3.3.md`, not here.
 
 ## [Unreleased]
 
+### SAI 3.5 activation (2026-12-16)
+
+- SAI 3.5 `3.5.0-master-candidate.10` (`61708bc685c0eb070e7618264d687b6dabe31001`) activated as the
+  architectural basis on the Owner's approval of 2026-12-16 ([ADR-0019](docs/adr/ADR-0019-sai35-activation.md),
+  `docs/spec/sai35/activation.yaml`). The SAI 3.3 executable profile and the SAI 3.4 inherited profile are
+  unchanged; no runtime code, test, migration or script changes; `READY_FOR_REAL_RESEARCH = false`.
+
 ### M0a — Scientific Identity Foundation (in progress)
 
 ### M0a-2 — scientific identity models (P2)
