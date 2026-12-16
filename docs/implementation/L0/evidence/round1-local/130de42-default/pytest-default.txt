@@ -1,0 +1,468 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+...............................sssssssssssssssssssssssssssssssssssssssss [ 23%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 25%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 26%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 28%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 30%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 32%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 34%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 36%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 38%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 40%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 42%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 44%]
+sssssssss..........sssssssssssssssssssssssssssssssssssssssssssssssssssss [ 46%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 48%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 50%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 51%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 53%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 55%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 57%]
+sssssssssssssssssssssssssss............................................. [ 59%]
+...........................................................sssssssssssss [ 61%]
+s...........ssss..................................F..................... [ 63%]
+.......................................F................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+...s.................................................................... [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+________________ test_the_live_old_branch_is_refused_by_the_cli ________________
+
+    @pytest.mark.skipif(not _has_ref(OLD_REF), reason="the old branch is not fetched here")
+    def test_the_live_old_branch_is_refused_by_the_cli():
+        result = subprocess.run(
+            [sys.executable, str(repo_root() / GATE), "--tip", OLD_REF],
+            cwd=repo_root(),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        assert result.returncode == 1, result.stdout + result.stderr
+        refused = [line for line in result.stderr.splitlines() if "is an AI identity" in line]
+>       assert len(refused) == 2 * len(OLD_BRANCH), result.stderr
+E       AssertionError: Refusing: commits must not attribute authorship to an AI, in the message or the author/committer identity.
+E         
+E         61d86cdbff4a  Name screening readings in the reader's words; regenerate the status file
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         90b7e166fb30  Let the live-model retest run each screening configuration and the matrix cases
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         6fb529d04084  Count the Gemini replies separately in the schema correction
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         a7c614c93ccf  Correct the stale Gemini JSON-schema statement in the G0 reliability report
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         aee5492223c7  Give the class-label layer its own gate check; battery entries for screening
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         00ebba878a3d  Format the screening tests
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         0e7fa89b2c0f  Add the offline G0 screening matrix, its scorer and resume/scope tests
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         50610cf0236f  Freeze the offline G0 screening evaluation protocol before any run
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         bf1a1f093ad8  Test exploratory screening offline: selection, records, review, reserve, structure
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         4ea931251ee4  Show exploratory screening on the episode page and in every report
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         4f9bcfd14ac9  Add governed exploratory screening to research runs
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         f0ac03363624  Seal the G0 screening holdout cases before any evaluation
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         
+E         This repository does not record AI authorship. Remove the trailer or credit line and
+E         amend, or re-author the commit as the human who wrote it. An unlisted human must be
+E         added to .github/commit-identity-policy.toml by the Owner first. Co-authorship trailers
+E         naming a *person* are unaffected, and discussing AI in a message body is fine.
+E         
+E       assert 0 == (2 * 12)
+E        +  where 0 = len([])
+E        +  and   12 = len((('0c274eaf6910fa5f39c62c79df9e02a34fd0fa3f', "Name screening readings in the reader's words"), ('9e4f53ac6518f2595a0a...lass-label layer its own gate check'), ('c018054448fa27859181d1748763339234a46d84', 'Format the screening tests'), ...))
+
+tests/spec/test_commit_identity_policy.py:201: AssertionError
+_______________ test_this_repositorys_enforced_history_is_clean ________________
+
+    @_needs_history
+    def test_this_repositorys_enforced_history_is_clean():
+        """The rule, applied to this repository, right now.
+    
+        The audit that prompted this gate was done by hand. This is the machine-checked version of the
+        same claim, and unlike the audit it re-runs on every commit that has the history to check.
+        """
+        result = subprocess.run(
+            [sys.executable, str(repo_root() / GATE)],
+            cwd=repo_root(),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: Refusing: commits must not attribute authorship to an AI, in the message or the author/committer identity.
+E         
+E         48b790cb8aac  L0: positioning card check, traceability check, hand-over record, candidate.11 gates
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         43a360ff2bc3  L0: privilege-change review of 2a536e9 (S35-SEC-007), NOT APPROVED
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         ecee1058443c  L0: branch disposition table and integration order proposal (OD-09)
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         
+E         This repository does not record AI authorship. Remove the trailer or credit line and
+E         amend, or re-author the commit as the human who wrote it. An unlisted human must be
+E         added to .github/commit-identity-policy.toml by the Owner first. Co-authorship trailers
+E         naming a *person* are unaffected, and discussing AI in a message body is fine.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/tmp/venv-l0/bin/python', '<home>/lib-l0/scripts/check_commit_messages.py'], returncode=...Owner first. Co-authorship trailers\nnaming a *person* are unaffected, and discussing AI in a message body is fine.\n').returncode
+
+tests/spec/test_commit_message_hygiene.py:423: AssertionError
+=========================== short test summary info ============================
+SKIPPED [24] tests/e2e/test_authority_review_loop_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_authority_review_loop_postgres.py:435: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_authority_review_loop_postgres.py:847: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/e2e/test_authority_review_loop_postgres.py:1066: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [9] tests/e2e/test_belief_authorization_verification_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_belief_replay_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [23] tests/e2e/test_causal_warrant_counterexample_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_causal_warrant_counterexample_postgres.py:318: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_causal_warrant_counterexample_postgres.py:342: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_causal_warrant_v1_1_adversarial_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [32] tests/e2e/test_causal_warrant_v1_1_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/e2e/test_cognition_transition_vertical_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [10] tests/e2e/test_duplicate_ingest_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [15] tests/e2e/test_episode_cognition_path_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_episode_cognition_path_postgres.py:597: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_episode_trace_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_external_evidence_postgres.py:86: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_external_evidence_postgres.py:126: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_external_evidence_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_g0_bilingual_export_web_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/e2e/test_g0_bilingual_parity_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [18] tests/e2e/test_g0_boundary_round4_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [10] tests/e2e/test_g0_boundary_round5_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [17] tests/e2e/test_g0_boundary_round6_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/e2e/test_g0_boundary_round6_postgres.py:543: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/e2e/test_g0_boundary_round6_postgres.py:586: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [13] tests/e2e/test_g0_boundary_round7_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_g0_counted_history_differential_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_g0_coverage_review_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_g0_eval_runner_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_g0_evaluation_blind_run_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [12] tests/e2e/test_g0_evaluation_support_provenance_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/e2e/test_g0_evidence_timing_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/e2e/test_g0_exploratory_screening_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [11] tests/e2e/test_g0_f2_policy_registration_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/e2e/test_g0_forged_authorization_read_path_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/e2e/test_g0_interaction_attestation_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_g0_live_budget_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_g0_measurement_provenance_differential_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [8] tests/e2e/test_g0_measurement_provenance_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/e2e/test_g0_measurement_provenance_postgres.py:292: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [16] tests/e2e/test_g0_prospective_authorization_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [11] tests/e2e/test_g0_prospective_evidence_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [19] tests/e2e/test_g0_prospective_verification_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [10] tests/e2e/test_g0_screening_adversarial_postgres.py:211: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/e2e/test_g0_screening_adversarial_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/e2e/test_g0_screening_faults_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [8] tests/e2e/test_g0_screening_independence_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_g0_screening_independence_postgres.py:485: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_g0_screening_matrix_postgres.py:252: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_g0_screening_matrix_postgres.py:364: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/e2e/test_g0_security_assurance_postgres.py:418: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [12] tests/e2e/test_g0_security_assurance_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_g0_session_provenance_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_g0_signature_verdict_differential_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_g0_signature_verdict_differential_postgres.py:146: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [22] tests/e2e/test_g0_signed_authorization_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_g0_signed_authorization_postgres.py:275: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [15] tests/e2e/test_g0_spend_ledger_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [15] tests/e2e/test_g0_trust_boundaries_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:156: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:189: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:213: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:255: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:294: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:317: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:357: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:376: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:395: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_hypothesis_brain_postgres.py:416: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/e2e/test_hypothetical_evaluation_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [14] tests/e2e/test_ingestion_vertical_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [13] tests/e2e/test_m1_vertical_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:229: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:405: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:452: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:478: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:527: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:551: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:567: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:581: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:595: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:853: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:1021: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:1136: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_m2_vertical_postgres.py:1202: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/e2e/test_production_ingestion_writer_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/e2e/test_question_classification_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_research_acceptance_without_lumerical_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/e2e/test_research_continuation_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/e2e/test_research_episode_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_research_live_model_postgres.py: set LAB_BRAIN_LIVE_PRIMARY to a local model to run
+SKIPPED [1] tests/e2e/test_root_cause_benchmark_postgres.py:41: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_root_cause_benchmark_postgres.py:53: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_root_cause_benchmark_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_root_cause_provenance_postgres.py:117: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_root_cause_provenance_postgres.py:151: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_root_cause_provenance_postgres.py:184: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_root_cause_provenance_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [10] tests/e2e/test_sim_fidelity_gate_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_sim_fidelity_gate_postgres.py:149: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/e2e/test_sim_fidelity_vertical_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_sim_fidelity_vertical_postgres.py:441: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/e2e/test_stage_retry_resume_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_vs_sp_001_licensed_replay.py:24: requires lumerical; set LAB_BRAIN_TEST_LUMERICAL=1 to enable
+SKIPPED [1] tests/e2e/test_vs_sp_001_vertical_postgres.py:107: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_vs_sp_001_vertical_postgres.py:231: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_vs_sp_001_vertical_postgres.py:260: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_vs_sp_001_vertical_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [13] tests/e2e/test_web_accounts_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [8] tests/e2e/test_web_accounts_postgres.py:325: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/e2e/test_web_accounts_postgres.py:371: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/e2e/test_web_debate_retry_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_web_decisions_inbox_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/e2e/test_web_episode_view_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_web_hypothesis_conformance_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_web_llm_authority_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [11] tests/e2e/test_web_llm_credentials_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [11] tests/e2e/test_web_llm_runtime_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/e2e/test_web_llm_transport_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_web_prediction_effects_postgres.py:107: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_web_prediction_effects_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_web_prediction_effects_postgres.py:144: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_web_prediction_vocabulary_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [15] tests/e2e/test_web_research_data_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/e2e/test_web_role_qualification_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/e2e/test_web_typed_falsifier_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/e2e/test_web_workspace_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [24] tests/integration/test_accounts_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [8] tests/integration/test_artifact_occurrence_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/integration/test_belief_event_targets_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [42] tests/integration/test_belief_events_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/integration/test_belief_events_postgres.py:677: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_belief_events_postgres.py:789: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:97: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:121: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:145: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:165: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:207: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:297: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:319: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:353: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:407: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/integration/test_cli_surface_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:462: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:501: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:525: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:551: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:586: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:614: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_cli_surface_postgres.py:641: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [21] tests/integration/test_conflicts_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_conflicts_postgres.py:193: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_conflicts_postgres.py:261: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/integration/test_conflicts_postgres.py:272: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/integration/test_conflicts_postgres.py:330: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [31] tests/integration/test_cost_ledger_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:86: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:110: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:120: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:139: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:153: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:182: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:200: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:242: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:275: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:305: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:319: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:327: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:339: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:354: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:367: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:386: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:416: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:536: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:567: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:619: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:654: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:687: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:717: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:740: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_durable_provenance_and_episodes_postgres.py:762: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:119: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:146: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:164: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:179: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:201: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:215: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/integration/test_evidence_bundles_postgres.py:230: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:257: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [12] tests/integration/test_evidence_bundles_postgres.py:293: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:329: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:343: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:359: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:376: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:391: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:406: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_evidence_bundles_postgres.py:426: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [13] tests/integration/test_evidence_occurrences_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [18] tests/integration/test_evidence_units_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/integration/test_evidence_units_postgres.py:167: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [28] tests/integration/test_execution_spans_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/integration/test_external_access_scopes_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_external_snapshot_quarantine_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_external_snapshots_postgres.py:45: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_external_snapshots_postgres.py:96: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_external_snapshots_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_external_snapshots_postgres.py:160: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [9] tests/integration/test_extraction_review_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [9] tests/integration/test_g0_a12_boundary_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [8] tests/integration/test_g0_local_proxy_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/integration/test_g0_local_proxy_postgres.py:101: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/integration/test_g0_prospective_roles_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_g0_review_expiry_clock_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [18] tests/integration/test_g0_spend_admin_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_github_network.py:31: requires network; set LAB_BRAIN_TEST_NETWORK=1 to enable
+SKIPPED [13] tests/integration/test_governance_event_chain_binding_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/integration/test_governance_event_chain_binding_postgres.py:530: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_hypothesis_conformance_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_hypothesis_storage_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:148: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:175: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:206: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:249: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:287: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:323: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:346: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:398: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:409: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:421: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:464: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:482: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_hypothesis_storage_postgres.py:514: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/integration/test_inbox_authorization_postgres.py:143: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/integration/test_inbox_authorization_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_inbox_authorization_postgres.py:237: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_inbox_authorization_postgres.py:244: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_inbox_authorization_postgres.py:279: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_inbox_authorization_postgres.py:340: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_inbox_authorization_postgres.py:368: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_inbox_authorization_postgres.py:389: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_inbox_authorization_postgres.py:411: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_inbox_authorization_postgres.py:437: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/integration/test_inference_deadline_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [12] tests/integration/test_jobs_runs_postgres.py:48: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [16] tests/integration/test_jobs_runs_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/integration/test_lab_projects_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/integration/test_least_privilege_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/integration/test_llm_authority_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/integration/test_llm_runtime_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [8] tests/integration/test_migration_rename_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/integration/test_prediction_vocabulary_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/integration/test_prior_art_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_probe_semantics_postgres.py:88: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_probe_semantics_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/integration/test_project_scoped_provenance_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_project_scoped_provenance_postgres.py:267: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/integration/test_relation_invalidation_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [5] tests/integration/test_relation_invalidation_postgres.py:92: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/integration/test_research_data_declarations_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_research_run_reports_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_research_run_reports_postgres.py:92: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [10] tests/integration/test_research_runs_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [6] tests/integration/test_review_conflict_commit_invariant_postgres.py:276: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [13] tests/integration/test_review_conflict_commit_invariant_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_review_conflict_commit_invariant_postgres.py:351: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [31] tests/integration/test_review_expiry_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_review_expiry_postgres.py:612: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [2] tests/integration/test_review_expiry_postgres.py:988: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [20] tests/integration/test_review_queue_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_role_qualification_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/integration/test_run_output_sink_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:69: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:82: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:91: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:102: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:114: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:127: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:156: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:180: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:198: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:208: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:220: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:236: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:312: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:321: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:333: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:344: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:364: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:381: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:397: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_schema_constraints_postgres.py:415: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [3] tests/integration/test_service_roles_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [10] tests/integration/test_source_status_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [12] tests/integration/test_transition_policies_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/integration/test_typed_falsifier_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/integration/test_typed_falsifier_postgres.py:154: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [7] tests/integration/test_typed_falsifier_postgres.py:237: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_typed_falsifier_postgres.py:383: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_typed_falsifier_postgres.py:404: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_verification_plans_postgres.py:60: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_verification_plans_postgres.py:70: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_verification_plans_postgres.py:82: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_verification_plans_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/integration/test_verification_plans_postgres.py:105: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [9] tests/security/test_adversarial_findings_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [14] tests/security/test_scientific_read_authorization_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [4] tests/security/test_web_access_matrix_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+SKIPPED [1] tests/unit/test_llm_runtime.py:205: Windows Credential Manager
+FAILED tests/spec/test_commit_identity_policy.py::test_the_live_old_branch_is_refused_by_the_cli
+FAILED tests/spec/test_commit_message_hygiene.py::test_this_repositorys_enforced_history_is_clean
+2 failed, 2364 passed, 1373 skipped in 69.42s (0:01:09)
+rc=1

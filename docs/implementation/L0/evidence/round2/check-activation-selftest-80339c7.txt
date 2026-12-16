@@ -1,0 +1,11 @@
+self-test: all 28 activation mutations rejected
+self-test: all 387 mutations rejected
+SAI 3.5 master candidate structure OK: 239 S35 requirements (complete 3, partial 45, proposed 184, blocked 5, untested 2); 46 retired D-NNN all mapped and audited; NOT ACTIVE; every SAI 3.3/3.4 file and ACTIVE_SPEC.yaml byte-identical to a38ad63 (no exception); candidate-paths.txt equals the 34 changed paths; CI runs the SAI 3.4 checker only via the OD-10 proposal A' wrapper; semantic reference OK; evidence refs: 48 verified, 0 not verifiable in this clone; no G-D level evaluated; nothing here is runtime acceptance.
+e exits 1: AssertionError: ['docs/adr/ADR-0016-sai35-discovery-candidate.md', 'docs/adr/ADR-0017-sai35-master-specification-scope.md', 'docs/adr/ADR-0018-domain-extension-contract.md', 'docs/spec/SAI_3.5.md', 'docs/spec/SAI_3.5_Discovery_Candidate.md', 'docs/spec/sai35/HANDOFF.zh-TW.md', 'docs/spec/sai35/REPOR
+SAI 3.4 分期對照通過：60 條繼承＋18 條 planned，僅文件整合，G0/物理接受未宣稱。
+SAI 3.4 boundary OK on HEAD 61708bc without the SAI 3.5 candidate: 34 candidate paths set aside, docs/spec/sai34 unmodified, no protected/runtime/migration/test/script path in the candidate (OD-10 proposal A', pending Owner decision).
+SAI 3.5 activation OK: 3.5.0-master-candidate.10 ACTIVE as ARCHITECTURAL_BASIS at 61708bc685c0eb070e7618264d687b6dabe31001; 31 bound files byte-identical to the approved commit; 4 relaxations and 2 OD-45 values acknowledged by the Owner; candidate and SAI 3.4 checks pass on the approved commit; READY_FOR_REAL_RESEARCH = false; nothing here is runtime acceptance.
+
+real	1m45.833s
+user	1m42.463s
+sys	0m2.697s

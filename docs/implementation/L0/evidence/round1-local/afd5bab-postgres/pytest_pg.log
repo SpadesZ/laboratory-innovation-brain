@@ -1,0 +1,385 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+.......................................FF............................... [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+...............................................................s........ [ 36%]
+........................s............................................... [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+.............................................................s.......... [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+..................................................F..................... [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+...s.................................................................... [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+__ test_every_export_reads_in_both_languages_traceably_and_changes_no_record ___
+
+db = <psycopg.Connection [IDLE] (host=localhost port=5433 database=lab_brain) at 0x7fbff4a7caa0>
+journey = Lab2(lab=Lab(connection=<psycopg.Connection [IDLE] (host=localhost port=5433 database=lab_brain) at 0x7fbff4a7caa0>, c...10>, outsider=<tests.wsgi_client.Browser object at 0x7fbff48f5550>, project='prj:00ac2429-6bff-455b-b7ed-c000da8627a1')
+
+    def test_every_export_reads_in_both_languages_traceably_and_changes_no_record(
+        db: Any, journey: Lab2
+    ) -> None:
+        j = journey
+        episode = _research(j, db, _device("probe-artifact"))
+        report = _report(db, j.project, episode)
+        unavailable = unavailable_simulations(report)
+        stored = _stored(db, episode)
+        before = canonical_snapshot(db)
+        base = f"/episodes/{episode}/runs/1"
+        page, summary, md = f"/episodes/{episode}?run=1", f"{base}/summary.html", f"{base}/report.md"
+    
+        got = {
+            (s, loc): _get(j.owner, loc, p)
+            for loc in LOCALES
+            for s, p in (("page", page), ("summary", summary), ("report.md", md))
+        }
+        text = {k: v.text for k, v in got.items()}
+    
+        # The locale rule: an explicit `lang` gives the same file whatever the reader's language.
+        for loc in LOCALES:
+            for other in LOCALES:
+                assert _get(j.owner, other, f"{md}?lang={loc}").body == got[("report.md", loc)].body
+            assert got[("report.md", loc)].headers["Content-Language"] == loc
+        for path in (f"{md}?lang=fr", f"{summary}?lang=xx"):
+            _in(j.owner, "en", "/")
+            assert j.owner.get(path).status == 404, path
+        assert 'filename="' in got[("report.md", "en")].headers["Content-Disposition"]
+        assert ".zh-TW.md" in got[("report.md", "zh-TW")].headers["Content-Disposition"]
+        assert ".zh-TW.md" not in got[("report.md", "en")].headers["Content-Disposition"]
+    
+        # Parity of every surface, citations and quotes included.
+        for surface in ("page", "summary"):
+            result = check_html(
+                text[(surface, "en")],
+                text[(surface, "zh-TW")],
+                surface=surface,
+                unavailable=unavailable,
+            )
+            assert result.ok, (surface, result.findings)
+        assert check_html(text[("summary", "en")], text[("summary", "zh-TW")], surface="s").coverage[
+            "citations"
+        ][0] >= len(report.evidence)
+        markdown = check_markdown(
+            text[("report.md", "en")], text[("report.md", "zh-TW")], unavailable=unavailable
+        )
+        assert markdown.ok, markdown.findings
+        assert markdown.aligned > 100 and markdown.untranslated > 0
+        assert "## 互相競爭的假說" in text[("report.md", "zh-TW")]
+        assert text[("report.md", "zh-TW")].count("**BLOCKED**〔無法在此執行〕") == len(unavailable)
+    
+        # Digests: one record export, named by both summaries; each language's own file, named by
+        # its summary and its own header; the Chinese file names the record export it came from.
+        canonical, chinese = _sha(text[("report.md", "en")]), _sha(text[("report.md", "zh-TW")])
+        assert canonical != chinese
+        assert canonical in text[("summary", "en")] and canonical in text[("summary", "zh-TW")]
+        assert chinese in text[("summary", "zh-TW")] and chinese not in text[("summary", "en")]
+        assert f"`{canonical}`" in text[("report.md", "zh-TW")]
+        for reply in got.values():
+            if "Repr-Digest" in reply.headers:
+                assert reply.headers["Repr-Digest"] == _repr_digest(reply.body)
+        assert all(
+            "Repr-Digest" in got[(s, loc)].headers for s in ("summary", "report.md") for loc in LOCALES
+        )
+    
+        # Citations, as the canonical rows hold them, in both summaries and pages.
+        for line in report.evidence:
+            locator, artifact, unit = db.execute(
+                "SELECT locator, source_artifact_id, evidence_unit_id FROM attestations"
+                " WHERE attestation_id = %s",
+                (line.attestation_id,),
+            ).fetchone()
+            (content_hash,) = db.execute(
+                "SELECT content_hash FROM artifacts WHERE artifact_id = %s", (artifact,)
+            ).fetchone()
+            for loc in LOCALES:
+                for surface in ("summary", "page"):
+                    markup = text[(surface, loc)]
+                    for value in (line.attestation_id, locator, artifact, content_hash, j.project):
+                        assert f"<code>{value}</code>" in markup, (surface, loc, value)
+            assert unit is None or all(unit in text[("summary", loc)] for loc in LOCALES)
+    
+        # Session provenance, in every export and both languages; nothing secret.
+        session = report.session_provenance
+        assert session is not None and session.origin == "WEB_SESSION" and session.session_audit_ref
+        if session is not None:
+            for (surface, loc), body in text.items():
+                assert session.origin in body and session.research_run_id in body, (surface, loc)
+                if session.session_audit_ref:
+                    assert session.session_audit_ref in body, (surface, loc)
+                assert "session_hash" not in body
+            hashes = [str(r[0]) for r in db.execute("SELECT session_hash FROM account_sessions")]
+            assert not any(h and h in body for h in hashes for body in text.values())
+    
+        # Isolation: a signed-in non-member gets nothing, in either language.
+        for loc in LOCALES:
+            j.outsider.post(
+                "/locale", {"csrf": _outsider_token(j.outsider), "locale": loc, "next": "/"}
+            )
+            for path in (page, summary, md, f"{md}?lang=zh-TW", f"{summary}?lang=en"):
+                refused = j.outsider.get(path)
+                assert refused.status == 404, (loc, path)
+                assert GOAL not in refused.text
+    
+        # The record: no row of any table changed, the stored report is as written.
+        assert compare_canonical(before, canonical_snapshot(db)) == ()
+        assert _stored(db, episode) == stored
+        assert _report(db, j.project, episode) == report
+    
+        # The browser path, if Chromium is at hand: the zh-TW summary and report.md as rendered.
+>       seen = _chromium(j.owner, [summary, md])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/test_g0_bilingual_export_web_postgres.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+browser = <tests.wsgi_client.Browser object at 0x7fbff4817110>
+paths = ['/episodes/epi:e729d8f5-20d9-438e-bc5e-063e5efdf42d/runs/1/summary.html', '/episodes/epi:e729d8f5-20d9-438e-bc5e-063e5efdf42d/runs/1/report.md']
+
+    def _chromium(browser: Browser, paths: list[str]) -> dict[str, dict[str, Any]] | None:
+        """Each path in both languages through headless Chromium; None without node + playwright."""
+        if shutil.which("node") is None:
+            return None
+        probe = subprocess.run(
+            ["node", "-e", "require('playwright')"], capture_output=True, text=True, check=False
+        )
+        if probe.returncode != 0:
+            return None
+        served = _served(browser)
+        base = next(served)
+        try:
+            job = {
+                "base": base,
+                "paths": paths,
+                "cookies": {k: v for k, v in browser.cookies.items() if k != LOCALE_COOKIE},
+                "localeCookie": LOCALE_COOKIE,
+            }
+            done = subprocess.run(
+                ["node", "-e", _CHROMIUM, json.dumps(job)],
+                capture_output=True,
+                text=True,
+                timeout=120,
+                check=False,
+            )
+        finally:
+            next(served, None)
+>       assert done.returncode == 0, done.stderr[-2000:]
+E       AssertionError: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+E         ╔════════════════════════════════════════════════════════════╗
+E         ║ Looks like Playwright was just installed or updated.       ║
+E         ║ Please run the following command to download new browsers: ║
+E         ║                                                            ║
+E         ║     npx playwright install                                 ║
+E         ║                                                            ║
+E         ║ <3 Playwright Team                                         ║
+E         ╚════════════════════════════════════════════════════════════╝
+E             at [eval]:5:34
+E             at [eval]:21:3
+E             at [eval]-wrapper:6:24 {
+E           log: [],
+E           name: 'Error'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['node', '-e', "\nconst { chromium } = require('playwright');\nconst job = JSON.parse(process.ar...════════════╝\n    at [eval]:5:34\n    at [eval]:21:3\n    at [eval]-wrapper:6:24 {\n  log: [],\n  name: 'Error'\n}\n").returncode
+
+tests/e2e/test_g0_bilingual_export_web_postgres.py:260: AssertionError
+_ test_a_signed_in_owners_report_reads_the_same_in_both_languages_and_changes_no_record _
+
+db = <psycopg.Connection [IDLE] (host=localhost port=5433 database=lab_brain) at 0x7fbff4a7caa0>
+journey = Lab2(lab=Lab(connection=<psycopg.Connection [IDLE] (host=localhost port=5433 database=lab_brain) at 0x7fbff4a7caa0>, c...a0>, outsider=<tests.wsgi_client.Browser object at 0x7fbff4833980>, project='prj:3e03ab5e-2ce9-4ac5-960d-ef2e420f1421')
+
+    def test_a_signed_in_owners_report_reads_the_same_in_both_languages_and_changes_no_record(
+        db: Any, journey: Lab2
+    ) -> None:
+        j = journey
+        episode = _research(j, db, _device("probe-artifact"))
+        report = _report(db, j.project, episode)
+        unavailable = unavailable_simulations(report)
+        assert {u.capability_id for u in unavailable} >= {"cap:sp.mesh_sensitivity"}
+        assert len(unavailable) >= 2, "a best next simulation and at least one more"
+        stored = _stored(db, episode)
+        before = canonical_snapshot(db)
+    
+        rendered = _render(j.owner, episode)
+        results = _parity(rendered, report)
+        for result in results:
+            assert result.ok, (result.surface, result.findings)
+            assert result.aligned > 100, result.surface
+            hypotheses = result.coverage["hypotheses"]
+            assert hypotheses[0] == hypotheses[1] >= len(report.hypotheses), result.coverage
+            assert result.coverage["predictions"][0] > 0 and result.coverage["next_steps"][0] > 0
+        # The zh-TW summary says, for EVERY unavailable simulation, that it did not run and why.
+        zh_summary = rendered[("summary", "zh-TW")]
+        assert zh_summary.count("無法在此執行") >= len(unavailable)
+        assert zh_summary.count("這裡無法執行：") == len(unavailable)
+    
+        # The browser path: the same pages, rendered by Chromium over a socket.
+        paths = [_paths(episode)["page"], _paths(episode)["summary"]]
+>       seen = _chromium(j.owner, paths)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/e2e/test_g0_bilingual_parity_postgres.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+browser = <tests.wsgi_client.Browser object at 0x7fbff48310a0>
+paths = ['/episodes/epi:3faeb2cb-0526-449f-8c5a-e2b7cb0e651e?run=1', '/episodes/epi:3faeb2cb-0526-449f-8c5a-e2b7cb0e651e/runs/1/summary.html']
+
+    def _chromium(browser: Browser, paths: list[str]) -> dict[str, dict[str, Any]]:
+        if shutil.which("node") is None:
+            pytest.skip("node is not installed")
+        probe = subprocess.run(
+            ["node", "-e", "require('playwright')"], capture_output=True, text=True, check=False
+        )
+        if probe.returncode != 0:
+            pytest.skip("the playwright package is not available to node")
+        served = _served(browser)
+        base = next(served)
+        try:
+            job = {
+                "base": base,
+                "paths": paths,
+                "cookies": {k: v for k, v in browser.cookies.items() if k != LOCALE_COOKIE},
+                "localeCookie": LOCALE_COOKIE,
+            }
+            done = subprocess.run(
+                ["node", "-e", _CHROMIUM, json.dumps(job)],
+                capture_output=True,
+                text=True,
+                timeout=120,
+                check=False,
+            )
+        finally:
+            next(served, None)
+>       assert done.returncode == 0, done.stderr[-2000:]
+E       AssertionError: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+E         ╔════════════════════════════════════════════════════════════╗
+E         ║ Looks like Playwright was just installed or updated.       ║
+E         ║ Please run the following command to download new browsers: ║
+E         ║                                                            ║
+E         ║     npx playwright install                                 ║
+E         ║                                                            ║
+E         ║ <3 Playwright Team                                         ║
+E         ╚════════════════════════════════════════════════════════════╝
+E             at [eval]:5:34
+E             at [eval]:21:3
+E             at [eval]-wrapper:6:24 {
+E           log: [],
+E           name: 'Error'
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['node', '-e', "\nconst { chromium } = require('playwright');\nconst job = JSON.parse(process.ar...════════════╝\n    at [eval]:5:34\n    at [eval]:21:3\n    at [eval]-wrapper:6:24 {\n  log: [],\n  name: 'Error'\n}\n").returncode
+
+tests/e2e/test_g0_bilingual_parity_postgres.py:196: AssertionError
+________________ test_the_live_old_branch_is_refused_by_the_cli ________________
+
+    @pytest.mark.skipif(not _has_ref(OLD_REF), reason="the old branch is not fetched here")
+    def test_the_live_old_branch_is_refused_by_the_cli():
+        result = subprocess.run(
+            [sys.executable, str(repo_root() / GATE), "--tip", OLD_REF],
+            cwd=repo_root(),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        assert result.returncode == 1, result.stdout + result.stderr
+        refused = [line for line in result.stderr.splitlines() if "is an AI identity" in line]
+>       assert len(refused) == 2 * len(OLD_BRANCH), result.stderr
+E       AssertionError: Refusing: commits must not attribute authorship to an AI, in the message or the author/committer identity.
+E         
+E         61d86cdbff4a  Name screening readings in the reader's words; regenerate the status file
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         90b7e166fb30  Let the live-model retest run each screening configuration and the matrix cases
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         6fb529d04084  Count the Gemini replies separately in the schema correction
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         a7c614c93ccf  Correct the stale Gemini JSON-schema statement in the G0 reliability report
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         aee5492223c7  Give the class-label layer its own gate check; battery entries for screening
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         00ebba878a3d  Format the screening tests
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         0e7fa89b2c0f  Add the offline G0 screening matrix, its scorer and resume/scope tests
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         50610cf0236f  Freeze the offline G0 screening evaluation protocol before any run
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         bf1a1f093ad8  Test exploratory screening offline: selection, records, review, reserve, structure
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         4ea931251ee4  Show exploratory screening on the episode page and in every report
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         4f9bcfd14ac9  Add governed exploratory screening to research runs
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         f0ac03363624  Seal the G0 screening holdout cases before any evaluation
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         
+E         This repository does not record AI authorship. Remove the trailer or credit line and
+E         amend, or re-author the commit as the human who wrote it. An unlisted human must be
+E         added to .github/commit-identity-policy.toml by the Owner first. Co-authorship trailers
+E         naming a *person* are unaffected, and discussing AI in a message body is fine.
+E         
+E       assert 0 == (2 * 12)
+E        +  where 0 = len([])
+E        +  and   12 = len((('0c274eaf6910fa5f39c62c79df9e02a34fd0fa3f', "Name screening readings in the reader's words"), ('9e4f53ac6518f2595a0a...lass-label layer its own gate check'), ('c018054448fa27859181d1748763339234a46d84', 'Format the screening tests'), ...))
+
+tests/spec/test_commit_identity_policy.py:201: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/e2e/test_research_live_model_postgres.py:276: set LAB_BRAIN_LIVE_PRIMARY to a local model to run
+SKIPPED [1] tests/e2e/test_vs_sp_001_licensed_replay.py:24: requires lumerical; set LAB_BRAIN_TEST_LUMERICAL=1 to enable
+SKIPPED [1] tests/integration/test_github_network.py:31: requires network; set LAB_BRAIN_TEST_NETWORK=1 to enable
+SKIPPED [1] tests/unit/test_llm_runtime.py:205: Windows Credential Manager
+FAILED tests/e2e/test_g0_bilingual_export_web_postgres.py::test_every_export_reads_in_both_languages_traceably_and_changes_no_record
+FAILED tests/e2e/test_g0_bilingual_parity_postgres.py::test_a_signed_in_owners_report_reads_the_same_in_both_languages_and_changes_no_record
+FAILED tests/spec/test_commit_identity_policy.py::test_the_live_old_branch_is_refused_by_the_cli
+3 failed, 3732 passed, 4 skipped in 1203.79s (0:20:03)

@@ -28,7 +28,7 @@ S35-PRD-001 要的七項：一句話定位、目標客群、買方、使用者�
 | (2) 每項有 [ASSUMPTION] 與驗證方法 | **部分** | §V1.2 的 7 列全部有；§V1.1 一句話定位沒有驗證方法；§V1.3 競品類別沒有 [ASSUMPTION] 標記也沒有驗證方法（雖然內容只有類別、沒有比較） |
 | (3) 沒有客戶、營收、市場規模或試點結果的陳述 | **PASS** | §V1 沒有這類陳述；§V0.3 與 §V1.6 明說沒有任何訪談或試點發生 |
 | (4) 每個假設對應到 S35-PRD-004 訪談問題或 S35-PRD-005 試點指標 | **部分** | §V1.2 各列對到 Q1–Q11 的方向；但 Q1–Q11 的正式文字要在 L1 開始前由 Owner 核准（§V1.2 末句），目前只有方向。§V1.1 沒有對應 |
-| (5) 對外文件不超過該 L 階段 §V1.8 的句子 | **待 Owner 判斷** | L0 的上限是「Discovery is specified and under development.」，且不得說「任何能力已存在」。公開的 `README.md`（`main` `d0ab848` 與 G0 `afd5bab` 相同）第 10 行寫「**Core evidence and revision logic is implemented; lab applications are planned.**」。依字面這是能力陳述，超過 L0 上限；但它也是誠實的工程事實並附有限制說明。另外這份 README 已過時（例如仍寫 M1 NOT_STARTED） |
+| (5) 對外文件不超過該 L 階段 §V1.8 的句子 | **FAIL**（第二輪改判，回應獨立審查 F-04） | §V1.8 L0 列（`product-experience-engineering.md:248`，`80339c7`）的上限是「Discovery is specified and under development.」，「Never said」欄寫「that any capability exists」。公開的 `README.md` 第 10 行寫「**Core evidence and revision logic is implemented; lab applications are planned.**」，這是能力已存在的陳述，依字面超過 L0 上限。第 10 行在 `main` `d0ab848` 與 G0 `afd5bab` 完全相同；兩個版本的其他部分不同（`main` 160 行、`afd5bab` 374 行；後者多了功能與使用說明，例如「以 Docker 執行本機產品」「研究一個問題」「在瀏覽器中研究」等節），重寫時要整份檢查。第一輪寫「待 Owner 判斷」不正確：判定標準是字面，沒有判斷空間；要不要接受例外才是 Owner 的決定 |
 
 ## 3. 發現
 
@@ -37,8 +37,16 @@ S35-PRD-001 要的七項：一句話定位、目標客群、買方、使用者�
 | PRD-F1 | 低 | §V1.1 一句話定位沒有驗證方法 | 下一個規格版本補上（例如對應 Q9 或 Q1–Q3）；本次不改綁定檔 |
 | PRD-F2 | 低 | §V1.3 競品類別沒有 [ASSUMPTION] 標記與驗證方法 | 同上，對應 Q10 |
 | PRD-F3 | 低 | Q1–Q11 只有方向，正式文字未核准 | 屬 L1 前的 Owner 工作（S35-PRD-004），不是 L0 出口 |
-| PRD-F4 | 中 | 公開 README 有「已實作」的能力陳述，依 §V1.8 字面超過 L0 上限，且內容過時 | Owner 決定：(a) 接受為工程事實並記錄例外；(b) 在新 commit 改寫 README 以符合 L0 句子（只能在隔離分支做，main 不動）。建議 (b)，並在 L1-GATE 時依 L1 上限再改 |
+| PRD-F4 | 中 | 公開 README 第 10 行有「已實作」的能力陳述，超過 §V1.8 L0 上限：條件 (5) **FAIL**；README 也過時（例如仍寫 M1 NOT_STARTED） | 見 §5 的 Owner 決定 |
 
 ## 4. 結論
 
-S35-PRD-001 的內容已在 Appendix V；條件 (1)(3) 通過，(2)(4) 部分通過，(5) 需要 Owner 判斷 README。這些都不阻擋 L0 的其他工作，但 L0-GATE 時 Owner 應決定 PRD-F4，PRD-F1、F2 記錄為下一個規格版本的改善提案（S35-GOV-012：提案不會自動改變現行 SAI）。
+S35-PRD-001 的內容已在 Appendix V；條件 (1)(3) 通過，(2)(4) 部分通過，**(5) FAIL**（公開 README 的能力陳述）。所以 S35-PRD-001 目前**不通過**。這不阻擋 L0 的其他工作，但 L0-GATE 時 Owner 要決定 PRD-F4（§5）；PRD-F1、F2 記錄為下一個規格版本的改善提案（S35-GOV-012：提案不會自動改變現行 SAI）。本 L0 沒有修改 README。
+
+## 5. 需要 Owner 決定：README（PRD-F4；建議在前）
+
+| 選項 | 做法 | 代價 |
+|---|---|---|
+| **A（建議）** | 在另一條隔離分支（不是 `main`、不是本分支）重寫 `README.md`，讓對外說法不超過 L0 句子（例如只說規格已寫好、在開發中，並列出限制），由 Owner 核准後才決定是否、何時進入 `main`；L1-GATE 時依 L1 上限再改 | 一次文件重寫與 Owner 審閱；`main` 的 README 在 Owner 合併前維持現狀（仍超過上限）；重寫後 README 對使用者的說明變少，安裝與使用說明需移到其他文件 |
+| B | 接受為已記錄的例外（例如「工程事實，附限制說明」），寫入 L0-GATE 紀錄 | 沒有工作量；但 S35-PRD-001 條件 (5) 與 S35-PRD-007 仍不通過，獨立審查會再次判 FAIL |
+| C | 延後到 L1 | 對外文件在 L0 期間持續超過上限 |

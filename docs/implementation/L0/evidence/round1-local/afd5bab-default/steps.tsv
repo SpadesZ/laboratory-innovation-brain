@@ -1,0 +1,11 @@
+HEAD afd5bab64266bbe3961b31a5a7cedbabb24e2d92
+env_report|rc=0|2026-12-16T14:35:03Z|2026-12-16T14:35:03Z|/tmp/venv-l0/bin/python scripts/verify_environment.py
+spec_tests|rc=1|2026-12-16T14:35:03Z|2026-12-16T14:35:23Z|/tmp/venv-l0/bin/python -m pytest tests/spec -q -p no:cacheprovider
+obligation_inventory|rc=0|2026-12-16T14:35:23Z|2026-12-16T14:35:23Z|/tmp/venv-l0/bin/python scripts/rebuild_obligation_inventory.py --check
+status_req_only|rc=0|2026-12-16T14:35:23Z|2026-12-16T14:35:24Z|/tmp/venv-l0/bin/python scripts/update_status.py --check --requirements-only
+ruff|rc=0|2026-12-16T14:35:24Z|2026-12-16T14:35:24Z|/tmp/venv-l0/bin/python -m ruff check src tests scripts
+ruff_format|rc=0|2026-12-16T14:35:24Z|2026-12-16T14:35:24Z|/tmp/venv-l0/bin/python -m ruff format --check src tests scripts
+mypy|rc=0|2026-12-16T14:35:24Z|2026-12-16T14:35:30Z|/tmp/venv-l0/bin/python -m mypy
+pytest_default|rc=1|2026-12-16T14:35:30Z|2026-12-16T14:36:40Z|env -u LAB_BRAIN_TEST_POSTGRES -u LAB_BRAIN_DATABASE_URL /tmp/venv-l0/bin/python -m pytest -q -p no:cacheprovider
+status_check_default|rc=0|2026-12-16T14:36:40Z|2026-12-16T14:36:44Z|/tmp/venv-l0/bin/python scripts/update_status.py --check
+commit_hygiene|rc=0|2026-12-16T14:36:44Z|2026-12-16T14:36:44Z|/tmp/venv-l0/bin/python scripts/check_commit_messages.py --tip HEAD

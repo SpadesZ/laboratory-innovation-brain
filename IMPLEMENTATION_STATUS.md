@@ -317,15 +317,25 @@ Last Updated: 2026-09-27
 
 ## SAI 3.5 L0（受控整合與分支處置）
 
-狀態：**L0 證據已備齊，L0-GATE 等待 Owner**（2026-12-16）。本節只記錄實作與證據；規範文字以
-`sai-3.5-activation` 分支上 `docs/spec/sai35/activation.yaml` 綁定的檔案為準，本節不改寫它們。
+狀態：**L0 證據已備齊，L0-GATE 等待 Owner**（2026-12-16，第二輪補件後）。本節只記錄實作與證據；規範文字以
+`sai-3.5-activation` 分支上 `docs/spec/sai35/activation.yaml` 綁定的檔案為準，本節不改寫它們。沒有任何需求或階段被標為完成。
 
 - 基準：G0 boundary round 7 `afd5bab64266bbe3961b31a5a7cedbabb24e2d92`；隔離分支 `lib/l0-controlled-integration`。
-- G0 在隔離分支的 GitHub CI：run 49822380583，4 個 job 全部 success；2 個 Chromium 測試在本機與 CI 皆為
-  **BLOCKED**（S35-GOV-014），未驗證。見 [`04-ci-g0.zh-TW.md`](docs/implementation/L0/04-ci-g0.zh-TW.md)。
-- 權限變更 `2a536e9`：**NOT APPROVED**，Owner 授權前不適用於整合清單。見
-  [`03-privilege-review-2a536e9.zh-TW.md`](docs/implementation/L0/03-privilege-review-2a536e9.zh-TW.md)。
-- 分支處置、OD-09 整合順序、定位卡、追溯、交接、candidate.11 閘門：見
+- G0 在隔離分支的 GitHub CI：run 49822380583（`afd5bab`），4 個 job 全部 success。見
+  [`04-ci-g0.zh-TW.md`](docs/implementation/L0/04-ci-g0.zh-TW.md)。
+- 本分支 L0 commit 的 CI 是**紅的**：run 49827584717（`130de42`）只有 Commit hygiene 失敗，原因是 commit 用的 noreply
+  身分不在 `.github/commit-identity-policy.toml`；其餘 3 個 job success。policy 沒有改，是否登記由 Owner 決定。
+- 2 個 Chromium e2e 測試：**BLOCKED**（本機缺 Chromium；GitHub CI 為 SKIP），從未在授權 CI 上執行。這是 **G0 收尾的阻擋項**，
+  不是 L0-GATE 的阻擋項；補救是 Owner 決定的 CI 變更（S35-GOV-014）。
+- 權限變更（S35-SEC-007）：G0 線上有 **13 個**改資料庫角色或權限的 commit，只有 4 個有 Owner 授權紀錄（皆為轉述）；
+  `2a536e9` **NOT APPROVED**，Owner 授權前不適用於整合清單；`deployment/docker/bootstrap.sh` 在每次 `init` 自動執行
+  `db-roles`。見 [`09-privilege-change-inventory-SEC-007.zh-TW.md`](docs/implementation/L0/09-privilege-change-inventory-SEC-007.zh-TW.md)
+  與 [`03-privilege-review-2a536e9.zh-TW.md`](docs/implementation/L0/03-privilege-review-2a536e9.zh-TW.md)。
+- S35-PRD-001：條件 (5) **FAIL**（公開 README 的能力陳述超過 §V1.8 L0 上限）；README 沒有改，補救由 Owner 決定。見
+  [`05-positioning-card-PRD-001.zh-TW.md`](docs/implementation/L0/05-positioning-card-PRD-001.zh-TW.md)。
+- L0 二十條需求的證據對照：S35-GOV-010、011、012、013 **無證據**（原因已寫）。見
+  [`10-requirement-evidence-map-L0.zh-TW.md`](docs/implementation/L0/10-requirement-evidence-map-L0.zh-TW.md)。
+- 分支處置、OD-09 整合順序、追溯、交接、candidate.11 閘門與 Owner 決定清單：見
   [`docs/implementation/L0/README.zh-TW.md`](docs/implementation/L0/README.zh-TW.md)。
 - 本節沒有合併、部署、啟用 Discovery，也不作科學就緒、商業就緒、市場、客戶或營收聲明。
 

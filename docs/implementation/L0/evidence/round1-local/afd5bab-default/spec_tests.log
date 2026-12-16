@@ -1,0 +1,71 @@
+..................................F..................................... [ 29%]
+........................................................................ [ 58%]
+........................................................................ [ 88%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+________________ test_the_live_old_branch_is_refused_by_the_cli ________________
+
+    @pytest.mark.skipif(not _has_ref(OLD_REF), reason="the old branch is not fetched here")
+    def test_the_live_old_branch_is_refused_by_the_cli():
+        result = subprocess.run(
+            [sys.executable, str(repo_root() / GATE), "--tip", OLD_REF],
+            cwd=repo_root(),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        assert result.returncode == 1, result.stdout + result.stderr
+        refused = [line for line in result.stderr.splitlines() if "is an AI identity" in line]
+>       assert len(refused) == 2 * len(OLD_BRANCH), result.stderr
+E       AssertionError: Refusing: commits must not attribute authorship to an AI, in the message or the author/committer identity.
+E         
+E         61d86cdbff4a  Name screening readings in the reader's words; regenerate the status file
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         90b7e166fb30  Let the live-model retest run each screening configuration and the matrix cases
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         6fb529d04084  Count the Gemini replies separately in the schema correction
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         a7c614c93ccf  Correct the stale Gemini JSON-schema statement in the G0 reliability report
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         aee5492223c7  Give the class-label layer its own gate check; battery entries for screening
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         00ebba878a3d  Format the screening tests
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         0e7fa89b2c0f  Add the offline G0 screening matrix, its scorer and resume/scope tests
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         50610cf0236f  Freeze the offline G0 screening evaluation protocol before any run
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         bf1a1f093ad8  Test exploratory screening offline: selection, records, review, reserve, structure
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         4ea931251ee4  Show exploratory screening on the episode page and in every report
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         4f9bcfd14ac9  Add governed exploratory screening to research runs
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         f0ac03363624  Seal the G0 screening holdout cases before any evaluation
+E             author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+E             committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+E         
+E         This repository does not record AI authorship. Remove the trailer or credit line and
+E         amend, or re-author the commit as the human who wrote it. An unlisted human must be
+E         added to .github/commit-identity-policy.toml by the Owner first. Co-authorship trailers
+E         naming a *person* are unaffected, and discussing AI in a message body is fine.
+E         
+E       assert 0 == (2 * 12)
+E        +  where 0 = len([])
+E        +  and   12 = len((('0c274eaf6910fa5f39c62c79df9e02a34fd0fa3f', "Name screening readings in the reader's words"), ('9e4f53ac6518f2595a0a...lass-label layer its own gate check'), ('c018054448fa27859181d1748763339234a46d84', 'Format the screening tests'), ...))
+
+tests/spec/test_commit_identity_policy.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/spec/test_commit_identity_policy.py::test_the_live_old_branch_is_refused_by_the_cli
+1 failed, 244 passed in 19.65s

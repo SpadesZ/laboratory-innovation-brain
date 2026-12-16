@@ -1,0 +1,69 @@
+# Excerpt of GitHub Actions job logs, run 49822380583 (read with: gh api repos/SpadesZ/laboratory-innovation-brain/actions/jobs/<id>/logs).
+# Kept: job name, test totals, browser-test SKIPPED lines (other SKIPPED lines only counted), migrate and coverage-gate results, refusals and errors.
+# Full logs: the Owner's private task folder, lib-l0-logs/ci-run-49822380583-afd5bab/ (sha256 per job below).
+
+## job 153508024527 (sha256 of full log: c397ee90b8dd99ebeac808a916b49e7d3410c9dea48252d220d3ebf89daa1fa8)
+2026-12-16T14:39:52.3663204Z Complete job name: Spec conformance (T-SPEC-001 / T-SPEC-002)
+2026-12-16T14:40:26.9289221Z 242 passed, 3 skipped in 19.35s
+2026-12-16T14:40:27.8998412Z IMPLEMENTATION_STATUS.md is up to date
+2026-12-16T14:40:28.2684469Z is deselected, not passed — report it that way in IMPLEMENTATION_STATUS.md.
+SKIPPED summary lines in this job: 3
+
+## job 153508025469 (sha256 of full log: d067a2f363cb7931a9416e59389327727721730e511e69903118f8f616ee915b)
+2026-12-16T14:39:50.2943711Z Complete job name: Commit hygiene (no AI authorship attribution)
+2026-12-16T14:39:50.2943711Z Complete job name: Commit hygiene (no AI authorship attribution)
+2026-12-16T14:39:51.9485108Z 295 commit message(s) and 355 commit identit(ies) in 1fc43c28a582..afd5bab64266bbe3961b31a5a7cedbabb24e2d92 (messages), all of afd5bab64266bbe3961b31a5a7cedbabb24e2d92 (identities): no AI authorship found
+2026-12-16T14:39:52.0579569Z Refusing: commits must not attribute authorship to an AI, in the message or the author/committer identity.
+2026-12-16T14:39:52.0582463Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0583938Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0586543Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0588148Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0590536Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0591895Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0594442Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0595783Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0598395Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0599711Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0601691Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0603005Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0605918Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0607233Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0609723Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0611029Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0613547Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0614974Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0617293Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0618727Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0620880Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0622168Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+2026-12-16T14:39:52.0624400Z     author SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not a human listed in the identity policy
+2026-12-16T14:39:52.0625672Z     committer SpadesZ <32269049+SpadesZ@users.noreply.github.com> is not listed in the identity policy
+SKIPPED summary lines in this job: 0
+
+## job 153508625537 (sha256 of full log: 5d48718df2bec582e782ec34439bfbae4c8b4bc2829cafb8bb432345eccf6d24)
+2026-12-16T14:40:42.6555539Z Complete job name: Backend profile (postgres)
+2026-12-16T14:41:09.3812720Z applied  : 0
+2026-12-16T14:41:09.3813092Z pending  : 96
+2026-12-16T14:41:09.3878526Z applied 96 migration(s)
+2026-12-16T14:41:09.6511031Z applied  : 96
+2026-12-16T14:41:09.6511255Z pending  : 0
+2026-12-16T14:59:24.8495743Z SKIPPED [1] tests/e2e/test_g0_bilingual_export_web_postgres.py:195: node with the playwright package is not available
+2026-12-16T14:59:24.8496795Z SKIPPED [1] tests/e2e/test_g0_bilingual_parity_postgres.py:177: the playwright package is not available to node
+2026-12-16T14:59:24.8511464Z 3729 passed, 10 skipped in 1094.54s (0:18:14)
+2026-12-16T14:59:25.5835894Z ok    DONE milestones have passing tests
+2026-12-16T14:59:25.5836412Z ok    DONE milestones ran their declared gate profile
+2026-12-16T14:59:25.5836963Z ok    no OPEN GATE spec issue blocks a DONE milestone
+2026-12-16T14:59:25.5837522Z ok    spec issue headers are machine-readable
+2026-12-16T14:59:29.8383624Z IMPLEMENTATION_STATUS.md is up to date
+SKIPPED summary lines in this job: 10
+
+## job 153508625735 (sha256 of full log: 27e09a7ca5c4ddd87e309189e1fcc341c3050f15ae4195506192dd827b4e4218)
+2026-12-16T14:40:38.6049269Z Complete job name: Lint, types and full suite
+2026-12-16T14:40:57.6325341Z All checks passed!
+2026-12-16T14:40:57.7984125Z 606 files already formatted
+2026-12-16T14:41:06.1269686Z Success: no issues found in 285 source files
+2026-12-16T14:42:28.3638388Z SKIPPED [1] tests/e2e/test_g0_bilingual_export_web_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+2026-12-16T14:42:28.3639442Z SKIPPED [3] tests/e2e/test_g0_bilingual_parity_postgres.py: requires postgres; set LAB_BRAIN_TEST_POSTGRES=1 to enable
+2026-12-16T14:42:28.6039309Z 2362 passed, 1377 skipped in 81.70s (0:01:21)
+2026-12-16T14:42:32.9802164Z IMPLEMENTATION_STATUS.md is up to date
+SKIPPED summary lines in this job: 313

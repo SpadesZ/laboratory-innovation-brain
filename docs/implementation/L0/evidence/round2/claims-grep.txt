@@ -1,0 +1,15 @@
+# grep -n -i -E 'market|customer|revenue|pilot|sales|商業|市場|客戶|營收|試點|銷售' (2026-12-16, round 2)
+## README.md at d0ab848646dd7250fc4eadb1a37600860685e6ca: 0 matching lines
+## README.md at afd5bab64266bbe3961b31a5a7cedbabb24e2d92: 0 matching lines
+## docs/implementation/L0/*.md (this commit): matching lines
+docs/implementation/L0/05-positioning-card-PRD-001.zh-TW.md:4:- 沒有新增任何市場、客戶、營收或訪談證據；目前**沒有任何** S35-PRD-004 訪談紀錄或 S35-PRD-005 試點紀錄。
+docs/implementation/L0/05-positioning-card-PRD-001.zh-TW.md:14:| 目標客群 | §V1.2 第 1 列 | 有（欄標題） | Q1–Q3；S35-PRD-005 試點 |
+docs/implementation/L0/05-positioning-card-PRD-001.zh-TW.md:17:| 價值主張 | §V1.2 第 5 列 | 有 | Q9；試點使用紀錄 |
+docs/implementation/L0/05-positioning-card-PRD-001.zh-TW.md:29:| (3) 沒有客戶、營收、市場規模或試點結果的陳述 | **PASS** | §V1 沒有這類陳述；§V0.3 與 §V1.6 明說沒有任何訪談或試點發生 |
+docs/implementation/L0/05-positioning-card-PRD-001.zh-TW.md:30:| (4) 每個假設對應到 S35-PRD-004 訪談問題或 S35-PRD-005 試點指標 | **部分** | §V1.2 各列對到 Q1–Q11 的方向；但 Q1–Q11 的正式文字要在 L1 �
+docs/implementation/L0/06-traceability-QAB-001.zh-TW.md:61:| S35-GOV-018 | proposed | 是 | 本資料夾不宣稱任何閘門通過、實作完成或科學／商業就緒 |
+docs/implementation/L0/10-requirement-evidence-map-L0.zh-TW.md:39:| S35-COM-001 無證據的市場說法 | review · L0-GATE | 無對應檢查器 | [`evidence/round2/claims-grep.txt`](evidence/round2/claims-grep.txt)：`main` 與 `afd5bab` 
+docs/implementation/L0/README.zh-TW.md:6:- 本 L0 沒有：合併 main、刪除或改名分支、force-push、部署、使用付費 API、開 PR、核准或套用 `2a536e9`、啟用 Discovery、宣稱科學或商業就緒。
+## IMPLEMENTATION_STATUS.md L0 section, lines 318-341 (this commit): matching lines
+340: - 本節沒有合併、部署、啟用 Discovery，也不作科學就緒、商業就緒、市場、客戶或營收聲明。
+# Reading: every hit in the L0 documents is a negative statement (no such claim is made), a quoted acceptance condition, or a validation method named by the spec; none asserts market, customer, revenue or pilot facts.

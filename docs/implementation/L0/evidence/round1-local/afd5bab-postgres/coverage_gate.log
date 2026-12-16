@@ -1,0 +1,15 @@
+outcome report : /tmp/l0-base/var/requirement_outcomes.json
+generated at   : 2026-12-16T14:56:55.267622+00:00
+enabled gates  : ['postgres']
+marked tests   : 1938
+requirements with a passing test: 59
+
+marked tests NOT counted as coverage (1):
+  tests/e2e/test_vs_sp_001_licensed_replay.py::test_the_rs_anomaly_replays_on_a_licensed_lumerical_project -> skipped
+
+ok    DONE milestones have passing tests
+ok    DONE milestones ran their declared gate profile
+ok    no OPEN GATE spec issue blocks a DONE milestone
+ok    spec issue headers are machine-readable
+
+milestones DONE: ['M0a', 'M0b', 'M1', 'M2', 'M3']  IN_PROGRESS: ['M4', 'M5']

@@ -1,0 +1,36 @@
+server: 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+login: app=True reader=False verifier=True
+tables in public: 114
+
+== 1. baseline: db-roles without --verifier-role
+reader SELECT 111/114; writes on any table: []
+reader cannot SELECT: ['account_sessions', 'account_tokens', 'accounts']
+reader column SELECT on accounts: ['account_id', 'actor_id', 'email', 'display_name', 'system_role', 'status', 'email_verified_at', 'email_verified_by', 'approved_at', 'approved_by_actor_id', 'created_at']
+app SELECT 114/114; app INSERT 94/114
+verifier role before --verifier-role: SELECT 0/114
+default ACL entries in public naming these roles:
+  r: ['l0b_app_7974ce=arwd/lab_brain', 'l0b_reader_7974ce=r/lab_brain']
+  S: ['l0b_app_7974ce=rU/lab_brain']
+
+== 2. db-roles with --verifier-role
+verifier SELECT 111/114; not readable: ['account_sessions', 'account_tokens', 'accounts']
+verifier writes: [('signature_verdicts', 'SI')]
+verifier reads, reader does not: []
+reader reads, verifier does not: []
+verifier column SELECT on accounts: [] (reader: ['account_id', 'actor_id', 'email', 'display_name', 'system_role', 'status', 'email_verified_at', 'email_verified_by', 'approved_at', 'approved_by_actor_id', 'created_at'])
+reader changed by --verifier-role: []
+app changed by --verifier-role (table, before, after): []
+sequence USAGE: verifier 0, reader 0, app 6
+functions EXECUTE (all, incl. PUBLIC): verifier 232, reader 232, app 238; verifier-only vs reader: []
+SECURITY DEFINER EXECUTE: verifier ['account_change_audit_record_row()', 'account_change_audit_record_truncate()', 'llm_spend_endpoint_is_free(text,text)']; reader ['account_change_audit_record_row()', 'account_change_audit_record_truncate()', 'llm_spend_endpoint_is_free(text,text)']
+
+== 3. a table the schema owner creates afterwards
+future table SELECT: reader True, verifier True; app SIUD
+
+== 4. db-roles again without --verifier-role
+verifier SELECT 111/114; INSERT on signature_verdicts: True
+
+cleanup: roles with suffix left = 0
+db-roles from 2a536e9^ (git archive of 2a536e9^): app on verifier tables {'signature_verdicts': 'SIUD', 'signature_verifiers': 'SIUD', 'signature_verifier_retirements': 'SIUD'}
+db-roles from afd5bab (<home>/lib-l0b, = afd5bab): app on verifier tables {'signature_verdicts': 'S', 'signature_verifiers': 'S', 'signature_verifier_retirements': 'S'}
+cleanup: done

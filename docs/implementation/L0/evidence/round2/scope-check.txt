@@ -1,0 +1,13 @@
+# L0 branch vs G0 base afd5bab64266bbe3961b31a5a7cedbabb24e2d92 (working tree of the round-2 commit, 2026-12-16)
+## git diff afd5bab --stat -- docs/spec docs/normative_statements.yaml docs/milestones.yaml tests migrations src scripts deployment .github pyproject.toml
+(empty above = no change)
+## docs/spec/ACTIVE_SPEC.yaml: absent on afd5bab; working tree: absent (the entry point lives on the integration line, not on the G0 line)
+## sha256: working tree vs afd5bab
+docs/normative_statements.yaml 0e49fdc7544c0cbf56821d7463f1d86e1ec2089484c454d4d0310813638bae29 0e49fdc7544c0cbf56821d7463f1d86e1ec2089484c454d4d0310813638bae29
+docs/milestones.yaml e35f3455dd97c378058dcf8bfe57844129227b68c8504cb9a6e28739c4e9ea5d e35f3455dd97c378058dcf8bfe57844129227b68c8504cb9a6e28739c4e9ea5d
+## grep -c 'S35-'
+docs/normative_statements.yaml 0
+docs/milestones.yaml 0
+## paths changed since afd5bab (committed 130de42 + this working tree), grouped
+      1 IMPLEMENTATION_STATUS.md
+     53 docs/implementation/L0

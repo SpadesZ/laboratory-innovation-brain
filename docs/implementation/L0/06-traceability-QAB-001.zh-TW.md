@@ -40,7 +40,7 @@ traceability.md 的 sha256 `950b9ea106f9d46648f13444552338586408032b3faae96b0739
 | S35-QAB-001 | L0-L5 | P35-0 | proposed | yes | proposed | L0-GATE, L1-GATE, L2-GATE, L3-GATE, L4-GATE, L5-GATE | 0 |
 
 - 驗收 (1)：20 條全部有 traceability 列。**PASS**。
-- 驗收 (2)：沒有任何一條標為 complete 或 partial（全部 proposed，evidence 0 筆），所以沒有「宣稱完成卻沒證據」的列。**PASS（無可檢查對象）**。
+- 驗收 (2)：沒有任何一條標為 complete 或 partial（全部 proposed，evidence 0 筆），所以沒有「宣稱完成卻沒證據」的列。**形式上 PASS，但沒有檢查對象**：「有證據才能標狀態」這條規則在 L0 根本沒有被檢驗到（獨立審查 F-03）。
 - 注意：S35-SEC-007 的 gates 只有 `G0`，沒有 `L0-GATE`，但它的 `l_stage` 是 L0、roadmap L0 列也要它的審查紀錄。這是規格內部的小不一致，記為改善提案，不改綁定檔。
 
 ## 3. 抽查 10 條（驗收 3）
@@ -55,13 +55,15 @@ traceability.md 的 sha256 `950b9ea106f9d46648f13444552338586408032b3faae96b0739
 | S35-PRD-001 | proposed | 是 | [05 定位卡](05-positioning-card-PRD-001.zh-TW.md)：(2)(4) 部分、(5) 待 Owner |
 | S35-COM-002 | proposed | 是 | 本資料夾 README 寫明目前 L 階段與「L0-GATE 等待 Owner」；沒有任何階段被標為完成 |
 | S35-GOV-008 | proposed | 是 | [01 分支表](01-branch-disposition.zh-TW.md)：沒有刪除或改寫；記錄 2026-12-15 啟用前的一次 force-push |
-| S35-GOV-011 | proposed | 是 | `IMPLEMENTATION_STATUS.md` 的 L0 段落；測試數量引用產生的紀錄 |
-| S35-GOV-013 | proposed | 是 | 01 文件的 SHA 對照與名稱對照 |
+| S35-GOV-011 | proposed | 是 | `IMPLEMENTATION_STATUS.md` 的 L0 段落只是相關材料，**不是**驗收證據：14 段的狀態入口不存在，OD-20 仍 OPEN（見 10） |
+| S35-GOV-013 | proposed | 是 | 01 文件的 SHA 對照與名稱對照只是相關材料；新代理三題問答**沒有執行**（見 10） |
 | S35-GOV-017 | proposed | 是 | 02 文件：實作線不帶規範文字，規格以 SHA 引用 |
 | S35-GOV-018 | proposed | 是 | 本資料夾不宣稱任何閘門通過、實作完成或科學／商業就緒 |
 
-驗收 (3)：10 條抽查中，登記狀態都被（空的）證據支持。**PASS**。
+驗收 (3)：10 條抽查中，登記狀態都被（空的）證據支持。**形式上 PASS**，理由同 (2)。第二輪已把 **20 條全部**對到實作端證據（檔案與行號），沒有證據的寫明原因，見 [10 需求與證據對照](10-requirement-evidence-map-L0.zh-TW.md)。
 
 ## 4. 結論
 
-驗收 (1)(2)(3)(4) 都通過。這是預檢；S35-QAB-001 的正式驗收要「獨立的首席審查者在每個 L-GATE 前審查」。
+驗收 (1)(4) 通過；(2)(3) 形式上通過，但因為 20 條都是 proposed、證據 0 筆，等於沒有被檢驗（第二輪改寫，回應獨立審查 F-03）。供 Owner 與獨立審查者逐條判斷的對照在 [10](10-requirement-evidence-map-L0.zh-TW.md)：20 條中 7 條有規格線檢查器的證據、多數有本分支的實作端證據，另有 4 條（S35-GOV-010、011、012、013）**沒有證據**。這是預檢；S35-QAB-001 的正式驗收要「獨立的首席審查者在每個 L-GATE 前審查」。本 L0 沒有改登記檔裡任何需求的狀態。
+
+檢查器輸出（第二輪重跑，`80339c7`，exit 0，1 分 46 秒）：[`evidence/round2/check-activation-selftest-80339c7.txt`](evidence/round2/check-activation-selftest-80339c7.txt)。

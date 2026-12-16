@@ -1,0 +1,20 @@
+Laboratory Innovation Brain — environment report
+  python            : 3.12.3
+  spec              : v3.3 at SAI_3.3.md
+  spec tables       : 60 requirements / 60 tests
+  registry          : 113 normative statements
+  current milestone : M4, M5
+
+Backends:
+  docker            : ok      docker server 29.10.1
+  postgres          : absent  LAB_BRAIN_DATABASE_URL unset
+  psycopg           : ok      psycopg
+  pydantic          : ok      pydantic
+
+Opt-in test gates (unset = those tests are deselected):
+  LAB_BRAIN_TEST_POSTGRES   : (unset)
+  LAB_BRAIN_TEST_LUMERICAL  : (unset)
+  LAB_BRAIN_TEST_NETWORK    : (unset)
+
+A bare `pytest` run proves core logic only. Anything requiring a real backend
+is deselected, not passed — report it that way in IMPLEMENTATION_STATUS.md.

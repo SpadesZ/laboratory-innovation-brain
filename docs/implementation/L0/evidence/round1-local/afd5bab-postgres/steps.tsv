@@ -1,0 +1,6 @@
+HEAD afd5bab64266bbe3961b31a5a7cedbabb24e2d92 pg=postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg13+1)
+migrate|rc=0|2026-12-16T14:36:50Z|2026-12-16T14:36:51Z|/tmp/venv-l0/bin/python scripts/migrate.py
+migrate_status|rc=0|2026-12-16T14:36:51Z|2026-12-16T14:36:51Z|/tmp/venv-l0/bin/python scripts/migrate.py --status
+pytest_pg|rc=1|2026-12-16T14:36:51Z|2026-12-16T14:56:56Z|/tmp/venv-l0/bin/python -m pytest -q -p no:cacheprovider
+coverage_gate|rc=0|2026-12-16T14:56:56Z|2026-12-16T14:56:56Z|/tmp/venv-l0/bin/python scripts/check_requirement_coverage.py
+status_check_pg|rc=0|2026-12-16T14:56:56Z|2026-12-16T14:56:59Z|/tmp/venv-l0/bin/python scripts/update_status.py --check

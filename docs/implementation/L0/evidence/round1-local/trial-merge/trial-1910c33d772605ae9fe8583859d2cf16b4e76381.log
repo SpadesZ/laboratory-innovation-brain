@@ -1,0 +1,6 @@
+Auto-merging IMPLEMENTATION_STATUS.md
+CONFLICT (content): Merge conflict in IMPLEMENTATION_STATUS.md
+Auto-merging pyproject.toml
+Auto-merging scripts/mutation_battery.py
+CONFLICT (content): Merge conflict in scripts/mutation_battery.py
+Automatic merge failed; fix conflicts and then commit the result.

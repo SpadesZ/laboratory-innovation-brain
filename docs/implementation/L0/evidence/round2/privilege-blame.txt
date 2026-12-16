@@ -1,0 +1,132 @@
+# git blame -s afd5bab of every privilege statement line (GRANT/REVOKE/DEFAULT PRIVILEGES/CREATE|ALTER ROLE/SECURITY DEFINER/role attributes), comment lines excluded
+src/lab_brain/interfaces/deployment.py e4de0a39 466)     control (`CREATE ROLE lab_brain_app LOGIN PASSWORD ...`). Refused, before anything is granted:
+src/lab_brain/interfaces/deployment.py e4de0a39 540)         f"GRANT USAGE ON SCHEMA public TO {app}, {reader}",
+src/lab_brain/interfaces/deployment.py e4de0a39 541)         f"REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {app}, {reader}",
+src/lab_brain/interfaces/deployment.py e4de0a39 542)         f"REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM {app}, {reader}",
+src/lab_brain/interfaces/deployment.py e4de0a39 543)         f"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO {app}",
+src/lab_brain/interfaces/deployment.py e4de0a39 544)         f"REVOKE INSERT, UPDATE, DELETE ON {_LEDGER} FROM {app}",
+src/lab_brain/interfaces/deployment.py e4de0a39 545)         f"GRANT SELECT ON ALL TABLES IN SCHEMA public TO {reader}",
+src/lab_brain/interfaces/deployment.py e4de0a39 546)         f"GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {app}",
+src/lab_brain/interfaces/deployment.py e4de0a39 547)         f"GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO {reader}",
+src/lab_brain/interfaces/deployment.py e4de0a39 549)         "ALTER DEFAULT PRIVILEGES IN SCHEMA public"
+src/lab_brain/interfaces/deployment.py e4de0a39 550)         f" GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO {app}",
+src/lab_brain/interfaces/deployment.py e4de0a39 551)         f"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO {reader}",
+src/lab_brain/interfaces/deployment.py e4de0a39 552)         f"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO {app}",
+src/lab_brain/interfaces/deployment.py aa8c5d0d 559)             f"REVOKE SELECT ON accounts, account_sessions, account_tokens FROM {reader}",
+src/lab_brain/interfaces/deployment.py aa8c5d0d 560)             f"GRANT SELECT ({_ACCOUNT_COLUMNS}) ON accounts TO {reader}",
+src/lab_brain/interfaces/deployment.py b56b5a60 567)         statements += (f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {_POLICIES} FROM {app}",)
+src/lab_brain/interfaces/deployment.py bfc7db48 574)         statements += (f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {_DECLARATIONS} FROM {app}",)
+src/lab_brain/interfaces/deployment.py 6b52521b 587)             f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {', '.join(belief)} FROM {app}",
+src/lab_brain/interfaces/deployment.py b90e975a 594)         statements += (f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {_QUEUES} FROM {app}",)
+src/lab_brain/interfaces/deployment.py 11a396b5 600)             f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {_MEASUREMENT_KEYS} FROM {app}",
+src/lab_brain/interfaces/deployment.py 11a396b5 601)             f"REVOKE UPDATE, DELETE, TRUNCATE ON {_MEASUREMENT_RECORDS} FROM {app}",
+src/lab_brain/interfaces/deployment.py f43907a8 607)             "REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON account_change_audit,"
+src/lab_brain/interfaces/deployment.py 471dc2d5 617)             f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {', '.join(spend)} FROM {app}",
+src/lab_brain/interfaces/deployment.py 471dc2d5 619)                 f"REVOKE ALL ON SEQUENCE {seq} FROM {app}"
+src/lab_brain/interfaces/deployment.py 8d69bd33 634)         f"GRANT EXECUTE ON FUNCTION {f} TO {app}"
+src/lab_brain/interfaces/deployment.py 7ca74ff7 647)             f"GRANT EXECUTE ON FUNCTION {f} TO {app}"
+src/lab_brain/interfaces/deployment.py 2a536e9c 659)         statements += (f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {_VERIFIER_TABLES} FROM {app}",)
+src/lab_brain/interfaces/deployment.py 2a536e9c 665)             f"GRANT USAGE ON SCHEMA public TO {verifier}",
+src/lab_brain/interfaces/deployment.py 2a536e9c 666)             f"REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {verifier}",
+src/lab_brain/interfaces/deployment.py 2a536e9c 667)             f"REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM {verifier}",
+src/lab_brain/interfaces/deployment.py 2a536e9c 668)             f"GRANT SELECT ON ALL TABLES IN SCHEMA public TO {verifier}",
+src/lab_brain/interfaces/deployment.py 2a536e9c 669)             f"GRANT INSERT ON signature_verdicts TO {verifier}",
+src/lab_brain/interfaces/deployment.py 2a536e9c 670)             f"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO {verifier}",
+src/lab_brain/interfaces/deployment.py 2a536e9c 674)                 f"REVOKE SELECT ON accounts, account_sessions, account_tokens FROM {verifier}",
+deployment/docker/service_roles.py b5e36a84  35) _ATTRIBUTES = "NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS"
+deployment/docker/service_roles.py b5e36a84  86)         verb = "CREATE ROLE" if row is None else "ALTER ROLE"
+deployment/docker/service_roles.py b5e36a84  91)             sql.SQL("LOGIN" if login else "NOLOGIN"),
+deployment/docker/service_roles.py 2a536e9c 114)     verb = "CREATE ROLE" if row is None else "ALTER ROLE"
+migrations/011t_llm_spend_administration.sql 471dc2d5  41)         CREATE ROLE lab_brain_spend_admin NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE
+migrations/011t_llm_spend_administration.sql 471dc2d5  42)             NOREPLICATION NOBYPASSRLS;
+migrations/011t_llm_spend_administration.sql 471dc2d5 174) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 193) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 221) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 233) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 245) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 259) $$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 264)     SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 266)     SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 268)     SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011t_llm_spend_administration.sql 471dc2d5 272) REVOKE ALL ON FUNCTION llm_spend_reserve(TEXT, TEXT, TEXT, TEXT, BIGINT, INTEGER, BIGINT) FROM PUBLIC;
+migrations/011t_llm_spend_administration.sql 471dc2d5 273) REVOKE ALL ON FUNCTION llm_spend_settle(TEXT, BIGINT, BIGINT, BIGINT) FROM PUBLIC;
+migrations/011t_llm_spend_administration.sql 471dc2d5 274) REVOKE ALL ON FUNCTION llm_spend_retain(TEXT, TEXT) FROM PUBLIC;
+migrations/011t_llm_spend_administration.sql 471dc2d5 275) REVOKE ALL ON FUNCTION llm_spend_set_ceiling(TEXT, NUMERIC, TEXT, TEXT, BOOLEAN) FROM PUBLIC;
+migrations/011t_llm_spend_administration.sql 471dc2d5 276) REVOKE ALL ON FUNCTION llm_spend_declare_budget(TEXT, TEXT, NUMERIC, TEXT, NUMERIC, INTEGER, INTEGER)
+migrations/011t_llm_spend_administration.sql 471dc2d5 278) REVOKE ALL ON FUNCTION llm_spend_declare_price(TEXT, TEXT, TEXT, TEXT, NUMERIC, NUMERIC, TEXT, DATE,
+migrations/011t_llm_spend_administration.sql 471dc2d5 280) REVOKE ALL ON FUNCTION llm_spend_declare_free(TEXT, TEXT, TEXT, TEXT) FROM PUBLIC;
+migrations/011t_llm_spend_administration.sql 471dc2d5 281) REVOKE ALL ON FUNCTION llm_spend_revoke_free(TEXT, TEXT, TEXT, TEXT) FROM PUBLIC;
+migrations/011t_llm_spend_administration.sql 471dc2d5 283) GRANT EXECUTE ON FUNCTION llm_spend_set_ceiling(TEXT, NUMERIC, TEXT, TEXT, BOOLEAN),
+migrations/011t_llm_spend_administration.sql 471dc2d5 289) GRANT USAGE ON SCHEMA public TO lab_brain_spend_admin;
+migrations/011t_llm_spend_administration.sql 471dc2d5 290) GRANT SELECT ON llm_spend_budgets, llm_spend_prices, llm_spend_ledger, llm_spend_free_endpoints
+migrations/011u_account_change_audit.sql f43907a8 241) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public;
+migrations/011u_account_change_audit.sql f43907a8 252) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public;
+migrations/011v_llm_spend_local_is_not_free.sql 7ca74ff7  79) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011v_llm_spend_local_is_not_free.sql 7ca74ff7  94) $$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011v_llm_spend_local_is_not_free.sql 7ca74ff7 131) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp;
+migrations/011v_llm_spend_local_is_not_free.sql 7ca74ff7 135) REVOKE ALL ON FUNCTION llm_spend_report_paid_proxy(TEXT, TEXT, TEXT[]) FROM PUBLIC;
+migrations/011v_llm_spend_local_is_not_free.sql 7ca74ff7 136) GRANT EXECUTE ON FUNCTION llm_spend_report_paid_proxy(TEXT, TEXT, TEXT[]) TO lab_brain_spend_admin;
+migrations/011v_llm_spend_local_is_not_free.sql 7ca74ff7 137) GRANT SELECT ON llm_spend_paid_proxy_evidence TO lab_brain_spend_admin;
+migrations/011z_belief_transitions_are_written_through_a_gate.sql 8d69bd33 371) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public;
+migrations/011z_belief_transitions_are_written_through_a_gate.sql 8d69bd33 411) $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public;
+migrations/011z_belief_transitions_are_written_through_a_gate.sql 8d69bd33 413) REVOKE ALL ON FUNCTION belief_transition_record(
+migrations/011z_belief_transitions_are_written_through_a_gate.sql 8d69bd33 417) REVOKE ALL ON FUNCTION belief_admission_record(
+
+# commits that wrote the constant definitions (lines 382-452) and the body (453-700) of grant_database_roles at afd5bab
+      5 constants 11a396b5
+      3 constants 2a536e9c
+     20 constants 471dc2d5
+      8 constants 6b52521b
+      4 constants 7ca74ff7
+      9 constants 8d69bd33
+      6 constants aa8c5d0d
+      3 constants b56b5a60
+      3 constants b90e975a
+      4 constants bfc7db48
+      6 constants e4de0a39
+      8 body 11a396b5
+     34 body 2a536e9c
+     45 body 471dc2d5
+     23 body 6b52521b
+      8 body 7ca74ff7
+      7 body 8d69bd33
+      9 body aa8c5d0d
+     10 body b56b5a60
+      6 body b90e975a
+     11 body bfc7db48
+     80 body e4de0a39
+      7 body f43907a8
+
+# git log -L of grant_database_roles
+2a536e9 2026-12-10 REQUIRES OWNER APPROVAL: db-roles revokes the services' writes on the verifier's tables (003h) and, with --verifier-role,
+11a396b 2026-11-21 REQUIRES OWNER APPROVAL: revoke the services' row writes on the measurement key tables and edits on nonces and signatures
+b90e975 2026-11-14 REQUIRES OWNER APPROVAL: revoke the services' row writes on review_queue_policies (R-4)
+6b52521 2026-11-14 REQUIRES OWNER APPROVAL: revoke the services' row writes on the belief tables (T-2)
+81d6559 2026-11-14 T-3 and T-2(d): the schema owner's append-only quarantine (012t)
+8d69bd3 2026-11-14 T-2: belief decisions and events are written through the migrator's gate (011z)
+bfc7db4 2026-11-08 Close R-2: only the schema owner registers diagnostic declaration sets (011y)
+b56b5a6 2026-11-04 Close F2: only the schema owner registers transition policies (011x)
+7ca74ff 2026-11-01 011v: a model server on this machine is not presumed free
+f43907a 2026-10-29 Add an interaction-key lifecycle and a tamper-evident account change audit (A12 stays open)
+471dc2d 2026-10-29 Give budgets, prices and circuits to an Owner role; refuse unbudgeted remote requests by default
+aa8c5d0 2026-10-20 Add laboratory accounts: sign-in, two roles, states and ownership
+e4de0a3 2026-10-15 Grant the services' database role row privileges only
+
+# commits wiring db-roles / service roles into deployment files
+b5e36a8 2026-10-20 Connect the workspace services to the database as a least-privilege role
+dc181e5 2026-09-28 Close the LLM control-plane P0; local Docker product; benchmark prep
+2f90198 2026-09-12 P1 (M0a-1): repository skeleton and spec conformance CI
+
+# migrations adding role-identity checks in triggers/functions (session_user, current_user, pg_has_role, relowner, rolsuper): privilege-adjacent, not grants
+48ee499 2026-12-10 003h (work in progress): the Owner-enrolled automated verifier, signature_verdicts and the one definition signature_verdi
+81636fc 2026-11-25 T-1r and Q-r: measurement provenance in SQL (003g) and the owner's snapshot quarantine (002f)
+5f594c8 2026-11-21 T-1 prototype: measurement provenance a key the services never hold must vouch for (003f)
+c52f4a7 2026-11-14 R-4: a review-queue policy is written by the schema owner only (010d)
+81d6559 2026-11-14 T-3 and T-2(d): the schema owner's append-only quarantine (012t)
+8d69bd3 2026-11-14 T-2: belief decisions and events are written through the migrator's gate (011z)
+bfc7db4 2026-11-08 Close R-2: only the schema owner registers diagnostic declaration sets (011y)
+b56b5a6 2026-11-04 Close F2: only the schema owner registers transition policies (011x)
+7ca74ff 2026-11-01 011v: a model server on this machine is not presumed free
+45a9454 2026-10-30 Require declared, pre-registered, new-lineage evidence for post-screening support (011s)
+f43907a 2026-10-29 Add an interaction-key lifecycle and a tamper-evident account change audit (A12 stays open)
+471dc2d 2026-10-29 Give budgets, prices and circuits to an Owner role; refuse unbudgeted remote requests by default

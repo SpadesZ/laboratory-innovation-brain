@@ -57,7 +57,7 @@
 | 選項 | 做法 | 代價 |
 |---|---|---|
 | A | 以 `afd5bab` 為基準，加一個 revert 2a536e9 的新 commit | 自動化驗證者無法用 `db-roles` 部署（本來就要等 Owner）；round-7 V-2 的「服務角色在 grant 層也失去寫入」這層縱深防禦不在，trigger 層仍在（上表 127 passed） |
-| B | 以 `afd5bab` 原樣為基準，但記錄「任何部署都不得執行 `db-roles`，直到 Owner 授權 2a536e9」 | 程式碼在、靠流程擋；任何人在 003h 之後跑 `db-roles` 就會套用 P-4 的 REVOKE。比 A 弱 |
+| B | 以 `afd5bab` 原樣為基準，但記錄「任何部署都不得執行 `db-roles`，直到 Owner 授權 2a536e9」 | 程式碼在、靠流程擋；任何人在 003h 之後跑 `db-roles` 就會套用 P-4 的 REVOKE，而且 `deployment/docker/bootstrap.sh:31` 在每次 compose `init` 都自動跑 `db-roles`（第二輪補充，見 09 §3），流程規定實際上擋不住。比 A 弱 |
 
 審查者建議：**A**，等修正版經 Owner 授權後再 revert 這個 revert 或直接合入修正版。
 
@@ -68,3 +68,35 @@
 | 權限審查紀錄（S35-SEC-007 驗收 1） | 本文件（非獨立審查者所寫；需獨立權限審查者確認） |
 | Owner 明確授權（S35-SEC-007 驗收 2） | **無** |
 | 整合清單標示（S35-SEC-007 驗收 3） | **不適用**（not applicable），見 02 文件 |
+
+本文件只涵蓋 `2a536e9`。G0 線上另外 12 個改變資料庫角色或權限的 commit，以及它們的審查與授權紀錄，見 [09 權限變更清冊](09-privilege-change-inventory-SEC-007.zh-TW.md)（第二輪補件）。
+
+## 6. 與 G0 既有角色的基線比較（第二輪補件，回應獨立審查 F-05）
+
+第一輪只量了驗證者拿到什麼，沒有和 G0 既有的服務角色（app）與讀者角色（reader）比較。本輪在另一個拋棄式資料庫重量：PostgreSQL 16.15（本機 `initdb`，埠 57311，scram 認證，跑完 G0 的 96 個 migration），以 repo 自己的 `service_roles.py` 與 `grant_database_roles` 建立隨機後綴的三個角色，量完即刪（殘留 0）。腳本：[`probes/baseline_probe_2a536e9.py`](probes/baseline_probe_2a536e9.py)、[`probes/pre2a536e9_app_probe.py`](probes/pre2a536e9_app_probe.py)；輸出：[`evidence/round2/baseline-probe-output.txt`](evidence/round2/baseline-probe-output.txt)。
+
+| 項目 | reader（G0 既有，`e4de0a3`、`aa8c5d0`） | app（G0 既有） | verifier（`2a536e9`，`--verifier-role`） |
+|---|---|---|---|
+| 能否登入 | 否（NOLOGIN） | 是 | **是**（LOGIN，有密碼） |
+| 表的 SELECT | 111／114（不能讀 `accounts`、`account_sessions`、`account_tokens` 整表） | 114／114 | 111／114，**與 reader 完全相同的集合**（兩邊差集都是空的） |
+| `accounts` 的欄位 SELECT | 11 欄（不含密碼雜湊與鎖定欄） | 全部 | **0 欄**（比 reader 少） |
+| 寫入 | 無 | 94 張表可 INSERT | 只有 `signature_verdicts` 的 INSERT（由 003h trigger 限定只有登錄的驗證者能寫） |
+| 未來新表（default privileges） | 自動可讀 | 自動可讀寫 | 自動可讀 |
+| 序列 USAGE | 0 | 6 | 0 |
+| 可執行的函式 | 232（含 PUBLIC 可執行者） | 238 | 232，與 reader 相同；可執行的 SECURITY DEFINER 函式也相同（3 個） |
+| `--verifier-role` 是否改變 reader 或 app | — | — | 否（兩者的表權限前後一致） |
+| 重跑 `db-roles` 不帶旗標後 | — | — | 仍保有 111 張表的 SELECT 與 `signature_verdicts` INSERT（P-3） |
+
+另外量了 `2a536e9` 不帶旗標的那一部分（P-4）：以 `2a536e9^` 的 `grant_database_roles` 跑，app 對 `signature_verdicts`、`signature_verifiers`、`signature_verifier_retirements` 是 SIUD；以 `afd5bab` 的跑，三張都只剩 SELECT。
+
+### 真正新增的暴露
+
+- **讀取面不是新的。** 驗證者能讀的，reader 本來就能讀（包括 `llm_secret_salt`、`account_events`、`account_change_audit`、`project_memberships`）；app（服務角色）更是 114 張全讀。「未來新表自動可讀」也是 `e4de0a3` 起 reader 與 app 就有的 default privileges。所以 P-1、P-2 描述的不是 `2a536e9` 帶來的新設計，而是把 G0 既有的讀者設計套到一個新角色上。
+- **新的是「多一把能登入的鑰匙」。** reader 是 NOLOGIN，沒有人能直接以它登入；`2a536e9` 讓一個有密碼、由自動化程序持有的 LOGIN 角色拿到 reader 的整個讀取面（P-5）。驗證者的密碼外洩，等於 reader 的讀取面外洩。這和 app 密碼外洩（讀取面更大）是同一類風險，但多了一個密碼與一台主機需要保護。
+- **新的還有：** `signature_verdicts` 的 INSERT（範圍受 003h trigger 限制）；沒有撤回路徑（P-3）；不帶旗標就自動 REVOKE（P-4，方向是縮小權限）。
+
+所以 03 §2 的嚴重度維持不變，但 P-1、P-2 的說明應理解為「新角色繼承了 G0 既有的寬讀取設計」。§4 的修正建議（白名單、拿掉 default privileges）仍然適用，而且同樣的問題也存在於 reader，見下方觀察。
+
+### 觀察（Info，G0 設計，不是本 L0 的修改範圍）
+
+G0 的讀者角色用「全部可讀、再扣除 3 張」的黑名單，加上 default privileges 讓未來的表自動可讀；它可讀的表包括 `llm_secret_salt`。任何被授予 reader 成員資格的登入角色都會得到這個讀取面。建議 L1 的權限審查一併檢視 reader 的讀取範圍（是否改白名單、`llm_secret_salt` 是否應排除）。這已列入 [09 權限變更清冊](09-privilege-change-inventory-SEC-007.zh-TW.md) 第 1 列（`e4de0a3`）的審查範圍。

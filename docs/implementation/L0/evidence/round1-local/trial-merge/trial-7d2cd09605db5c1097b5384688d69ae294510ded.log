@@ -1,0 +1,11 @@
+Auto-merging IMPLEMENTATION_STATUS.md
+CONFLICT (content): Merge conflict in IMPLEMENTATION_STATUS.md
+Auto-merging scripts/migrate.py
+CONFLICT (content): Merge conflict in scripts/migrate.py
+Auto-merging scripts/mutation_battery.py
+CONFLICT (content): Merge conflict in scripts/mutation_battery.py
+Auto-merging src/lab_brain/cognition/catalog_reasoner.py
+Auto-merging src/lab_brain/core/repositories/warrants.py
+Auto-merging src/lab_brain/domains/silicon_photonics/product.py
+Auto-merging tests/vertical_fixtures.py
+Automatic merge failed; fix conflicts and then commit the result.

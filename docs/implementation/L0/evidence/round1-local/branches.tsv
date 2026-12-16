@@ -1,0 +1,47 @@
+main	d0ab848646dd7250fc4eadb1a37600860685e6ca	2026-10-02	0/0	0/289	n	
+m1-p1-research-memory-foundation	41b3cec669accde05b0d4f2460f140d8bd422d49	2026-10-13	78/4	0/215	n	
+causal-warrant-gate-v1	db94748dd27e114bd8b249974b772390a66532f9	2026-10-15	95/4	0/198	n	
+ux-research-workspace-clarity	f89da04c8eeebd53b163673ffe0bd5e71d8f421a	2026-10-15	98/4	0/195	n	
+research-integrity-closure	ad799e9de2dace3339de1a50284a7114ccc3aecf	2026-10-20	106/4	0/187	n	
+sp-declarations-candidate	7d2cd09605db5c1097b5384688d69ae294510ded	2026-10-20	110/4	6/189	y	gmail,
+lab-accounts-v1	cdfc2e16ef008665cc28b7f301a1d4d88c86910c	2026-10-20	120/4	0/173	n	
+docs/sai-3.4-autonomous-modeling-candidate	eaea2c03e24b968c62ef9d60e7032f279f5e136c	2026-10-21	132/0	2/159	n	gmail,
+docs/sai34-phased-integration	a38ad63a4f4ad83c895cbd1e32b2e760d878f356	2026-10-21	134/0	4/159	n	gmail,
+integration-integrity-accounts	a38ad63a4f4ad83c895cbd1e32b2e760d878f356	2026-10-21	134/0	4/159	n	gmail,
+pre-lumerical-acceptance	567dee323e515eb16c697ebbb9dcebe6f4f096da	2026-10-21	143/0	0/146	n	
+g0-research-reliability	d14c1cd80eef7d5e7e09e89f07dfca59cebe2261	2026-10-27	149/0	0/140	n	
+g0-exploratory-screening	61d86cdbff4a0881a0484107dc5f8d17416e3275	2026-10-27	161/0	12/140	y	noreply,
+g0-exploratory-screening-v2	21cef3ea14f14da7ee0c254bf92c46cebd686936	2026-10-27	170/0	0/119	n	
+g0-offline-integrity-closure	2e6962ee41cbfd70b22f8867b672bd042832814a	2026-10-27	175/0	0/114	n	
+g0-reliability-bilingual-closure	7988ed77f4366d49a1929ca9588a1e048aea9468	2026-10-28	180/0	0/109	n	
+g0-evidence-auth-cost-closure	449724212978f960563610c4f7aa6bc21a4820e1	2026-10-28	188/0	0/101	n	
+sai-3.5-discovery-candidate	38a1afe1f7d6ccc568b0b9fd259e84ea973c84a7	2026-11-01	138/0	8/159	n	gmail,
+g0-owner-boundary-closure	58c68be8ad5af63c9335e3b99ce8e0fd403815e9	2026-11-01	202/0	0/87	n	
+discovery-loop-offline	118a4ac4d26ff6a8aa41bdeb9df2be7cc4305952	2026-11-01	208/0	6/87	n	gmail,
+g0-reliability-authenticity-closure	f41758c27ce100f8326533d74624187d5533e61c	2026-11-01	214/0	0/75	n	
+sai-3.5-master-specification	15586fcc05231c60ba539d52049d7ac5e12e0647	2026-11-02	142/0	12/159	n	gmail,
+discovery-independent-evaluation	d7ec9f2f78f568c97b4ac1f785e13789fb3d7b77	2026-11-02	216/0	14/87	n	gmail,
+g0-authorization-read-path-closure	367163b710db999e6d549d646a3c9e86931f425b	2026-11-02	219/0	0/70	n	
+lib/g0	47451e124f629907c7350f7e3ead7d1c19aaef63	2026-11-04	222/0	0/67	n	
+lib/discovery	092860276272fc369836b4ab5c0d54f6c5e12091	2026-11-04	222/0	20/87	n	gmail,
+lib/g0-f2	24fae8bebe65b260d5d5fcccbd0d12c5d24a6913	2026-11-08	227/0	0/62	n	
+lib/discovery-v11	ed442bb78db6ff9a9bfcc260ffcd700f4f14bdf2	2026-11-08	231/0	29/87	n	gmail,
+lib/g0-trust	e2872deeb073dbd0ebcc2350a0ee424ce1239dbf	2026-11-11	236/0	0/53	n	
+lib/discovery-v12	e778cc419a3689a56e5032bd2f04262dfa31bd5a	2026-11-11	238/0	36/87	n	gmail,
+lib/g0-boundary4	5dc4d598cf0767bc9a536f8986988f93ef4a7ec7	2026-11-20	247/0	0/42	n	
+lib/discovery-v13	c022f3ad343f03da9f3edfc25b8c4098e2e177bf	2026-11-20	250/0	48/87	n	gmail,
+lib/hidden-cases	3d54297b26d5748d52e7aceb06d8021a4ffc18c8	2026-11-21	251/0	49/87	y	gmail,
+lib/g0-boundary5	64150000e0ed292a939fa44312d37b06fa3ae570	2026-11-21	259/0	0/30	n	
+lib/discovery-v14	0eac9b31e6c25aa0f8137975d6271aa3d59750f4	2026-11-21	259/0	57/87	n	gmail,
+lib/g0-boundary6	c5d6d7c496b17d3232bcfd6955d86e165d65f6cd	2026-11-28	277/0	0/12	n	
+lib/independent-eval	f5ca41197ffc179f130150e51ec3a7c2fff1e3ca	2026-11-29	271/0	69/87	n	gmail,
+lib/discovery-v15	d74a28b99c5138ff1d7a3ef7c1ad313d158a5585	2026-12-09	279/0	77/87	n	gmail,
+lib/independent-benchmark	220aec7365d8837080aeac6f329eea6c8cdd5d76	2026-12-10	275/0	73/87	y	gmail,
+lib/independent-eval2	17a6bb488277ba65845d6d07e73f492b6658b2b5	2026-12-10	280/0	78/87	y	gmail,
+lib-implementation-agent-47evs0	a6035768921311b6f256e540eafd138b4027a694	2026-12-11	169/0	39/159	n	gmail,
+lib/g0-boundary7	afd5bab64266bbe3961b31a5a7cedbabb24e2d92	2026-12-11	289/0	0/0	y	
+lib/discovery-v16	1910c33d772605ae9fe8583859d2cf16b4e76381	2026-12-11	298/0	96/87	y	gmail,
+sai-3.5-candidate-9	71c574200a8324ca0d11ab42d694b2cd6abdb629	2026-12-15	171/0	41/159	n	noreply,gmail,
+sai-3.5-candidate-10	61708bc685c0eb070e7618264d687b6dabe31001	2026-12-15	172/0	42/159	n	noreply,gmail,
+sai-3.5-activation	80339c731a23c0478bf6af6a74c2ee45f8f78d6e	2026-12-16	173/0	43/159	y	noreply,gmail,
+sai-3.5-candidate-11	8329ee323fc543b11b7c5d08b6ec4adf9a8c3e4c	2026-12-16	173/0	43/159	y	noreply,gmail,
