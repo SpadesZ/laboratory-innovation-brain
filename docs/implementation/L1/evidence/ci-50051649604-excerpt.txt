@@ -1,0 +1,47 @@
+# Excerpt of GitHub Actions job 154299762192 (run 50051649604, head 1db7051), Backend profile (postgres)
+# full log sha256: e26f78d35873570181d15b7268c1e02b109de206a2ebb6a71c0ac68d083bdfbd
+
+2026-12-17T12:22:58.0471811Z Downloading Chrome for Testing 160.0.8195.19 (playwright chromium v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-linux64.zip
+2026-12-17T12:23:01.9519169Z Chrome for Testing 160.0.8195.19 (playwright chromium v1259) downloaded to /home/runner/.cache/ms-playwright/chromium-1259
+2026-12-17T12:23:02.3778018Z Downloading Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-headless-shell-linux64.zip
+2026-12-17T12:23:05.3910824Z Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1259
+2026-12-17T12:23:05.4254808Z playwright 1.66.0
+...
+2026-12-17T12:42:11.1433351Z =========================== short test summary info ============================
+2026-12-17T12:42:11.1435498Z SKIPPED [1] tests/e2e/test_research_live_model_postgres.py:276: set LAB_BRAIN_LIVE_PRIMARY to a local model to run
+2026-12-17T12:42:11.1438791Z SKIPPED [1] tests/e2e/test_vs_sp_001_licensed_replay.py:24: requires lumerical; set LAB_BRAIN_TEST_LUMERICAL=1 to enable
+2026-12-17T12:42:11.1441014Z SKIPPED [1] tests/integration/test_github_network.py:31: requires network; set LAB_BRAIN_TEST_NETWORK=1 to enable
+2026-12-17T12:42:11.1442914Z SKIPPED [1] tests/spec/test_commit_identity_policy.py:190: the old branch is not fetched here
+2026-12-17T12:42:11.1446461Z SKIPPED [1] tests/spec/test_commit_message_hygiene.py:409: shallow checkout: the enforcement floor is not present, so the range cannot be walked here. The commit-hygiene CI job checks out full history and is what enforces this; test_the_ci_job_checks_out_enough_history_to_walk_a_range holds that.
+2026-12-17T12:42:11.1450690Z SKIPPED [1] tests/spec/test_commit_message_hygiene.py:429: shallow checkout: the enforcement floor is not present, so the range cannot be walked here. The commit-hygiene CI job checks out full history and is what enforces this; test_the_ci_job_checks_out_enough_history_to_walk_a_range holds that.
+2026-12-17T12:42:11.1453470Z SKIPPED [1] tests/unit/test_g0_key_lifecycle.py:269: giving a file to another user needs root
+2026-12-17T12:42:11.1454782Z SKIPPED [1] tests/unit/test_llm_runtime.py:205: Windows Credential Manager
+2026-12-17T12:42:11.1455683Z 3730 passed, 8 skipped in 1143.76s (0:19:03)
+...
+2026-12-17T12:42:15.4953140Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T12:42:15.4953552Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T12:42:15.4954131Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T12:42:15.4954736Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T12:42:15.4955146Z   NODE_PATH: /home/runner/work/_temp/playwright/node_modules
+2026-12-17T12:42:15.4955483Z ##[endgroup]
+2026-12-17T12:42:15.5299100Z ran and passed: tests.e2e.test_g0_bilingual_export_web_postgres::test_every_export_reads_in_both_languages_traceably_and_changes_no_record (6.010 s)
+2026-12-17T12:42:15.5301435Z ran and passed: tests.e2e.test_g0_bilingual_parity_postgres::test_a_signed_in_owners_report_reads_the_same_in_both_languages_and_changes_no_record (5.188 s)
+2026-12-17T12:42:15.5445535Z Post job cleanup.
+2026-12-17T12:42:15.6322925Z [command]/usr/bin/git version
+2026-12-17T12:42:15.6375985Z git version 2.56.1
+
+# job 154299762189 (Lint, types and full suite), status check
+2026-12-17T12:23:59.6648467Z 2362 passed, 1376 skipped in 77.84s (0:01:17)
+2026-12-17T12:23:59.9507701Z ##[endgroup]
+2026-12-17T12:24:03.6855805Z error: IMPLEMENTATION_STATUS.md is stale; run scripts/update_status.py
+2026-12-17T12:24:03.6995833Z ##[error]Process completed with exit code 1.
+
+# job 154299762192, executed-coverage gate and status check
+2026-12-17T12:42:11.5829656Z marked tests   : 1938
+2026-12-17T12:42:11.5830127Z requirements with a passing test: 59
+2026-12-17T12:42:11.5832709Z ok    DONE milestones have passing tests
+2026-12-17T12:42:11.5833363Z ok    DONE milestones ran their declared gate profile
+2026-12-17T12:42:11.5834059Z ok    no OPEN GATE spec issue blocks a DONE milestone
+2026-12-17T12:42:11.5834882Z ok    spec issue headers are machine-readable
+2026-12-17T12:42:11.5835711Z milestones DONE: ['M0a', 'M0b', 'M1', 'M2', 'M3']  IN_PROGRESS: ['M4', 'M5']
+2026-12-17T12:42:15.4696964Z error: IMPLEMENTATION_STATUS.md is stale; run scripts/update_status.py
