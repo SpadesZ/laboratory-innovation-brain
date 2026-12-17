@@ -577,10 +577,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     roles.add_argument("--app-role", default="lab_brain_app")
     roles.add_argument("--reader-role", default="lab_brain_reader")
-    roles.add_argument(
-        "--verifier-role",
-        help="003h: the automated signature verifier's role (reads; records verdicts only)",
-    )
     boot = admin_sub.add_parser(
         "bootstrap-admin",
         help=(
@@ -1228,10 +1224,7 @@ def run_admin(args: argparse.Namespace, connection: Any, *, out: TextIO) -> int:
             ]
         elif args.admin_command == "db-roles":
             lines = deployment.grant_database_roles(
-                connection,
-                app_role=args.app_role,
-                reader_role=args.reader_role,
-                verifier_role=args.verifier_role,
+                connection, app_role=args.app_role, reader_role=args.reader_role
             )
         elif args.admin_command == "bootstrap-admin":
             lines = _bootstrap_admin(args, connection)
