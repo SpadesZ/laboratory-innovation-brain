@@ -202,6 +202,37 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,postgres]"
 
+      # S35-GOV-014 (Owner decision 9 at L0-GATE, option A, 2026-12-17): the two browser e2e tests
+      # (tests/e2e/test_g0_bilingual_export_web_postgres.py, test_g0_bilingual_parity_postgres.py)
+      # drive headless Chromium through node's `playwright` package and skip when it is absent. Until
+      # this step they were always SKIPPED here, so a green run never verified them. Playwright is
+      # pinned to one exact version, and that version pins its own Chromium build. The install lives
+      # outside the checkout (RUNNER_TEMP) and is found through NODE_PATH, so the tree is unchanged.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned Playwright and its Chromium (S35-GOV-014)
+        env:
+          PLAYWRIGHT_VERSION: "1.66.0"
+        run: |
+          pw="$RUNNER_TEMP/playwright"
+          mkdir -p "$pw"
+          npm install --prefix "$pw" --no-save --no-package-lock --no-audit --no-fund \
+            "playwright@$PLAYWRIGHT_VERSION"
+          "$pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$pw/node_modules" >> "$GITHUB_ENV"
+          node -e '
+            const fs = require("fs");
+            const got = JSON.parse(fs.readFileSync(process.argv[1], "utf8")).version;
+            if (got !== process.env.PLAYWRIGHT_VERSION) {
+              console.error(`playwright ${got}, expected ${process.env.PLAYWRIGHT_VERSION}`);
+              process.exit(1);
+            }
+            console.log(`playwright ${got}`);
+          ' "$pw/node_modules/playwright/package.json"
+          NODE_PATH="$pw/node_modules" node -e "require('playwright')"
+
       - name: Apply migrations
         run: python scripts/migrate.py
 
@@ -211,7 +242,9 @@ jobs:
         run: python scripts/migrate.py --status
 
       - name: Tests (postgres profile)
-        run: python -m pytest -q
+        # -rs lists every skip with its reason in the log; the JUnit report is read by the browser
+        # check at the end of this job. Neither changes which tests run or how they are counted.
+        run: python -m pytest -q -rs --junitxml="$RUNNER_TEMP/backend-junit.xml"
 
       # THE executed-coverage gate. It lives here and only here, because this is the only job
       # whose outcome report can support it: a DONE milestone needs its tests to have executed and
@@ -235,3 +268,46 @@ jobs:
       # what gets skipped, and the AGT-007 guarantee is not what the table says it is.
       - name: IMPLEMENTATION_STATUS.md test inventory is current (AGT-003)
         run: python scripts/update_status.py --check
+
+      # S35-GOV-014: the two Chromium tests must have run and passed in this job. A skip (for
+      # example "node with the playwright package is not available") fails the job instead of
+      # passing silently; so does a missing test or a missing report. Runs even when an earlier
+      # step failed, so the browser verdict is always in the log.
+      - name: The two Chromium e2e tests ran and passed (S35-GOV-014)
+        if: ${{ !cancelled() }}
+        run: |
+          python -I - "$RUNNER_TEMP/backend-junit.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+
+          REQUIRED = {
+              "tests.e2e.test_g0_bilingual_export_web_postgres":
+                  "test_every_export_reads_in_both_languages_traceably_and_changes_no_record",
+              "tests.e2e.test_g0_bilingual_parity_postgres":
+                  "test_a_signed_in_owners_report_reads_the_same_in_both_languages_and_changes_no_record",
+          }
+          try:
+              root = ET.parse(sys.argv[1]).getroot()
+          except (OSError, ET.ParseError) as exc:
+              print(f"::error::no readable JUnit report: {exc}")
+              sys.exit(1)
+          bad = []
+          for classname, name in REQUIRED.items():
+              cases = [c for c in root.iter("testcase")
+                       if c.get("classname") == classname and c.get("name") == name]
+              if len(cases) != 1:
+                  bad.append(f"{classname}::{name}: found {len(cases)} times, expected 1")
+                  continue
+              found = [
+                  f"{classname}::{name}: {tag}: {child.get('message', '')}"
+                  for tag in ("skipped", "failure", "error")
+                  for child in cases[0].findall(tag)
+              ]
+              if found:
+                  bad.extend(found)
+              else:
+                  print(f"ran and passed: {classname}::{name} ({cases[0].get('time')} s)")
+          for line in bad:
+              print(f"::error::{line}")
+          sys.exit(1 if bad else 0)
+          PY
