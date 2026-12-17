@@ -1,6 +1,6 @@
 # SAI 3.5 L0：受控整合與分支處置（證據包）
 
-- 狀態：**L0 證據已備齊，L0-GATE 等待 Owner。** 本資料夾不宣稱 L0 完成；只有 Owner 能在 L0-GATE 決定（S35-COM-002；roadmap §4：開發者、實作者或 CI 都不能把階段標為完成）。
+- 狀態：**Owner 已在 L0-GATE 作出決定**（2026-12-17 11:57:18 UTC，「照建議並繼續」：12 項都採取建議選項），見 [`11-owner-gate-decision.zh-TW.md`](11-owner-gate-decision.zh-TW.md)。那是 Owner 的決定，不是實作者把 L0 標為完成（S35-COM-002；roadmap §4：開發者、實作者或 CI 都不能把階段標為完成）。仍未關閉的事項見該文件 §3。
 - 分支：`lib/l0-controlled-integration`，從 G0 boundary round 7 `afd5bab64266bbe3961b31a5a7cedbabb24e2d92`（規格稱「G7」）起，只新增 L0 文件、唯讀探針腳本（[`probes/`](probes/)）與證據檔（[`evidence/`](evidence/)）；**沒有改任何程式碼、測試、migration、CI 或規格檔**（[`evidence/round2/scope-check.txt`](evidence/round2/scope-check.txt)）。
 - 現行規格：SAI 3.5 candidate.10 `61708bc685c0eb070e7618264d687b6dabe31001`，啟用於 `sai-3.5-activation` `80339c731a23c0478bf6af6a74c2ee45f8f78d6e`（ARCHITECTURAL_BASIS；執行契約仍是 SAI 3.3）。`READY_FOR_REAL_RESEARCH = false`。
 - 本 L0 沒有：合併 main、刪除或改名分支、force-push、部署、使用付費 API、開 PR、核准或套用 `2a536e9`、啟用 Discovery、宣稱科學或商業就緒。
@@ -19,9 +19,12 @@
 | L0 二十條需求與證據對照（第二輪） | [10-requirement-evidence-map-L0.zh-TW.md](10-requirement-evidence-map-L0.zh-TW.md) | 逐條檔案與行號：7 條有規格線檢查器證據；GOV-010、011、012、013 **無證據**（原因已寫）；SEC-007、PRD-001、PRD-007 未通過 |
 | 前提：交接與寫入權（S35-SEC-008） | [07-handover-SEC-008.zh-TW.md](07-handover-SEC-008.zh-TW.md) | Owner 2026-12-11 確認交接；權限 push/admin；2026-12-15/16 推送成功 |
 | candidate.11 必修閘門 | [08-candidate11-resolution-gates.zh-TW.md](08-candidate11-resolution-gates.zh-TW.md) | N-1、N-2（Medium）與 Low 發現列為最晚 L4 的必修閘門；對目前 G0 **沒有超出 G0 已記錄信任假設的新暴露**（O-1 屬已記錄的信任根假設） |
+| L0-GATE Owner 決定紀錄 | [11-owner-gate-decision.zh-TW.md](11-owner-gate-decision.zh-TW.md) | Owner 原話、時間、訊息 id、回答的問題；12 項採取的選項與代價；仍未關閉的事項（13 個權限 commit 的審查、只有 Owner 能做的分支改名、等改名的 identity policy 變更、獨立首席審查者與 OD-20） |
 | 證據檔 | [`evidence/`](evidence/) | `ci/`：兩次 GitHub run 的 log 摘錄（含完整 log 的 sha256）；`round1-local/`：第一輪本機重跑 log（家目錄路徑以 `<home>/` 取代，原檔雜湊見 `SHA256SUMS`）；`round2/`：權限掃描、blame、基線探針輸出、self-test 輸出、範圍檢查、宣稱字詞掃描 |
 
 ## L0-GATE 需要 Owner 決定的事（每項建議在前，附各選項代價）
+
+> 2026-12-17：Owner 對以下 12 項都採取建議選項，見 [`11-owner-gate-decision.zh-TW.md`](11-owner-gate-decision.zh-TW.md)。下列文字保留為決定當時的問題原文。
 
 1. **整合基準與時機**（02 §5）。建議：以 `afd5bab` 為基準，在 G0 獨立稽核之後開始。代價：整合延後到稽核完成；另一選項是現在就開始，代價是稽核發現的修正要在整合線上再做一次。
 2. **`2a536e9`**（03 §4）。建議 A：以 revert 標為不適用，修正版經授權後再合入。代價：自動化驗證者暫時不能用 `db-roles` 部署，round-7 V-2 在 grant 層的縱深防禦暫缺（trigger 層仍在）。選項 B（原樣保留、靠流程不跑 `db-roles`）：`bootstrap.sh:31` 每次 `init` 都會自動跑，流程擋不住。選項「先修 4 點再授權」：一次程式與測試變更加權限審查。

@@ -5,7 +5,7 @@ Current Milestones: **M4 — First Vertical (VS-SP-001)** and **M5 — External 
 both `IN_PROGRESS`, neither signed off.
 (M0a **DONE** 2026-09-13, M0b **DONE** 2026-09-20, both on maintainer sign-off)
 
-**SAI 3.5 L0（受控整合與分支處置）**：證據已備齊，**L0-GATE 等待 Owner**。見下方「SAI 3.5 L0」一節與
+**SAI 3.5 L0（受控整合與分支處置）**：**Owner 已在 L0-GATE 作出決定**（2026-12-17，12 項照建議；仍有未關閉事項）。見下方「SAI 3.5 L0」一節與
 [`docs/implementation/L0/`](docs/implementation/L0/README.zh-TW.md)。
 
 **M3 — Hypothesis Brain** is **DONE / HARD-LOCKED** 2026-09-27 on independent review sign-off at
@@ -317,7 +317,11 @@ Last Updated: 2026-09-27
 
 ## SAI 3.5 L0（受控整合與分支處置）
 
-狀態：**L0 證據已備齊，L0-GATE 等待 Owner**（2026-12-16，第二輪補件後）。本節只記錄實作與證據；規範文字以
+狀態：**Owner 已在 L0-GATE 作出決定**：2026-12-17 11:57:18 UTC，原話「照建議並繼續」，12 項都採取建議選項
+（[`11-owner-gate-decision.zh-TW.md`](docs/implementation/L0/11-owner-gate-decision.zh-TW.md)）。這是 Owner 的決定，不是實作者把 L0
+標為完成。仍未關閉：13 個改權限 commit 的權限審查與逐列授權；`g0-exploratory-screening` 的改名封存（只有 Owner 能在網頁操作）；
+等改名後才做的 identity policy noreply 登記；獨立首席審查者的指派與 OD-20；G0 獨立稽核（整合在它之後）。
+證據包本身於 2026-12-16 第二輪補件後備齊。本節只記錄實作與證據；規範文字以
 `sai-3.5-activation` 分支上 `docs/spec/sai35/activation.yaml` 綁定的檔案為準，本節不改寫它們。沒有任何需求或階段被標為完成。
 
 - 基準：G0 boundary round 7 `afd5bab64266bbe3961b31a5a7cedbabb24e2d92`；隔離分支 `lib/l0-controlled-integration`。
