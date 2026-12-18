@@ -380,6 +380,10 @@ APPLY_ORDER: tuple[str, ...] = (
     # signed record (measurement, verification authorization, reviewer answer); every SQL reader
     # counts a signed record only on its VERIFIED verdict (signature_verdict). After 005h.
     "003h_automated_signature_verifier.sql",
+    # G0 safety (SEC-007 privilege review 13, F-1/F-2): every SECURITY DEFINER function and every
+    # function that names a search_path searches pg_temp last, and the functions that read a
+    # system catalog name it pg_catalog.<name>. Last: it redefines functions from 011u to 003h.
+    "003i_search_path_ends_with_pg_temp.sql",
 )
 
 _BOOTSTRAP = """
