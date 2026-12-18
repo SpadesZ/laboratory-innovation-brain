@@ -14,7 +14,7 @@ version = 1
 [[humans]]
 id = "owner"
 names = ["SpadesZ"]
-emails = ["rickiekuo1203@gmail.com"]
+emails = ["rickiekuo1203@gmail.com", "32269049+SpadesZ@users.noreply.github.com"]
 
 # A platform committer may COMMIT (web-UI merge, squash or edit, where the platform records itself
 # as committer and the person as author) but may never AUTHOR a commit.
