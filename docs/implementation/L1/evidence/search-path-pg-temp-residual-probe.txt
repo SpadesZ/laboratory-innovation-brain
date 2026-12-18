@@ -1,0 +1,29 @@
+# Residual class probe (not fixed here): a non-SECURITY-DEFINER trigger with no search_path, run as lab_brain_app with TEMP granted back on purpose, on the new branch (DB rp_new_temp_granted, 127.0.0.1:57402)
+\set ON_ERROR_STOP 0
+-- control: a run naming a job that does not exist
+insert into runs (run_id, job_id, project_id, capability_id, backend_id, trace_id, conditions_schema_version, code_provenance, status, start_time, end_time, reproducibility_manifest_hash)
+ values ('run:probe-1','job:none','prj:probe','cap:x','b','trc:x','1','c','FAILED',now(),now(),'h');
+-- attack: a temporary jobs table with the job the trigger looks for
+create temp table jobs as select * from public.jobs limit 0;
+insert into pg_temp.jobs (job_id, project_id, capability_id, trace_id) values ('job:none','prj:probe','cap:x','trc:x');
+insert into runs (run_id, job_id, project_id, capability_id, backend_id, trace_id, conditions_schema_version, code_provenance, status, start_time, end_time, reproducibility_manifest_hash)
+ values ('run:probe-1','job:none','prj:probe','cap:x','b','trc:x','1','c','FAILED',now(),now(),'h');
+select 'runs stored:', count(*) from public.runs;
+--- output
+psql:probe-no-searchpath.sql:4: ERROR:  run run:probe-1 names job job:none which does not exist; a Run with no Job is an execution nobody can attribute to a submission
+CONTEXT:  PL/pgSQL function runs_job_must_exist() line 7 at RAISE
+SELECT 0
+INSERT 0 1
+psql:probe-no-searchpath.sql:9: ERROR:  run run:probe-1 exists but job job:none resolves to nothing instead. A Run whose Job does not durably point at it is readable, joinable and citable while nothing records that it is the authoritative output of anything (OPS-001)
+CONTEXT:  PL/pgSQL function runs_must_be_claimed_by_their_job() line 7 at RAISE
+runs stored:|0
+--- same as db-roles leaves it (rp_new_dbroles, TEMP revoked)
+psql:probe-no-searchpath.sql:4: ERROR:  run run:probe-1 names job job:none which does not exist; a Run with no Job is an execution nobody can attribute to a submission
+CONTEXT:  PL/pgSQL function runs_job_must_exist() line 7 at RAISE
+psql:probe-no-searchpath.sql:6: ERROR:  permission denied to create temporary tables in database "rp_new_dbroles"
+psql:probe-no-searchpath.sql:7: ERROR:  relation "pg_temp.jobs" does not exist
+LINE 1: insert into pg_temp.jobs (job_id, project_id, capability_id,...
+                    ^
+psql:probe-no-searchpath.sql:9: ERROR:  run run:probe-1 names job job:none which does not exist; a Run with no Job is an execution nobody can attribute to a submission
+CONTEXT:  PL/pgSQL function runs_job_must_exist() line 7 at RAISE
+runs stored:|0

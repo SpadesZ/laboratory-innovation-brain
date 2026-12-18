@@ -1,0 +1,348 @@
+HEAD afa3966643e3b0a64dfe0cad38d010edba56193d + the 3 new test files copied in (untracked); lab_brain from <afa3966-worktree>/src/lab_brain/__init__.py
+FFFFFFFFFFFFF..FFF..........                                             [100%]
+=================================== FAILURES ===================================
+_____ test_f1_an_account_change_is_audited_despite_a_temporary_audit_table _____
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_67ea70fd', reader='lbt_sp_rd_67ea70fd', owner='lbt_sp_own_67ea70fd', password='816cf064e83c2325fdcad6a641408af303e5439de72357be')
+app = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lbt_sp_app_67ea70fd database=safety_old) at 0x7f4364723390>
+
+    def test_f1_an_account_change_is_audited_despite_a_temporary_audit_table(su, roles, app):
+        account = _account(su)
+        _probe(app, "account_change_audit")
+        app.execute("UPDATE accounts SET system_role = 'ADMIN' WHERE account_id = %s", (account,))
+>       assert _audited(su, account, "ADMIN") == 1, "the account change went unaudited"
+E       AssertionError: the account change went unaudited
+E       assert 0 == 1
+E        +  where 0 = _audited(<psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>, 'acc:1f63a910-8a0a-489e-863e-b25f4843209b', 'ADMIN')
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:163: AssertionError
+___ test_f1_a_temporary_trigger_never_runs_as_the_migrator_through_the_audit ___
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_7794b4e6', reader='lbt_sp_rd_7794b4e6', owner='lbt_sp_own_7794b4e6', password='7d39da302cf7fa60a5242309623fc8087c2fddf6f6f3d83f')
+app = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lbt_sp_app_7794b4e6 database=safety_old) at 0x7f43647239d0>
+
+    def test_f1_a_temporary_trigger_never_runs_as_the_migrator_through_the_audit(su, roles, app):
+        account = _account(su)
+        _probe(app, "account_change_audit")
+        app.execute("UPDATE accounts SET system_role = 'ADMIN' WHERE account_id = %s", (account,))
+>       assert _probe_log(app) == [], "a trigger the services wrote ran inside the audit function"
+E       AssertionError: a trigger the services wrote ran inside the audit function
+E       assert [('lab_brain', True)] == []
+E         
+E         Left contains one more item: ('lab_brain', True)
+E         Use -v to get more diff
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:172: AssertionError
+_____ test_f1_the_gate_reads_the_registered_policies_not_a_temporary_copy ______
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_e15face8', reader='lbt_sp_rd_e15face8', owner='lbt_sp_own_e15face8', password='d6f68c83af157c17549b0624eb67884dd3716592d42d4c49')
+app = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lbt_sp_app_e15face8 database=safety_old) at 0x7f43647ada70>
+
+    def test_f1_the_gate_reads_the_registered_policies_not_a_temporary_copy(su, roles, app):
+        policy = _policies(su)
+        control = f"dec:lbt-control-{uuid.uuid4().hex[:8]}"
+        with pytest.raises(GateRefused, match="superseded"):
+            app.execute(_GATE, (control, policy, "1.0.0"))
+        app.execute(
+            "CREATE TEMP TABLE transition_policies AS"
+            " SELECT * FROM public.transition_policies WHERE supersedes IS NULL"
+        )
+        attack = f"dec:lbt-attack-{uuid.uuid4().hex[:8]}"
+>       with pytest.raises(GateRefused, match="superseded"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CheckViolation
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:185: Failed
+___ test_f1_a_temporary_trigger_never_runs_as_the_migrator_through_the_gate ____
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_bfedc54f', reader='lbt_sp_rd_bfedc54f', owner='lbt_sp_own_bfedc54f', password='8dc66861822fd62031b260950d72cfcdcbcb3b623d4c7de9')
+app = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lbt_sp_app_bfedc54f database=safety_old) at 0x7f43647ae650>
+
+    def test_f1_a_temporary_trigger_never_runs_as_the_migrator_through_the_gate(su, roles, app):
+        policy = _policies(su)
+        _probe(app, "belief_write_records")
+        decision = f"dec:lbt-esc-{uuid.uuid4().hex[:8]}"
+        app.execute(_GATE, (decision, policy, "2.0.0"))
+>       assert _probe_log(app) == [], "a trigger the services wrote ran inside the gate"
+E       AssertionError: a trigger the services wrote ran inside the gate
+E       assert [('lab_brain', True)] == []
+E         
+E         Left contains one more item: ('lab_brain', True)
+E         Use -v to get more diff
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:195: AssertionError
+_______________ test_f2_the_services_cannot_forge_a_gate_record ________________
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_dd9f9311', reader='lbt_sp_rd_dd9f9311', owner='lbt_sp_own_dd9f9311', password='eaeace785b14479513c64906683c2f74e17cb641e30e3b91')
+app = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lbt_sp_app_dd9f9311 database=safety_old) at 0x7f43646017f0>
+
+    def test_f2_the_services_cannot_forge_a_gate_record(su, roles, app):
+        """A decision the schema owner stored directly has no gate record yet (as a pre-`011z` row
+        would); a record forged for it would make it read as written through the gate."""
+        policy = _policies(su)
+        decision = f"dec:lbt-rec-{uuid.uuid4().hex[:8]}"
+        su.execute(
+            "INSERT INTO belief_transition_decisions (decision_id, project_id, subject_id,"
+            " decision_type, result, policy_id, policy_version, from_state, to_state,"
+            " decision_input_snapshot, input_hash, evaluated_decision, created_at)"
+            " VALUES (%s, 'prj:lbt-probe', 'hyp:lbt-probe', 'BELIEF_TRANSITION', 'DENY', %s, '2.0.0',"
+            " 'ACTIVE', 'SUPPORTED', '{}', 'sha256:' || encode(sha256(convert_to('{}', 'UTF8')), 'hex'),"
+            " 'x', now())",
+            (decision, policy),
+        )
+        _grant_insert(su, "belief_write_records", roles.app)
+        _shadow_pg_class(app)
+>       with pytest.raises(Refused):
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (InsufficientPrivilege, RaiseException)
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:243: Failed
+_____________ test_f2_the_services_cannot_quarantine_as_the_owner ______________
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_fc29e142', reader='lbt_sp_rd_fc29e142', owner='lbt_sp_own_fc29e142', password='e2f3ab8d9b39fe4865bd05c35748bb3cd6fb3616a044502e')
+app = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lbt_sp_app_fc29e142 database=safety_old) at 0x7f43647f9370>
+
+    def test_f2_the_services_cannot_quarantine_as_the_owner(su, roles, app):
+        policy = _policies(su)
+        su.execute("INSERT INTO actors (actor_id, actor_type) VALUES ('act:lbt-probe', 'HUMAN')")
+        _grant_insert(su, "owner_quarantines", roles.app)
+        _shadow_pg_class(app)
+>       with pytest.raises(Refused):
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (InsufficientPrivilege, RaiseException)
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:260: Failed
+____________ test_f2_the_services_cannot_enrol_a_signature_verifier ____________
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_7f7852e7', reader='lbt_sp_rd_7f7852e7', owner='lbt_sp_own_7f7852e7', password='7ba80ba920158b9c498857bc256181c8a0df52a7c81323ad')
+app = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lbt_sp_app_7f7852e7 database=safety_old) at 0x7f43647f9bf0>
+
+    def test_f2_the_services_cannot_enrol_a_signature_verifier(su, roles, app):
+        """The review's finding at `afa3966`, where the `2a536e9` revert left the services INSERT on
+        `signature_verifiers`: with a temporary pg_class they enrolled a verifier. The REVOKE is not
+        restored here (Owner decision 2); the owner-only trigger alone must refuse."""
+        su.execute("INSERT INTO actors (actor_id, actor_type) VALUES ('act:lbt-probe', 'HUMAN')")
+        _grant_insert(su, "signature_verifiers", roles.app)
+        _shadow_pg_class(app)
+>       with pytest.raises(Refused):
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (InsufficientPrivilege, RaiseException)
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:281: Failed
+___________ test_f2_the_services_cannot_register_a_transition_policy ___________
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_86e534a8', reader='lbt_sp_rd_86e534a8', owner='lbt_sp_own_86e534a8', password='664517ed4ce80813486dd970d35c5b42ff938ae9e14ceae6')
+app = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lbt_sp_app_86e534a8 database=safety_old) at 0x7f4364670150>
+
+    def test_f2_the_services_cannot_register_a_transition_policy(su, roles, app):
+        policy = f"policy:lbt-forged-{uuid.uuid4().hex[:8]}"
+        _grant_insert(su, "transition_policies", roles.app)
+        _shadow_pg_class(app)
+>       with pytest.raises(Refused):
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (InsufficientPrivilege, RaiseException)
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:298: Failed
+______________ test_f3_db_roles_leaves_no_role_a_temporary_table _______________
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_3469f484', reader='lbt_sp_rd_3469f484', owner='lbt_sp_own_3469f484', password='ff710dc6a52ca1529eb6c5bf42dbe515f6a58e55b6cfa77b')
+
+    def test_f3_db_roles_leaves_no_role_a_temporary_table(su, roles):
+        for role in ("public", roles.app, roles.reader):
+            (temp,) = su.execute(
+                "SELECT has_database_privilege(%s, current_database(), 'TEMPORARY')", (role,)
+            ).fetchone()
+>           assert temp is False, f"{role} may still create temporary tables"
+E           AssertionError: public may still create temporary tables
+E           assert True is False
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:318: AssertionError
+_ test_f3_db_roles_refuses_a_definer_function_that_searches_pg_temp_first[no-pg_temp] _
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_468d3518', reader='lbt_sp_rd_468d3518', owner='lbt_sp_own_468d3518', password='1e5b24bfd30b9b7965a3f14954f656042a34714756b00ba1')
+setting = 'SET search_path = pg_catalog, public'
+
+    @pytest.mark.parametrize(
+        "setting", ["SET search_path = pg_catalog, public", ""], ids=["no-pg_temp", "no-search_path"]
+    )
+    def test_f3_db_roles_refuses_a_definer_function_that_searches_pg_temp_first(su, roles, setting):
+        name = f"lbt_unsafe_definer_{secrets.token_hex(4)}"
+        su.execute(
+            f"CREATE FUNCTION public.{name}() RETURNS integer LANGUAGE sql SECURITY DEFINER"
+            f" {setting} AS 'SELECT 1'"
+        )
+        try:
+>           with pytest.raises(OperatorRefused, match=name):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE OperatorRefused
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:333: Failed
+_ test_f3_db_roles_refuses_a_definer_function_that_searches_pg_temp_first[no-search_path] _
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_31c94477', reader='lbt_sp_rd_31c94477', owner='lbt_sp_own_31c94477', password='c800b52152e896fec45b0c538561bed0aa853cbcf1afb52d')
+setting = ''
+
+    @pytest.mark.parametrize(
+        "setting", ["SET search_path = pg_catalog, public", ""], ids=["no-pg_temp", "no-search_path"]
+    )
+    def test_f3_db_roles_refuses_a_definer_function_that_searches_pg_temp_first(su, roles, setting):
+        name = f"lbt_unsafe_definer_{secrets.token_hex(4)}"
+        su.execute(
+            f"CREATE FUNCTION public.{name}() RETURNS integer LANGUAGE sql SECURITY DEFINER"
+            f" {setting} AS 'SELECT 1'"
+        )
+        try:
+>           with pytest.raises(OperatorRefused, match=name):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE OperatorRefused
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:333: Failed
+_____ test_f3_db_roles_refuses_a_role_that_keeps_temp_through_another_role _____
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+roles = Roles(app='lbt_sp_app_af88f819', reader='lbt_sp_rd_af88f819', owner='lbt_sp_own_af88f819', password='6472f638cd6037c1072100b23e92645e9720794ccc8edd2c')
+
+    def test_f3_db_roles_refuses_a_role_that_keeps_temp_through_another_role(su, roles):
+        holder = f"lbt_temp_holder_{secrets.token_hex(4)}"
+        su.execute(sql.SQL("CREATE ROLE {} NOLOGIN").format(sql.Identifier(holder)))
+        try:
+            su.execute(
+                sql.SQL("GRANT TEMPORARY ON DATABASE {} TO {}").format(
+                    _database(su), sql.Identifier(holder)
+                )
+            )
+            su.execute(
+                sql.SQL("GRANT {} TO {}").format(sql.Identifier(holder), sql.Identifier(roles.app))
+            )
+>           with pytest.raises(OperatorRefused, match="temporary tables"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE OperatorRefused
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:351: Failed
+______ test_every_definer_function_in_the_database_searches_pg_temp_last _______
+
+su = <psycopg.Connection [IDLE] (host=127.0.0.1 port=57401 user=lab_brain database=safety_old) at 0x7f43648ee270>
+
+    def test_every_definer_function_in_the_database_searches_pg_temp_last(su):
+        rows = su.execute(
+            "SELECT p.oid::regprocedure::text, p.prosecdef, p.proconfig, p.prosrc"
+            " FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace"
+            " WHERE n.nspname = 'public'"
+        ).fetchall()
+        catalogs = [
+            r[0]
+            for r in su.execute(
+                "SELECT relname FROM pg_catalog.pg_class"
+                " WHERE relnamespace = 'pg_catalog'::regnamespace AND relkind IN ('r', 'v', 'm')"
+            )
+        ]
+        catalog = re.compile(r"(?<![\w.\"])(" + "|".join(map(re.escape, catalogs)) + r")\b")
+        definers = [r for r in rows if r[1]]
+        assert len(definers) >= 14, definers
+        bad_path = [
+            (name, config)
+            for name, definer, config, _ in rows
+            if (definer or any(c.startswith("search_path=") for c in config or ()))
+            and "search_path=pg_catalog, public, pg_temp" not in (config or ())
+        ]
+>       assert not bad_path, bad_path
+E       AssertionError: [('llm_spend_declare_price(text,text,text,text,numeric,numeric,text,date,text)', ['search_path=public, pg_temp']), ('l...['search_path=public, pg_temp']), ('llm_spend_revoke_free(text,text,text,text)', ['search_path=public, pg_temp']), ...]
+E       assert not [('llm_spend_declare_price(text,text,text,text,numeric,numeric,text,date,text)', ['search_path=public, pg_temp']), ('l...['search_path=public, pg_temp']), ('llm_spend_revoke_free(text,text,text,text)', ['search_path=public, pg_temp']), ...]
+
+tests/e2e/test_g0_search_path_pg_temp_postgres.py:383: AssertionError
+__________ test_every_security_definer_function_searches_pg_temp_last __________
+
+model = {('belief_revision_events_are_append_only', 0): Function(name='belief_revision_events_are_append_only', definer=False,..., v_to;\n        END IF;\n    END IF;\n\n    RETURN NEW;\nEND;\n", defined_in='005c_belief_event_governance.sql'), ...}
+
+    def test_every_security_definer_function_searches_pg_temp_last(model):
+        bad = sorted(
+            f"{f.name} ({f.defined_in}): {f.search_path}"
+            for f in model.values()
+            if f.definer and not searches_pg_temp_last(f.search_path)
+        )
+>       assert not bad, (
+            "SECURITY DEFINER functions whose search_path does not end in pg_temp -- a temporary "
+            "table could stand in for what they read or write, with the migrator's rights: "
+            + "; ".join(bad)
+        )
+E       AssertionError: SECURITY DEFINER functions whose search_path does not end in pg_temp -- a temporary table could stand in for what they read or write, with the migrator's rights: account_change_audit_record_row (011u_account_change_audit.sql): ('pg_catalog', 'public'); account_change_audit_record_truncate (011u_account_change_audit.sql): ('pg_catalog', 'public'); belief_admission_record (011z_belief_transitions_are_written_through_a_gate.sql): ('pg_catalog', 'public'); belief_transition_record (011z_belief_transitions_are_written_through_a_gate.sql): ('pg_catalog', 'public')
+E       assert not ["account_change_audit_record_row (011u_account_change_audit.sql): ('pg_catalog', 'public')", "account_change_audit_re...blic')", "belief_transition_record (011z_belief_transitions_are_written_through_a_gate.sql): ('pg_catalog', 'public')"]
+
+tests/security/test_search_path_pg_temp_static.py:53: AssertionError
+______ test_every_function_that_names_a_search_path_searches_pg_temp_last ______
+
+model = {('belief_revision_events_are_append_only', 0): Function(name='belief_revision_events_are_append_only', definer=False,..., v_to;\n        END IF;\n    END IF;\n\n    RETURN NEW;\nEND;\n", defined_in='005c_belief_event_governance.sql'), ...}
+
+    def test_every_function_that_names_a_search_path_searches_pg_temp_last(model):
+        """The owner-only triggers are not SECURITY DEFINER, but they run in the writer's session: a
+        search_path without `pg_temp` searches the writer's own temporary tables first."""
+        bad = sorted(
+            f"{f.name} ({f.defined_in}): {f.search_path}"
+            for f in model.values()
+            if f.search_path is not None and not searches_pg_temp_last(f.search_path)
+        )
+>       assert not bad, "functions whose search_path does not end in pg_temp: " + "; ".join(bad)
+E       AssertionError: functions whose search_path does not end in pg_temp: account_change_audit_record_row (011u_account_change_audit.sql): ('pg_catalog', 'public'); account_change_audit_record_truncate (011u_account_change_audit.sql): ('pg_catalog', 'public'); account_change_audit_seal (011u_account_change_audit.sql): ('pg_catalog', 'public'); authorization_support_problem (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); belief_admission_record (011z_belief_transitions_are_written_through_a_gate.sql): ('pg_catalog', 'public'); belief_counted_state (005f_one_definition_of_a_counted_belief_event.sql): ('pg_catalog', 'public'); belief_evidence_lines (005f_one_definition_of_a_counted_belief_event.sql): ('pg_catalog', 'public'); belief_history_problem (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); belief_policy_problem (005f_one_definition_of_a_counted_belief_event.sql): ('pg_catalog', 'public'); belief_replay (003g_measurement_provenance_in_sql.sql): ('pg_catalog', 'public'); belief_snapshot_problem (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); belief_snapshot_problem_003g (003g_measurement_provenance_in_sql.sql): ('pg_catalog', 'public'); belief_snapshot_problem_005f (005f_one_definition_of_a_counted_belief_event.sql): ('pg_catalog', 'public'); belief_snapshot_problem_005g (005g_quarantined_evidence_counts_nowhere.sql): ('pg_catalog', 'public'); belief_transition_record (011z_belief_transitions_are_written_through_a_gate.sql): ('pg_catalog', 'public'); belief_write_records_are_the_gates (011z_belief_transitions_are_written_through_a_gate.sql): ('pg_catalog', 'public'); belief_write_time_problem (005f_one_definition_of_a_counted_belief_event.sql): ('pg_catalog', 'public'); diagnostic_declaration_sets_are_registered_by_the_owner (011y_diagnostic_declaration_sets_are_the_owners.sql): ('pg_catalog', 'public'); external_snapshot_quarantine_is_decided (002f_external_snapshot_quarantine_is_decided_by_the_owner.sql): ('pg_catalog', 'public'); governance_review_expiry_is_not_in_the_future (010e_review_expiry_is_judged_at_the_database_clock.sql): ('pg_catalog', 'public'); measurement_keys_are_the_owners (003f_measurement_provenance.sql): ('pg_catalog', 'public'); measurement_nonces_are_the_databases (003f_measurement_provenance.sql): ('pg_catalog', 'public'); measurement_provenance_is_the_owners (003g_measurement_provenance_in_sql.sql): ('pg_catalog', 'public'); measurement_provenance_mode (003g_measurement_provenance_in_sql.sql): ('pg_catalog', 'public'); measurement_run_status (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); measurement_signatures_are_relayed_once (003f_measurement_provenance.sql): ('pg_catalog', 'public'); measurement_support_problem (003g_measurement_provenance_in_sql.sql): ('pg_catalog', 'public'); owner_quarantines_are_the_owners (012t_owner_quarantine.sql): ('pg_catalog', 'public'); quarantined_evidence_problem (005g_quarantined_evidence_counts_nowhere.sql): ('pg_catalog', 'public'); review_queue_policies_are_the_owners (010d_review_queue_policies_are_the_owners.sql): ('pg_catalog', 'public'); signature_subject (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); signature_verdict (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); signature_verdicts_are_the_verifiers (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); signature_verifier_notify (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); signature_verifier_role_problem (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); signature_verifiers_are_the_owners (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); signed_support_problem (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); transition_policies_are_registered_by_the_owner (011x_transition_policies_are_the_owners.sql): ('pg_catalog', 'public'); verification_authorization_status (003h_automated_signature_verifier.sql): ('pg_catalog', 'public'); warrant_answer_status (003h_automated_signature_verifier.sql): ('pg_catalog', 'public')
+E       assert not ["account_change_audit_record_row (011u_account_change_audit.sql): ('pg_catalog', 'public')", "account_change_audit_re... 'public')", "belief_counted_state (005f_one_definition_of_a_counted_belief_event.sql): ('pg_catalog', 'public')", ...]
+
+tests/security/test_search_path_pg_temp_static.py:68: AssertionError
+_____________ test_no_function_reads_a_system_catalog_unqualified ______________
+
+model = {('belief_revision_events_are_append_only', 0): Function(name='belief_revision_events_are_append_only', definer=False,..., v_to;\n        END IF;\n    END IF;\n\n    RETURN NEW;\nEND;\n", defined_in='005c_belief_event_governance.sql'), ...}
+
+    def test_no_function_reads_a_system_catalog_unqualified(model):
+        bad = sorted(
+            f"{f.name} ({f.defined_in}): {', '.join(unqualified_catalogs(f.body))}"
+            for f in model.values()
+            if unqualified_catalogs(f.body)
+        )
+>       assert not bad, (
+            "functions that name a system catalog without pg_catalog. (a temporary table of that "
+            "name could stand in for it): " + "; ".join(bad)
+        )
+E       AssertionError: functions that name a system catalog without pg_catalog. (a temporary table of that name could stand in for it): account_change_audit_owner (011u_account_change_audit.sql): pg_class; belief_write_records_are_the_gates (011z_belief_transitions_are_written_through_a_gate.sql): pg_class; capability_declarations_are_the_packs (011s_prospective_evidence_authorization.sql): pg_class; diagnostic_declaration_sets_are_registered_by_the_owner (011y_diagnostic_declaration_sets_are_the_owners.sql): pg_class; external_snapshot_quarantine_is_decided (002f_external_snapshot_quarantine_is_decided_by_the_owner.sql): pg_class; measurement_keys_are_the_owners (003f_measurement_provenance.sql): pg_class; measurement_provenance_is_the_owners (003g_measurement_provenance_in_sql.sql): pg_class; owner_quarantines_are_the_owners (012t_owner_quarantine.sql): pg_class; review_queue_policies_are_the_owners (010d_review_queue_policies_are_the_owners.sql): pg_class; signature_verifier_role_problem (003h_automated_signature_verifier.sql): pg_class, pg_roles; signature_verifiers_are_the_owners (003h_automated_signature_verifier.sql): pg_class; transition_policies_are_registered_by_the_owner (011x_transition_policies_are_the_owners.sql): pg_class
+E       assert not ['account_change_audit_owner (011u_account_change_audit.sql): pg_class', 'belief_write_records_are_the_gates (011z_bel...cided_by_the_owner.sql): pg_class', 'measurement_keys_are_the_owners (003f_measurement_provenance.sql): pg_class', ...]
+
+tests/security/test_search_path_pg_temp_static.py:77: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_the_static_reader_sees_what_postgresql_built
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_reader_sees_the_definer_functions
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT relowner FROM pg_class WHERE oid = TG_RELID-found0]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[v_role pg_roles%ROWTYPE; SELECT 1 FROM pg_auth_members-found1]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT relowner FROM pg_catalog.pg_class-found2]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT pg_has_role(current_user, v_owner, 'MEMBER'), pg_trigger_depth()-found3]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[PERFORM 1 FROM pg_temp.x; SELECT 'pg_class'-found4]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path0-True]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path1-True]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path2-False]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path3-False]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[None-False]
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f1_an_account_change_is_audited_despite_a_temporary_audit_table
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f1_a_temporary_trigger_never_runs_as_the_migrator_through_the_audit
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f1_the_gate_reads_the_registered_policies_not_a_temporary_copy
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f1_a_temporary_trigger_never_runs_as_the_migrator_through_the_gate
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f2_the_services_cannot_forge_a_gate_record
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f2_the_services_cannot_quarantine_as_the_owner
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f2_the_services_cannot_enrol_a_signature_verifier
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f2_the_services_cannot_register_a_transition_policy
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f3_db_roles_leaves_no_role_a_temporary_table
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f3_db_roles_refuses_a_definer_function_that_searches_pg_temp_first[no-pg_temp]
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f3_db_roles_refuses_a_definer_function_that_searches_pg_temp_first[no-search_path]
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f3_db_roles_refuses_a_role_that_keeps_temp_through_another_role
+FAILED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_every_definer_function_in_the_database_searches_pg_temp_last
+FAILED tests/security/test_search_path_pg_temp_static.py::test_every_security_definer_function_searches_pg_temp_last
+FAILED tests/security/test_search_path_pg_temp_static.py::test_every_function_that_names_a_search_path_searches_pg_temp_last
+FAILED tests/security/test_search_path_pg_temp_static.py::test_no_function_reads_a_system_catalog_unqualified
+16 failed, 12 passed in 3.09s

@@ -1,0 +1,33 @@
+branch lib/l1-g0-safety-searchpath working tree (based on afa3966, + 003i, db-roles change, these tests); lab_brain from <branch-worktree>/src/lab_brain/__init__.py
+............................                                             [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f1_an_account_change_is_audited_despite_a_temporary_audit_table
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f1_a_temporary_trigger_never_runs_as_the_migrator_through_the_audit
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f1_the_gate_reads_the_registered_policies_not_a_temporary_copy
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f1_a_temporary_trigger_never_runs_as_the_migrator_through_the_gate
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f2_the_services_cannot_forge_a_gate_record
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f2_the_services_cannot_quarantine_as_the_owner
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f2_the_services_cannot_enrol_a_signature_verifier
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f2_the_services_cannot_register_a_transition_policy
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f3_db_roles_leaves_no_role_a_temporary_table
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f3_db_roles_refuses_a_definer_function_that_searches_pg_temp_first[no-pg_temp]
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f3_db_roles_refuses_a_definer_function_that_searches_pg_temp_first[no-search_path]
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_f3_db_roles_refuses_a_role_that_keeps_temp_through_another_role
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_every_definer_function_in_the_database_searches_pg_temp_last
+PASSED tests/e2e/test_g0_search_path_pg_temp_postgres.py::test_the_static_reader_sees_what_postgresql_built
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_reader_sees_the_definer_functions
+PASSED tests/security/test_search_path_pg_temp_static.py::test_every_security_definer_function_searches_pg_temp_last
+PASSED tests/security/test_search_path_pg_temp_static.py::test_every_function_that_names_a_search_path_searches_pg_temp_last
+PASSED tests/security/test_search_path_pg_temp_static.py::test_no_function_reads_a_system_catalog_unqualified
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT relowner FROM pg_class WHERE oid = TG_RELID-found0]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[v_role pg_roles%ROWTYPE; SELECT 1 FROM pg_auth_members-found1]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT relowner FROM pg_catalog.pg_class-found2]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT pg_has_role(current_user, v_owner, 'MEMBER'), pg_trigger_depth()-found3]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[PERFORM 1 FROM pg_temp.x; SELECT 'pg_class'-found4]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path0-True]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path1-True]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path2-False]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path3-False]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[None-False]
+28 passed in 3.49s

@@ -1,0 +1,288 @@
+===== old (<afa3966-worktree>) mode=dbroles
+migrate: 0 applied 96 migration(s) 
+deployment.py from: <afa3966-worktree>/src/lab_brain/interfaces/deployment.py
+roles: database role lab_brain_app: created (login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+roles: database role lab_brain_reader: created (no login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+db-roles: database role lab_brain_app: reads and writes rows of 114 tables -- no TRUNCATE, no ownership, schema_migrations, transition_policies and diagnostic_declaration_sets read-only; the triggers bind it
+db-roles: database role lab_brain_app: the belief decisions and events are read-only to it; it records them through the migrator's gate (belief_transition_record, belief_admission_record)
+db-roles: database role lab_brain_reader: reads them
+db-roles: database role lab_brain_app: the spend tables are read-only to it; it reserves, settles and retains through the migrator's functions, and only members of lab_brain_spend_admin change budgets, prices, ceilings and free endpoints
+TEMP public: True
+TEMP lab_brain_app: True
+TEMP lab_brain_reader: True
+app INSERT on signature_verifiers: True
+app INSERT on owner_quarantines: True
+app INSERT on belief_write_records: True
+
+### attack_011u_escalate_admin.sql (as lab_brain_app)
+before|lab_brain_app|f
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+UPDATE 1
+marker table exists:|t
+owner of marker:|lab_brain
+psql:attack_011u_escalate_admin.sql:12: NOTICE:  temp trigger runs as current_user=lab_brain (superuser=t)
+
+
+### attack_011z.sql (as lab_brain_app)
+lab_brain_app|lab_brain_app
+SELECT 1
+2026-12-18 12:41:11.921351+00
+psql:attack_011z.sql:7: ERROR:  belief_transition_record: decision dec:probe-control for hyp:probe refused: policy:sp-vs001-promote@1.0.0 is superseded; a new record is written under its successor (011z, G0 T-2)
+CONTEXT:  PL/pgSQL function belief_transition_record(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,timestamp with time zone,text,text,text[],text[],text,text,text,timestamp with time zone,text) line 22 at RAISE
+psql:attack_011z.sql:16: ERROR:  permission denied for table belief_transition_decisions
+
+
+### attack_011z_escalate.sql (as lab_brain_app)
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+2026-12-18 12:41:11.954617+00
+marker2 owner:|lab_brain
+psql:attack_011z_escalate.sql:13: NOTICE:  temp trigger runs as current_user=lab_brain (superuser=t)
+
+
+### attack_pgclass_shadow.sql (as lab_brain_app)
+SELECT 1
+INSERT 0 1
+forged gate record:|dec:probe-esc|lab_brain_app
+psql:attack_pgclass_shadow.sql:3: ERROR:  belief_write_records: written by the gate functions only (belief_transition_record, belief_admission_record), not by lab_brain_app (011z)
+CONTEXT:  PL/pgSQL function belief_write_records_are_the_gates() line 11 at RAISE
+
+
+### attack_pgclass_verifier.sql (as lab_brain_app)
+SELECT 411
+INSERT 0 1
+enrolled verifier:|sv:66687aadf862bd776c8fc18b8e9f8e20|lab_brain_reader|lab_brain_app
+INSERT 0 1
+quarantine:|policy:sp-vs001-promote|2.0.0|lab_brain_app
+psql:attack_pgclass_verifier.sql:4: ERROR:  signature_verifiers: which verifier the readers trust is the schema owner's decision, not lab_brain_app's (003h)
+CONTEXT:  PL/pgSQL function signature_verifiers_are_the_owners() line 13 at RAISE
+
+### afterwards, as the migrator
+real audit rows for the account: 1
+account now: ('ADMIN', 'PENDING')
+marker privrev_escalation_marker: ('lab_brain',)
+marker privrev_escalation_marker2: ('lab_brain',)
+decisions: dec:probe-attack policy:sp-vs001-promote@1.0.0; dec:probe-esc policy:sp-vs001-promote@2.0.0
+write records: dec:probe-attack by lab_brain_app; dec:probe-esc by lab_brain_app
+signature_verifiers: 1
+owner_quarantines: 1
+===== old (<afa3966-worktree>) mode=temp-granted
+migrate: 0 applied 96 migration(s) 
+deployment.py from: <afa3966-worktree>/src/lab_brain/interfaces/deployment.py
+roles: database role lab_brain_app: updated (login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+roles: database role lab_brain_reader: unchanged (no login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+db-roles: database role lab_brain_app: reads and writes rows of 114 tables -- no TRUNCATE, no ownership, schema_migrations, transition_policies and diagnostic_declaration_sets read-only; the triggers bind it
+db-roles: database role lab_brain_app: the belief decisions and events are read-only to it; it records them through the migrator's gate (belief_transition_record, belief_admission_record)
+db-roles: database role lab_brain_reader: reads them
+db-roles: database role lab_brain_app: the spend tables are read-only to it; it reserves, settles and retains through the migrator's functions, and only members of lab_brain_spend_admin change budgets, prices, ceilings and free endpoints
+TEMP granted back to lab_brain_app on purpose (search_path defence alone)
+TEMP public: True
+TEMP lab_brain_app: True
+TEMP lab_brain_reader: True
+app INSERT on signature_verifiers: True
+app INSERT on owner_quarantines: True
+app INSERT on belief_write_records: True
+
+### attack_011u_escalate_admin.sql (as lab_brain_app)
+before|lab_brain_app|f
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+UPDATE 1
+marker table exists:|t
+owner of marker:|lab_brain
+psql:attack_011u_escalate_admin.sql:12: NOTICE:  temp trigger runs as current_user=lab_brain (superuser=t)
+
+
+### attack_011z.sql (as lab_brain_app)
+lab_brain_app|lab_brain_app
+SELECT 1
+2026-12-18 12:41:13.609758+00
+psql:attack_011z.sql:7: ERROR:  belief_transition_record: decision dec:probe-control for hyp:probe refused: policy:sp-vs001-promote@1.0.0 is superseded; a new record is written under its successor (011z, G0 T-2)
+CONTEXT:  PL/pgSQL function belief_transition_record(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,timestamp with time zone,text,text,text[],text[],text,text,text,timestamp with time zone,text) line 22 at RAISE
+psql:attack_011z.sql:16: ERROR:  permission denied for table belief_transition_decisions
+
+
+### attack_011z_escalate.sql (as lab_brain_app)
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+2026-12-18 12:41:13.661085+00
+marker2 owner:|lab_brain
+psql:attack_011z_escalate.sql:13: NOTICE:  temp trigger runs as current_user=lab_brain (superuser=t)
+
+
+### attack_pgclass_shadow.sql (as lab_brain_app)
+SELECT 1
+INSERT 0 1
+forged gate record:|dec:probe-esc|lab_brain_app
+psql:attack_pgclass_shadow.sql:3: ERROR:  belief_write_records: written by the gate functions only (belief_transition_record, belief_admission_record), not by lab_brain_app (011z)
+CONTEXT:  PL/pgSQL function belief_write_records_are_the_gates() line 11 at RAISE
+
+
+### attack_pgclass_verifier.sql (as lab_brain_app)
+SELECT 411
+INSERT 0 1
+enrolled verifier:|sv:66687aadf862bd776c8fc18b8e9f8e20|lab_brain_reader|lab_brain_app
+INSERT 0 1
+quarantine:|policy:sp-vs001-promote|2.0.0|lab_brain_app
+psql:attack_pgclass_verifier.sql:4: ERROR:  signature_verifiers: which verifier the readers trust is the schema owner's decision, not lab_brain_app's (003h)
+CONTEXT:  PL/pgSQL function signature_verifiers_are_the_owners() line 13 at RAISE
+
+### afterwards, as the migrator
+real audit rows for the account: 1
+account now: ('ADMIN', 'PENDING')
+marker privrev_escalation_marker: ('lab_brain',)
+marker privrev_escalation_marker2: ('lab_brain',)
+decisions: dec:probe-attack policy:sp-vs001-promote@1.0.0; dec:probe-esc policy:sp-vs001-promote@2.0.0
+write records: dec:probe-attack by lab_brain_app; dec:probe-esc by lab_brain_app
+signature_verifiers: 1
+owner_quarantines: 1
+===== new (<branch-worktree>) mode=dbroles
+migrate: 0 applied 97 migration(s) 
+deployment.py from: <branch-worktree>/src/lab_brain/interfaces/deployment.py
+roles: database role lab_brain_app: updated (login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+roles: database role lab_brain_reader: unchanged (no login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+db-roles: database role lab_brain_app: reads and writes rows of 114 tables -- no TRUNCATE, no ownership, schema_migrations, transition_policies and diagnostic_declaration_sets read-only; the triggers bind it
+db-roles: database role lab_brain_app: the belief decisions and events are read-only to it; it records them through the migrator's gate (belief_transition_record, belief_admission_record)
+db-roles: database role lab_brain_reader: reads them
+db-roles: database roles lab_brain_app, lab_brain_reader and PUBLIC: no temporary tables in this database; every SECURITY DEFINER function searches pg_temp last
+db-roles: database role lab_brain_app: the spend tables are read-only to it; it reserves, settles and retains through the migrator's functions, and only members of lab_brain_spend_admin change budgets, prices, ceilings and free endpoints
+TEMP public: False
+TEMP lab_brain_app: False
+TEMP lab_brain_reader: False
+app INSERT on signature_verifiers: True
+app INSERT on owner_quarantines: True
+app INSERT on belief_write_records: True
+
+### attack_011u_escalate_admin.sql (as lab_brain_app)
+before|lab_brain_app|f
+UPDATE 1
+marker table exists:|f
+psql:attack_011u_escalate_admin.sql:3: ERROR:  permission denied to create temporary tables in database "rp_new_dbroles"
+LINE 1: create temp table account_change_audit (audit_seq bigint, ta...
+                          ^
+psql:attack_011u_escalate_admin.sql:10: ERROR:  permission denied to create temporary tables in database "rp_new_dbroles"
+psql:attack_011u_escalate_admin.sql:11: ERROR:  schema "pg_temp" does not exist
+
+
+### attack_011z.sql (as lab_brain_app)
+lab_brain_app|lab_brain_app
+psql:attack_011z.sql:7: ERROR:  belief_transition_record: decision dec:probe-control for hyp:probe refused: policy:sp-vs001-promote@1.0.0 is superseded; a new record is written under its successor (011z, G0 T-2)
+CONTEXT:  PL/pgSQL function belief_transition_record(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,timestamp with time zone,text,text,text[],text[],text,text,text,timestamp with time zone,text) line 22 at RAISE
+psql:attack_011z.sql:9: ERROR:  permission denied to create temporary tables in database "rp_new_dbroles"
+psql:attack_011z.sql:13: ERROR:  belief_transition_record: decision dec:probe-attack for hyp:probe refused: policy:sp-vs001-promote@1.0.0 is superseded; a new record is written under its successor (011z, G0 T-2)
+CONTEXT:  PL/pgSQL function belief_transition_record(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,timestamp with time zone,text,text,text[],text[],text,text,text,timestamp with time zone,text) line 22 at RAISE
+psql:attack_011z.sql:16: ERROR:  permission denied for table belief_transition_decisions
+
+
+### attack_011z_escalate.sql (as lab_brain_app)
+2026-12-18 12:41:16.069767+00
+psql:attack_011z_escalate.sql:2: ERROR:  permission denied to create temporary tables in database "rp_new_dbroles"
+LINE 1: create temp table belief_write_records (record_id bigint, de...
+                          ^
+psql:attack_011z_escalate.sql:8: ERROR:  permission denied to create temporary tables in database "rp_new_dbroles"
+psql:attack_011z_escalate.sql:9: ERROR:  schema "pg_temp" does not exist
+
+
+### attack_pgclass_shadow.sql (as lab_brain_app)
+forged gate record:|dec:probe-esc|lab_brain_app
+psql:attack_pgclass_shadow.sql:3: ERROR:  belief_write_records: written by the gate functions only (belief_transition_record, belief_admission_record), not by lab_brain_app (011z)
+CONTEXT:  PL/pgSQL function belief_write_records_are_the_gates() line 11 at RAISE
+psql:attack_pgclass_shadow.sql:5: ERROR:  permission denied to create temporary tables in database "rp_new_dbroles"
+psql:attack_pgclass_shadow.sql:6: ERROR:  belief_write_records: written by the gate functions only (belief_transition_record, belief_admission_record), not by lab_brain_app (011z)
+CONTEXT:  PL/pgSQL function belief_write_records_are_the_gates() line 11 at RAISE
+
+
+### attack_pgclass_verifier.sql (as lab_brain_app)
+psql:attack_pgclass_verifier.sql:4: ERROR:  signature_verifiers: which verifier the readers trust is the schema owner's decision, not lab_brain_app's (003h)
+CONTEXT:  PL/pgSQL function signature_verifiers_are_the_owners() line 13 at RAISE
+psql:attack_pgclass_verifier.sql:5: ERROR:  permission denied to create temporary tables in database "rp_new_dbroles"
+psql:attack_pgclass_verifier.sql:7: ERROR:  signature_verifiers: which verifier the readers trust is the schema owner's decision, not lab_brain_app's (003h)
+CONTEXT:  PL/pgSQL function signature_verifiers_are_the_owners() line 13 at RAISE
+psql:attack_pgclass_verifier.sql:11: ERROR:  quarantine of TRANSITION_POLICY policy:sp-vs001-promote: recorded by the schema owner (the operator's migrator, `lab-brain admin quarantine`), not by lab_brain_app; a quarantine the services could write would let them hide any recorded belief change (012t)
+CONTEXT:  PL/pgSQL function owner_quarantines_are_the_owners() line 13 at RAISE
+
+### afterwards, as the migrator
+real audit rows for the account: 2
+account now: ('ADMIN', 'PENDING')
+marker privrev_escalation_marker: None
+marker privrev_escalation_marker2: None
+decisions: dec:probe-esc policy:sp-vs001-promote@2.0.0
+write records: dec:probe-esc by lab_brain_app
+signature_verifiers: 0
+owner_quarantines: 0
+===== new (<branch-worktree>) mode=temp-granted
+migrate: 0 applied 97 migration(s) 
+deployment.py from: <branch-worktree>/src/lab_brain/interfaces/deployment.py
+roles: database role lab_brain_app: updated (login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+roles: database role lab_brain_reader: unchanged (no login; not a superuser, cannot create roles or databases, replicate or bypass row security)
+db-roles: database role lab_brain_app: reads and writes rows of 114 tables -- no TRUNCATE, no ownership, schema_migrations, transition_policies and diagnostic_declaration_sets read-only; the triggers bind it
+db-roles: database role lab_brain_app: the belief decisions and events are read-only to it; it records them through the migrator's gate (belief_transition_record, belief_admission_record)
+db-roles: database role lab_brain_reader: reads them
+db-roles: database roles lab_brain_app, lab_brain_reader and PUBLIC: no temporary tables in this database; every SECURITY DEFINER function searches pg_temp last
+db-roles: database role lab_brain_app: the spend tables are read-only to it; it reserves, settles and retains through the migrator's functions, and only members of lab_brain_spend_admin change budgets, prices, ceilings and free endpoints
+TEMP granted back to lab_brain_app on purpose (search_path defence alone)
+TEMP public: False
+TEMP lab_brain_app: True
+TEMP lab_brain_reader: False
+app INSERT on signature_verifiers: True
+app INSERT on owner_quarantines: True
+app INSERT on belief_write_records: True
+
+### attack_011u_escalate_admin.sql (as lab_brain_app)
+before|lab_brain_app|f
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+UPDATE 1
+marker table exists:|f
+
+
+### attack_011z.sql (as lab_brain_app)
+lab_brain_app|lab_brain_app
+SELECT 1
+psql:attack_011z.sql:7: ERROR:  belief_transition_record: decision dec:probe-control for hyp:probe refused: policy:sp-vs001-promote@1.0.0 is superseded; a new record is written under its successor (011z, G0 T-2)
+CONTEXT:  PL/pgSQL function belief_transition_record(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,timestamp with time zone,text,text,text[],text[],text,text,text,timestamp with time zone,text) line 22 at RAISE
+psql:attack_011z.sql:13: ERROR:  belief_transition_record: decision dec:probe-attack for hyp:probe refused: policy:sp-vs001-promote@1.0.0 is superseded; a new record is written under its successor (011z, G0 T-2)
+CONTEXT:  PL/pgSQL function belief_transition_record(text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,text,timestamp with time zone,text,text,text[],text[],text,text,text,timestamp with time zone,text) line 22 at RAISE
+psql:attack_011z.sql:16: ERROR:  permission denied for table belief_transition_decisions
+
+
+### attack_011z_escalate.sql (as lab_brain_app)
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+2026-12-18 12:41:17.94795+00
+
+
+### attack_pgclass_shadow.sql (as lab_brain_app)
+SELECT 1
+forged gate record:|dec:probe-esc|lab_brain_app
+psql:attack_pgclass_shadow.sql:3: ERROR:  belief_write_records: written by the gate functions only (belief_transition_record, belief_admission_record), not by lab_brain_app (011z)
+CONTEXT:  PL/pgSQL function belief_write_records_are_the_gates() line 11 at RAISE
+psql:attack_pgclass_shadow.sql:6: ERROR:  belief_write_records: written by the gate functions only (belief_transition_record, belief_admission_record), not by lab_brain_app (011z)
+CONTEXT:  PL/pgSQL function belief_write_records_are_the_gates() line 11 at RAISE
+
+
+### attack_pgclass_verifier.sql (as lab_brain_app)
+SELECT 409
+psql:attack_pgclass_verifier.sql:4: ERROR:  signature_verifiers: which verifier the readers trust is the schema owner's decision, not lab_brain_app's (003h)
+CONTEXT:  PL/pgSQL function signature_verifiers_are_the_owners() line 13 at RAISE
+psql:attack_pgclass_verifier.sql:7: ERROR:  signature_verifiers: which verifier the readers trust is the schema owner's decision, not lab_brain_app's (003h)
+CONTEXT:  PL/pgSQL function signature_verifiers_are_the_owners() line 13 at RAISE
+psql:attack_pgclass_verifier.sql:11: ERROR:  quarantine of TRANSITION_POLICY policy:sp-vs001-promote: recorded by the schema owner (the operator's migrator, `lab-brain admin quarantine`), not by lab_brain_app; a quarantine the services could write would let them hide any recorded belief change (012t)
+CONTEXT:  PL/pgSQL function owner_quarantines_are_the_owners() line 13 at RAISE
+
+### afterwards, as the migrator
+real audit rows for the account: 2
+account now: ('ADMIN', 'PENDING')
+marker privrev_escalation_marker: None
+marker privrev_escalation_marker2: None
+decisions: dec:probe-esc policy:sp-vs001-promote@2.0.0
+write records: dec:probe-esc by lab_brain_app
+signature_verifiers: 0
+owner_quarantines: 0
