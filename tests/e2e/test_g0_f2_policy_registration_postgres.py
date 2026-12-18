@@ -31,8 +31,9 @@ approved by the Owner on 2026-11-04 -- removed the marker:
 The other tests: the guard holds where INSERT was granted by mistake; the services' role can
 neither UPDATE, DELETE, TRUNCATE, nor drop, disable, replace or bypass the guard, nor grant itself
 the privilege; repeated grants, the role helper and re-running the migrations leave it closed; a
-temporary table shadowing `transition_policies` in the attacker's session does not help (the
-decision's foreign key names the real table); an owner-registered policy still governs a
+temporary table shadowing `transition_policies` in the attacker's session does not help (since
+`003i` the gate reads the real table and refuses; the decision's foreign key names it too); an
+owner-registered policy still governs a
 legitimate transition written by the services' role; registered policies stay readable and the
 decisions citing them still re-derive; the operator's command and the service's own path. The
 residual probe records the services' role's privileges on the trust-root tables.
@@ -309,23 +310,33 @@ def test_repeated_grants_role_helpers_and_migrations_do_not_reopen_it(su, roles)
 
 def test_a_temporary_table_shadowing_the_policies_does_not_help(guarded, roles):
     """In its own session the services' role may create a temporary `transition_policies`, which
-    unqualified reads in THAT session find first. The decision and event tables' foreign keys
-    name the real table, so nothing under the shadow policy is stored, and the honest
-    projection is unchanged."""
+    unqualified reads in THAT session find first. The gate does not: since `003i` its search_path
+    ends in pg_temp, so it reads the real table and refuses the unregistered policy (before
+    `003i` it read the shadow, and only the decision's foreign key refused). Nothing under the
+    shadow policy is stored, and the honest projection is unchanged."""
     g = guarded
     policy = empty_promote()
+    # Since `003i` `db-roles` revokes TEMP from PUBLIC and both roles
+    # (test_g0_search_path_pg_temp_postgres.py), so it is handed back here on purpose: the probe
+    # must still run, and the foreign keys must still be what refuses it.
+    (database,) = g.db.execute("SELECT current_database()").fetchone()
+    g.db.execute(
+        sql.SQL("GRANT TEMPORARY ON DATABASE {} TO {}").format(
+            sql.Identifier(database), sql.Identifier(roles.app)
+        )
+    )
     with roles.connect(roles.app) as app:
         shadow = _as(
             app,
             "CREATE TEMPORARY TABLE transition_policies"
             " (LIKE public.transition_policies INCLUDING DEFAULTS)",
         )
-        # PostgreSQL grants TEMP to PUBLIC by default, so the probe really runs here.
+        # TEMP is granted above, so the probe really runs here.
         assert shadow is None, shadow
         if shadow is None:
             app.execute(*_insert_sql(policy))
             assert _registered(app, policy), "the shadow is what this session reads"
-            with pytest.raises(psycopg.errors.ForeignKeyViolation):
+            with pytest.raises(psycopg.errors.CheckViolation, match="is not a registered policy"):
                 _attempt(
                     _episode(app, SqlRelationStore(app, support_verifier=_accepting), g.keys.trust),
                     g,
