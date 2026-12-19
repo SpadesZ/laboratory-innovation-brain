@@ -384,6 +384,10 @@ APPLY_ORDER: tuple[str, ...] = (
     # function that names a search_path searches pg_temp last, and the functions that read a
     # system catalog name it pg_catalog.<name>. Last: it redefines functions from 011u to 003h.
     "003i_search_path_ends_with_pg_temp.sql",
+    # G0 safety (SEC-007 review of 003i, N-1/N-3): every other function in `public` names
+    # `pg_catalog, public, pg_temp` too, and PUBLIC's TEMPORARY privilege on the database is revoked
+    # here rather than only by `db-roles`. Last: it alters every function the migrations create.
+    "003j_every_function_names_its_search_path.sql",
 )
 
 _BOOTSTRAP = """

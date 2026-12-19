@@ -464,20 +464,25 @@ def _search_path_ends_with_pg_temp(config: Sequence[str] | None) -> bool:
 
 
 def search_path_problems(c: Any) -> list[str]:
-    """The functions whose search_path lets the temporary schema hide a catalog or a table.
+    """The functions whose search_path lets the temporary schema hide a catalog, a table or a type.
 
-    Every SECURITY DEFINER function outside the system schemas, and every function in `public`
-    that names a search_path, must name one that ends in `pg_temp` (`003i`). When `pg_temp` is not
-    named, PostgreSQL searches it FIRST, and any role that may create temporary tables can put its
-    own table in front of the real one (review 13 F-1, F-2).
+    Every function in `public` that does not belong to an extension (`003j`), and every SECURITY
+    DEFINER function outside the system schemas (`003i`), must name a search_path that ends in
+    `pg_temp`. When `pg_temp` is not named -- or no search_path is, and the caller's applies --
+    PostgreSQL searches the session's temporary schema FIRST, and any role that may create a
+    temporary table can put its own in front of the real one (review 13 F-1, F-2; review of `003i`
+    N-1: a trigger with no search_path took a temporary `accounts` for the real one).
     """
     rows = c.execute(
         "SELECT p.oid::pg_catalog.regprocedure::text, p.prosecdef, p.proconfig"
         " FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace"
         " WHERE n.nspname NOT IN ('pg_catalog', 'information_schema')"
         "   AND n.nspname !~ '^pg_(toast|temp_)'"
-        "   AND (p.prosecdef OR (n.nspname = 'public' AND EXISTS ("
-        "        SELECT 1 FROM pg_catalog.unnest(p.proconfig) s WHERE s LIKE 'search_path=%')))"
+        "   AND p.prokind IN ('f', 'p')"
+        "   AND (p.prosecdef OR (n.nspname = 'public' AND NOT EXISTS ("
+        "        SELECT 1 FROM pg_catalog.pg_depend d"
+        "         WHERE d.classid = 'pg_catalog.pg_proc'::pg_catalog.regclass"
+        "           AND d.objid = p.oid AND d.deptype = 'e')))"
         " ORDER BY 1"
     ).fetchall()
     return [
@@ -485,6 +490,72 @@ def search_path_problems(c: Any) -> list[str]:
         f"{next((x for x in (config or ()) if x.startswith('search_path=')), 'no search_path')})"
         for name, definer, config in rows
         if not _search_path_ends_with_pg_temp(config)
+    ]
+
+
+#: Predefined roles that reach past what `db-roles` grants (review of `003i` N-2, review 13 F-4):
+#: reading or writing every table whatever is revoked, the server's files and programs, other
+#: sessions, subscriptions, maintenance locks, and the database's ownership. Refused whether held
+#: directly, inherited, or reachable with SET ROLE. Those this server does not have are skipped.
+DANGEROUS_PREDEFINED_ROLES = (
+    "pg_database_owner",
+    "pg_read_all_data",
+    "pg_write_all_data",
+    "pg_execute_server_program",
+    "pg_read_server_files",
+    "pg_write_server_files",
+    "pg_signal_backend",
+    "pg_create_subscription",
+    "pg_maintain",
+)
+
+
+def _reachable_roles(c: Any, role: str) -> list[tuple[Any, ...]]:
+    """Every role `role` is a member of -- itself included -- however the membership is granted.
+
+    `pg_has_role(..., 'MEMBER')` counts a membership whether or not it is INHERIT, and whether or
+    not it allows SET ROLE: a NOINHERIT membership with SET gives nothing until `SET ROLE`, and then
+    everything (review of `003i` N-2). How each is reached is reported (`set` on PostgreSQL 16+).
+    """
+    (version,) = c.execute(
+        "SELECT pg_catalog.current_setting('server_version_num')::int"
+    ).fetchone()
+    can_set = "pg_catalog.pg_has_role(%s, r.oid, 'SET')" if int(version) >= 160000 else "NULL"
+    return list(
+        c.execute(
+            "SELECT r.oid, r.rolname,"
+            " r.rolsuper OR r.rolcreaterole OR r.rolcreatedb OR r.rolreplication OR r.rolbypassrls,"
+            " pg_catalog.has_parameter_privilege(r.oid, 'session_replication_role', 'SET'),"
+            " pg_catalog.has_database_privilege(r.oid, pg_catalog.current_database(), 'TEMPORARY'),"
+            " r.rolsuper,"
+            " pg_catalog.pg_has_role(%s, r.oid, 'USAGE'),"
+            f" {can_set}"
+            " FROM pg_catalog.pg_roles r WHERE pg_catalog.pg_has_role(%s, r.oid, 'MEMBER')"
+            " ORDER BY r.rolname",
+            (role, *((role,) if int(version) >= 160000 else ()), role),
+        ).fetchall()
+    )
+
+
+def _how(role: str, row: tuple[Any, ...]) -> str:
+    name, inherits, can_set = row[1], row[6], row[7]
+    if name == role:
+        return str(name)
+    return f"{name} ({'inherited' if inherits else 'through SET ROLE' if can_set else 'member'})"
+
+
+def _temporary_objects(c: Any, role: str) -> list[str]:
+    """Temporary tables a role -- or a role it is a member of -- holds in sessions still open."""
+    return [
+        str(r[0])
+        for r in c.execute(
+            "SELECT n.nspname || '.' || c.relname FROM pg_catalog.pg_class c"
+            " JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace"
+            " WHERE n.nspname ~ '^pg_temp_' AND c.relkind NOT IN ('i', 'I', 't')"
+            "   AND pg_catalog.pg_has_role(%s, c.relowner, 'MEMBER')"
+            " ORDER BY 1",
+            (role,),
+        ).fetchall()
     ]
 
 
@@ -518,13 +589,20 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
     is a member of it is refused here as well: the services must not be able to raise their own
     ceiling.
 
-    TEMPORARY TABLES (`003i`, SEC-007 review 13 F-1/F-3). The database's TEMP privilege is revoked
-    from PUBLIC and from both roles, and both are checked not to hold it through any other role: a
-    temporary table is the one object these roles could create, and one of the right name is
-    searched before the real table by any function whose search_path does not end in `pg_temp`.
-    Refused, before anything is granted: any SECURITY DEFINER function (and any function in
-    `public` that names a search_path) whose search_path does not end in `pg_temp` -- a migration
-    that left one so has not been applied in full (`search_path_problems`).
+    TEMPORARY TABLES (`003i`, `003j`, SEC-007 review 13 F-1/F-3, review of `003i` N-1/N-3). The
+    database's TEMP privilege is revoked from PUBLIC and from both roles FIRST, on its own, before
+    any refusal (it only takes a privilege away), so a refused run never leaves it granted; `003j`
+    revokes PUBLIC's in the migrations too. Both roles are checked not to hold it through any other
+    role. Refused, before anything is granted: any function in `public` (and any SECURITY DEFINER
+    function) whose search_path does not end in `pg_temp` -- a migration that left one so has not
+    been applied in full (`search_path_problems`); and a role that still holds temporary tables in
+    a session that is open (the run says which; end those sessions and run it again).
+
+    MEMBERSHIP (review of `003i` N-2, review 13 F-4). Every refusal above counts every role the
+    services' or auditors' role is a member of, whether the membership is inherited or only allows
+    SET ROLE (`pg_has_role(..., 'MEMBER')`), and refuses a member of a predefined role that reaches
+    past these grants (`DANGEROUS_PREDEFINED_ROLES`: e.g. `pg_write_all_data`,
+    `pg_execute_server_program`).
 
     Idempotent: privileges are revoked first and granted again, so running it twice, or after a
     migration added tables, leaves exactly this set.
@@ -535,60 +613,101 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
             raise OperatorRefused(f"a database role here is a plain lower-case name, not {role!r}")
     if app_role == reader_role:
         raise OperatorRefused("the services' role and the auditors' role are different roles")
-    unsafe = search_path_problems(c)
-    if unsafe:
-        raise OperatorRefused(
-            "these functions search the temporary schema before pg_catalog and public, so a "
-            "temporary table could stand in for a catalog or a table they read (their search_path "
-            "must end in pg_temp; run the migrations, 003i): " + "; ".join(unsafe)
-        )
     for role in roles:
-        row = c.execute(
-            "SELECT rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls,"
-            " has_parameter_privilege(oid, 'session_replication_role', 'SET')"
-            " FROM pg_catalog.pg_roles WHERE rolname = %s",
-            (role,),
-        ).fetchone()
-        if row is None:
+        if (
+            c.execute("SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = %s", (role,)).fetchone()
+            is None
+        ):
             raise OperatorRefused(
                 f"database role {role} does not exist; the operator creates it (and its login) "
                 "outside version control"
-            )
-        if row[0] or row[1]:
-            raise OperatorRefused(
-                f"{role} can create roles or databases, replicate, bypass row security or turn "
-                "triggers off; the services' and auditors' roles hold row privileges only"
-            )
-        administers = c.execute(
-            "SELECT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = %s)"
-            " AND pg_has_role(%s, %s, 'MEMBER')",
-            (SPEND_ADMIN_ROLE, role, SPEND_ADMIN_ROLE),
-        ).fetchone()
-        if administers is not None and administers[0]:
-            raise OperatorRefused(
-                f"{role} is a member of {SPEND_ADMIN_ROLE}, the Owner's spend administration: the "
-                "services' and auditors' roles must not be able to change budgets, prices or "
-                "ceilings"
-            )
-        owned = c.execute(
-            "SELECT (SELECT count(*) FROM pg_catalog.pg_class"
-            "         WHERE pg_has_role(%s, relowner, 'USAGE'))"
-            " + (SELECT count(*) FROM pg_catalog.pg_proc WHERE pg_has_role(%s, proowner, 'USAGE'))"
-            " + (SELECT count(*) FROM pg_catalog.pg_namespace"
-            "     WHERE pg_has_role(%s, nspowner, 'USAGE'))"
-            " + (SELECT count(*) FROM pg_catalog.pg_roles r WHERE r.rolsuper"
-            "    AND pg_has_role(%s, r.oid, 'MEMBER'))",
-            (role, role, role, role),
-        ).fetchone()
-        if owned is not None and int(owned[0]) > 0:
-            raise OperatorRefused(
-                f"{role} owns, or acts as a role that owns, objects in this database (or is a "
-                "member of a superuser): an owner can turn its own tables' triggers off"
             )
     app, reader = (f'"{r}"' for r in roles)
     (database,) = c.execute(
         "SELECT pg_catalog.quote_ident(pg_catalog.current_database())"
     ).fetchone()
+    # Review of `003i` N-3: revoked FIRST, on its own, and before any refusal below -- it only takes
+    # a privilege away -- so a refused run never leaves TEMP with PUBLIC or the services. (`003j`
+    # revokes PUBLIC's already; this also covers a direct grant to either role.) The CLI runs in
+    # autocommit, so this is committed even when the run is then refused.
+    with c.transaction():
+        c.execute(f"REVOKE TEMPORARY ON DATABASE {database} FROM PUBLIC, {app}, {reader}")
+    unsafe = search_path_problems(c)
+    if unsafe:
+        raise OperatorRefused(
+            "these functions do not search pg_temp last, so a temporary table could stand in for "
+            "a catalog or a table they read (every function in public, and every SECURITY DEFINER "
+            "function, names search_path = pg_catalog, public, pg_temp; run the migrations, 003i "
+            "and 003j): " + "; ".join(unsafe)
+        )
+    present = {
+        name
+        for (name,) in c.execute(
+            "SELECT rolname FROM pg_catalog.pg_roles WHERE rolname = ANY(%s)",
+            (list(DANGEROUS_PREDEFINED_ROLES),),
+        ).fetchall()
+    }
+    for role in roles:
+        reachable = _reachable_roles(c, role)
+        powerful = [_how(role, r) for r in reachable if r[2] or r[3]]
+        if powerful:
+            raise OperatorRefused(
+                f"{role} can create roles or databases, replicate, bypass row security or turn "
+                "triggers off -- itself or through a role it is a member of (inherited or with SET "
+                "ROLE): " + ", ".join(powerful) + "; the services' and auditors' roles hold row "
+                "privileges only"
+            )
+        administers = [_how(role, r) for r in reachable if r[1] == SPEND_ADMIN_ROLE]
+        if administers:
+            raise OperatorRefused(
+                f"{role} is a member of {SPEND_ADMIN_ROLE}, the Owner's spend administration: the "
+                "services' and auditors' roles must not be able to change budgets, prices or "
+                "ceilings"
+            )
+        predefined = [_how(role, r) for r in reachable if r[1] in present]
+        if predefined:
+            raise OperatorRefused(
+                f"{role} is a member of a predefined role that reaches past these grants (every "
+                "table's rows, the server's files or programs, other sessions, or the database's "
+                "ownership): " + ", ".join(predefined) + "; revoke that membership first"
+            )
+        owned = c.execute(
+            "SELECT (SELECT count(*) FROM pg_catalog.pg_class c"
+            "         JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace"
+            "        WHERE n.nspname !~ '^pg_(toast_)?temp_'"
+            "          AND pg_catalog.pg_has_role(%s, c.relowner, 'MEMBER'))"
+            " + (SELECT count(*) FROM pg_catalog.pg_proc"
+            "     WHERE pg_catalog.pg_has_role(%s, proowner, 'MEMBER'))"
+            " + (SELECT count(*) FROM pg_catalog.pg_namespace"
+            "     WHERE pg_catalog.pg_has_role(%s, nspowner, 'MEMBER'))"
+            " + (SELECT count(*) FROM pg_catalog.pg_roles r WHERE r.rolsuper"
+            "    AND pg_catalog.pg_has_role(%s, r.oid, 'MEMBER'))",
+            (role, role, role, role),
+        ).fetchone()
+        if owned is not None and int(owned[0]) > 0:
+            raise OperatorRefused(
+                f"{role} owns, or acts as a role that owns (inherited or with SET ROLE), "
+                "objects in this database (or is a member of a superuser): an owner can turn its "
+                "own tables' triggers off"
+            )
+        temporary = _temporary_objects(c, role)
+        if temporary:
+            raise OperatorRefused(
+                f"{role} holds temporary tables in sessions that are still open ("
+                + ", ".join(temporary[:10])
+                + (f", and {len(temporary) - 10} more" if len(temporary) > 10 else "")
+                + "). Nothing was granted. TEMPORARY is already revoked from PUBLIC and from the "
+                "services' and auditors' roles, so no new temporary table can be created, and "
+                "every function searches pg_temp last; end those sessions (restart the services) "
+                "and run db-roles again"
+            )
+        temp = [_how(role, r) for r in reachable if r[4]]
+        if temp:
+            raise OperatorRefused(
+                f"{role} may still create temporary tables in this database, through a role it "
+                "belongs to (inherited or with SET ROLE): " + ", ".join(temp) + "; revoke "
+                "TEMPORARY from that role first"
+            )
     statements: tuple[str, ...] = (
         "REVOKE CREATE ON SCHEMA public FROM PUBLIC",
         # 003i, review 13 F-3: no temporary table can stand in for a catalog or a table.
@@ -709,15 +828,13 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
             for statement in statements:
                 c.execute(statement)
             for role in roles:
-                temp = c.execute(
-                    "SELECT pg_catalog.has_database_privilege(%s,"
-                    " pg_catalog.current_database(), 'TEMPORARY')",
-                    (role,),
-                ).fetchone()
-                if temp is not None and temp[0]:
+                temp = [_how(role, r) for r in _reachable_roles(c, role) if r[4]]
+                if temp:
                     raise OperatorRefused(
                         f"{role} may still create temporary tables in this database, through a "
-                        "role it belongs to; revoke TEMPORARY from that role first"
+                        "role it belongs to (inherited or with SET ROLE): "
+                        + ", ".join(temp)
+                        + "; revoke TEMPORARY from that role first"
                     )
     except OperatorRefused:
         raise
