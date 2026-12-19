@@ -2,7 +2,7 @@
 
 - 依據：第 13 號權限審查（S35-SEC-007，2026-12-18）的 F-1（Critical）、F-2（High）、F-3。Owner 指示原文："If a finding affects current G0 safety, resolve it before proceeding."
 - 分支：`lib/l1-g0-safety-searchpath`，從 `lib/l1-g0-completion` 的 `afa3966` 開出；只新增 commit，不改既有 migration，不合併、不部署。
-- **這些是權限變更。依 S35-SEC-007，須經權限審查與 Owner 授權才能套用；整合線仍不跑 `init`／`db-roles`（拋棄式資料庫除外）。** 本文件與本分支都不代表已授權。注意：`init` 的 `migrate.py` 會自動套用 `003i`（見審查 §4）。
+- **這些是權限變更。依 S35-SEC-007，須經權限審查與 Owner 授權才能套用；整合線仍不跑 `init`／`db-roles`（拋棄式資料庫除外）。** （2026-12-19 更新：Owner 已授權 `7f1a365` 與其兩個父 commit，見 [04](04-owner-authorization-003i.zh-TW.md)。）原文：本文件與本分支都不代表已授權。注意：`init` 的 `migrate.py` 會自動套用 `003i`（見審查 §4）。
 
 ## 1. 問題
 
