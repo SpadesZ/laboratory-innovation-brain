@@ -6,7 +6,8 @@ FIRST, so any role that may create a temporary table can put one in front of a c
 `public` table the function reads. A SECURITY DEFINER function then reads or writes it with the
 migrator's rights (F-1: an unaudited account change, a decision under a superseded policy, a
 trigger run as a superuser); an owner-only trigger reading `pg_class` takes the services for the
-owner (F-2). `003i` closes both; this guard keeps a later migration from reopening them.
+owner (F-2). `003i` closes both; this guard keeps a later migration from reopening them. Since
+`003j` (review of `003i`, N-1) every function names `pg_catalog, public, pg_temp`, not only those.
 
 Checked against a migrated database by `tests/e2e/test_g0_search_path_pg_temp_postgres.py`
 (`test_the_static_reader_sees_what_postgresql_built`).
@@ -17,6 +18,7 @@ from __future__ import annotations
 import pytest
 
 from tests.migration_functions import (
+    SAFE_SEARCH_PATH,
     Function,
     functions,
     searches_pg_temp_last,
@@ -66,6 +68,36 @@ def test_every_function_that_names_a_search_path_searches_pg_temp_last(model):
         if f.search_path is not None and not searches_pg_temp_last(f.search_path)
     )
     assert not bad, "functions whose search_path does not end in pg_temp: " + "; ".join(bad)
+
+
+def test_every_function_names_a_search_path_that_ends_in_pg_temp(model):
+    """Review of `003i`, N-1: a function that names no search_path runs under the caller's, and a
+    caller's path that does not name `pg_temp` searches the caller's temporary tables FIRST -- a
+    temporary `accounts` fooled `admin_access_is_by_an_admin`. `003j` gives every function one; a
+    later migration that creates a function without it (or replaces one, which drops its SET
+    clauses) fails here."""
+    bad = sorted(
+        f"{f.name} ({f.defined_in}): {f.search_path or 'no search_path'}"
+        for f in model.values()
+        if not searches_pg_temp_last(f.search_path)
+    )
+    assert not bad, (
+        "functions that do not name search_path = pg_catalog, public, pg_temp (a temporary table "
+        "or type could stand in for what they read): " + "; ".join(bad)
+    )
+
+
+def test_every_function_names_exactly_the_safe_search_path(model):
+    """One path for all: `pg_catalog` first and `public` next, so nothing of the caller's -- and no
+    temporary object -- is found before a catalog or a table."""
+    bad = sorted(
+        f"{f.name} ({f.defined_in}): {f.search_path}"
+        for f in model.values()
+        if f.search_path != SAFE_SEARCH_PATH
+    )
+    assert not bad, "functions whose search_path is not pg_catalog, public, pg_temp: " + "; ".join(
+        bad
+    )
 
 
 def test_no_function_reads_a_system_catalog_unqualified(model):
