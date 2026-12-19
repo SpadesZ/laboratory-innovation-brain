@@ -11,6 +11,17 @@ the order lives in ``APPLY_ORDER`` below where it can be read and reviewed.
 fails. Editing an applied migration is the most common way two environments end up with
 divergent schemas while both believing they are up to date.
 
+**Every run checks what the migrations leave** (SEC-007 review of `003j`, N7-1 and N7-4). From
+`003j` on, `003j`'s own final check is no longer a one-off: at the end of every run -- also when
+nothing is pending -- this runner requires every function in `public` (outside an extension) to
+name ``search_path = pg_catalog, public, pg_temp`` and to read system catalogs as
+``pg_catalog.<name>``, and PUBLIC to have no TEMPORARY privilege on the database. A database copied
+from a template or restored with ``pg_dump``/``pg_restore`` comes back with PUBLIC's TEMP, because
+a database's own privileges travel only with ``pg_dump -C`` or ``pg_dumpall``; the run revokes it
+(the migrator owns the database) and says so. A function without that search_path is refused
+(exit 1), and a migration declared after `003j` that leaves one is rolled back before it is
+recorded. See docs/implementation/L1/06-migrate-selfcheck-monitor-roles.zh-TW.md.
+
 Usage:
     python scripts/migrate.py                 # apply pending
     python scripts/migrate.py --status        # report without changing anything
@@ -23,6 +34,7 @@ import argparse
 import hashlib
 import os
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -390,6 +402,54 @@ APPLY_ORDER: tuple[str, ...] = (
     "003j_every_function_names_its_search_path.sql",
 )
 
+#: From this migration on, every run checks what the migrations leave (review of `003j` N7-1, N7-4).
+SELF_CHECK_FROM = "003j_every_function_names_its_search_path.sql"
+
+#: `003j`'s final check, run by every run. Functions in `public` (outside an extension) that do not
+#: name the safe search_path: they would run under the caller's, and a caller's path that does not
+#: name `pg_temp` searches the session's temporary tables first.
+_FUNCTIONS_WITHOUT_THE_SAFE_SEARCH_PATH = """
+SELECT p.oid::pg_catalog.regprocedure::text
+  FROM pg_catalog.pg_proc p
+  JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+ WHERE n.nspname = 'public'
+   AND p.prokind IN ('f', 'p')
+   AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_depend d
+                    WHERE d.classid = 'pg_catalog.pg_proc'::pg_catalog.regclass
+                      AND d.objid = p.oid AND d.deptype = 'e')
+   AND NOT EXISTS (SELECT 1 FROM pg_catalog.unnest(p.proconfig) c
+                    WHERE c = 'search_path=pg_catalog, public, pg_temp')
+ ORDER BY 1
+"""
+
+#: `003j`'s final check: functions in `public` that name a system catalog without `pg_catalog.`.
+_FUNCTIONS_READING_A_CATALOG_UNQUALIFIED = """
+WITH catalogs AS (
+    SELECT pg_catalog.string_agg(c.relname, '|') AS names
+      FROM pg_catalog.pg_class c
+     WHERE c.relnamespace = 'pg_catalog'::pg_catalog.regnamespace AND c.relkind IN ('r', 'v', 'm')
+)
+SELECT p.oid::pg_catalog.regprocedure::text
+  FROM pg_catalog.pg_proc p
+  JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+ CROSS JOIN catalogs
+ WHERE n.nspname = 'public'
+   AND p.prosrc OPERATOR(pg_catalog.~)
+       ('(^|[^[:alnum:]_."])(' || catalogs.names || ')([^[:alnum:]_]|$)')
+ ORDER BY 1
+"""
+
+#: `003j`'s final check: who granted PUBLIC the TEMPORARY privilege on this database, if anyone.
+#: A NULL ACL is the default, in which PUBLIC has TEMP -- what a template copy or a restore leaves.
+_PUBLIC_TEMP_GRANTORS = """
+SELECT pg_catalog.pg_get_userbyid(a.grantor)
+  FROM pg_catalog.pg_database d,
+       pg_catalog.aclexplode(COALESCE(d.datacl, pg_catalog.acldefault('d', d.datdba))) a
+ WHERE d.datname = pg_catalog.current_database()
+   AND a.grantee = 0 AND a.privilege_type = 'TEMPORARY'
+ ORDER BY 1
+"""
+
 _BOOTSTRAP = """
 CREATE TABLE IF NOT EXISTS schema_migrations (
     filename    TEXT PRIMARY KEY,
@@ -538,6 +598,107 @@ def _carry_renames(connection: object, migrations: tuple[Migration, ...]) -> lis
     return moved
 
 
+def function_problems(connection: object) -> list[str]:
+    """What `003j`'s final check refuses among the functions, one line each; empty when none.
+
+    Run at the end of every run, and before a migration declared after `003j` is recorded.
+    """
+    problems: list[str] = []
+    unsafe = [
+        str(row[0])
+        for row in connection.execute(  # type: ignore[attr-defined]
+            _FUNCTIONS_WITHOUT_THE_SAFE_SEARCH_PATH
+        ).fetchall()
+    ]
+    if unsafe:
+        problems.append(
+            "these functions in public do not name search_path = pg_catalog, public, pg_temp, so "
+            "a temporary table could stand in for what they read: " + ", ".join(unsafe) + ". "
+            "Write a new migration that gives each one that search_path (ALTER FUNCTION ... SET "
+            "search_path = pg_catalog, public, pg_temp, or SET it in CREATE OR REPLACE FUNCTION)."
+        )
+    unqualified = [
+        str(row[0])
+        for row in connection.execute(  # type: ignore[attr-defined]
+            _FUNCTIONS_READING_A_CATALOG_UNQUALIFIED
+        ).fetchall()
+    ]
+    if unqualified:
+        problems.append(
+            "these functions in public read a system catalog without pg_catalog.: "
+            + ", ".join(unqualified)
+            + ". Name it pg_catalog.<catalog> in a new migration."
+        )
+    return problems
+
+
+def public_temp_grantors(connection: object) -> list[str]:
+    """The roles that granted PUBLIC the TEMPORARY privilege on this database (none: empty)."""
+    return [
+        str(row[0])
+        for row in connection.execute(_PUBLIC_TEMP_GRANTORS).fetchall()  # type: ignore[attr-defined]
+    ]
+
+
+def revoke_public_temp(connection: object) -> tuple[list[str], list[str]]:
+    """Take TEMPORARY on this database from PUBLIC, as `003j` did, when it is granted again.
+
+    Returns (who had granted it, who still has it granted after the revoke). A database copied from
+    a template or restored with pg_dump/pg_restore comes back with the default ACL, in which PUBLIC
+    has TEMP; `003j` is already in its ledger, so nothing else would take it away. The migrator
+    owns the database (or is a superuser), so its REVOKE removes the owner's grant. A grant made by
+    another role stays -- PostgreSQL only warns -- and is reported, not guessed at.
+    """
+    before = public_temp_grantors(connection)
+    if not before:
+        return [], []
+    (database,) = connection.execute(  # type: ignore[attr-defined]
+        "SELECT pg_catalog.quote_ident(pg_catalog.current_database())"
+    ).fetchone()
+    connection.execute(f"REVOKE TEMPORARY ON DATABASE {database} FROM PUBLIC")  # type: ignore[attr-defined]
+    connection.commit()  # type: ignore[attr-defined]
+    return before, public_temp_grantors(connection)
+
+
+def self_check(connection: object, *, revoke: bool) -> tuple[list[str], list[str]]:
+    """`003j`'s final check, at the end of every run (review of `003j` N7-1, N7-4).
+
+    Returns (what was done, what refuses the run). TEMP is taken from PUBLIC FIRST, on its own and
+    committed, before anything is refused -- it only takes a privilege away -- so a refused run
+    never leaves it granted. With ``revoke=False`` (``--status``) nothing is changed: a PUBLIC
+    TEMP grant is reported as what the next run will revoke.
+    """
+    done: list[str] = []
+    refused: list[str] = []
+    (database,) = connection.execute(  # type: ignore[attr-defined]
+        "SELECT pg_catalog.current_database()"
+    ).fetchone()
+    if revoke:
+        before, after = revoke_public_temp(connection)
+        if before:
+            done.append(
+                f"revoked  TEMPORARY ON DATABASE {database} FROM PUBLIC (granted by "
+                f"{', '.join(before)}; 003j had revoked it, and a database's own privileges do not "
+                "travel with a template copy or a pg_dump/pg_restore)"
+            )
+        if after:
+            refused.append(
+                f"PUBLIC may still create temporary tables in database {database} (granted by "
+                f"{', '.join(after)}), and this migrator's REVOKE does not remove that grant: "
+                f"revoke it as that role (REVOKE TEMPORARY ON DATABASE {database} FROM PUBLIC "
+                "GRANTED BY ...), or run the migrations as the database's owner"
+            )
+    else:
+        grantors = public_temp_grantors(connection)
+        if grantors:
+            done.append(
+                f"PUBLIC may create temporary tables in database {database} (granted by "
+                f"{', '.join(grantors)}); a run without --status revokes it"
+            )
+    refused.extend(function_problems(connection))
+    return done, refused
+
+
 def database_url(explicit: str | None) -> str:
     url = explicit or os.environ.get("LAB_BRAIN_DATABASE_URL")
     if not url:
@@ -547,13 +708,13 @@ def database_url(explicit: str | None) -> str:
     return url
 
 
-def main() -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database-url", default=None)
     parser.add_argument(
         "--status", action="store_true", help="report state without applying anything"
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     try:
         migrations = load_migrations()
@@ -604,17 +765,34 @@ def main() -> int:
         print(f"applied  : {len(applied)}")
         print(f"pending  : {len(pending)}")
 
+        checked_from = next(
+            (i for i, m in enumerate(migrations) if m.filename == SELF_CHECK_FROM), len(migrations)
+        )
+
         if args.status:
             for migration in migrations:
                 mark = "applied" if migration.filename in applied else "PENDING"
                 print(f"  {mark:>7}  {migration.filename}")
-            return 0
+            if SELF_CHECK_FROM not in applied:
+                return 0
+            notes, refused = self_check(connection, revoke=False)
+            for line in notes:
+                print(f"  {line}")
+            for line in refused:
+                print(f"FAIL  self-check: {line}")
+            return 1 if refused else 0
 
         for index, migration in enumerate(migrations):
             if migration.filename in applied:
                 continue
             try:
                 connection.execute(migration.sql)  # type: ignore[arg-type]
+                if index > checked_from:
+                    # A migration after `003j` that leaves a function without the safe search_path
+                    # is rolled back here, before it is recorded (review of `003j` N7-4).
+                    problems = function_problems(connection)
+                    if problems:
+                        raise MigrationError("refused, nothing recorded: " + " ".join(problems))
                 connection.execute(
                     "INSERT INTO schema_migrations (filename, checksum, apply_index) "
                     "VALUES (%s, %s, %s)",
@@ -626,6 +804,19 @@ def main() -> int:
                 print(f"FAIL  {migration.filename}: {exc}")
                 return 1
             print(f"  applied  {migration.filename}")
+
+        # Every run, not only one that applied something (review of `003j` N7-1, N7-4).
+        done, refused = self_check(connection, revoke=True)
+        for line in done:
+            print(f"  {line}")
+        if refused:
+            for line in refused:
+                print(f"FAIL  self-check: {line}")
+            return 1
+        print(
+            "self-check: every function in public names search_path = pg_catalog, public, "
+            "pg_temp; PUBLIC has no TEMPORARY on this database"
+        )
 
     print("migrations up to date" if not pending else f"applied {len(pending)} migration(s)")
     return 0

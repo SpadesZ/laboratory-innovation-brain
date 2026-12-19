@@ -497,6 +497,14 @@ def search_path_problems(c: Any) -> list[str]:
 #: reading or writing every table whatever is revoked, the server's files and programs, other
 #: sessions, subscriptions, maintenance locks, and the database's ownership. Refused whether held
 #: directly, inherited, or reachable with SET ROLE. Those this server does not have are skipped.
+#:
+#: The monitoring roles too (review of `003j` N7-2): `pg_read_all_stats` -- and `pg_monitor`,
+#: which includes it -- shows every session's SQL text, the migrator's included (`ensure_roles`'
+#: `ALTER ROLE ... PASSWORD '<SCRAM verifier>'` was read that way); `pg_read_all_settings` every
+#: setting; `pg_stat_scan_tables` takes locks on any table; `pg_checkpoint` forces checkpoints;
+#: `pg_use_reserved_connections` takes the connections kept for maintenance. Monitoring connects
+#: as a role of its own, never as the services' or the auditors' role
+#: (docs/implementation/L1/06-migrate-selfcheck-monitor-roles.zh-TW.md).
 DANGEROUS_PREDEFINED_ROLES = (
     "pg_database_owner",
     "pg_read_all_data",
@@ -507,6 +515,12 @@ DANGEROUS_PREDEFINED_ROLES = (
     "pg_signal_backend",
     "pg_create_subscription",
     "pg_maintain",
+    "pg_monitor",
+    "pg_read_all_stats",
+    "pg_read_all_settings",
+    "pg_stat_scan_tables",
+    "pg_checkpoint",
+    "pg_use_reserved_connections",
 )
 
 
@@ -602,7 +616,8 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
     services' or auditors' role is a member of, whether the membership is inherited or only allows
     SET ROLE (`pg_has_role(..., 'MEMBER')`), and refuses a member of a predefined role that reaches
     past these grants (`DANGEROUS_PREDEFINED_ROLES`: e.g. `pg_write_all_data`,
-    `pg_execute_server_program`).
+    `pg_execute_server_program`, and -- review of `003j` N7-2 -- `pg_monitor` and
+    `pg_read_all_stats`, which show the migrator's SQL text; monitoring needs a role of its own).
 
     Idempotent: privileges are revoked first and granted again, so running it twice, or after a
     migration added tables, leaves exactly this set.
@@ -668,8 +683,10 @@ def grant_database_roles(c: Any, *, app_role: str, reader_role: str) -> list[str
         if predefined:
             raise OperatorRefused(
                 f"{role} is a member of a predefined role that reaches past these grants (every "
-                "table's rows, the server's files or programs, other sessions, or the database's "
-                "ownership): " + ", ".join(predefined) + "; revoke that membership first"
+                "table's rows, the server's files or programs, other sessions or their SQL text, "
+                "every setting, or the database's ownership): "
+                + ", ".join(predefined)
+                + "; revoke that membership first (monitoring connects as a role of its own)"
             )
         owned = c.execute(
             "SELECT (SELECT count(*) FROM pg_catalog.pg_class c"
