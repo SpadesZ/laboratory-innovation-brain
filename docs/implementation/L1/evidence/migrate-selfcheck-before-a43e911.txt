@@ -1,0 +1,99 @@
+# Reverse control: tests/e2e/test_g0_migrate_selfcheck_postgres.py placed in a worktree at
+# a43e9118945de4321cddce10ba3af6026e39e208 (that commit's scripts/migrate.py and
+# src/lab_brain/interfaces/deployment.py); PostgreSQL 16.15, throwaway cluster on 127.0.0.1:58301.
+#   PYTHONPATH=<a43e911 worktree>/src pytest -q -rA --tb=short tests/e2e/test_g0_migrate_selfcheck_postgres.py
+# Per failing test: the first assertion lines. 'migrations up to date' with exit 0 is what
+# a43e911's migrate.py answered for a copied/restored database (PUBLIC's TEMP left) and for
+# a database holding an unsafe function. 'assert 0 == 1': the later migration that left an
+# unsafe function was applied and recorded. 'DID NOT RAISE': db-roles accepted the role.
+# Not substantive: pg_create_subscription-app (a43e911 already refuses it; only the new
+# 'monitoring connects as a role of its own' sentence is missing) and ..._names_the_safe_
+# search_path_is_applied (a positive case; only the new self-check line is missing).
+
+test_n7_1_a_template_copy_gets_publics_temp_back_and_the_next_run_revokes_it
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_9c078f2e
+  E     pending  : 0
+  E     migrations up to date
+
+test_n7_1_a_pg_dump_pg_restore_gets_publics_temp_back_and_the_next_run_revokes_it
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_restored_3792fb4f
+  E     pending  : 0
+  E     migrations up to date
+
+test_n7_1_status_reports_publics_temp_and_changes_nothing
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_968acb14
+  E     pending  : 0
+  E   assert 'a run without --status revokes it' in 'database : 127.0.0.1:58301/lbt_mc_copy_968acb14\ndeclared : 98\napplied  : 98\npending  : 0\n  applied  001_actors_pr...ier.sql\n  applied  003i_sear
+
+test_n7_1_a_grant_the_migrator_cannot_revoke_refuses_the_run
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_af8ddb34
+  E     pending  : 0
+  E     migrations up to date
+
+test_n7_4_a_later_function_without_the_safe_search_path_refuses_the_run[no-search_path]
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_a9c23a6b
+  E     pending  : 0
+  E     migrations up to date
+
+test_n7_4_a_later_function_without_the_safe_search_path_refuses_the_run[pg_temp-not-named]
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_7790e882
+  E     pending  : 0
+  E     migrations up to date
+
+test_n7_4_a_later_function_without_the_safe_search_path_refuses_the_run[pg_temp-first]
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_77b2f43a
+  E     pending  : 0
+  E     migrations up to date
+
+test_n7_4_create_or_replace_drops_the_set_and_the_next_run_refuses
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_e8eef2dc
+  E     pending  : 0
+  E     migrations up to date
+
+test_n7_4_a_function_reading_a_catalog_unqualified_refuses_the_run
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_4692abfc
+  E     pending  : 0
+  E     migrations up to date
+
+test_n7_4_a_later_migration_that_leaves_an_unsafe_function_is_rolled_back
+  E   AssertionError: assert 0 == 1
+
+test_n7_4_a_later_migration_that_names_the_safe_search_path_is_applied
+  E   AssertionError: database : 127.0.0.1:58301/lbt_mc_copy_e3b6670e
+  E     pending  : 1
+  E   assert 'self-check: every function in public' in 'database : 127.0.0.1:58301/lbt_mc_copy_e3b6670e\ndeclared : 99\napplied  : 98\npending  : 1\n  applied  900b_lbt_later_function.sql\napplied 1 mig
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_monitor-app]
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_read_all_stats-app]
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_read_all_settings-app]
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_stat_scan_tables-app]
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_checkpoint-app]
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_use_reserved_connections-app]
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_create_subscription-app]
+  E   assert 'monitoring connects as a role of its own' in "lbt_sp_app_e9dc77a4 is a member of a predefined role that reaches past these grants (every table's rows, the server's...ograms, other sessions
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_monitor-reader]
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_db_roles_refuses_a_monitoring_role[pg_read_all_stats-reader]
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_pg_read_all_stats_reached_through_pg_monitor_is_named
+  E   Failed: DID NOT RAISE OperatorRefused
+
+test_n7_2_every_predefined_role_on_this_server_is_refused
+  E   AssertionError: assert {'pg_checkpoi..._connections'} == set()
+
+22 failed in 6.89s

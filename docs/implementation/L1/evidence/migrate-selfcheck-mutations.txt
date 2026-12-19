@@ -1,0 +1,37 @@
+# PYTHONPATH=src LAB_BRAIN_TEST_POSTGRES=1 python scripts/mutation_battery.py --only <the 5 new entries and 3 db-roles entries>, PostgreSQL 16.15
+
+8 mutations
+
+[KILLED ] db_roles_accepts_a_dangerous_predefined_role
+           Review of 003i N-2 / review 13 F-4 -- pg_write_all_data, pg_execute_server_program and the like are refused
+           killed by FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_dangerous
+
+[KILLED ] db_roles_revokes_temp_only_when_it_succeeds
+           Review of 003i N-3 -- TEMP is revoked before any refusal, so a refused db-roles never leaves it granted
+           killed by FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n3_a_live_temporary_table_refus
+
+[KILLED ] db_roles_checks_only_definer_search_paths
+           Review of 003i N-1 -- db-roles refuses any function in public without the safe search_path, not only definers
+           killed by FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n1_db_roles_refuses_an_ordinary
+
+[KILLED ] migrate_self_check_runs_only_when_a_migration_applies
+           Review of 003j N7-1/N7-4 -- every migrate.py run checks what the migrations leave, also when nothing is pending
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_1_a_template_copy_gets_publics_temp_
+
+[KILLED ] migrate_leaves_publics_temp_after_a_restore
+           Review of 003j N7-1 -- a template copy or a pg_dump/pg_restore gets PUBLIC's TEMP back; the next run revokes it
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_1_a_template_copy_gets_publics_temp_
+
+[KILLED ] migrate_accepts_a_function_without_the_safe_search_path
+           Review of 003j N7-4 -- a function in public without search_path = pg_catalog, public, pg_temp refuses the run
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_4_a_later_function_without_the_safe_
+
+[KILLED ] migrate_records_a_later_migration_that_leaves_an_unsafe_function
+           Review of 003j N7-4 -- a migration declared after 003j that leaves an unsafe function is rolled back, not recorded
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_4_a_later_migration_that_leaves_an_u
+
+[KILLED ] db_roles_accepts_the_monitoring_roles
+           Review of 003j N7-2 -- pg_monitor, pg_read_all_stats and the other monitoring roles are refused like the others
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_2_db_roles_refuses_a_monitoring_role
+
+8/8 killed
