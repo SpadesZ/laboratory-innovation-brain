@@ -54,13 +54,13 @@
 |---|---|
 | `tests/e2e/test_g0_migrate_selfcheck_postgres.py`（新，22 個，真實 PostgreSQL，所有資料庫都是測試自建、用完刪除） | N7-1：範本複製的庫 PUBLIC 有 TEMP → `migrate.py` 收回並印出、一般登入角色不能建暫存表、再跑不會再印；`pg_dump -Fc`／`pg_restore` 到新庫（函式 path 還在、PUBLIC 有 TEMP）→ 收回；`--status` 只報告不改；別的授權者給 PUBLIC 的 TEMP → exit 1 並列出授權者。N7-4：之後新建的函式沒設 path／沒列 `pg_temp`／`pg_temp` 在最前 → exit 1、列出函式、TEMP 已先收回、`--status` 也回 1；`CREATE OR REPLACE` 洗掉 SET → 下一次執行 exit 1；讀未加前綴的 `pg_class` → exit 1；宣告在 `003j` 之後、留下不安全函式的 migration → rollback、不記入 ledger、函式不存在；有寫安全 path 的則正常套用。N7-2：7 個角色各自直接給服務角色、2 個給讀者角色 → 拒絕；經 `pg_monitor` 間接可達的 `pg_read_all_stats` 會被點名；伺服器上每個預定義角色都在拒絕清單（之後的 PostgreSQL 版本新增預定義角色時，這個測試會失敗，逼人判斷後列入）。 |
 
-`pg_dump`／`pg_restore` 那個測試需要版本不低於伺服器的用戶端；找不到時會 skip 並寫明原因。CI 的伺服器是 PG17，runner 上的用戶端若較舊，該測試在 CI 會是 skip（範本複製的測試走同一條程式路徑，不需要外部程式，CI 會實跑）。
+`pg_dump`／`pg_restore` 那個測試需要版本不低於伺服器的用戶端；找不到時會 skip 並寫明原因。本機（PG16）與 CI（PG17，run `50527245909`）都找到了並實跑通過，沒有 skip；CI 的 skip 清單與先前相同（8 個）。範本複製的測試走同一條程式路徑、不需要外部程式。
 
 既有測試只有新增、沒有放寬或 skip。`scripts/mutation_battery.py` 新增 5 個 mutation（每次執行才自檢、不收回 TEMP、不檢查函式、不檢查 `003j` 之後的 migration、拿掉監控角色），本機連同 3 個既有 `db-roles` mutation 共 8 個全部被殺（[`evidence/migrate-selfcheck-mutations.txt`](evidence/migrate-selfcheck-mutations.txt)）。
 
 **反向對照**：同一個新測試檔放進 `a43e911` 的 worktree（`migrate.py`、`deployment.py` 都是 `a43e911` 的）：**22 failed**（[`evidence/migrate-selfcheck-before-a43e911.txt`](evidence/migrate-selfcheck-before-a43e911.txt)）。實質失敗：複製或還原的庫只印「up to date」、PUBLIC TEMP 留著；不安全函式、`CREATE OR REPLACE`、未加前綴的目錄都 exit 0；之後的 migration 留下不安全函式仍被記為已套用（exit 0）；6 個監控角色被接受；預定義角色清單缺 6 個。非實質失敗（只因新訊息不存在）：`pg_create_subscription`（`a43e911` 已會拒絕，只少了「另開角色」那句）與「有寫安全 path 的 migration 正常套用」（少了 self-check 那行）。本分支：**22 passed**。
 
-全套後端測試（本機 PostgreSQL 16.15，全新資料庫跑完 98 個 migration）：**3805 passed、5 skipped、2 failed**，共 3812（先前 3790，新增 22）。2 個失敗都是 Chromium 測試（本機沒有 Playwright 瀏覽器，CI 會裝並實跑）。已重跑 `scripts/update_status.py`，`--check` 通過、`tests/spec` 244 passed 1 skipped。ruff、ruff format、mypy strict 通過。相關測試（本檔、`003i`／`003j` e2e、靜態、least-privilege）79 passed（[`evidence/migrate-selfcheck-after.txt`](evidence/migrate-selfcheck-after.txt)）。CI 結果記在交接紀錄。
+全套後端測試（本機 PostgreSQL 16.15，全新資料庫跑完 98 個 migration）：**3805 passed、5 skipped、2 failed**，共 3812（先前 3790，新增 22）。2 個失敗都是 Chromium 測試（本機沒有 Playwright 瀏覽器，CI 會裝並實跑）。已重跑 `scripts/update_status.py`，`--check` 通過、`tests/spec` 244 passed 1 skipped。ruff、ruff format、mypy strict 通過。相關測試（本檔、`003i`／`003j` e2e、靜態、least-privilege）79 passed（[`evidence/migrate-selfcheck-after.txt`](evidence/migrate-selfcheck-after.txt)）。CI run `50527245909`（head `505d578`）4 個 job 全部 success；後端 job（PG17）3804 passed、8 skipped（先前 3782 passed、8 skipped）。
 
 ## 6. 需要 Owner 決定的事（建議在前）
 
