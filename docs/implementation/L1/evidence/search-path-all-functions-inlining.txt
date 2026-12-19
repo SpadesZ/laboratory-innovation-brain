@@ -1,0 +1,51 @@
+# SQL functions in public: inlined (or folded) by the planner at 296fa28 vs on this branch (EXPLAIN VERBOSE, args from an OFFSET 0 subquery)
+# function	296fa28	003j
+account_change_audit_digest_text(text, bigint, text, text, text, text, text, jsonb, jsonb, text, text, text, bigint, timestamp with time zone)	called	called
+account_change_audit_owner()	called	called
+accounts_active_admin_exists(text)	called	called
+authorization_support_problem(text, text, text, text[])	called	called
+belief_counted_state(text, text)	called	called
+belief_evidence_lines(text, text[])	called	called
+belief_history_problem(text, text)	called	called
+belief_write_skew()	INLINED	INLINED
+cwg_bound_class(text, text)	INLINED	called
+cwg_counted_grant(relation_judgments)	called	called
+cwg_evidence(text, text)	INLINED	called
+cwg_state(text, text)	INLINED	called
+external_attestation_is_quarantined(text)	called	called
+failure_analysis_digest(failure_analyses)	called	called
+llm_is_administrator(text)	called	called
+llm_model_in_use(text)	called	called
+llm_slot_requirements(text)	INLINED	called
+llm_spend_endpoint_is_free(text, text)	called	called
+llm_spend_is_admin()	INLINED	called
+llm_spend_writer()	called	called
+llm_verified_capabilities(text)	called	called
+measurement_provenance_mode()	called	called
+measurement_support_problem(text, text[])	called	called
+prospective_computing_kind(text)	INLINED	called
+prospective_is_empirical(runs, artifacts)	called	called
+prospective_is_specification(runs, artifacts)	called	called
+prospective_lineage(runs)	INLINED	called
+quarantined_evidence_problem(text, text[])	called	called
+scoped_artifact(text, text)	called	called
+scoped_run(text, text)	called	called
+signature_verifier_judged_tables()	INLINED	INLINED
+signed_support_problem(text, text, text, text[])	called	called
+verification_authorization_clock_skew()	INLINED	INLINED
+
+# Microbenchmark: 200000 calls, EXPLAIN ANALYZE execution time, 3 runs each (first block llm_slot_requirements, second prospective_computing_kind)
+== sp2_base
+Execution Time: 33.089 ms
+Execution Time: 32.342 ms
+Execution Time: 27.993 ms
+Execution Time: 28.942 ms
+Execution Time: 37.964 ms
+Execution Time: 32.551 ms
+== lab_brain
+Execution Time: 394.591 ms
+Execution Time: 401.241 ms
+Execution Time: 403.738 ms
+Execution Time: 213.438 ms
+Execution Time: 215.418 ms
+Execution Time: 228.614 ms

@@ -1,0 +1,14 @@
+== 296fa28
+deployment module: <worktree>/src/lab_brain/interfaces/deployment.py
+service session holds pg_temp.accounts
+db-roles: REFUSED: lbt_n3_app_b0b287 owns, or acts as a role that owns, objects in this database (or is a member of a superuser): an owner can turn its own tables' triggers off
+after the refusal, public TEMPORARY = True
+after the refusal, lbt_n3_app_b0b287 TEMPORARY = True
+service session can still create a temporary table: YES
+== branch
+deployment module: <worktree>/src/lab_brain/interfaces/deployment.py
+service session holds pg_temp.accounts
+db-roles: REFUSED: lbt_n3_app_a583bb holds temporary tables in sessions that are still open (pg_temp_4.accounts). Nothing was granted. TEMPORARY is already revoked from PUBLIC and from the services' and auditors' roles,
+after the refusal, public TEMPORARY = False
+after the refusal, lbt_n3_app_a583bb TEMPORARY = False
+service session can still create a temporary table: no (permission denied)

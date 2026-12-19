@@ -1,0 +1,10 @@
+== fresh database migrated at 296fa28 (no db-roles)
+datacl=NULL (default: PUBLIC has TEMP)|public TEMP=true
+functions without search_path: 191
+== upgrade with this branch's migrate.py
+  applied  003j_every_function_names_its_search_path.sql
+applied 1 migration(s)
+datacl={=c/lab_brain,lab_brain=CTc/lab_brain}|public TEMP=false
+243 functions: owner, ACL, SECURITY DEFINER, volatility, strict, leakproof, parallel, body md5, non-search_path settings IDENTICAL before/after
+{"search_path=pg_catalog, public, pg_temp"}|242
+{TimeZone=UTC,"search_path=pg_catalog, public, pg_temp"}|1

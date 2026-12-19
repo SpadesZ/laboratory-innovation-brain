@@ -1,0 +1,195 @@
+# The 191 functions in public that named no search_path at 296fa28 (PostgreSQL 16.15, all 97 migrations).
+# signature | language | trigger | other settings. Generated from pg_proc; identical to the ALTER FUNCTION list in 003j.
+account_change_audit_digest_text(text,bigint,text,text,text,text,text,jsonb,jsonb,text,text,text,bigint,timestamp with time zone)|sql|false|
+account_change_audit_head_moves_by_seal()|plpgsql|true|
+account_change_audit_is_append_only()|plpgsql|true|
+account_records_are_append_only()|plpgsql|true|
+account_sessions_audit_ref_is_minted()|plpgsql|true|
+account_sessions_stay_revoked()|plpgsql|true|
+account_tokens_are_used_once()|plpgsql|true|
+accounts_active_admin_exists(text)|sql|false|
+accounts_admin_changes_one_at_a_time()|plpgsql|true|
+accounts_follow_their_rules()|plpgsql|true|
+admin_access_is_by_an_admin()|plpgsql|true|
+attestation_evidence_unit_is_present()|plpgsql|true|
+attestations_cite_their_project()|plpgsql|true|
+attestations_external_material_is_reported()|plpgsql|true|
+attestations_not_from_quarantined_snapshot()|plpgsql|true|
+authority_conflict_escalate(text,text,text,text,text,text,timestamp with time zone,text,text,integer)|plpgsql|false|
+belief_revision_event_append(text,text,text,text,text,text,text[],text[],text,text,text,text,text,timestamp with time zone,text,text)|plpgsql|false|
+belief_revision_events_are_append_only()|plpgsql|true|
+belief_revision_events_cite_evidence()|plpgsql|true|
+belief_revision_events_match_their_policy()|plpgsql|true|
+belief_revision_events_not_under_a_superseded_policy()|plpgsql|true|
+belief_revision_events_require_authorization()|plpgsql|true|
+belief_revision_refs_are_append_only()|plpgsql|true|
+belief_revisions_are_adjudicated_by_evidence()|plpgsql|true|
+belief_transition_decisions_are_append_only()|plpgsql|true|
+belief_write_skew()|sql|false|
+benchmark_policies_versions_are_immutable()|plpgsql|true|
+candidate_heuristics_cite_their_project()|plpgsql|true|
+candidate_heuristics_rest_on_confirmed_failures()|plpgsql|true|
+capabilities_declared_contract_is_fixed()|plpgsql|true|
+confirmation_rule_breaches(text,text,text)|plpgsql|false|
+conflict_close(text,text,text,text,timestamp with time zone,text)|plpgsql|false|
+conflicts_are_never_deleted()|plpgsql|true|
+conflicts_cross_table_invariant()|plpgsql|true|
+conflicts_only_close()|plpgsql|true|
+cost_entries_are_append_only()|plpgsql|true|
+critique_reports_exhibit_their_independence()|plpgsql|true|
+cwg_binds(text,text,text,text,text,text,text[])|plpgsql|false|
+cwg_bound_class(text,text)|sql|false|
+cwg_counted_grant(relation_judgments)|sql|false|
+cwg_evidence(text,text)|sql|false|
+cwg_member_key(text,text)|plpgsql|false|
+cwg_observed_link(relation_judgments)|plpgsql|false|
+cwg_relation_agrees(relation_judgments)|plpgsql|false|
+cwg_relation_warrant(relation_judgments)|plpgsql|false|
+cwg_state(text,text)|sql|false|
+diagnostic_declaration_sets_are_append_only()|plpgsql|true|
+diagnostic_declaration_sets_are_well_formed()|plpgsql|true|
+diagnostic_warrant_grants_are_append_only()|plpgsql|true|
+diagnostic_warrant_grants_are_closures()|plpgsql|true|
+diagnostic_warrant_grants_match_their_review()|plpgsql|true|
+diagnostic_warrant_resolve(text,text,text,text,text,text,text,text[],timestamp with time zone,text,text,text)|plpgsql|false|
+diagnostic_warrant_review_enqueue(text,text,text,text,text,text,text,timestamp with time zone,integer)|plpgsql|false|
+episode_resume(text)|plpgsql|false|
+episode_suspend(text,text,timestamp with time zone)|plpgsql|false|
+error_detail_must_resolve_in_project()|plpgsql|true|
+evidence_bundle_members_share_its_project()|plpgsql|true|
+evidence_unit_conditions_are_present()|plpgsql|true|
+evidence_unit_expected_witness(text,text,text,text[],text[],text,text,text,text)|plpgsql|false|
+evidence_unit_occurrence_artifact_matches()|plpgsql|true|
+evidence_unit_witness_binds_contents()|plpgsql|true|
+execution_span_close(text,text,timestamp with time zone,jsonb,text[])|plpgsql|false|
+execution_spans_are_not_deletable()|plpgsql|true|
+execution_spans_close_once()|plpgsql|true|
+external_attestation_is_quarantined(text)|sql|false|
+external_provenance_is_append_only()|plpgsql|true|
+external_quarantine_blocks_citation()|plpgsql|true|
+external_snapshot_quarantine_in_project()|plpgsql|true|
+external_snapshot_scope_problem(text,text,text,text,text)|plpgsql|false|
+external_snapshots_keep_what_they_say()|plpgsql|true|
+external_snapshots_one_trusted_per_key()|plpgsql|true|
+external_snapshots_read_under_own_scope()|plpgsql|true|
+external_source_events_snapshot_in_project()|plpgsql|true|
+extraction_review_enqueue(text,text,text,text,text,text,timestamp with time zone,integer)|plpgsql|false|
+failure_analyses_confirmation_holds_the_rule()|plpgsql|true|
+failure_analyses_confirmation_is_warranted()|plpgsql|true|
+failure_analyses_trace_to_execution()|plpgsql|true|
+failure_analysis_digest(failure_analyses)|sql|false|TimeZone=UTC
+failure_analysis_flags_match_their_analysis()|plpgsql|true|
+failure_memory_is_append_only()|plpgsql|true|
+flag_known_false_confirmations()|plpgsql|false|
+governance_events_are_immutable()|plpgsql|true|
+governance_events_executor_is_active()|plpgsql|true|
+hypotheses_belong_where_they_say()|plpgsql|true|
+hypothesis_brain_rows_are_immutable()|plpgsql|true|
+hypothesis_revisions_meet_m3_preconditions()|plpgsql|true|
+hypothesis_sets_one_history_per_research_episode()|plpgsql|true|
+inference_provenance_is_append_only()|plpgsql|true|
+job_complete(text,text,text,text,text,text,text,text,text[],jsonb,jsonb,text,jsonb,text,jsonb,text,text[],text[],text[],timestamp with time zone,timestamp with time zone,text,timestamp with time zone)|plpgsql|false|
+jobs_match_their_episode()|plpgsql|true|
+jobs_may_not_abandon_their_run()|plpgsql|true|
+jobs_result_run_is_write_once()|plpgsql|true|
+jobs_transition_is_legal()|plpgsql|true|
+lab_brain_reject_bundle_member_mutation()|plpgsql|true|
+lab_brain_reject_bundle_mutation()|plpgsql|true|
+lab_brain_validate_bundle_positions()|plpgsql|true|
+lab_brain_validate_conditions()|plpgsql|true|
+llm_administrators_guard()|plpgsql|true|
+llm_capability_probes_guard()|plpgsql|true|
+llm_connection_health_append_only()|plpgsql|true|
+llm_connections_guard()|plpgsql|true|
+llm_is_administrator(text)|sql|false|
+llm_model_in_use(text)|sql|false|
+llm_model_locks_guard()|plpgsql|true|
+llm_models_guard()|plpgsql|true|
+llm_models_record_lock()|plpgsql|true|
+llm_requires_administrator()|plpgsql|true|
+llm_runtimes_guard()|plpgsql|true|
+llm_slot_bindings_guard()|plpgsql|true|
+llm_slot_requirements(text)|sql|false|
+llm_spend_budgets_guarded()|plpgsql|true|
+llm_spend_free_endpoints_append_only()|plpgsql|true|
+llm_spend_is_admin()|sql|false|
+llm_spend_ledger_append_only()|plpgsql|true|
+llm_spend_paid_proxy_evidence_append_only()|plpgsql|true|
+llm_spend_prices_append_only()|plpgsql|true|
+llm_spend_require_admin(text)|plpgsql|false|
+llm_spend_writer()|sql|false|
+llm_verified_capabilities(text)|sql|false|
+m3_episode_is_in_project()|plpgsql|true|
+measurement_verifications_are_superseded()|plpgsql|true|
+novelty_rests_on_its_coverage()|plpgsql|true|
+observations_cite_their_project()|plpgsql|true|
+outcome_spaces_are_immutable()|plpgsql|true|
+positions_are_formed_from_their_bundle()|plpgsql|true|
+predictions_are_admissible()|plpgsql|true|
+predictions_are_immutable()|plpgsql|true|
+prior_art_rows_are_immutable()|plpgsql|true|
+project_llm_egress_policies_guard()|plpgsql|true|
+prospective_authorization_problem(screening_conditioned_hypotheses,runs,text,boolean)|plpgsql|false|
+prospective_basis_problem(screening_conditioned_hypotheses,timestamp with time zone,text,text,boolean)|plpgsql|false|
+prospective_capture_problem(runs,timestamp with time zone)|plpgsql|false|
+prospective_computing_kind(text)|sql|false|
+prospective_declaration_problem(runs)|plpgsql|false|
+prospective_existence_problem(runs,timestamp with time zone)|plpgsql|false|
+prospective_is_empirical(runs,artifacts)|sql|false|
+prospective_is_specification(runs,artifacts)|sql|false|
+prospective_kind_problem(runs,timestamp with time zone)|plpgsql|false|
+prospective_lineage(runs)|sql|false|
+prospective_lineage_problem(screening_conditioned_hypotheses,runs,timestamp with time zone)|plpgsql|false|
+prospective_rows_are_append_only()|plpgsql|true|
+relation_judgments_are_never_deleted()|plpgsql|true|
+relation_judgments_cite_their_project()|plpgsql|true|
+relation_judgments_content_is_immutable()|plpgsql|true|
+relation_judgments_describe_their_observation()|plpgsql|true|
+relation_judgments_screening_guard()|plpgsql|true|
+research_data_declarations_guard()|plpgsql|true|
+research_run_reports_are_append_only()|plpgsql|true|
+research_run_reports_are_their_runs()|plpgsql|true|
+research_run_reports_carry_interaction()|plpgsql|true|
+research_run_reports_carry_session_provenance()|plpgsql|true|
+research_run_statements_guard()|plpgsql|true|
+research_runs_carry_the_question_label()|plpgsql|true|
+research_runs_continue_the_opener()|plpgsql|true|
+research_runs_interaction_attestation()|plpgsql|true|
+research_runs_record_once()|plpgsql|true|
+research_runs_session_provenance()|plpgsql|true|
+resource_lease_within_pool()|plpgsql|true|
+retrieval_representation_project_matches_unit()|plpgsql|true|
+review_conflict_invariant_assert(text,text)|plpgsql|false|
+review_expire(text,text,text,text,text,text,text,text,text,timestamp with time zone,text)|plpgsql|false|
+review_items_conflict_subject_exists()|plpgsql|true|
+review_items_cross_table_invariant()|plpgsql|true|
+review_items_have_stakes_and_a_deadline()|plpgsql|true|
+review_items_terminal_needs_a_decision()|plpgsql|true|
+review_items_warrant_subject_is_a_gated_relation()|plpgsql|true|
+review_resolutions_cross_table_invariant()|plpgsql|true|
+review_resolutions_warrant_kind_matches_subject()|plpgsql|true|
+review_resolve_and_close_conflict(text,text,text,text,text,text,text,text,timestamp with time zone)|plpgsql|false|
+runs_job_must_exist()|plpgsql|true|
+runs_must_be_claimed_by_their_job()|plpgsql|true|
+scoped_artifact(text,text)|sql|false|
+scoped_run(text,text)|sql|false|
+screening_basis_problem(screening_conditioned_hypotheses,timestamp with time zone,text)|plpgsql|false|
+screening_conditioned_is_consistent()|plpgsql|true|
+screening_observation_is_its_plans()|plpgsql|true|
+screening_rows_are_append_only()|plpgsql|true|
+selection_policies_are_immutable()|plpgsql|true|
+signature_verifier_judged_tables()|sql|false|
+source_works_repository_is_technical()|plpgsql|true|
+stage_error_must_resolve_in_project()|plpgsql|true|
+transition_policies_are_immutable()|plpgsql|true|
+verification_authorization_clock_skew()|sql|false|
+verification_authorization_is_prospective()|plpgsql|true|
+verification_authorization_is_signed()|plpgsql|true|
+verification_authorizer_enrolments_are_for_members()|plpgsql|true|
+verification_job_is_bound_before_it_runs()|plpgsql|true|
+verification_plans_are_append_only()|plpgsql|true|
+verification_plans_choose_the_first_sufficient()|plpgsql|true|
+warrant_reviewer_enrolments_are_for_members()|plpgsql|true|
+warrant_reviewer_records_are_append_only()|plpgsql|true|
+
+# 191 = 137 plpgsql triggers + 31 other plpgsql + 23 sql

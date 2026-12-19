@@ -1,0 +1,61 @@
+# 296fa28 (git 296fa28c665ecdd1e6d0ebec82d43f63d9cce92f), database migrated at 296fa28 only; the two test files copied from the branch
+
+## result per test (-rA)
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_reader_sees_the_definer_functions
+PASSED tests/security/test_search_path_pg_temp_static.py::test_every_security_definer_function_searches_pg_temp_last
+PASSED tests/security/test_search_path_pg_temp_static.py::test_every_function_that_names_a_search_path_searches_pg_temp_last
+PASSED tests/security/test_search_path_pg_temp_static.py::test_no_function_reads_a_system_catalog_unqualified
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT relowner FROM pg_class WHERE oid = TG_RELID-found0]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[v_role pg_roles%ROWTYPE; SELECT 1 FROM pg_auth_members-found1]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT relowner FROM pg_catalog.pg_class-found2]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[SELECT pg_has_role(current_user, v_owner, 'MEMBER'), pg_trigger_depth()-found3]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_catalog_check_finds_what_it_should[PERFORM 1 FROM pg_temp.x; SELECT 'pg_class'-found4]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path0-True]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path1-True]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path2-False]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[path3-False]
+PASSED tests/security/test_search_path_pg_temp_static.py::test_the_search_path_check_finds_what_it_should[None-False]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n1_a_temporary_accounts_does_not_make_a_non_administrator_an_administrator[callers-default]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n1_a_temporary_accounts_does_not_make_a_non_administrator_an_administrator[pg_temp-first]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n1_a_temporary_llm_administrators_does_not_grant_the_language_model_routes
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n1_a_role_reached_with_set_role_cannot_plant_a_table_either
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n1_every_function_in_the_database_names_the_safe_search_path
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n1_db_roles_refuses_an_ordinary_function_without_the_safe_search_path[no-pg_temp]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n1_db_roles_refuses_an_ordinary_function_without_the_safe_search_path[no-search_path]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_the_migrations_own_check_refuses_what_it_should[no-search_path]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_the_migrations_own_check_refuses_what_it_should[pg_temp-not-named]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_the_migrations_own_check_refuses_what_it_should[public-temp]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n3_the_migrations_alone_take_temp_from_public
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n3_a_live_temporary_table_refuses_db_roles_and_leaves_temp_revoked
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_set_role_membership[temp-temporary tables]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_set_role_membership[owner-acts as a role that owns]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_set_role_membership[createrole-can create roles]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_dangerous_predefined_role[pg_write_all_data-app]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_dangerous_predefined_role[pg_execute_server_program-app]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_dangerous_predefined_role[pg_read_server_files-app]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_dangerous_predefined_role[pg_read_all_data-reader]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_db_roles_refuses_a_dangerous_predefined_role[pg_signal_backend-reader]
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_a_predefined_role_reached_only_through_another_role_is_refused
+FAILED tests/e2e/test_g0_search_path_all_functions_postgres.py::test_n2_a_refused_run_grants_nothing_but_still_takes_temp
+FAILED tests/security/test_search_path_pg_temp_static.py::test_every_function_names_a_search_path_that_ends_in_pg_temp
+FAILED tests/security/test_search_path_pg_temp_static.py::test_every_function_names_exactly_the_safe_search_path
+
+## the assertion each failure stopped at (first line of each distinct E line)
+E       Failed: DID NOT RAISE any of (RaiseException, InsufficientPrivilege)
+E               Failed: DID NOT RAISE any of (RaiseException, InsufficientPrivilege)
+E       AssertionError: [('belief_revision_events_are_append_only()', None), ('belief_revision_refs_are_append_only()', None), ('belief_transi...able()', None), ('evidence_bundle_members_share_its_project()', None), ('sc
+E       assert not [('belief_revision_events_are_append_only()', None), ('belief_revision_refs_are_append_only()', None), ('belief_transi...able()', None), ('evidence_bundle_members_share_its_project()', None), ('screeni
+E           Failed: DID NOT RAISE OperatorRefused
+E       FileNotFoundError: [Errno 2] No such file or directory: '<296fa28 worktree>/migrations/003j_every_function_names_its_search_path.sql'
+E               AssertionError: PUBLIC may still create temporary tables
+E               assert True is False
+E           AssertionError: Regex pattern did not match.
+E             Expected regex: 'temporary tables in sessions that are still open'
+E             Actual message: "lbt_sp_app_9759204a owns, or acts as a role that owns, objects in this database (or is a member of a superuser): an owner can turn its own tables' triggers off"
+E       Failed: DID NOT RAISE OperatorRefused
+E       AssertionError: functions that do not name search_path = pg_catalog, public, pg_temp (a temporary table or type could stand in for what they read): account_change_audit_digest_text (011u_account_change_audit.sql)
+E       assert not ['account_change_audit_digest_text (011u_account_change_audit.sql): no search_path', 'account_change_audit_head_moves_...rch_session_provenance.sql): no search_path', 'account_sessions_stay_revoked (01
+E       AssertionError: functions whose search_path is not pg_catalog, public, pg_temp: account_change_audit_digest_text (011u_account_change_audit.sql): None; account_change_audit_head_moves_by_seal (011u_account_change
+E       assert not ['account_change_audit_digest_text (011u_account_change_audit.sql): None', 'account_change_audit_head_moves_by_seal (0...s_minted (011n_research_session_provenance.sql): None', 'account_sessions_stay_r
+
+24 failed, 14 passed in 3.58s

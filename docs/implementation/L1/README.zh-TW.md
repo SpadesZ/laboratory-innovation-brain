@@ -39,7 +39,7 @@
 
 ## 4. 工作順序
 
-1. G0 收尾的已決事項：`2a536e9` revert（[`01-revert-2a536e9.zh-TW.md`](01-revert-2a536e9.zh-TW.md)）、Chromium 授權 CI（02）。G0 安全：暫存表遮蔽的修正（[`03-search-path-pg-temp.zh-TW.md`](03-search-path-pg-temp.zh-TW.md)，第 13 號權限審查 F-1/F-2/F-3；待權限審查與 Owner 授權）。
+1. G0 收尾的已決事項：`2a536e9` revert（[`01-revert-2a536e9.zh-TW.md`](01-revert-2a536e9.zh-TW.md)）、Chromium 授權 CI（02）。G0 安全：暫存表遮蔽的修正（[`03-search-path-pg-temp.zh-TW.md`](03-search-path-pg-temp.zh-TW.md)，第 13 號權限審查 F-1/F-2/F-3；待權限審查與 Owner 授權）。其餘函式也指定 search_path、TEMP 收回移進 migration、`db-roles` 前置檢查補強（[`05-search-path-all-functions.zh-TW.md`](05-search-path-all-functions.zh-TW.md)，`003i` 審查 N-1/N-2/N-3；待權限審查與 Owner 授權）。
 2. Step 1：DOM-004 的欄位與寫死點、DOM-002、DOM-003、DOM-005、DOM-001 的邊界補強。每一步都跑完整 CI。
 3. DOM-004 的獨立 A／B 審查 → Owner 對分歧的裁決 → 凍結欄位清單（OD-23）→ DOM-006 的凍結路徑清單與 CI 檢查。
 4. Step 2：`first_order_kinetics`（DOM-007、008、010），只在凍結之後註冊。
