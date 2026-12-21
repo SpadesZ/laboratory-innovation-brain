@@ -22,6 +22,17 @@ a database's own privileges travel only with ``pg_dump -C`` or ``pg_dumpall``; t
 (exit 1), and a migration declared after `003j` that leaves one is rolled back before it is
 recorded. See docs/implementation/L1/06-migrate-selfcheck-monitor-roles.zh-TW.md.
 
+**TEMP is taken first** (review of `ab3881f`, R-1). When the ledger already records `003j`, the
+run revokes PUBLIC's TEMP right after the ledger table is ensured -- before the rename carry, the
+drift check and any pending migration -- so a run refused at any of those steps does not leave it
+granted either. (`bootstrap.sh` stops at a refused `migrate.py`, so `db-roles` would not take it.)
+Before `003j` is recorded, `003j` itself revokes it. A grant made by another role cannot be removed
+by this REVOKE; it is named and refuses the run. ``--status`` does not revoke it.
+
+**The "database :" line names host, port and database only** (review of `ab3881f`): read from the
+open connection, so no password is printed whether it came in a URI's userinfo, a ``?password=``
+query, a keyword DSN or the environment.
+
 Usage:
     python scripts/migrate.py                 # apply pending
     python scripts/migrate.py --status        # report without changing anything
@@ -643,11 +654,12 @@ def public_temp_grantors(connection: object) -> list[str]:
 def revoke_public_temp(connection: object) -> tuple[list[str], list[str]]:
     """Take TEMPORARY on this database from PUBLIC, as `003j` did, when it is granted again.
 
-    Returns (who had granted it, who still has it granted after the revoke). A database copied from
-    a template or restored with pg_dump/pg_restore comes back with the default ACL, in which PUBLIC
-    has TEMP; `003j` is already in its ledger, so nothing else would take it away. The migrator
-    owns the database (or is a superuser), so its REVOKE removes the owner's grant. A grant made by
-    another role stays -- PostgreSQL only warns -- and is reported, not guessed at.
+    Returns (who had granted it, who still has it granted after the revoke); a grantor in both
+    lists was not removed. A database copied from a template or restored with pg_dump/pg_restore
+    comes back with the default ACL, in which PUBLIC has TEMP; `003j` is already in its ledger, so
+    nothing else would take it away. The migrator owns the database (or is a superuser), so its
+    REVOKE removes the owner's grant. A grant made by another role stays -- PostgreSQL only warns
+    -- and is reported, not guessed at.
     """
     before = public_temp_grantors(connection)
     if not before:
@@ -660,13 +672,47 @@ def revoke_public_temp(connection: object) -> tuple[list[str], list[str]]:
     return before, public_temp_grantors(connection)
 
 
+def take_public_temp(connection: object) -> tuple[list[str], list[str]]:
+    """Revoke PUBLIC's TEMP on this database; returns (what was done, what refuses the run).
+
+    Says "revoked" only for the grants the REVOKE actually removed (review of `ab3881f`, R-5): a
+    grant made by another role stays -- PostgreSQL only warns -- and is reported as refusing the
+    run, never as revoked.
+    """
+    done: list[str] = []
+    refused: list[str] = []
+    (database,) = connection.execute(  # type: ignore[attr-defined]
+        "SELECT pg_catalog.current_database()"
+    ).fetchone()
+    before, after = revoke_public_temp(connection)
+    removed = [grantor for grantor in before if grantor not in after]
+    if removed:
+        done.append(
+            f"revoked  TEMPORARY ON DATABASE {database} FROM PUBLIC (granted by "
+            f"{', '.join(removed)}; 003j had revoked it, and a database's own privileges do not "
+            "travel with a template copy or a pg_dump/pg_restore)"
+        )
+    if after:
+        refused.append(
+            f"PUBLIC may still create temporary tables in database {database} (granted by "
+            f"{', '.join(after)}); this migrator's REVOKE did not remove that grant: "
+            f"revoke it as that role (REVOKE TEMPORARY ON DATABASE {database} FROM PUBLIC "
+            "GRANTED BY ...), or run the migrations as the database's owner"
+        )
+    return done, refused
+
+
 def self_check(connection: object, *, revoke: bool) -> tuple[list[str], list[str]]:
     """`003j`'s final check, at the end of every run (review of `003j` N7-1, N7-4).
 
-    Returns (what was done, what refuses the run). TEMP is taken from PUBLIC FIRST, on its own and
-    committed, before anything is refused -- it only takes a privilege away -- so a refused run
-    never leaves it granted. With ``revoke=False`` (``--status``) nothing is changed: a PUBLIC
-    TEMP grant is reported as what the next run will revoke.
+    Returns (what was done, what refuses the run). TEMP is taken from PUBLIC before the functions
+    are checked, on its own and committed, so a run the function check refuses does not leave it
+    granted. ``main`` also takes it at the start of a run whose ledger records `003j` (R-1), before
+    the rename carry, the drift check and the pending migrations, so a run refused at one of those
+    does not leave it granted either; this second call then normally finds nothing to revoke. A
+    grant made by another role is not removed by the REVOKE and refuses the run. With
+    ``revoke=False`` (``--status``) nothing is changed: a PUBLIC TEMP grant is reported as what
+    the next run will revoke.
     """
     done: list[str] = []
     refused: list[str] = []
@@ -674,20 +720,7 @@ def self_check(connection: object, *, revoke: bool) -> tuple[list[str], list[str
         "SELECT pg_catalog.current_database()"
     ).fetchone()
     if revoke:
-        before, after = revoke_public_temp(connection)
-        if before:
-            done.append(
-                f"revoked  TEMPORARY ON DATABASE {database} FROM PUBLIC (granted by "
-                f"{', '.join(before)}; 003j had revoked it, and a database's own privileges do not "
-                "travel with a template copy or a pg_dump/pg_restore)"
-            )
-        if after:
-            refused.append(
-                f"PUBLIC may still create temporary tables in database {database} (granted by "
-                f"{', '.join(after)}), and this migrator's REVOKE does not remove that grant: "
-                f"revoke it as that role (REVOKE TEMPORARY ON DATABASE {database} FROM PUBLIC "
-                "GRANTED BY ...), or run the migrations as the database's owner"
-            )
+        done, refused = take_public_temp(connection)
     else:
         grantors = public_temp_grantors(connection)
         if grantors:
@@ -706,6 +739,17 @@ def database_url(explicit: str | None) -> str:
             "no database URL. Pass --database-url or set LAB_BRAIN_DATABASE_URL (see .env.example)."
         )
     return url
+
+
+def connection_target(connection: object) -> str:
+    """``host:port/dbname`` of an open connection, for the "database :" line.
+
+    Read from the connection, not from the string it was opened with, so that no password is
+    printed whichever form carried it: a URI's userinfo, a ``?password=`` query, a keyword DSN
+    (``password=...``) or ``PGPASSWORD``. The user name is left out too.
+    """
+    info = connection.info  # type: ignore[attr-defined]
+    return f"{info.host}:{info.port}/{info.dbname}"
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -733,7 +777,31 @@ def main(argv: Sequence[str] | None = None) -> int:
         connection.execute(_BOOTSTRAP)
         connection.commit()
 
-        carried = _carry_renames(connection, migrations)
+        # TEMP first (review of `ab3881f`, R-1): once `003j` is recorded, a run refused below --
+        # rename carry, drift, a failing migration -- must not leave PUBLIC's TEMP granted on a
+        # copied or restored database. Only takes a privilege away; `--status` does not revoke.
+        temp_refused: list[str] = []
+        if not args.status and (
+            connection.execute(
+                "SELECT 1 FROM schema_migrations WHERE filename = %s", (SELF_CHECK_FROM,)
+            ).fetchone()
+            is not None
+        ):
+            temp_done, temp_refused = take_public_temp(connection)
+            for line in temp_done:
+                print(f"  {line}")
+
+        def refuse(message: str) -> int:
+            print(f"FAIL  {message}")
+            for line in temp_refused:
+                print(f"FAIL  self-check: {line}")
+            return 1
+
+        try:
+            carried = _carry_renames(connection, migrations)
+        except MigrationError as exc:
+            connection.rollback()
+            return refuse(str(exc))
         for line in carried:
             print(f"  renamed  {line}")
 
@@ -752,15 +820,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             if migration.filename in applied and applied[migration.filename] != migration.checksum
         ]
         if drifted:
-            print(
-                "FAIL  applied migrations have been modified on disk: "
+            return refuse(
+                "applied migrations have been modified on disk: "
                 f"{drifted}\n      Write a new migration instead of editing an applied one."
             )
-            return 1
 
         pending = [m for m in migrations if m.filename not in applied]
 
-        print(f"database : {url.rsplit('@', 1)[-1]}")
+        print(f"database : {connection_target(connection)}")
         print(f"declared : {len(migrations)}")
         print(f"applied  : {len(applied)}")
         print(f"pending  : {len(pending)}")
@@ -801,8 +868,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 connection.commit()
             except Exception as exc:
                 connection.rollback()
-                print(f"FAIL  {migration.filename}: {exc}")
-                return 1
+                return refuse(f"{migration.filename}: {exc}")
             print(f"  applied  {migration.filename}")
 
         # Every run, not only one that applied something (review of `003j` N7-1, N7-4).
