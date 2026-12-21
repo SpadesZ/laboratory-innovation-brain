@@ -38,6 +38,8 @@
 
 `bootstrap.sh` 是 `set -eu`：任何拒絕都讓 `init` 在 `migrate.py` 就停，`db-roles` 不會執行。
 
+> 2026-12-21 補註：上表是 `ab3881f` 的行為。`ab3881f` 審查的 R-1 指出 drift、migration 失敗、rename 被拒都在自檢前結束，TEMP 不會收；R-5 指出別的授權者給的會先誤印 `revoked`。修正（待審查與 Owner 授權）見 [08](08-migrate-temp-first-dsn-redaction.zh-TW.md)。本節「被拒的執行也不會留下 PUBLIC 的 TEMP」只對自檢本身的拒絕成立。
+
 ## 3. 監控要另開角色（N7-2）
 
 服務角色（`lab_brain_app`）和讀者角色（`lab_brain_reader`）不能是任何監控用預定義角色的成員。需要 `pg_stat_activity` 全文、統計或設定的監控，應以**另一個**登入角色連線（例如操作者自建的 `lab_brain_monitor`，只給 `pg_monitor`），而且那個角色的密碼不能放在服務的 secret volume 裡。理由：`pg_read_all_stats` 看得到每條連線的 SQL 原文，包含 migrator 的密碼 verifier。本分支沒有建立這個角色，也沒有授權任何東西。

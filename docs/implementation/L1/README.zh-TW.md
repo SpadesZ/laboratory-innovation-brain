@@ -39,7 +39,7 @@
 
 ## 4. 工作順序
 
-1. G0 收尾的已決事項：`2a536e9` revert（[`01-revert-2a536e9.zh-TW.md`](01-revert-2a536e9.zh-TW.md)）、Chromium 授權 CI（02）。G0 安全：暫存表遮蔽的修正（[`03-search-path-pg-temp.zh-TW.md`](03-search-path-pg-temp.zh-TW.md)，第 13 號權限審查 F-1/F-2/F-3；待權限審查與 Owner 授權）。其餘函式也指定 search_path、TEMP 收回移進 migration、`db-roles` 前置檢查補強（[`05-search-path-all-functions.zh-TW.md`](05-search-path-all-functions.zh-TW.md)，`003i` 審查 N-1/N-2/N-3；待權限審查與 Owner 授權）。`migrate.py` 每次執行都自檢並收回 PUBLIC 的 TEMP、`db-roles` 拒絕監控用預定義角色（[`06-migrate-selfcheck-monitor-roles.zh-TW.md`](06-migrate-selfcheck-monitor-roles.zh-TW.md)，`003j` 審查 N7-1～N7-5；待權限審查與 Owner 授權）。
+1. G0 收尾的已決事項：`2a536e9` revert（[`01-revert-2a536e9.zh-TW.md`](01-revert-2a536e9.zh-TW.md)）、Chromium 授權 CI（02）。G0 安全：暫存表遮蔽的修正（[`03-search-path-pg-temp.zh-TW.md`](03-search-path-pg-temp.zh-TW.md)，第 13 號權限審查 F-1/F-2/F-3；待權限審查與 Owner 授權）。其餘函式也指定 search_path、TEMP 收回移進 migration、`db-roles` 前置檢查補強（[`05-search-path-all-functions.zh-TW.md`](05-search-path-all-functions.zh-TW.md)，`003i` 審查 N-1/N-2/N-3；待權限審查與 Owner 授權）。`migrate.py` 每次執行都自檢並收回 PUBLIC 的 TEMP、`db-roles` 拒絕監控用預定義角色（[`06-migrate-selfcheck-monitor-roles.zh-TW.md`](06-migrate-selfcheck-monitor-roles.zh-TW.md)，`003j` 審查 N7-1～N7-5；Owner 已授權，見 [07](07-owner-authorization-003j-selfcheck.zh-TW.md)）。`migrate.py` 在 drift／migration 檢查前先收回 PUBLIC 的 TEMP、`database :` 行不印密碼（[`08-migrate-temp-first-dsn-redaction.zh-TW.md`](08-migrate-temp-first-dsn-redaction.zh-TW.md)，`ab3881f` 審查 R-1、R-5、密碼行；待權限審查與 Owner 授權）。
 2. Step 1：DOM-004 的欄位與寫死點、DOM-002、DOM-003、DOM-005、DOM-001 的邊界補強。每一步都跑完整 CI。
 3. DOM-004 的獨立 A／B 審查 → Owner 對分歧的裁決 → 凍結欄位清單（OD-23）→ DOM-006 的凍結路徑清單與 CI 檢查。
 4. Step 2：`first_order_kinetics`（DOM-007、008、010），只在凍結之後註冊。

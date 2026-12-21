@@ -1,0 +1,34 @@
+# python scripts/mutation_battery.py --only <the 7 migrate.py entries>, LAB_BRAIN_TEST_POSTGRES=1,
+# PostgreSQL 16.15 throwaway cluster on 127.0.0.1:59412.
+
+7 mutations
+
+[KILLED ] migrate_self_check_runs_only_when_a_migration_applies
+           Review of 003j N7-1/N7-4 -- every migrate.py run checks what the migrations leave, also when nothing is pending
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_1_a_grant_the_migrator_cannot_revoke
+
+[KILLED ] migrate_leaves_publics_temp_after_a_restore
+           Review of 003j N7-1 -- a template copy or a pg_dump/pg_restore gets PUBLIC's TEMP back; the next run revokes it
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_1_a_template_copy_gets_publics_temp_
+
+[KILLED ] migrate_accepts_a_function_without_the_safe_search_path
+           Review of 003j N7-4 -- a function in public without search_path = pg_catalog, public, pg_temp refuses the run
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_4_a_later_function_without_the_safe_
+
+[KILLED ] migrate_records_a_later_migration_that_leaves_an_unsafe_function
+           Review of 003j N7-4 -- a migration declared after 003j that leaves an unsafe function is rolled back, not recorded
+           killed by FAILED tests/e2e/test_g0_migrate_selfcheck_postgres.py::test_n7_4_a_later_migration_that_leaves_an_u
+
+[KILLED ] migrate_takes_publics_temp_only_at_the_end
+           Review of ab3881f R-1 -- once 003j is recorded, PUBLIC's TEMP is revoked before the rename carry, the drift check and the pending migrations
+           killed by FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r1_drift_on_a_pg_restored_database
+
+[KILLED ] migrate_reports_a_grant_it_did_not_remove_as_revoked
+           Review of ab3881f R-5 -- 'revoked' names only the PUBLIC TEMP grants the REVOKE removed
+           killed by FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r5_a_grant_by_another_role_is_not_
+
+[KILLED ] migrate_prints_the_connection_string_after_the_at
+           Review of ab3881f -- the 'database :' line prints host:port/dbname only, never a password of any DSN form
+           killed by FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_dsn_the_database_line_prints_no_pa
+
+7/7 killed

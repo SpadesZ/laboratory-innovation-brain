@@ -1,0 +1,130 @@
+# Reverse control: tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py placed in a worktree at
+# 2bd7d153124dc61d0493b8f6fe70790bb1545f6d (that commit's scripts/migrate.py); PostgreSQL 16.15,
+# throwaway cluster on 127.0.0.1:59412. The throwaway logins' random passwords are replaced by
+# <throwaway-password>; those roles were dropped by the tests.
+
+FFFF..FFF.FFFFF.F                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']
+            Write a new migration instead of editing an applied one.
+      
+    assert 'revoked  TEMPORARY ON DATABASE lbt_tf_restored_47c39baf FROM PUBLIC' in "FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n"
+     +  where 'revoked  TEMPORARY ON DATABASE lbt_tf_restored_47c39baf FROM PUBLIC' = _revoked_line('lbt_tf_restored_47c39baf')
+     +  and   "FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n" = CompletedProcess(args=['/home/claude/lib-safety3/.venv/bin/python', '/dev/shm/lib4-nc/scripts/migrate.py', '--database...ied on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n", stderr='').stdout
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:120: AssertionError: FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']
+E   AssertionError: FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']
+            Write a new migration instead of editing an applied one.
+      
+    assert 'revoked  TEMPORARY ON DATABASE lbt_mc_copy_53af8106 FROM PUBLIC' in "FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n"
+     +  where 'revoked  TEMPORARY ON DATABASE lbt_mc_copy_53af8106 FROM PUBLIC' = _revoked_line('lbt_mc_copy_53af8106')
+     +  and   "FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n" = CompletedProcess(args=['/home/claude/lib-safety3/.venv/bin/python', '/dev/shm/lib4-nc/scripts/migrate.py', '--database...ied on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n", stderr='').stdout
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:130: AssertionError: FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']
+E   AssertionError: database : 127.0.0.1:59412/lbt_mc_copy_50e55a16
+      declared : 99
+      applied  : 98
+      pending  : 1
+      FAIL  900c_lbt_fails.sql: division by zero
+      
+    assert 'revoked  TEMPORARY ON DATABASE lbt_mc_copy_50e55a16 FROM PUBLIC' in 'database : 127.0.0.1:59412/lbt_mc_copy_50e55a16\ndeclared : 99\napplied  : 98\npending  : 1\nFAIL  900c_lbt_fails.sql: division by zero\n'
+     +  where 'revoked  TEMPORARY ON DATABASE lbt_mc_copy_50e55a16 FROM PUBLIC' = _revoked_line('lbt_mc_copy_50e55a16')
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:150: AssertionError: database : 127.0.0.1:59412/lbt_mc_copy_50e55a16
+E   AssertionError: 
+    assert "FAIL  ledger holds both '005_artifact_occurrences.sql'" in ''
+     +  where '' = CompletedProcess(args=['/home/claude/lib-safety3/.venv/bin/python', '/dev/shm/lib4-nc/scripts/migrate.py', '--database...002a_artifact_occurrences.sql\'; a rename left two rows for one migration and this cannot be resolved automatically\n').stdout
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:164: AssertionError:
+E   AssertionError: said revoked, though nothing was revoked
+    assert 'revoked' not in "database : ...se's owner\n"
+      
+      'revoked' is contained here:
+        ng  : 0
+          revoked  TEMPORARY ON DATABASE lbt_mc_copy_0ec025b2 FROM PUBLIC (granted by lbt_tf_grantor_c2cdf8b4; 003j had revoked it, and a database's own privileges do not travel with a template copy or a pg_dump/pg_restore)
+      ?   +++++++
+        FAIL  self-check: PUBLIC may still create temporary tables in database lbt_mc_copy_0ec025b2 (granted by lbt_tf_grantor_c2cdf8b4), and this migrator's REVOKE does not remove that grant: revoke it as that role (REVOKE TEMPORARY ON DATABASE lbt_mc_copy_0ec025b2 FROM PUBLIC GRANTED BY ...), or run the migrations as the database's owner
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:226: AssertionError: said revoked, though nothing was revoked
+E   AssertionError:   revoked  TEMPORARY ON DATABASE lbt_mc_copy_a2057548 FROM PUBLIC (granted by lab_brain, lbt_tf_grantor_65150f02; 003j had revoked it, and a database's own privileges do not travel with a template copy or a pg_dump/pg_restore)
+    assert '(granted by lab_brain;' in "  revoked  TEMPORARY ON DATABASE lbt_mc_copy_a2057548 FROM PUBLIC (granted by lab_brain, lbt_tf_grantor_65150f02; 003j had revoked it, and a database's own privileges do not travel with a template copy or a pg_dump/pg_restore)"
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:243: AssertionError:   revoked  TEMPORARY ON DATABASE lbt_mc_copy_a2057548 FROM PUBLIC (granted by lab_brain, lbt_tf_grantor_65150f02; 003j had revoked it, and a database's own privileges do not travel with a template copy or a pg_dump/pg_restore)
+E   assert 'FAIL  self-check: PUBLIC may still create temporary tables' in "FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n"
+     +  where "FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n" = CompletedProcess(args=['/home/claude/lib-safety3/.venv/bin/python', '/dev/shm/lib4-nc/scripts/migrate.py', '--database...ied on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n", stderr='').stdout
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:255: assert 'FAIL  self-check: PUBLIC may still create temporary tables' in "FAIL  applied migrations have been modified on disk: ['001_actors_projects.sql']\n      Write a new migration instead of editing an applied one.\n"
+E   AssertionError: the password was printed
+    assert '<throwaway-password>' not in 'database : ...revokes it\n'
+      
+      '<throwaway-password>' is contained here:
+        ?password=<throwaway-password>
+        declared : 98
+        applied  : 98
+        pending  : 0
+          applied  001_actors_projects.sql...
+      
+      ...Full output truncated (98 lines hidden), use '-vv' to show
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:325: AssertionError: the password was printed
+E   AssertionError: the password was printed
+    assert '<throwaway-password>' not in 'database : ...revokes it\n'
+      
+      '<throwaway-password>' is contained here:
+        &password=<throwaway-password>&sslmode=disable
+        declared : 98
+        applied  : 98
+        pending  : 0
+          applied  001_actors_projects.sql...
+      
+      ...Full output truncated (98 lines hidden), use '-vv' to show
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:325: AssertionError: the password was printed
+E   AssertionError: the password was printed
+    assert '<throwaway-password>' not in 'database : ...revokes it\n'
+      
+      '<throwaway-password>' is contained here:
+         password=<throwaway-password>
+        declared : 98
+        applied  : 98
+        pending  : 0
+          applied  001_actors_projects.sql...
+      
+      ...Full output truncated (98 lines hidden), use '-vv' to show
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:325: AssertionError: the password was printed
+E   AssertionError: the password was printed
+    assert '<throwaway-password>' not in 'database : ...revokes it\n'
+      
+      '<throwaway-password>' is contained here:
+        password='<throwaway-password>'
+        declared : 98
+        applied  : 98
+        pending  : 0
+          applied  001_actors_projects.sql...
+      
+      ...Full output truncated (98 lines hidden), use '-vv' to show
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:325: AssertionError: the password was printed
+E   AssertionError: database : host=127.0.0.1 port=59412 dbname=lbt_mc_copy_2783f663 user=lbt_tf_dsn_9e73eda9
+    assert 'database : h..._dsn_9e73eda9' == 'database : 1...copy_2783f663'
+      
+      - database : 127.0.0.1:59412/lbt_mc_copy_2783f663
+      + database : host=127.0.0.1 port=59412 dbname=lbt_mc_copy_2783f663 user=lbt_tf_dsn_9e73eda9
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:330: AssertionError: database : host=127.0.0.1 port=59412 dbname=lbt_mc_copy_2783f663 user=lbt_tf_dsn_9e73eda9
+E   AssertionError: the password was printed
+    assert '<throwaway-password>' not in 'database : ...revokes it\n'
+      
+      '<throwaway-password>' is contained here:
+         password=<throwaway-password>
+        declared : 98
+        applied  : 98
+        pending  : 0
+          applied  001_actors_projects.sql...
+      
+      ...Full output truncated (98 lines hidden), use '-vv' to show
+/dev/shm/lib4-nc/tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py:325: AssertionError: the password was printed
+=========================== short test summary info ============================
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r1_drift_on_a_pg_restored_database_still_revokes_publics_temp
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r1_drift_on_a_template_copy_still_revokes_publics_temp
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r1_a_failing_later_migration_on_a_copy_still_revokes_publics_temp
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r1_a_refused_rename_carry_on_a_copy_still_revokes_publics_temp
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r5_a_grant_by_another_role_is_not_reported_as_revoked
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r5_the_owners_grant_is_revoked_and_named_and_the_other_one_refuses
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_r5_a_grant_by_another_role_with_drift_reports_both
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_dsn_the_database_line_prints_no_password[uri-query-password]
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_dsn_the_database_line_prints_no_password[uri-query-password-and-sslmode]
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_dsn_the_database_line_prints_no_password[keyword-dsn]
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_dsn_the_database_line_prints_no_password[keyword-dsn-quoted]
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_dsn_the_database_line_prints_no_password[keyword-dsn-PGPASSWORD]
+FAILED tests/e2e/test_g0_migrate_temp_first_dsn_postgres.py::test_dsn_the_database_line_prints_no_password[env-LAB_BRAIN_DATABASE_URL-keyword-dsn]
+13 failed, 4 passed in 7.40s
